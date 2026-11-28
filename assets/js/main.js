@@ -136,8 +136,11 @@
   }
   function equals() {
     if (!buffer) return;
+    // Close any brackets the user left open, e.g. sqrt(9 then = gives sqrt(9)
+    var open = (buffer.match(/\(/g) || []).length - (buffer.match(/\)/g) || []).length;
+    var full = buffer + new Array(Math.max(open, 0) + 1).join(')');
     try {
-      var v = evaluate(buffer);
+      var v = evaluate(full);
       resEl.textContent = fmt(v);
       exprEl.textContent = buffer + ' =';
       buffer = fmt(v);
