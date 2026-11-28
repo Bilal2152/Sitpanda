@@ -1,158 +1,631 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SitPanda — Free Online Calculators for Finance, Health & Math</title>
-  <meta name="description" content="SitPanda provides fast, accurate, and free calculators for finance, health, and everyday life. No signup, no ads, instant results in your browser.">
-  <link rel="canonical" href="https://sitpanda.com/">
-  
-  <script>
-    (function() {
-      try { if (localStorage.getItem('sp_theme') === 'dark') document.documentElement.classList.add('dark'); } catch(e) {}
-    })();
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Calculators | SitPanda</title>
+<meta name="description" content="Free online calculators for loans, mortgages, EMI, zakat, income tax, salary, compound interest, inflation, BMI and more. Standard and scientific calculator. No sign-up.">
+<link rel="canonical" href="https://sitpanda.com/">
+<meta property="og:title" content="SitPanda: Free Online Calculators">
+<meta property="og:description" content="Free calculators for money, health, maths and everyday tasks. No sign-up.">
+<meta property="og:url" content="https://sitpanda.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sp_theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --surface-2: #eceef2;
+  --ink: #111318;
+  --ink-2: #4b5260;
+  --muted: #7a8190;
+  --line: #e3e6eb;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8efff;
+  --focus: #1d4ed8;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 10px;
+  --maxw: 1120px;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1b1f26;
+  --ink: #e7e9ee;
+  --ink-2: #aab1bd;
+  --muted: #7f8794;
+  --line: #262b34;
+  --accent: #6ea8fe;
+  --accent-ink: #0b0d10;
+  --accent-soft: #15243d;
+  --focus: #6ea8fe;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0d10;
+    --surface: #13161b;
+    --surface-2: #1b1f26;
+    --ink: #e7e9ee;
+    --ink-2: #aab1bd;
+    --muted: #7f8794;
+    --line: #262b34;
+    --accent: #6ea8fe;
+    --accent-ink: #0b0d10;
+    --accent-soft: #15243d;
+    --focus: #6ea8fe;
+  }
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="/assets/css/main.css">
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.top { border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
+.brand svg { width: 30px; height: 30px; display: block; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.lang {
+  appearance: none; -webkit-appearance: none;
+  height: 36px; padding: 0 30px 0 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a8190'/%3E%3C/svg%3E") no-repeat right 10px center;
+  font-size: .9rem; color: var(--ink-2);
+}
+.icon-btn { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--ink-2); }
+.icon-btn:hover { color: var(--ink); background: var(--surface); }
+
+/* Hero: calculator first */
+.hero { padding: 32px 0 12px; }
+.hero h1 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em; margin-bottom: 16px; text-align: center; }
+
+.calc {
+  max-width: 420px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+}
+.calc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+.seg button { padding: 6px 12px; border-radius: 6px; font-size: .88rem; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+.angle { display: none; font-size: .8rem; font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2); }
+.calc.sci .angle { display: inline-block; }
+
+.screen { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; margin-bottom: 12px; min-height: 92px; text-align: right; overflow: hidden; }
+.expr { font: 400 15px/1.3 var(--mono); color: var(--muted); min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+.result { font: 600 32px/1.2 var(--mono); color: var(--ink); white-space: nowrap; overflow-x: auto; direction: ltr; font-variant-numeric: tabular-nums; }
+
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sci-keys { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; display: none; }
+.calc.sci .sci-keys { display: grid; }
+.key {
+  height: 52px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line);
+  font: 500 16px/1 var(--sans); color: var(--ink);
+}
+.key:hover { background: var(--surface-2); }
+.key:active { transform: translateY(1px); }
+.key.op { color: var(--accent); font-weight: 600; }
+.sci-keys .key { height: 44px; font-size: 14px; color: var(--ink-2); }
+.key.eq { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.key.eq:hover { background: var(--accent); filter: brightness(1.08); }
+.key.clr { color: #c2410c; font-weight: 600; }
+.key.wide { grid-column: span 2; }
+.key.wide + .key { }
+
+.hint { margin-top: 10px; font-size: .8rem; color: var(--muted); text-align: center; }
+
+/* Explanation */
+.explain { max-width: 640px; margin: 28px auto 0; color: var(--ink-2); font-size: .97rem; text-align: center; }
+.explain p + p { margin-top: 8px; }
+.explain strong { color: var(--ink); font-weight: 600; }
+
+/* Search + categories */
+.find { margin: 40px 0 8px; }
+.find input {
+  width: 100%; height: 48px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; font-size: 1rem; color: var(--ink);
+}
+.find input::placeholder { color: var(--muted); }
+.find input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.cats { padding: 24px 0 8px; }
+.cat { padding: 24px 0; border-top: 1px solid var(--line); }
+.cat:first-child { border-top: 0; }
+.cat h2 { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.05rem; font-weight: 650; margin-bottom: 14px; }
+.cat h2 span { font-size: .82rem; font-weight: 500; color: var(--muted); }
+.links { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 28px; }
+.links li { min-width: 0; }
+.link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; margin: 0 -10px; border-radius: 8px; color: var(--accent); font-weight: 500;
+}
+.link::after { content: "→"; opacity: 0; transition: opacity .15s, transform .15s; }
+.link:hover { background: var(--accent-soft); text-decoration: none; }
+.link:hover::after { opacity: 1; transform: translateX(2px); }
+.soon { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; color: var(--muted); }
+.soon em { font-style: normal; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.none { display: none; padding: 16px 0; color: var(--ink-2); }
+.none.show { display: block; }
+
+/* Footer */
+.foot { border-top: 1px solid var(--line); margin-top: 32px; padding: 28px 0 40px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: .9rem; color: var(--muted); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .links { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .links { grid-template-columns: 1fr; }
+  .hero { padding-top: 20px; }
+  .result { font-size: 28px; }
+  .key { height: 48px; }
+  .calc { padding: 12px; }
+  .top-in { height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="container header-inner">
-      <a href="/" class="logo">
-        <span class="logo-icon">🐼</span> SitPanda
-      </a>
-      <nav>
-        <a href="/blog/">Blog</a>
-        <a href="/pages/about">About</a>
-        <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
-      </nav>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="SitPanda home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1d4ed8"/>
+        <circle cx="9.5" cy="9.5" r="4.6" fill="#111318"/>
+        <circle cx="22.5" cy="9.5" r="4.6" fill="#111318"/>
+        <ellipse cx="16" cy="17" rx="10.5" ry="9.5" fill="#ffffff"/>
+        <ellipse cx="11.6" cy="16.2" rx="3.4" ry="4.4" fill="#111318"/>
+        <ellipse cx="20.4" cy="16.2" rx="3.4" ry="4.4" fill="#111318"/>
+        <circle cx="12.3" cy="15.4" r="1.1" fill="#ffffff"/>
+        <circle cx="19.7" cy="15.4" r="1.1" fill="#ffffff"/>
+        <ellipse cx="16" cy="22.2" rx="1.8" ry="1.3" fill="#111318"/>
+      </svg>
+      SitPanda
+    </a>
+    <div class="top-right">
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="en" selected>English</option>
+        <option value="ur">اردو</option>
+        <option value="hi">हिन्दी</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="ar">العربية</option>
+        <option value="tr">Türkçe</option>
+        <option value="zh">中文</option>
+      </select>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Free Online Calculators</h1>
-        <p>Fast, accurate, and free. No signup required. Just calculate.</p>
-        <div class="search-box">
-          <input type="search" placeholder="Search 34+ calculators... (e.g., Mortgage, BMI)" id="searchInput">
-          <button type="button">Search</button>
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">Calculator</h1>
+
+    <div class="calc" id="calc" tabindex="0" aria-label="Calculator">
+      <div class="calc-bar">
+        <div class="seg" role="group" aria-label="Calculator mode">
+          <button type="button" id="modeStd" aria-pressed="true">Standard</button>
+          <button type="button" id="modeSci" aria-pressed="false">Scientific</button>
         </div>
+        <button class="angle" id="angle" type="button" aria-label="Angle unit">DEG</button>
       </div>
-    </section>
 
-    <!-- SEO CONTENT -->
-    <section class="container" style="padding: 60px 20px 0; max-width: 800px; margin: 0 auto; text-align: left;">
-      <h2>Why Choose SitPanda?</h2>
-      <p>Most calculator websites are cluttered with pop-ups, require sign-ups, or load slowly on mobile data. SitPanda was built to solve that problem. Every calculator runs entirely in your browser using JavaScript, which means:</p>
-      <ul>
-        <li><strong>Instant results:</strong> No page reload, no waiting. As you type, the result updates.</li>
-        <li><strong>100% private:</strong> Your numbers never leave your device. We do not store or transmit any input.</li>
-        <li><strong>No sign-up:</strong> Open the page, use the tool, close the tab.</li>
-        <li><strong>Works offline:</strong> Once the page loads, calculations work even without internet.</li>
+      <div class="screen" aria-live="polite">
+        <div class="expr" id="expr">&nbsp;</div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="keys sci-keys" id="sciKeys">
+        <button class="key fn" data-fn="sin(">sin</button>
+        <button class="key fn" data-fn="cos(">cos</button>
+        <button class="key fn" data-fn="tan(">tan</button>
+        <button class="key fn" data-fn="(">(</button>
+        <button class="key fn" data-fn=")">)</button>
+
+        <button class="key fn" data-fn="ln(">ln</button>
+        <button class="key fn" data-fn="log(">log</button>
+        <button class="key fn" data-fn="sqrt(">√</button>
+        <button class="key fn" data-fn="^2">x²</button>
+        <button class="key fn" data-fn="^">xʸ</button>
+
+        <button class="key fn" data-fn="pi">π</button>
+        <button class="key fn" data-fn="e">e</button>
+        <button class="key fn" data-fn="!">n!</button>
+        <button class="key fn" data-fn="^-1">1/x</button>
+        <button class="key fn" data-act="back">⌫</button>
+      </div>
+
+      <div class="keys std-keys">
+        <button class="key clr" data-act="clear">AC</button>
+        <button class="key op" data-act="sign">±</button>
+        <button class="key op" data-fn="%">%</button>
+        <button class="key op" data-fn="/">÷</button>
+
+        <button class="key" data-fn="7">7</button>
+        <button class="key" data-fn="8">8</button>
+        <button class="key" data-fn="9">9</button>
+        <button class="key op" data-fn="*">×</button>
+
+        <button class="key" data-fn="4">4</button>
+        <button class="key" data-fn="5">5</button>
+        <button class="key" data-fn="6">6</button>
+        <button class="key op" data-fn="-">−</button>
+
+        <button class="key" data-fn="1">1</button>
+        <button class="key" data-fn="2">2</button>
+        <button class="key" data-fn="3">3</button>
+        <button class="key op" data-fn="+">+</button>
+
+        <button class="key wide" data-fn="0">0</button>
+        <button class="key" data-fn=".">.</button>
+        <button class="key eq" data-act="equals">=</button>
+      </div>
+
+      <p class="hint">Keyboard works too: type numbers, Enter to calculate, Esc to clear.</p>
+    </div>
+  </section>
+
+  <section class="explain" aria-labelledby="about-h">
+    <h2 id="about-h" class="sr">About these calculators</h2>
+    <p><strong>Free calculators for money, health, maths and daily life.</strong> Each calculator runs in your browser, shows its formula, and explains what the result means. Use the standard calculator for quick sums, or switch to scientific for trigonometry, logarithms, powers and factorials.</p>
+    <p>Nothing you enter is stored, and no sign-up is needed. Where a result depends on rates, tax slabs or local rules, the page says what it assumes.</p>
+  </section>
+
+  <section class="find" aria-label="Find a calculator">
+    <label class="sr" for="q">Find a calculator</label>
+    <input id="q" type="search" placeholder="Find a calculator, for example loan, BMI or age" autocomplete="off">
+  </section>
+
+  <section class="cats" aria-label="All calculators">
+
+    <div class="cat" id="finance">
+      <h2>Finance <span>10 tools</span></h2>
+      <ul class="links" data-list>
+        <li><a class="link" href="/calculators/loan-calculator">Loan Calculator</a></li>
+        <li><a class="link" href="/calculators/mortgage-calculator">Mortgage Calculator</a></li>
+        <li><a class="link" href="/calculators/emi-calculator">EMI Calculator</a></li>
+        <li><a class="link" href="/calculators/compound-interest-calculator">Compound Interest</a></li>
+        <li><a class="link" href="/calculators/inflation-calculator">Inflation Calculator</a></li>
+        <li><a class="link" href="/calculators/salary-calculator">Salary Calculator</a></li>
+        <li><a class="link" href="/calculators/tax-calculator">Income Tax Calculator</a></li>
+        <li><a class="link" href="/calculators/zakat-calculator">Zakat Calculator</a></li>
+        <li><a class="link" href="/calculators/savings-goal-calculator">Savings Goal</a></li>
+        <li><a class="link" href="/calculators/retirement-calculator">Retirement</a></li>
       </ul>
-      <p>Whether you are checking your BMI, planning a mortgage, calculating Zakat, or converting units, SitPanda gives you the answer in seconds — without asking for your email or showing you ads.</p>
-
-      <h2>What Can You Calculate?</h2>
-      <p>Our <strong>Finance tools</strong> help you make informed money decisions. Use the Mortgage Calculator to estimate monthly home loan payments, the Loan Calculator for personal or auto loans, and the Compound Interest Calculator to see how your money grows over time. For Islamic finance, the Zakat Calculator computes 2.5% on your wealth with live Nisab support.</p>
-      <p>Our <strong>Health tools</strong> follow WHO and NIH standards. The BMI Calculator tells you whether your weight is in a healthy range, the Calorie Calculator uses the Mifflin-St Jeor equation to estimate daily calorie needs, and the BMR Calculator finds your basal metabolic rate.</p>
-      <p>For <strong>Math and everyday use</strong>, we have a Percentage Calculator, Age Calculator (exact age in years, months, days), Date Difference Calculator, Tip Calculator, and Unit Converter.</p>
-
-      <h2>Why the Name "SitPanda"?</h2>
-      <p>The name SitPanda comes from "sit" (calm, focused) and "panda" (a symbol of simplicity and balance). We believe calculating should be calm and straightforward — not stressful. The panda represents our design philosophy: minimal, quiet, and reliable. SitPanda was founded in 2026 with a simple goal: build the fastest, most private calculator website on the internet.</p>
-    </section>
-
-    <!-- DIRECTORY -->
-    <div class="container directory" style="margin-top: 40px;">
-      
-      <!-- FINANCE -->
-      <div class="category">
-        <h2>Finance <span>10</span></h2>
-        <ul>
-          <li><a href="/calculators/mortgage-calculator">Mortgage Calculator</a></li>
-          <li><a href="/calculators/loan-calculator">Loan Calculator</a></li>
-          <li><a href="/calculators/compound-interest-calculator">Compound Interest</a></li>
-          <li><a href="/calculators/salary-calculator">Salary Calculator</a></li>
-          <li><a href="/calculators/inflation-calculator">Inflation Calculator</a></li>
-          <li><a href="/calculators/zakat-calculator">Zakat Calculator</a></li>
-          <li><a href="/calculators/emi-calculator">EMI Calculator</a></li>
-          <li><a href="/calculators/tax-calculator">Income Tax Calculator</a></li>
-          <li><a href="/calculators/savings-goal-calculator">Savings Goal</a></li>
-          <li><a href="/calculators/retirement-calculator">Retirement Calculator</a></li>
-        </ul>
-      </div>
-
-      <!-- HEALTH -->
-      <div class="category">
-        <h2>Health & Fitness <span>8</span></h2>
-        <ul>
-          <li><a href="/calculators/bmi-calculator">BMI Calculator</a></li>
-          <li><a href="/calculators/calorie-calculator">Calorie Calculator</a></li>
-          <li><a href="/calculators/body-fat-calculator">Body Fat Calculator</a></li>
-          <li><a href="/calculators/bmr-calculator">BMR Calculator</a></li>
-          <li><a href="/calculators/ideal-weight-calculator">Ideal Weight</a></li>
-          <li><a href="/calculators/water-intake-calculator">Water Intake</a></li>
-          <li><a href="/calculators/heart-rate-calculator">Heart Rate Zones</a></li>
-          <li><a href="/calculators/pregnancy-calculator">Pregnancy Due Date</a></li>
-        </ul>
-      </div>
-
-      <!-- MATH & EVERYDAY -->
-      <div class="category">
-        <h2>Math & Everyday <span>16</span></h2>
-        <ul>
-          <li><a href="/calculators/percentage-calculator">Percentage Calculator</a></li>
-          <li><a href="/calculators/age-calculator">Age Calculator</a></li>
-          <li><a href="/calculators/date-difference-calculator">Date Difference</a></li>
-          <li><a href="/calculators/average-calculator">Average Calculator</a></li>
-          <li><a href="/calculators/ratio-calculator">Ratio Calculator</a></li>
-          <li><a href="/calculators/fraction-calculator">Fraction Calculator</a></li>
-          <li><a href="/calculators/tip-calculator">Tip Calculator</a></li>
-          <li><a href="/calculators/gpa-calculator">GPA Calculator</a></li>
-          <li><a href="/calculators/unit-converter">Unit Converter</a></li>
-          <li><a href="/calculators" style="color: var(--brand); font-weight: 600;">View all 34 tools →</a></li>
-        </ul>
-      </div>
     </div>
 
-    <!-- FAQ SECTION -->
-    <section class="container" style="padding: 40px 20px 60px; max-width: 800px; margin: 0 auto; border-top: 1px solid var(--border);">
-      <h2 style="margin-bottom: 24px;">Frequently Asked Questions</h2>
-      <details>
-        <summary>Is SitPanda really free?</summary>
-        <p>Yes. Every calculator on SitPanda is 100% free. There is no premium plan, no trial, and no hidden fee.</p>
-      </details>
-      <details>
-        <summary>Do I need to create an account?</summary>
-        <p>No. SitPanda does not have a login system. You can use any calculator without providing an email.</p>
-      </details>
-      <details>
-        <summary>Is my data saved?</summary>
-        <p>No. All calculations run in your browser using JavaScript. We do not store, save, or transmit the numbers you enter.</p>
-      </details>
-      <details>
-        <summary>How accurate are the calculators?</summary>
-        <p>Each calculator uses a standard, documented formula. We test every tool against known examples. However, results are for informational purposes.</p>
-      </details>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 SitPanda. Calculators are for informational purposes only.</p>
-      <div style="margin-top: 16px; display: flex; justify-content: center; gap: 24px;">
-        <a href="/pages/privacy">Privacy</a>
-        <a href="/pages/contact">Contact</a>
-        <a href="/blog/">Blog</a>
-      </div>
+    <div class="cat" id="health">
+      <h2>Health &amp; Fitness <span>8 tools</span></h2>
+      <ul class="links" data-list>
+        <li><a class="link" href="/calculators/bmi-calculator">BMI Calculator</a></li>
+        <li><a class="link" href="/calculators/bmr-calculator">BMR Calculator</a></li>
+        <li><a class="link" href="/calculators/calorie-calculator">Calorie Calculator</a></li>
+        <li><a class="link" href="/calculators/body-fat-calculator">Body Fat Calculator</a></li>
+        <li><a class="link" href="/calculators/ideal-weight-calculator">Ideal Weight</a></li>
+        <li><a class="link" href="/calculators/water-intake-calculator">Water Intake</a></li>
+        <li><a class="link" href="/calculators/heart-rate-calculator">Heart Rate Zones</a></li>
+        <li><a class="link" href="/calculators/pregnancy-calculator">Pregnancy Due Date</a></li>
+      </ul>
     </div>
-  </footer>
 
-  <script src="/assets/js/main.js"></script>
+    <div class="cat" id="math">
+      <h2>Math <span>6 tools</span></h2>
+      <ul class="links" data-list>
+        <li><a class="link" href="/calculators/percentage-calculator">Percentage</a></li>
+        <li><a class="link" href="/calculators/fraction-calculator">Fraction</a></li>
+        <li><a class="link" href="/calculators/ratio-calculator">Ratio</a></li>
+        <li><a class="link" href="/calculators/average-calculator">Average (Mean)</a></li>
+        <li><a class="link" href="/calculators/standard-deviation-calculator">Standard Deviation</a></li>
+        <li><a class="link" href="/calculators/triangle-calculator">Triangle</a></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="everyday">
+      <h2>Everyday <span>9 tools</span></h2>
+      <ul class="links" data-list>
+        <li><a class="link" href="/calculators/age-calculator">Age Calculator</a></li>
+        <li><a class="link" href="/calculators/date-difference-calculator">Date Difference</a></li>
+        <li><a class="link" href="/calculators/countdown-calculator">Countdown</a></li>
+        <li><a class="link" href="/calculators/time-calculator">Time Calculator</a></li>
+        <li><a class="link" href="/calculators/tip-calculator">Tip Calculator</a></li>
+        <li><a class="link" href="/calculators/discount-calculator">Discount Calculator</a></li>
+        <li><a class="link" href="/calculators/fuel-cost-calculator">Fuel Cost</a></li>
+        <li><a class="link" href="/calculators/gpa-calculator">GPA Calculator</a></li>
+        <li><a class="link" href="/calculators/unit-converter">Unit Converter</a></li>
+      </ul>
+    </div>
+
+    <p class="none" id="none">No calculator matches that search yet.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> SitPanda. For information only. Not financial, tax, religious or medical advice.</span>
+    <nav aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="/pages/privacy">Privacy</a>
+      <a href="/pages/request">Request a calculator</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- Theme ---------- */
+  var themeBtn = document.getElementById('theme');
+  function isDark() {
+    return root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    try { localStorage.setItem('sp_theme', next); } catch (e) {}
+  });
+
+  /* ---------- Calculator ---------- */
+  var calc = document.getElementById('calc');
+  var exprEl = document.getElementById('expr');
+  var resEl = document.getElementById('result');
+  var modeStd = document.getElementById('modeStd');
+  var modeSci = document.getElementById('modeSci');
+  var angleBtn = document.getElementById('angle');
+  var buffer = '';
+  var lastResult = null;
+  var deg = true;
+
+  function show() {
+    exprEl.textContent = '\u00a0';
+    resEl.textContent = buffer || '0';
+  }
+  function fmt(v) {
+    if (!isFinite(v)) return 'Error';
+    var s = Number(v.toPrecision(12)).toString();
+    return s;
+  }
+  function factorial(n) {
+    if (n < 0 || Math.floor(n) !== n || n > 170) throw new Error('fact');
+    var r = 1;
+    for (var i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+  function evaluate(src) {
+    var s = src.replace(/\s+/g, '');
+    var i = 0;
+    function eat(t) {
+      if (s.substr(i, t.length) === t) { i += t.length; return true; }
+      return false;
+    }
+    function expr() {
+      var v = term();
+      for (;;) {
+        if (eat('+')) v += term();
+        else if (eat('-')) v -= term();
+        else return v;
+      }
+    }
+    function term() {
+      var v = unary();
+      for (;;) {
+        if (eat('*')) v *= unary();
+        else if (eat('/')) {
+          var d = unary();
+          if (d === 0) throw new Error('div0');
+          v /= d;
+        }
+        else return v;
+      }
+    }
+    function unary() {
+      if (eat('-')) return -unary();
+      if (eat('+')) return unary();
+      return power();
+    }
+    function power() {
+      var b = postfix();
+      if (eat('^')) return Math.pow(b, unary());
+      return b;
+    }
+    function postfix() {
+      var v = primary();
+      for (;;) {
+        if (eat('!')) v = factorial(v);
+        else if (eat('%')) v = v / 100;
+        else return v;
+      }
+    }
+    function apply(name, x) {
+      var toRad = deg ? Math.PI / 180 : 1;
+      var toOut = deg ? 180 / Math.PI : 1;
+      switch (name) {
+        case 'sin': return Math.sin(x * toRad);
+        case 'cos': return Math.cos(x * toRad);
+        case 'tan': return Math.tan(x * toRad);
+        case 'asin': return Math.asin(x) * toOut;
+        case 'acos': return Math.acos(x) * toOut;
+        case 'atan': return Math.atan(x) * toOut;
+        case 'ln': return Math.log(x);
+        case 'log': return Math.log(x) / Math.LN10;
+        case 'sqrt': return Math.sqrt(x);
+      }
+      throw new Error('fn');
+    }
+    var FNS = ['asin', 'acos', 'atan', 'sin', 'cos', 'tan', 'log', 'ln', 'sqrt'];
+    function primary() {
+      if (eat('(')) {
+        var v = expr();
+        if (!eat(')')) throw new Error('paren');
+        return v;
+      }
+      for (var k = 0; k < FNS.length; k++) {
+        if (eat(FNS[k])) {
+          if (!eat('(')) throw new Error('fn');
+          var a = expr();
+          if (!eat(')')) throw new Error('paren');
+          return apply(FNS[k], a);
+        }
+      }
+      if (eat('pi')) return Math.PI;
+      if (eat('e')) return Math.E;
+      var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+      if (!m) throw new Error('num');
+      i += m[0].length;
+      return parseFloat(m[0]);
+    }
+    var result = expr();
+    if (i !== s.length) throw new Error('trailing');
+    if (!isFinite(result)) throw new Error('nan');
+    return result;
+  }
+  function equals() {
+    if (!buffer) return;
+    try {
+      var v = evaluate(buffer);
+      resEl.textContent = fmt(v);
+      exprEl.textContent = buffer + ' =';
+      buffer = fmt(v);
+      lastResult = v;
+    } catch (e) {
+      resEl.textContent = 'Error';
+      lastResult = null;
+    }
+  }
+  function append(text) {
+    if (lastResult !== null && /^[0-9.(]|^sin|^cos|^tan|^ln|^log|^sqrt|^pi|^e$/.test(text)) {
+      buffer = '';
+    }
+    lastResult = null;
+    buffer += text;
+    show();
+  }
+  function clearAll() {
+    buffer = '';
+    lastResult = null;
+    resEl.textContent = '0';
+    exprEl.textContent = ' ';
+  }
+  function backspace() {
+    if (lastResult !== null) { clearAll(); return; }
+    var m = /(asin|acos|atan|sin|cos|tan|ln|log|sqrt)\($/.exec(buffer) || /(pi)$/.exec(buffer);
+    buffer = m ? buffer.slice(0, -m[0].length) : buffer.slice(0, -1);
+    show();
+  }
+  function toggleSign() {
+    if (lastResult !== null) {
+      buffer = fmt(-lastResult);
+      lastResult = null;
+      resEl.textContent = buffer;
+      exprEl.textContent = ' ';
+      return;
+    }
+    buffer = buffer.charAt(0) === '-' ? buffer.slice(1) : '-' + buffer;
+    show();
+  }
+
+  calc.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !calc.contains(b)) return;
+    if (b.id === 'modeStd' || b.id === 'modeSci' || b.id === 'angle') return;
+    var act = b.getAttribute('data-act');
+    var fn = b.getAttribute('data-fn');
+    if (act === 'clear') clearAll();
+    else if (act === 'equals') equals();
+    else if (act === 'back') backspace();
+    else if (act === 'sign') toggleSign();
+    else if (fn !== null) append(fn);
+  });
+
+  calc.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (/^[0-9.+\-*/()^%!]$/.test(k)) { e.preventDefault(); append(k); }
+    else if (k === 'Enter' || k === '=') { e.preventDefault(); equals(); }
+    else if (k === 'Backspace') { e.preventDefault(); backspace(); }
+    else if (k === 'Escape') { e.preventDefault(); clearAll(); }
+  });
+
+  function setMode(sci) {
+    calc.classList.toggle('sci', sci);
+    modeStd.setAttribute('aria-pressed', sci ? 'false' : 'true');
+    modeSci.setAttribute('aria-pressed', sci ? 'true' : 'false');
+  }
+  modeStd.addEventListener('click', function () { setMode(false); });
+  modeSci.addEventListener('click', function () { setMode(true); });
+  angleBtn.addEventListener('click', function () {
+    deg = !deg;
+    angleBtn.textContent = deg ? 'DEG' : 'RAD';
+  });
+
+  /* ---------- Language (UI only for now) ---------- */
+  var langSel = document.getElementById('lang');
+  langSel.addEventListener('change', function () {
+    var code = langSel.value;
+    root.lang = code;
+    root.dir = (code === 'ur' || code === 'ar') ? 'rtl' : 'ltr';
+  });
+
+  /* ---------- Category search ---------- */
+  var q = document.getElementById('q');
+  var none = document.getElementById('none');
+  q.addEventListener('input', function () {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll('[data-list] > li').forEach(function (li) {
+      var match = !term || li.textContent.toLowerCase().indexOf(term) !== -1;
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    document.querySelectorAll('.cat').forEach(function (cat) {
+      var any = cat.querySelector('li:not([hidden])');
+      cat.hidden = !any;
+    });
+    none.classList.toggle('show', shown === 0);
+  });
+
+  /* Shortcut: "/" focuses search, unless the calculator or a field has focus */
+  document.addEventListener('keydown', function (e) {
+    var t = document.activeElement;
+    var typing = t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || calc.contains(t));
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
