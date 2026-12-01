@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main class="container page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">{{shortTitle}}</li>
+      </ol>
+    </nav>
+
+    <article class="legal-wrapper">
+      <header class="legal-header">
+        <h1>{{h1}}</h1>
+        <p class="reviewed-tag">Last updated: {{lastUpdated}}</p>
+      </header>
+
+      <div class="article-body">
+        {{contentHtml}}
+      </div>
+    </article>
+  </main>
+
+  {{footer}}
+
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
+      <div class="search-modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Search calculators..." autocomplete="off">
+        <button id="closeSearchModal" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>
