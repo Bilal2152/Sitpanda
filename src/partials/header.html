@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="SitPanda Home">
+      <span class="logo-icon">🐼</span>
+      <span>SitPanda</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary Navigation">
+      {{navLinks}}
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" id="headerSearchBtn" aria-label="Search calculators" title="Search (Ctrl+K)">
+        🔍 <span class="search-trigger-text">Search</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Switch Day/Night Mode">🌙</button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    {{navLinks}}
+  </nav>
+</header>
