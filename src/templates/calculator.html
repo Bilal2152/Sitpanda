@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main class="container page-main">
+    {{breadcrumb}}
+
+    <article class="tool-wrapper">
+      <header class="tool-header">
+        <h1>{{h1}}</h1>
+        {{answerBox}}
+      </header>
+
+      {{adTop}}
+
+      <!-- Interactive Calculator UI (Injected by tool-specific JS or markdown frontmatter UI block) -->
+      <section class="calc-app-card" id="calculatorApp" data-slug="{{slug}}" aria-label="{{shortTitle}} Interactive Tool">
+        {{calculatorUi}}
+      </section>
+
+      {{adMiddle}}
+
+      <!-- Long-Form Guide, Formula, Worked Example, Limitations & FAQs -->
+      <section class="article-body calculator-guide">
+        {{contentHtml}}
+      </section>
+
+      {{relatedTools}}
+    </article>
+  </main>
+
+  {{footer}}
+
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
+      <div class="search-modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Type to search calculators (e.g. Zakat, Marla, EMI)..." autocomplete="off">
+        <button id="closeSearchModal" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/calculator-core.js"></script>
+  <script src="/assets/js/calculators/{{slug}}.js"></script>
+</body>
+</html>
