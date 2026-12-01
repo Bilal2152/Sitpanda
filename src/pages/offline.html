@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main class="container page-main">
+    <section class="status-card">
+      <div class="status-icon">📡</div>
+      <h1>You Are Offline</h1>
+      <p>It looks like you lost your internet connection. Any calculator pages you previously visited will still work offline once loaded.</p>
+
+      <div class="status-actions">
+        <button onclick="window.location.reload()" class="btn-primary">↻ Try Again</button>
+        <a href="/" class="btn-secondary">Go to Cached Home</a>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
