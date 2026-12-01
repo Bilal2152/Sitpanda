@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-02",
+  "posts": [
+    {
+      "slug": "pakistan-salary-tax-slabs-guide",
+      "published": false,
+      "title": "Pakistan Salary Tax Slabs & Income Tax Calculation Guide (2026-27)",
+      "metaDescription": "Complete guide to FBR salaried income tax slabs in Pakistan with step-by-step worked examples and tax-saving tips.",
+      "category": "Pakistan",
+      "date": "2026-12-02",
+      "lastReviewed": "2026-12-02",
+      "readTime": "6 min read",
+      "relatedTools": ["salary-tax-pakistan", "zakat-calculator", "inflation-calculator"]
+    },
+    {
+      "slug": "marla-to-square-feet-pakistan-guide",
+      "published": false,
+      "title": "Marla to Square Feet in Pakistan: 225 vs 250 vs 272.25 Explained",
+      "metaDescription": "Understand why Marla size varies across Lahore, Islamabad, Karachi, and housing societies like DHA and Bahria Town.",
+      "category": "Pakistan",
+      "date": "2026-12-02",
+      "lastReviewed": "2026-12-02",
+      "readTime": "5 min read",
+      "relatedTools": ["marla-kanal-converter", "mortgage-calculator", "electricity-bill-pakistan"]
+    },
+    {
+      "slug": "zakat-calculation-complete-guide",
+      "published": false,
+      "title": "How to Calculate Zakat on Cash, Gold, Silver & Investments",
+      "metaDescription": "Step-by-step guide to calculating 2.5% annual Zakat, understanding Gold vs Silver Nisab, and deductible liabilities.",
+      "category": "Finance",
+      "date": "2026-12-02",
+      "lastReviewed": "2026-12-02",
+      "readTime": "7 min read",
+      "relatedTools": ["zakat-calculator", "tola-gold-converter", "savings-goal-calculator"]
+    }
+  ]
+}
