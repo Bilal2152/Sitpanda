@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main class="container page-main">
+    <section class="status-card">
+      <div class="status-icon">🐼❓</div>
+      <h1>404 — Page Not Found</h1>
+      <p>The calculator or page you are looking for might be under development or moved. Search our live calculators below:</p>
+
+      <div class="hero-search" style="margin: 24px auto;">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" id="globalSearchInput404" placeholder="Search live calculators (e.g. Zakat, BMI, Tax)..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="status-actions">
+        <a href="/" class="btn-primary">← Back to Homepage</a>
+        <a href="/pakistan/" class="btn-secondary">Explore Pakistan Tools</a>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
+      <div class="search-modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Search calculators..." autocomplete="off">
+        <button id="closeSearchModal" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>
