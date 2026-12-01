@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container">
+        <h1>Calculate Anything. <span class="highlight">Instantly.</span></h1>
+        <p class="hero-sub">
+          Free, fast, and accurate online calculators for Pakistan, finance, health, math, and everyday life.
+          No signup. No waiting. Results as you type.
+        </p>
+
+        <div class="hero-search">
+          <div class="search-box">
+            <span class="icon">🔍</span>
+            <input type="text" id="homeSearchInput" placeholder="Search calculators — try “FBR tax”, “Marla”, “Zakat”, or “BMI”..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </div>
+        </div>
+
+        <div class="trust-bar">
+          <div class="trust-item"><span class="check">✓</span> 100% Free</div>
+          <div class="trust-item"><span class="check">✓</span> No Signup</div>
+          <div class="trust-item"><span class="check">✓</span> Instant Results</div>
+          <div class="trust-item"><span class="check">✓</span> Works Offline (PWA)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSTANT RESULT STRIP ===== -->
+    <div class="container">
+      <div class="instant-strip">
+        <div class="instant-item">
+          <span class="i-icon">⚡</span>
+          <div>
+            <h4>Live as you type</h4>
+            <p>Zero page reloads. Results update in real time.</p>
+          </div>
+        </div>
+        <div class="instant-item">
+          <span class="i-icon">🔒</span>
+          <div>
+            <h4>Private by design</h4>
+            <p>Everything runs in your browser. Nothing is stored.</p>
+          </div>
+        </div>
+        <div class="instant-item">
+          <span class="i-icon">📱</span>
+          <div>
+            <h4>Mobile-first speed</h4>
+            <p>Clean, touch-friendly inputs built for every screen.</p>
+          </div>
+        </div>
+      </div>
+
+      {{adTop}}
+
+      <div class="no-results" id="homeNoResults">
+        No calculators found matching your search. Try another keyword!
+      </div>
+    </div>
+
+    <!-- ===== DYNAMIC SILO SECTIONS (Populated from calculators.json) ===== -->
+    {{siloSections}}
+  </main>
+
+  {{footer}}
+
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
+      <div class="search-modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Type to search all calculators..." autocomplete="off">
+        <button id="closeSearchModal" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>
