@@ -1,0 +1,12 @@
+# Legacy or alternate path redirects (Cloudflare handles clean .html URLs automatically)
+/mortgage-calculator /finance/mortgage-calculator/ 301
+/loan-calculator /finance/loan-calculator/ 301
+/compound-interest-calculator /finance/compound-interest-calculator/ 301
+/salary-calculator /finance/salary-calculator/ 301
+/emi-calculator /finance/emi-calculator/ 301
+/zakat-calculator /finance/zakat-calculator/ 301
+/bmi-calculator /health/bmi-calculator/ 301
+/calorie-calculator /health/calorie-calculator/ 301
+/percentage-calculator /math/percentage-calculator/ 301
+/age-calculator /date/age-calculator/ 301
+/unit-converter /everyday/unit-converter/ 301
