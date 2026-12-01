@@ -1,216 +1,328 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SitPanda — Free Calculators for Finance, Health & Daily Life</title>
-  <meta name="description" content="Fast, private, free calculators. EMI, loan, BMI, tax, zakat and more. No signup. No ads. Runs entirely in your browser.">
-  <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
-
-  <link rel="canonical" href="https://sitpanda.com/">
-  <link rel="icon" href="/assets/img/favicon.ico" type="image/x-icon">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sitpanda.com/">
-  <meta property="og:title" content="SitPanda — Free Calculators">
-  <meta property="og:description" content="Fast, private, free calculators. No signup. No ads.">
-  <meta property="og:site_name" content="SitPanda">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SitPanda — Free Calculators">
-  <meta name="twitter:description" content="Fast, private, free calculators. No signup. No ads.">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="/assets/css/main.css">
-
-  <!-- Prevent flash of wrong theme -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SitPanda — Free, Private, Fast Online Calculators</title>
+  <meta name="description" content="Free, private, zero-tracking online calculators. 58 tools for finance, health, math and everyday life. No account, no tracking, runs locally in your browser." />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
   <script>
-    (function(){
+    (function () {
       try {
-        var s = localStorage.getItem('sp-theme');
-        if (s === 'dark' || (!s && matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.setAttribute('data-theme','dark');
+        var t = localStorage.getItem('sitpanda-theme');
+        if (t === 'dark' || (t === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch(e){}
+      } catch (e) {}
     })();
-  </script>
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "SitPanda",
-    "url": "https://sitpanda.com/",
-    "description": "Fast, private, free online calculators for finance, health, and daily life."
-  }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a href="/" class="brand" aria-label="SitPanda home">
-      <span class="brand-dot">S</span>
-      <span>SitPanda</span>
-    </a>
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-      </svg>
-      <input type="search" id="searchInput" placeholder="Search calculators..." autocomplete="off" aria-label="Search calculators">
-      <kbd>/</kbd>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="SitPanda home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="7" fill="#1D4ED8"/>
+            <circle cx="8" cy="8" r="3" fill="#111318"/>
+            <circle cx="20" cy="8" r="3" fill="#111318"/>
+            <circle cx="8" cy="20" r="2.6" fill="#111318"/>
+            <circle cx="20" cy="20" r="2.6" fill="#111318"/>
+            <ellipse cx="14" cy="15" rx="7" ry="7.5" fill="#FFFFFF"/>
+            <ellipse cx="11.6" cy="13.6" rx="1.25" ry="1.5" fill="#111318"/>
+            <ellipse cx="16.4" cy="13.6" rx="1.25" ry="1.5" fill="#111318"/>
+            <ellipse cx="14" cy="16.6" rx="1.1" ry="0.8" fill="#111318"/>
+          </svg>
+        </span>
+        <span class="brand-word">SitPanda</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-wrap" id="langWrap">
+          <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-current" id="langCurrent">English</span>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages" hidden>
+            <li role="option" data-lang="en">English</li>
+            <li role="option" data-lang="ur">اردو</li>
+            <li role="option" data-lang="hi">हिन्दी</li>
+            <li role="option" data-lang="es">Español</li>
+            <li role="option" data-lang="fr">Français</li>
+            <li role="option" data-lang="de">Deutsch</li>
+            <li role="option" data-lang="pt">Português</li>
+            <li role="option" data-lang="ar">العربية</li>
+            <li role="option" data-lang="tr">Türkçe</li>
+            <li role="option" data-lang="zh">中文</li>
+          </ul>
+        </div>
+
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="topbar-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">Calculator</h1>
+
+      <div class="calc-card" id="calcCard">
+        <div class="calc-topbar">
+          <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="standard">Standard</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="scientific">Scientific</button>
+          </div>
+          <div class="calc-topbar-right">
+            <div class="angle-switch" id="angleSwitch" hidden>
+              <button type="button" class="angle-btn is-active" data-angle="deg" aria-pressed="true">DEG</button>
+              <button type="button" class="angle-btn" data-angle="rad" aria-pressed="false">RAD</button>
+            </div>
+            <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy result">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-display" dir="ltr">
+          <div class="calc-expression" id="calcExpression" aria-live="polite"></div>
+          <div class="calc-result" id="calcResult" aria-live="polite" tabindex="0">0</div>
+        </div>
+
+        <div class="keypad keypad-standard" id="keypadStandard">
+          <button type="button" class="key key-fn" data-key="AC">AC</button>
+          <button type="button" class="key key-fn" data-key="±">±</button>
+          <button type="button" class="key key-fn" data-key="%">%</button>
+          <button type="button" class="key key-op" data-key="÷">÷</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-op" data-key="×">×</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-op" data-key="−">−</button>
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-op" data-key="+">+</button>
+          <button type="button" class="key key-zero" data-key="0">0</button>
+          <button type="button" class="key" data-key=".">.</button>
+          <button type="button" class="key key-eq" data-key="=">=</button>
+        </div>
+
+        <div class="keypad keypad-scientific" id="keypadScientific" hidden>
+          <button type="button" class="key key-fn" data-key="(">(</button>
+          <button type="button" class="key key-fn" data-key=")">)</button>
+          <button type="button" class="key key-fn" data-key="⌫">⌫</button>
+          <button type="button" class="key key-fn" data-key="AC">AC</button>
+          <button type="button" class="key key-fn" data-key="sin">sin</button>
+          <button type="button" class="key key-fn" data-key="cos">cos</button>
+          <button type="button" class="key key-fn" data-key="tan">tan</button>
+          <button type="button" class="key key-op" data-key="÷">÷</button>
+          <button type="button" class="key key-fn" data-key="ln">ln</button>
+          <button type="button" class="key key-fn" data-key="log">log</button>
+          <button type="button" class="key key-fn" data-key="1/x">1/x</button>
+          <button type="button" class="key key-op" data-key="×">×</button>
+          <button type="button" class="key key-fn" data-key="√">√</button>
+          <button type="button" class="key key-fn" data-key="x²">x²</button>
+          <button type="button" class="key key-fn" data-key="xʸ">xʸ</button>
+          <button type="button" class="key key-op" data-key="−">−</button>
+          <button type="button" class="key key-fn" data-key="π">π</button>
+          <button type="button" class="key key-fn" data-key="e">e</button>
+          <button type="button" class="key key-fn" data-key="n!">n!</button>
+          <button type="button" class="key key-op" data-key="+">+</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-op" data-key="%">%</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-fn" data-key="±">±</button>
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key=".">.</button>
+          <button type="button" class="key key-zero" data-key="0">0</button>
+          <button type="button" class="key key-eq" data-key="=">=</button>
+        </div>
+      </div>
+
+      <p class="hero-intro">
+        Every calculator on SitPanda is free, runs locally in your browser, and finishes in milliseconds.
+        We do not require an account, track your inputs, or store your data.
+      </p>
+
+      <div class="search-wrap" id="searchWrap">
+        <label class="sr-only" for="searchInput">Search calculators</label>
+        <div class="search-field">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Find a calculator, for example loan, BMI or age" autocomplete="off" spellcheck="false" aria-controls="searchDropdown" aria-expanded="false" role="combobox" aria-autocomplete="list" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="search-dropdown" id="searchDropdown" hidden>
+          <div class="search-math" id="searchMath" hidden></div>
+          <ul class="search-results" id="searchResults" role="listbox"></ul>
+          <div class="search-empty" id="searchEmpty" hidden>No calculators found.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" aria-label="Calculator categories">
+      <div class="cat-grid">
+
+        <!-- Finance -->
+        <article class="cat-card">
+          <header class="cat-head">
+            <h2 class="cat-title">Finance</h2>
+            <span class="cat-badge">18</span>
+          </header>
+          <ul class="cat-list">
+            <li><a href="finance/emi-calculator.html">EMI Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/zakat-calculator.html">Zakat Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/mortgage-calculator.html">Mortgage Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/loan-payment-calculator.html">Loan Payment Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/sip-calculator.html">SIP &amp; Mutual Fund Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/compound-interest.html">Compound Interest Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/gst-vat-calculator.html">GST / Sales Tax / VAT <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/salary-hourly.html">Salary &amp; Hourly Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/take-home-pay.html">Take-Home Pay Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/discount-calculator.html">Discount Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/profit-margin.html">Profit Margin &amp; Markup <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/fd-calculator.html">Fixed Deposit (FD) Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/savings-goal.html">Savings Goal Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/tip-calculator.html">Tip Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/currency-converter.html">Currency Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/roi-calculator.html">ROI Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/inflation-calculator.html">Inflation Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="finance/break-even-calculator.html">Break-Even Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+        <!-- Health -->
+        <article class="cat-card">
+          <header class="cat-head">
+            <h2 class="cat-title">Health &amp; Fitness</h2>
+            <span class="cat-badge">12</span>
+          </header>
+          <ul class="cat-list">
+            <li><a href="health/bmi-calculator.html">BMI Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/calorie-tdee-calculator.html">Calorie (TDEE) Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/bmr-calculator.html">BMR Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/body-fat-percentage.html">Body Fat Percentage <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/ideal-weight.html">Ideal Weight Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/protein-macro-calculator.html">Daily Protein &amp; Macro <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/water-intake.html">Water Intake Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/sleep-cycle.html">Sleep Cycle Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/heart-rate-zone.html">Heart Rate Zone Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/pregnancy-due-date.html">Pregnancy Due Date <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/ovulation-calculator.html">Ovulation Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="health/smoking-cost-calculator.html">Smoking Cost Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+        <!-- Math -->
+        <article class="cat-card">
+          <header class="cat-head">
+            <h2 class="cat-title">Math</h2>
+            <span class="cat-badge">12</span>
+          </header>
+          <ul class="cat-list">
+            <li><a href="math/percentage-calculator.html">Percentage Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/percentage-change.html">Percentage Increase / Decrease <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/fraction-calculator.html">Fraction Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/scientific-calculator.html">Scientific Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/mean-median-mode.html">Mean, Median, Mode &amp; Range <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/standard-deviation.html">Standard Deviation <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/ratio-proportion.html">Ratio &amp; Proportion <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/gpa-calculator.html">GPA Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/cgpa-to-percentage.html">CGPA to Percentage <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/lcm-hcf-calculator.html">LCM &amp; HCF Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/area-volume.html">Area &amp; Volume Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="math/random-number-generator.html">Random Number Generator <span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+        <!-- Everyday -->
+        <article class="cat-card">
+          <header class="cat-head">
+            <h2 class="cat-title">Everyday</h2>
+            <span class="cat-badge">16</span>
+          </header>
+          <ul class="cat-list">
+            <li><a href="everyday/age-calculator.html">Age Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/age-in-days.html">Age in Days &amp; Countdown <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/date-difference.html">Date Difference Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/working-days.html">Working Days Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/hijri-gregorian-converter.html">Hijri to Gregorian Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/islamic-inheritance.html">Islamic Inheritance (Wirasat) <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/electricity-solar-load.html">Electricity Bill &amp; Solar Load <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/fuel-cost-calculator.html">Fuel Cost Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/time-duration.html">Time Duration Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/grade-calculator.html">Grade Calculator <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/unit-converter.html">Unit Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/length-converter.html">Length Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/weight-converter.html">Weight Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/temperature-converter.html">Temperature Converter <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/download-time-calculator.html">Data &amp; Download Time <span class="arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="everyday/password-generator.html">Password Generator <span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-disclaimer">For information only. Not financial, tax, religious or medical advice.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/blog/index.html">Blog</a>
+        <a href="/pages/about.html">About</a>
+        <a href="/pages/contact.html">Contact</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/pages/request-calculator.html">Request a calculator</a>
+      </nav>
     </div>
-  </div>
-</header>
-
-<main class="shell">
-
-  <div class="quick-bar">
-    <span class="quick-label">Frequent</span>
-    <button class="chip" type="button" data-target="emi">EMI</button>
-    <button class="chip" type="button" data-target="bmi">BMI</button>
-    <button class="chip" type="button" data-target="loan">Loan</button>
-    <button class="chip" type="button" data-target="zakat">Zakat</button>
-    <button class="chip" type="button" data-target="compound">Compound</button>
-  </div>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>All calculators</h2>
-      <span id="resultCount">9 tools</span>
-    </div>
-
-    <div class="tool-list">
-
-      <a href="/calculators/emi-calculator" class="tool" data-name="emi loan monthly installment">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">EMI Calculator</span>
-          <span class="tool-desc">Monthly payment for any loan, with interest breakdown</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/bmi-calculator" class="tool" data-name="bmi body mass index health">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">BMI Calculator</span>
-          <span class="tool-desc">Body mass index from your height and weight</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/loan-calculator" class="tool" data-name="loan amortization repayment">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h5a2 2 0 0 1 0 4H9"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Loan Calculator</span>
-          <span class="tool-desc">Full loan breakdown, payments, and amortization</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/mortgage-calculator" class="tool" data-name="mortgage home loan house">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Mortgage Calculator</span>
-          <span class="tool-desc">Home loan estimate with full amortization schedule</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/compound-interest-calculator" class="tool" data-name="compound interest investment savings">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Compound Interest</span>
-          <span class="tool-desc">See how savings or investments grow over time</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/inflation-calculator" class="tool" data-name="inflation money value purchasing power">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Inflation Calculator</span>
-          <span class="tool-desc">How the value of money changes across the years</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/salary-calculator" class="tool" data-name="salary take home pay tax deductions">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Salary Calculator</span>
-          <span class="tool-desc">Convert gross to take-home pay after deductions</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/tax-calculator" class="tool" data-name="tax income brackets">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/><line x1="8" y1="17" x2="12" y2="17"/><line x1="16" y1="17" x2="16.01" y2="17"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Tax Calculator</span>
-          <span class="tool-desc">Estimate income tax with simplified brackets</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="/calculators/zakat-calculator" class="tool" data-name="zakat islamic charity savings">
-        <span class="tool-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
-        </span>
-        <span class="tool-body">
-          <span class="tool-title">Zakat Calculator</span>
-          <span class="tool-desc">Calculate annual Zakat on savings and assets</span>
-        </span>
-        <span class="tool-arrow" aria-hidden="true">→</span>
-      </a>
-
-    </div>
-
-    <div class="empty" id="emptyState">
-      No calculator matched. Try <code>BMI</code> or <code>EMI</code>.
-    </div>
-  </section>
-
-  <footer class="footer">
-    <span>© 2026 SitPanda</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="/pages/about">About</a>
-      <a href="/pages/contact">Contact</a>
-      <a href="/pages/privacy">Privacy</a>
-      <a href="/pages/terms">Terms</a>
-    </nav>
   </footer>
 
-</main>
-
-<script src="/assets/js/main.js" defer></script>
+  <script src="assets/js/core/theme.js" defer></script>
+  <script src="assets/js/core/i18n.js" defer></script>
+  <script src="assets/js/core/hero-calc.js" defer></script>
+  <script src="assets/js/core/search.js" defer></script>
 </body>
 </html>
