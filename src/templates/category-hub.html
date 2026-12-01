@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+</head>
+<body>
+  {{header}}
+
+  <main class="container page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">{{siloShortTitle}}</li>
+      </ol>
+    </nav>
+
+    <section class="hub-hero">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">
+            {{siloTitle}}
+            {{siloBadgeHtml}}
+          </h1>
+          <p class="section-desc">{{siloDescription}}</p>
+        </div>
+      </div>
+    </section>
+
+    {{adTop}}
+
+    <section class="section">
+      <div class="calc-grid">
+        {{siloCards}}
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
+      <div class="search-modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Search calculators..." autocomplete="off">
+        <button id="closeSearchModal" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-modal-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>
