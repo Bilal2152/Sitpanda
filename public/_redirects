@@ -1,4 +1,22 @@
-# Legacy or alternate path redirects (Cloudflare handles clean .html URLs automatically)
+# Legacy /calculators/*.html 301 Redirects (SEO Preservation)
+/calculators/bmi-calculator.html /health/bmi-calculator/ 301
+/calculators/compound-interest-calculator.html /finance/compound-interest-calculator/ 301
+/calculators/emi-calculator.html /finance/emi-calculator/ 301
+/calculators/inflation-calculator.html /finance/inflation-calculator/ 301
+/calculators/loan-calculator.html /finance/loan-calculator/ 301
+/calculators/mortgage-calculator.html /finance/mortgage-calculator/ 301
+/calculators/salary-calculator.html /finance/salary-calculator/ 301
+/calculators/tax-calculator.html /finance/income-tax-calculator/ 301
+/calculators/zakat-calculator.html /finance/zakat-calculator/ 301
+
+# Legacy /pages/*.html 301 Redirects
+/pages/about.html /about/ 301
+/pages/contact.html /contact/ 301
+/pages/privacy.html /privacy/ 301
+/pages/terms.html /disclaimer/ 301
+/pages/request.html /contact/ 301
+
+# Clean Root Shortcut Redirects
 /mortgage-calculator /finance/mortgage-calculator/ 301
 /loan-calculator /finance/loan-calculator/ 301
 /compound-interest-calculator /finance/compound-interest-calculator/ 301
