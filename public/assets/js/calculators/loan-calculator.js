@@ -1,0 +1,109 @@
+(function initLoanCalculator() {
+  const U = window.SitPandaUtils;
+  const C = window.SitPandaCalc;
+
+  function computeSchedule(principal, monthlyRate, totalMonths, extraMonthly) {
+    if (principal <= 0 || totalMonths <= 0) {
+      return { basePayment: 0, totalPaid: 0, totalInterest: 0, actualMonths: 0 };
+    }
+
+    const basePayment =
+      monthlyRate === 0
+        ? principal / totalMonths
+        : (principal * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths))) /
+          (Math.pow(1 + monthlyRate, totalMonths) - 1);
+
+    let balance = principal;
+    let totalPaid = 0;
+    let totalInterest = 0;
+    let months = 0;
+    const maxGuard = totalMonths * 2 + 120;
+
+    while (balance > 0.01 && months < maxGuard) {
+      months++;
+      const interestForMonth = balance * monthlyRate;
+      let payment = basePayment + extraMonthly;
+      if (payment > balance + interestForMonth) {
+        payment = balance + interestForMonth;
+      }
+      const principalPaid = payment - interestForMonth;
+      if (principalPaid <= 0) break;
+
+      balance -= principalPaid;
+      totalPaid += payment;
+      totalInterest += interestForMonth;
+    }
+
+    return { basePayment, totalPaid, totalInterest, actualMonths: months };
+  }
+
+  function calculate() {
+    const currency = document.getElementById('loanCurrency').value;
+    ['pfxLoanAmt', 'pfxLoanExtra'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
+
+    const principal = Math.max(0, U.num(document.getElementById('loanAmount').value, 0));
+    const annualRate = Math.max(0, U.num(document.getElementById('loanRate').value, 0));
+    const years = Math.max(0.1, U.num(document.getElementById('loanTermYears').value, 1));
+    const extraPayment = Math.max(0, U.num(document.getElementById('loanExtraPayment').value, 0));
+
+    const totalMonths = Math.max(1, Math.round(years * 12));
+    const monthlyRate = annualRate / 100 / 12;
+
+    const amtLabel = document.getElementById('loanAmountLabel');
+    if (amtLabel) amtLabel.textContent = U.formatCurrency(principal, currency, 0);
+
+    const rateLabel = document.getElementById('loanRateLabel');
+    if (rateLabel) rateLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
+
+    const termLabel = document.getElementById('loanTermLabel');
+    if (termLabel) termLabel.textContent = `${U.formatNumber(years, 1)} Years (${totalMonths} mos)`;
+
+    const baseline = computeSchedule(principal, monthlyRate, totalMonths, 0);
+    const actual =
+      extraPayment > 0
+        ? computeSchedule(principal, monthlyRate, totalMonths, extraPayment)
+        : baseline;
+
+    const interestSaved = Math.max(0, baseline.totalInterest - actual.totalInterest);
+    const effectiveMonthly = actual.basePayment + (extraPayment > 0 ? extraPayment : 0);
+
+    document.getElementById('resLoanMonthly').textContent = U.formatCurrency(effectiveMonthly, currency, 0);
+    document.getElementById('resLoanPrincipal').textContent = U.formatCurrency(principal, currency, 0);
+    document.getElementById('resLoanInterest').textContent = U.formatCurrency(actual.totalInterest, currency, 0);
+    document.getElementById('resLoanTotalPaid').textContent = U.formatCurrency(actual.totalPaid, currency, 0);
+    document.getElementById('resLoanPayoffTime').textContent = `${actual.actualMonths} Months (${U.formatNumber(actual.actualMonths / 12, 1)} yrs)`;
+    document.getElementById('resLoanSaved').textContent = U.formatCurrency(interestSaved, currency, 0);
+  }
+
+  C.bindSlider('loanAmount', 'loanAmountSlider', calculate);
+  C.bindSlider('loanRate', 'loanRateSlider', calculate);
+  C.bindSlider('loanTermYears', 'loanTermSlider', calculate);
+  C.onAnyChange(calculate);
+
+  C.bindCopy('copyLoanResult', () => {
+    const monthly = document.getElementById('resLoanMonthly').textContent;
+    const interest = document.getElementById('resLoanInterest').textContent;
+    const total = document.getElementById('resLoanTotalPaid').textContent;
+    return `SitPanda Loan Calculation\nMonthly Payment: ${monthly}\nTotal Interest: ${interest}\nTotal Repaid: ${total}\nhttps://sitpanda.com/finance/loan-calculator/`;
+  });
+
+  C.bindReset(
+    'resetLoanForm',
+    {
+      loanCurrency: 'PKR',
+      loanAmount: 1000000,
+      loanAmountSlider: 1000000,
+      loanRate: 14,
+      loanRateSlider: 14,
+      loanTermYears: 5,
+      loanTermSlider: 5,
+      loanExtraPayment: 0
+    },
+    calculate
+  );
+
+  calculate();
+})();
