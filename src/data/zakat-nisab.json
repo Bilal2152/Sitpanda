@@ -1,0 +1,15 @@
+{
+  "currency": "PKR",
+  "zakatRatePercent": 2.5,
+  "goldNisabGrams": 87.48,
+  "goldNisabTola": 7.5,
+  "silverNisabGrams": 612.36,
+  "silverNisabTola": 52.5,
+  "defaultReferenceRatesPKR": {
+    "goldPerGram": 24000,
+    "silverPerGram": 300
+  },
+  "source": "Standard Islamic Nisab Benchmarks (7.5 Tola Gold / 52.5 Tola Silver)",
+  "lastReviewed": "2026-12-02",
+  "notes": "Users can enter today's local market gold/silver rate per gram or per tola inside the calculator for exact valuation."
+}
