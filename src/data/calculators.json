@@ -55,10 +55,21 @@
       "title": "Pakistan Salary Tax Calculator (2026-27)",
       "shortTitle": "PK Salary Tax",
       "metaDescription": "Calculate monthly and annual FBR income tax on salary in Pakistan with latest tax slabs and net take-home pay breakdown.",
-      "keywords": ["fbr tax calculator", "pakistan income tax", "salary tax slabs 2026", "take home salary pakistan"],
+      "keywords": [
+        "fbr tax calculator",
+        "pakistan income tax",
+        "salary tax slabs 2026",
+        "take home salary pakistan"
+      ],
       "answerSummary": "Enter your gross monthly or annual salary in PKR to instantly calculate your FBR income tax slab, annual tax deduction, and net monthly take-home pay.",
-      "dataDependencies": ["tax-slabs-pk.json"],
-      "related": ["zakat-calculator", "electricity-bill-pakistan", "emi-calculator"],
+      "dataDependencies": [
+        "tax-slabs-pk.json"
+      ],
+      "related": [
+        "zakat-calculator",
+        "electricity-bill-pakistan",
+        "emi-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -70,10 +81,19 @@
       "title": "Marla to Kanal & Square Feet Converter Pakistan",
       "shortTitle": "Marla / Kanal",
       "metaDescription": "Convert Marla, Kanal, Square Feet (Sq Ft), Square Yards (Gaj), and Acres using 225, 250, and 272.25 sq ft standards in Pakistan.",
-      "keywords": ["marla to sq ft", "kanal to marla", "plot size calculator pakistan", "225 vs 272 marla"],
+      "keywords": [
+        "marla to sq ft",
+        "kanal to marla",
+        "plot size calculator pakistan",
+        "225 vs 272 marla"
+      ],
       "answerSummary": "1 Kanal equals 20 Marlas. Depending on city and housing society standards in Pakistan, 1 Marla equals 272.25 sq ft, 250 sq ft, or 225 sq ft.",
       "dataDependencies": [],
-      "related": ["unit-converter", "electricity-bill-pakistan", "mortgage-calculator"],
+      "related": [
+        "unit-converter",
+        "electricity-bill-pakistan",
+        "mortgage-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -85,10 +105,19 @@
       "title": "Tola to Gram, Masha & Ratti Gold Converter",
       "shortTitle": "Tola Gold",
       "metaDescription": "Convert Tola, Masha, Ratti, Grams, and Troy Ounces accurately for gold jewelry and Zakat valuation in Pakistan and South Asia.",
-      "keywords": ["1 tola in grams", "masha to gram", "gold weight converter pakistan", "tola calculator"],
+      "keywords": [
+        "1 tola in grams",
+        "masha to gram",
+        "gold weight converter pakistan",
+        "tola calculator"
+      ],
       "answerSummary": "1 standard Pakistani Tola equals 11.6638 grams (12 Mashas or 96 Rattis). Use this tool to convert between Tola, Grams, and Troy Ounces instantly.",
       "dataDependencies": [],
-      "related": ["zakat-calculator", "unit-converter", "inflation-calculator"],
+      "related": [
+        "zakat-calculator",
+        "unit-converter",
+        "inflation-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -100,10 +129,21 @@
       "title": "Pakistan Electricity Bill Calculator (WAPDA / K-Electric)",
       "shortTitle": "Electricity Bill PK",
       "metaDescription": "Estimate your monthly residential electricity bill in Pakistan based on consumed kWh units, slab rates, and protected vs unprotected status.",
-      "keywords": ["wapda bill calculator", "lesco bill estimator", "k electric unit rate", "electricity slab pakistan"],
+      "keywords": [
+        "wapda bill calculator",
+        "lesco bill estimator",
+        "k electric unit rate",
+        "electricity slab pakistan"
+      ],
       "answerSummary": "Enter your consumed electricity units (kWh) to estimate slab charges, protected vs. unprotected tariff impact, and approximate monthly bill in PKR.",
-      "dataDependencies": ["electricity-pk.json"],
-      "related": ["solar-savings-pakistan", "salary-tax-pakistan", "petrol-cost-pakistan"],
+      "dataDependencies": [
+        "electricity-pk.json"
+      ],
+      "related": [
+        "solar-savings-pakistan",
+        "salary-tax-pakistan",
+        "petrol-cost-pakistan"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -115,10 +155,20 @@
       "title": "Solar System Size & Savings Calculator Pakistan",
       "shortTitle": "Solar Savings PK",
       "metaDescription": "Calculate required solar kW system size, daily unit generation, monthly bill savings, and payback period in Pakistan.",
-      "keywords": ["solar calculator pakistan", "solar panel sizing", "net metering savings pakistan"],
+      "keywords": [
+        "solar calculator pakistan",
+        "solar panel sizing",
+        "net metering savings pakistan"
+      ],
       "answerSummary": "A 1kW solar system in Pakistan generates roughly 3.5 to 4.5 units (kWh) per day on average, helping offset high peak grid tariffs.",
-      "dataDependencies": ["electricity-pk.json"],
-      "related": ["electricity-bill-pakistan", "roi-calculator", "savings-goal-calculator"],
+      "dataDependencies": [
+        "electricity-pk.json"
+      ],
+      "related": [
+        "electricity-bill-pakistan",
+        "roi-calculator",
+        "savings-goal-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -130,10 +180,20 @@
       "title": "Petrol & Bike/Car Fuel Cost Calculator Pakistan",
       "shortTitle": "Petrol Cost PK",
       "metaDescription": "Calculate daily commute and long-route petrol or diesel expenses in Pakistan based on vehicle mileage (km/l).",
-      "keywords": ["petrol price pakistan", "bike fuel average calculator", "trip fuel cost pkr"],
+      "keywords": [
+        "petrol price pakistan",
+        "bike fuel average calculator",
+        "trip fuel cost pkr"
+      ],
       "answerSummary": "Divide total trip distance (km) by your bike or car mileage (km/l) and multiply by the current PKR fuel rate per liter.",
-      "dataDependencies": ["fuel-prices-pk.json"],
-      "related": ["fuel-cost-calculator", "electricity-bill-pakistan", "salary-tax-pakistan"],
+      "dataDependencies": [
+        "fuel-prices-pk.json"
+      ],
+      "related": [
+        "fuel-cost-calculator",
+        "electricity-bill-pakistan",
+        "salary-tax-pakistan"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -145,10 +205,21 @@
       "title": "Zakat Calculator (Cash, Gold, Silver & Investments)",
       "shortTitle": "Zakat Calculator",
       "metaDescription": "Calculate your exact 2.5% annual Zakat on cash, bank balance, gold, silver, stocks, and business inventory based on current Nisab.",
-      "keywords": ["zakat calculator", "nisab rate", "gold zakat calculation", "2.5 percent zakat"],
+      "keywords": [
+        "zakat calculator",
+        "nisab rate",
+        "gold zakat calculation",
+        "2.5 percent zakat"
+      ],
       "answerSummary": "Zakat is 2.5% (1/40th) of your net eligible wealth held for one lunar year above the Silver or Gold Nisab threshold.",
-      "dataDependencies": ["zakat-nisab.json"],
-      "related": ["tola-gold-converter", "salary-tax-pakistan", "savings-goal-calculator"],
+      "dataDependencies": [
+        "zakat-nisab.json"
+      ],
+      "related": [
+        "tola-gold-converter",
+        "salary-tax-pakistan",
+        "savings-goal-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -160,10 +231,18 @@
       "title": "EMI Calculator (Home, Car & Personal Loan)",
       "shortTitle": "EMI Calculator",
       "metaDescription": "Calculate Equated Monthly Installment (EMI), total interest payable, and principal breakdown for any loan.",
-      "keywords": ["emi calculator", "monthly installment", "loan emi"],
+      "keywords": [
+        "emi calculator",
+        "monthly installment",
+        "loan emi"
+      ],
       "answerSummary": "Calculate your fixed monthly loan installment (EMI) and total interest cost using loan amount, annual interest rate, and tenure.",
       "dataDependencies": [],
-      "related": ["loan-calculator", "mortgage-calculator", "auto-loan-calculator"],
+      "related": [
+        "loan-calculator",
+        "mortgage-calculator",
+        "auto-loan-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -175,10 +254,18 @@
       "title": "Loan Calculator with Payment Breakdown",
       "shortTitle": "Loan Calculator",
       "metaDescription": "Estimate monthly payments, total interest, and payoff timeline for personal, auto, or business loans.",
-      "keywords": ["loan calculator", "personal loan payment", "interest calculator"],
+      "keywords": [
+        "loan calculator",
+        "personal loan payment",
+        "interest calculator"
+      ],
       "answerSummary": "Enter your loan principal, interest rate, and repayment term to view monthly payments and total borrowing cost.",
       "dataDependencies": [],
-      "related": ["emi-calculator", "mortgage-calculator", "debt-payoff-calculator"],
+      "related": [
+        "emi-calculator",
+        "mortgage-calculator",
+        "debt-payoff-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -190,55 +277,87 @@
       "title": "Compound Interest Calculator",
       "shortTitle": "Compound Interest",
       "metaDescription": "See how your savings and investments grow over time with compound interest and regular monthly contributions.",
-      "keywords": ["compound interest", "investment growth", "compounding calculator"],
+      "keywords": [
+        "compound interest",
+        "investment growth",
+        "compounding calculator"
+      ],
       "answerSummary": "Calculate future investment value with initial deposit, recurring monthly contributions, interest rate, and compounding frequency.",
       "dataDependencies": [],
-      "related": ["simple-interest-calculator", "savings-goal-calculator", "retirement-calculator"],
+      "related": [
+        "simple-interest-calculator",
+        "savings-goal-calculator",
+        "retirement-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "savings-goal-calculator",
       "silo": "finance",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "🎯",
       "title": "Savings Goal Calculator",
       "shortTitle": "Savings Goal",
       "metaDescription": "Find out how much you need to save every month—or how long it will take—to reach your financial target.",
-      "keywords": ["savings calculator", "monthly savings target", "financial goal"],
+      "keywords": [
+        "savings calculator",
+        "monthly savings target",
+        "financial goal"
+      ],
       "answerSummary": "Determine the exact monthly deposit required to reach your target savings amount within your chosen timeframe.",
       "dataDependencies": [],
-      "related": ["compound-interest-calculator", "retirement-calculator", "salary-calculator"],
+      "related": [
+        "compound-interest-calculator",
+        "retirement-calculator",
+        "salary-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "profit-margin-calculator",
       "silo": "finance",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "💼",
       "title": "Profit Margin & Markup Calculator",
       "shortTitle": "Profit Margin",
       "metaDescription": "Calculate gross profit margin, markup percentage, and net profit per unit for e-commerce and retail products.",
-      "keywords": ["profit margin calculator", "markup vs margin", "ecommerce pricing"],
+      "keywords": [
+        "profit margin calculator",
+        "markup vs margin",
+        "ecommerce pricing"
+      ],
       "answerSummary": "Enter your product cost and selling price to instantly see gross profit, profit margin percentage, and markup percentage.",
       "dataDependencies": [],
-      "related": ["discount-calculator", "break-even-calculator", "gst-vat-calculator"],
+      "related": [
+        "discount-calculator",
+        "break-even-calculator",
+        "gst-vat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "mortgage-calculator",
       "silo": "finance",
-      "published": false,
-      "featured": false,
+      "published": true,
+      "featured": true,
       "icon": "🏠",
       "title": "Mortgage Calculator with Amortization Schedule",
       "shortTitle": "Mortgage Calculator",
       "metaDescription": "Estimate monthly mortgage payments, down payment impact, total interest, and full amortization schedule.",
-      "keywords": ["mortgage calculator", "home loan", "amortization"],
+      "keywords": [
+        "mortgage calculator",
+        "home loan",
+        "amortization"
+      ],
       "answerSummary": "Calculate monthly mortgage payments based on home price, down payment, interest rate, and loan term.",
       "dataDependencies": [],
-      "related": ["mortgage-payoff-calculator", "refinance-calculator", "loan-calculator"],
+      "related": [
+        "mortgage-payoff-calculator",
+        "refinance-calculator",
+        "loan-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -250,10 +369,17 @@
       "title": "Mortgage Payoff Calculator",
       "shortTitle": "Mortgage Payoff",
       "metaDescription": "See how much interest and time you save by making extra monthly or lump-sum payments on your mortgage.",
-      "keywords": ["early mortgage payoff", "extra mortgage payment"],
+      "keywords": [
+        "early mortgage payoff",
+        "extra mortgage payment"
+      ],
       "answerSummary": "Calculate years shaved off your mortgage and total interest saved by adding extra principal payments.",
       "dataDependencies": [],
-      "related": ["mortgage-calculator", "debt-payoff-calculator", "loan-calculator"],
+      "related": [
+        "mortgage-calculator",
+        "debt-payoff-calculator",
+        "loan-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -265,10 +391,17 @@
       "title": "Mortgage Refinance Calculator",
       "shortTitle": "Refinance Calculator",
       "metaDescription": "Compare your current mortgage with a new interest rate and calculate your break-even point.",
-      "keywords": ["refinance mortgage", "refinance break even"],
+      "keywords": [
+        "refinance mortgage",
+        "refinance break even"
+      ],
       "answerSummary": "Compare monthly payments, lifetime interest savings, and closing cost break-even months when refinancing.",
       "dataDependencies": [],
-      "related": ["mortgage-calculator", "loan-calculator", "emi-calculator"],
+      "related": [
+        "mortgage-calculator",
+        "loan-calculator",
+        "emi-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -280,10 +413,17 @@
       "title": "Auto Loan Calculator",
       "shortTitle": "Auto Loan",
       "metaDescription": "Estimate monthly car loan payments including down payment, trade-in value, and interest rate.",
-      "keywords": ["car loan calculator", "auto finance"],
+      "keywords": [
+        "car loan calculator",
+        "auto finance"
+      ],
       "answerSummary": "Calculate monthly car payments and total interest after subtracting down payment and trade-in value.",
       "dataDependencies": [],
-      "related": ["emi-calculator", "loan-calculator", "fuel-cost-calculator"],
+      "related": [
+        "emi-calculator",
+        "loan-calculator",
+        "fuel-cost-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -295,10 +435,17 @@
       "title": "Simple Interest Calculator",
       "shortTitle": "Simple Interest",
       "metaDescription": "Calculate simple interest and total maturity amount using principal, rate, and time.",
-      "keywords": ["simple interest", "interest formula"],
+      "keywords": [
+        "simple interest",
+        "interest formula"
+      ],
       "answerSummary": "Simple interest is calculated as Principal × Rate × Time without compounding on prior interest.",
       "dataDependencies": [],
-      "related": ["compound-interest-calculator", "loan-calculator", "savings-goal-calculator"],
+      "related": [
+        "compound-interest-calculator",
+        "loan-calculator",
+        "savings-goal-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -310,10 +457,18 @@
       "title": "Investment Return (ROI & CAGR) Calculator",
       "shortTitle": "Investment Return",
       "metaDescription": "Calculate total Return on Investment (ROI) and Compound Annual Growth Rate (CAGR).",
-      "keywords": ["roi calculator", "cagr calculator", "investment return"],
+      "keywords": [
+        "roi calculator",
+        "cagr calculator",
+        "investment return"
+      ],
       "answerSummary": "Measure overall return percentage (ROI) and annualized growth rate (CAGR) between initial and final values.",
       "dataDependencies": [],
-      "related": ["compound-interest-calculator", "inflation-calculator", "retirement-calculator"],
+      "related": [
+        "compound-interest-calculator",
+        "inflation-calculator",
+        "retirement-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -325,10 +480,17 @@
       "title": "Salary Converter (Hourly, Daily, Monthly & Annual)",
       "shortTitle": "Salary Converter",
       "metaDescription": "Convert hourly wage into daily, weekly, bi-weekly, monthly, and annual salary equivalents.",
-      "keywords": ["hourly to salary", "annual to monthly pay"],
+      "keywords": [
+        "hourly to salary",
+        "annual to monthly pay"
+      ],
       "answerSummary": "Convert any pay frequency—hourly, daily, weekly, monthly, or annual—based on your working hours per week.",
       "dataDependencies": [],
-      "related": ["salary-tax-pakistan", "savings-goal-calculator", "percentage-calculator"],
+      "related": [
+        "salary-tax-pakistan",
+        "savings-goal-calculator",
+        "percentage-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -340,25 +502,39 @@
       "title": "Income Tax Estimator",
       "shortTitle": "Income Tax",
       "metaDescription": "Estimate effective tax rate, marginal tax bracket, and net after-tax income.",
-      "keywords": ["income tax calculator", "effective tax rate"],
+      "keywords": [
+        "income tax calculator",
+        "effective tax rate"
+      ],
       "answerSummary": "Estimate your total income tax, marginal tax rate, and after-tax income across progressive brackets.",
       "dataDependencies": [],
-      "related": ["salary-tax-pakistan", "salary-calculator", "zakat-calculator"],
+      "related": [
+        "salary-tax-pakistan",
+        "salary-calculator",
+        "zakat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "inflation-calculator",
       "silo": "finance",
-      "published": false,
-      "featured": false,
+      "published": true,
+      "featured": true,
       "icon": "📉",
       "title": "Inflation & Purchasing Power Calculator",
       "shortTitle": "Inflation Calculator",
       "metaDescription": "See how annual inflation erodes purchasing power and what future money will be worth.",
-      "keywords": ["inflation calculator", "purchasing power"],
+      "keywords": [
+        "inflation calculator",
+        "purchasing power"
+      ],
       "answerSummary": "Calculate the future cost of goods or the future purchasing power of today's savings under steady inflation.",
       "dataDependencies": [],
-      "related": ["compound-interest-calculator", "retirement-calculator", "salary-tax-pakistan"],
+      "related": [
+        "compound-interest-calculator",
+        "retirement-calculator",
+        "salary-tax-pakistan"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -370,10 +546,17 @@
       "title": "Retirement Corpus Calculator",
       "shortTitle": "Retirement",
       "metaDescription": "Estimate how much retirement savings you will accumulate by your target retirement age.",
-      "keywords": ["retirement calculator", "pension planning"],
+      "keywords": [
+        "retirement calculator",
+        "pension planning"
+      ],
       "answerSummary": "Project your total retirement fund based on current age, retirement age, monthly savings, and expected return.",
       "dataDependencies": [],
-      "related": ["compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
+      "related": [
+        "compound-interest-calculator",
+        "savings-goal-calculator",
+        "inflation-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -385,10 +568,17 @@
       "title": "Credit Card & Debt Payoff Calculator",
       "shortTitle": "Debt Payoff",
       "metaDescription": "Find out how many months it will take to clear credit card or personal debt.",
-      "keywords": ["debt payoff", "credit card interest"],
+      "keywords": [
+        "debt payoff",
+        "credit card interest"
+      ],
       "answerSummary": "Calculate your debt-free date and total interest paid based on current balance, APR, and monthly payment.",
       "dataDependencies": [],
-      "related": ["loan-calculator", "emi-calculator", "savings-goal-calculator"],
+      "related": [
+        "loan-calculator",
+        "emi-calculator",
+        "savings-goal-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -400,10 +590,18 @@
       "title": "Currency Exchange Calculator",
       "shortTitle": "Currency Converter",
       "metaDescription": "Convert between PKR, USD, EUR, GBP, SAR, AED, and INR with custom exchange rate support.",
-      "keywords": ["usd to pkr", "sar to pkr", "currency converter"],
+      "keywords": [
+        "usd to pkr",
+        "sar to pkr",
+        "currency converter"
+      ],
       "answerSummary": "Convert amounts across major global and Gulf currencies using live reference or custom exchange rates.",
       "dataDependencies": [],
-      "related": ["tola-gold-converter", "zakat-calculator", "profit-margin-calculator"],
+      "related": [
+        "tola-gold-converter",
+        "zakat-calculator",
+        "profit-margin-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -415,10 +613,18 @@
       "title": "GST / VAT & Sales Tax Calculator",
       "shortTitle": "GST / VAT",
       "metaDescription": "Add or extract GST, VAT, or sales tax from any net or gross invoice price.",
-      "keywords": ["gst calculator", "vat inclusive exclusive", "sales tax"],
+      "keywords": [
+        "gst calculator",
+        "vat inclusive exclusive",
+        "sales tax"
+      ],
       "answerSummary": "Instantly calculate tax-inclusive and tax-exclusive prices for any GST, VAT, or sales tax percentage.",
       "dataDependencies": [],
-      "related": ["profit-margin-calculator", "discount-calculator", "percentage-calculator"],
+      "related": [
+        "profit-margin-calculator",
+        "discount-calculator",
+        "percentage-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -430,10 +636,18 @@
       "title": "BMI Calculator (Metric & Imperial)",
       "shortTitle": "BMI Calculator",
       "metaDescription": "Calculate your Body Mass Index (BMI) in kg/cm or lb/ft and check your healthy weight category.",
-      "keywords": ["bmi calculator", "body mass index", "healthy weight"],
+      "keywords": [
+        "bmi calculator",
+        "body mass index",
+        "healthy weight"
+      ],
       "answerSummary": "BMI is calculated as weight in kilograms divided by height in meters squared (kg/m²), categorizing adults from underweight to obese.",
       "dataDependencies": [],
-      "related": ["ideal-weight-calculator", "calorie-calculator", "body-fat-calculator"],
+      "related": [
+        "ideal-weight-calculator",
+        "calorie-calculator",
+        "body-fat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -445,10 +659,18 @@
       "title": "Daily Calorie & TDEE Calculator",
       "shortTitle": "Calorie Calculator",
       "metaDescription": "Estimate your Total Daily Energy Expenditure (TDEE) and daily calories for weight loss, maintenance, or muscle gain.",
-      "keywords": ["calorie calculator", "tdee calculator", "weight loss calories"],
+      "keywords": [
+        "calorie calculator",
+        "tdee calculator",
+        "weight loss calories"
+      ],
       "answerSummary": "Calculate your daily maintenance calories (TDEE) using the Mifflin-St Jeor equation adjusted for your weekly activity level.",
       "dataDependencies": [],
-      "related": ["bmr-calculator", "macro-calculator", "bmi-calculator"],
+      "related": [
+        "bmr-calculator",
+        "macro-calculator",
+        "bmi-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -460,10 +682,17 @@
       "title": "Kids & Teen BMI Calculator",
       "shortTitle": "Kids BMI",
       "metaDescription": "Check age- and sex-specific BMI status for children and teens aged 2 to 19.",
-      "keywords": ["child bmi", "teen bmi calculator"],
+      "keywords": [
+        "child bmi",
+        "teen bmi calculator"
+      ],
       "answerSummary": "Calculate BMI for children and teenagers alongside age-adjusted growth reference guidance.",
       "dataDependencies": [],
-      "related": ["bmi-calculator", "ideal-weight-calculator", "calorie-calculator"],
+      "related": [
+        "bmi-calculator",
+        "ideal-weight-calculator",
+        "calorie-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -475,10 +704,18 @@
       "title": "Macronutrient (Protein, Carbs, Fat) Calculator",
       "shortTitle": "Macro Calculator",
       "metaDescription": "Split your daily calories into optimal grams of protein, carbohydrates, and healthy fats.",
-      "keywords": ["macro calculator", "protein intake", "keto macros"],
+      "keywords": [
+        "macro calculator",
+        "protein intake",
+        "keto macros"
+      ],
       "answerSummary": "Convert your daily calorie target into exact daily grams of protein, carbs, and fats based on your fitness goal.",
       "dataDependencies": [],
-      "related": ["calorie-calculator", "bmr-calculator", "body-fat-calculator"],
+      "related": [
+        "calorie-calculator",
+        "bmr-calculator",
+        "body-fat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -490,10 +727,17 @@
       "title": "Body Fat Percentage Calculator (US Navy Method)",
       "shortTitle": "Body Fat",
       "metaDescription": "Estimate body fat percentage and lean body mass using waist, neck, hip, and height measurements.",
-      "keywords": ["body fat calculator", "navy body fat formula"],
+      "keywords": [
+        "body fat calculator",
+        "navy body fat formula"
+      ],
       "answerSummary": "Estimate your body fat percentage, fat mass, and lean mass using standard tape measurements.",
       "dataDependencies": [],
-      "related": ["bmi-calculator", "ideal-weight-calculator", "calorie-calculator"],
+      "related": [
+        "bmi-calculator",
+        "ideal-weight-calculator",
+        "calorie-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -505,10 +749,17 @@
       "title": "BMR Calculator (Basal Metabolic Rate)",
       "shortTitle": "BMR Calculator",
       "metaDescription": "Calculate how many calories your body burns at complete rest using the Mifflin-St Jeor formula.",
-      "keywords": ["bmr calculator", "basal metabolic rate"],
+      "keywords": [
+        "bmr calculator",
+        "basal metabolic rate"
+      ],
       "answerSummary": "Your BMR is the number of calories your body requires each day to maintain basic vital functions at complete rest.",
       "dataDependencies": [],
-      "related": ["calorie-calculator", "macro-calculator", "bmi-calculator"],
+      "related": [
+        "calorie-calculator",
+        "macro-calculator",
+        "bmi-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -520,10 +771,17 @@
       "title": "Ideal Body Weight Calculator",
       "shortTitle": "Ideal Weight",
       "metaDescription": "Find your healthy target weight range based on height and gender using Devine, Robinson, and BMI formulas.",
-      "keywords": ["ideal weight", "healthy weight for height"],
+      "keywords": [
+        "ideal weight",
+        "healthy weight for height"
+      ],
       "answerSummary": "Compare ideal weight estimates across Devine, Robinson, Miller, and healthy BMI range formulas.",
       "dataDependencies": [],
-      "related": ["bmi-calculator", "body-fat-calculator", "calorie-calculator"],
+      "related": [
+        "bmi-calculator",
+        "body-fat-calculator",
+        "calorie-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -535,10 +793,17 @@
       "title": "Daily Water Intake Calculator",
       "shortTitle": "Water Intake",
       "metaDescription": "Calculate how many liters and glasses of water you should drink daily based on weight and exercise.",
-      "keywords": ["daily water intake", "hydration calculator"],
+      "keywords": [
+        "daily water intake",
+        "hydration calculator"
+      ],
       "answerSummary": "Estimate your daily water requirement in liters, milliliters, and glasses based on body weight and activity.",
       "dataDependencies": [],
-      "related": ["calorie-calculator", "bmi-calculator", "running-pace-calculator"],
+      "related": [
+        "calorie-calculator",
+        "bmi-calculator",
+        "running-pace-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -550,10 +815,18 @@
       "title": "Target Heart Rate Zones Calculator",
       "shortTitle": "Heart Rate Zones",
       "metaDescription": "Calculate your maximum heart rate and 5 cardio training zones from warm-up to peak effort.",
-      "keywords": ["heart rate zones", "fat burn heart rate", "max heart rate"],
+      "keywords": [
+        "heart rate zones",
+        "fat burn heart rate",
+        "max heart rate"
+      ],
       "answerSummary": "Find your estimated maximum heart rate and beats-per-minute ranges for fat burn, aerobic, and anaerobic zones.",
       "dataDependencies": [],
-      "related": ["running-pace-calculator", "calorie-calculator", "bmi-calculator"],
+      "related": [
+        "running-pace-calculator",
+        "calorie-calculator",
+        "bmi-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -565,10 +838,17 @@
       "title": "Running Pace, Speed & Split Calculator",
       "shortTitle": "Running Pace",
       "metaDescription": "Calculate running pace per kilometer or mile, average speed, and race finish times for 5K, 10K, and marathons.",
-      "keywords": ["running pace calculator", "min per km to kmh"],
+      "keywords": [
+        "running pace calculator",
+        "min per km to kmh"
+      ],
       "answerSummary": "Compute your pace per km or mile and predict finish times across standard race distances.",
       "dataDependencies": [],
-      "related": ["heart-rate-zones-calculator", "calorie-calculator", "unit-converter"],
+      "related": [
+        "heart-rate-zones-calculator",
+        "calorie-calculator",
+        "unit-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -580,10 +860,17 @@
       "title": "Pregnancy Due Date & Trimester Calculator",
       "shortTitle": "Due Date",
       "metaDescription": "Estimate your baby's due date, current gestational week, and trimester timeline from last menstrual period.",
-      "keywords": ["pregnancy due date", "gestational age calculator"],
+      "keywords": [
+        "pregnancy due date",
+        "gestational age calculator"
+      ],
       "answerSummary": "Estimate your expected delivery date (40 weeks from LMP) along with current week and trimester milestones.",
       "dataDependencies": [],
-      "related": ["ovulation-calculator", "age-calculator", "date-difference-calculator"],
+      "related": [
+        "ovulation-calculator",
+        "age-calculator",
+        "date-difference-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -595,10 +882,17 @@
       "title": "Ovulation & Fertile Window Calculator",
       "shortTitle": "Ovulation",
       "metaDescription": "Estimate your most fertile days and next ovulation window based on menstrual cycle length.",
-      "keywords": ["ovulation calculator", "fertile window"],
+      "keywords": [
+        "ovulation calculator",
+        "fertile window"
+      ],
       "answerSummary": "Identify your estimated ovulation day and 6-day fertile window from your last period date and cycle length.",
       "dataDependencies": [],
-      "related": ["pregnancy-due-date-calculator", "date-difference-calculator", "sleep-cycle-calculator"],
+      "related": [
+        "pregnancy-due-date-calculator",
+        "date-difference-calculator",
+        "sleep-cycle-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -610,25 +904,41 @@
       "title": "Percentage Calculator (Change, Increase & Decrease)",
       "shortTitle": "Percentage",
       "metaDescription": "Solve X% of Y, what percent X is of Y, and percentage increase or decrease instantly.",
-      "keywords": ["percentage calculator", "percent change", "percentage formula"],
+      "keywords": [
+        "percentage calculator",
+        "percent change",
+        "percentage formula"
+      ],
       "answerSummary": "Calculate percentages, percentage differences, and percentage increases or decreases in one click.",
       "dataDependencies": [],
-      "related": ["discount-calculator", "profit-margin-calculator", "fraction-calculator"],
+      "related": [
+        "discount-calculator",
+        "profit-margin-calculator",
+        "fraction-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "average-calculator",
       "silo": "math",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "📐",
       "title": "Average Calculator (Mean, Median, Mode & Range)",
       "shortTitle": "Average",
       "metaDescription": "Compute arithmetic mean, median, mode, sum, count, and range from any comma-separated list of numbers.",
-      "keywords": ["average calculator", "mean median mode", "number average"],
+      "keywords": [
+        "average calculator",
+        "mean median mode",
+        "number average"
+      ],
       "answerSummary": "Paste or type any list of numbers to instantly find the mean (average), median, mode, sum, and range.",
       "dataDependencies": [],
-      "related": ["standard-deviation-calculator", "percentage-calculator", "gpa-calculator"],
+      "related": [
+        "standard-deviation-calculator",
+        "percentage-calculator",
+        "gpa-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -640,10 +950,17 @@
       "title": "Online Scientific Calculator",
       "shortTitle": "Scientific Calc",
       "metaDescription": "Free browser-based scientific calculator with trigonometry (sin, cos, tan), logarithms, powers, and roots.",
-      "keywords": ["scientific calculator", "online trig calculator"],
+      "keywords": [
+        "scientific calculator",
+        "online trig calculator"
+      ],
       "answerSummary": "Perform scientific math including sin, cos, tan, log, ln, square roots, exponents, and factorials.",
       "dataDependencies": [],
-      "related": ["percentage-calculator", "fraction-calculator", "quadratic-equation-solver"],
+      "related": [
+        "percentage-calculator",
+        "fraction-calculator",
+        "quadratic-equation-solver"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -655,10 +972,17 @@
       "title": "Fraction Calculator & Simplifier",
       "shortTitle": "Fraction Calc",
       "metaDescription": "Add, subtract, multiply, divide, and simplify fractions with step-by-step decimal conversion.",
-      "keywords": ["fraction calculator", "simplify fractions"],
+      "keywords": [
+        "fraction calculator",
+        "simplify fractions"
+      ],
       "answerSummary": "Solve fraction arithmetic and automatically reduce answers to simplest form and decimal equivalents.",
       "dataDependencies": [],
-      "related": ["percentage-calculator", "ratio-calculator", "average-calculator"],
+      "related": [
+        "percentage-calculator",
+        "ratio-calculator",
+        "average-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -670,10 +994,17 @@
       "title": "Ratio & Proportion Calculator",
       "shortTitle": "Ratio Calculator",
       "metaDescription": "Simplify ratios and solve for X in equivalent proportions (A:B = C:X).",
-      "keywords": ["ratio calculator", "proportion solver"],
+      "keywords": [
+        "ratio calculator",
+        "proportion solver"
+      ],
       "answerSummary": "Simplify ratios to lowest terms or scale ratios up and down accurately.",
       "dataDependencies": [],
-      "related": ["fraction-calculator", "aspect-ratio-calculator", "percentage-calculator"],
+      "related": [
+        "fraction-calculator",
+        "aspect-ratio-calculator",
+        "percentage-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -685,10 +1016,17 @@
       "title": "Standard Deviation & Variance Calculator",
       "shortTitle": "Std Deviation",
       "metaDescription": "Calculate sample and population standard deviation, variance, mean, and sum of squares.",
-      "keywords": ["standard deviation", "variance calculator"],
+      "keywords": [
+        "standard deviation",
+        "variance calculator"
+      ],
       "answerSummary": "Compute both sample (s) and population (σ) standard deviation and variance for any dataset.",
       "dataDependencies": [],
-      "related": ["average-calculator", "percentage-calculator", "gpa-calculator"],
+      "related": [
+        "average-calculator",
+        "percentage-calculator",
+        "gpa-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -700,10 +1038,17 @@
       "title": "Quadratic Equation Solver (ax² + bx + c = 0)",
       "shortTitle": "Quadratic Solver",
       "metaDescription": "Solve quadratic equations for real and complex roots using the quadratic formula with discriminant steps.",
-      "keywords": ["quadratic formula calculator", "solve ax2+bx+c=0"],
+      "keywords": [
+        "quadratic formula calculator",
+        "solve ax2+bx+c=0"
+      ],
       "answerSummary": "Enter coefficients a, b, and c to find real or complex roots and the discriminant (b² - 4ac).",
       "dataDependencies": [],
-      "related": ["scientific-calculator", "triangle-calculator", "fraction-calculator"],
+      "related": [
+        "scientific-calculator",
+        "triangle-calculator",
+        "fraction-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -715,10 +1060,17 @@
       "title": "Triangle Area & Side Calculator",
       "shortTitle": "Triangle Calc",
       "metaDescription": "Calculate triangle area, perimeter, height, and angles from sides using Heron's formula.",
-      "keywords": ["triangle area calculator", "herons formula"],
+      "keywords": [
+        "triangle area calculator",
+        "herons formula"
+      ],
       "answerSummary": "Calculate the area, perimeter, and type of any triangle from its three side lengths.",
       "dataDependencies": [],
-      "related": ["quadratic-equation-solver", "scientific-calculator", "unit-converter"],
+      "related": [
+        "quadratic-equation-solver",
+        "scientific-calculator",
+        "unit-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -730,10 +1082,18 @@
       "title": "College & University GPA Calculator (4.0 Scale)",
       "shortTitle": "GPA Calculator",
       "metaDescription": "Calculate semester GPA and cumulative CGPA weighted by course credit hours on a 4.0 grading scale.",
-      "keywords": ["gpa calculator", "cgpa calculator", "semester gpa"],
+      "keywords": [
+        "gpa calculator",
+        "cgpa calculator",
+        "semester gpa"
+      ],
       "answerSummary": "Enter course grades and credit hours to compute your exact weighted semester GPA or CGPA.",
       "dataDependencies": [],
-      "related": ["average-calculator", "percentage-calculator", "age-calculator"],
+      "related": [
+        "average-calculator",
+        "percentage-calculator",
+        "age-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -745,40 +1105,62 @@
       "title": "Random Number Generator",
       "shortTitle": "Random Number",
       "metaDescription": "Generate one or multiple random integers within any custom minimum and maximum range.",
-      "keywords": ["random number generator", "rng"],
+      "keywords": [
+        "random number generator",
+        "rng"
+      ],
       "answerSummary": "Generate unbiased random numbers within your chosen min-max range with optional duplicate exclusion.",
       "dataDependencies": [],
-      "related": ["password-generator", "average-calculator", "percentage-calculator"],
+      "related": [
+        "password-generator",
+        "average-calculator",
+        "percentage-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "age-calculator",
       "silo": "date",
       "published": true,
-      "featured": false,
+      "featured": true,
       "icon": "🎂",
       "title": "Exact Age Calculator (Years, Months & Days)",
       "shortTitle": "Age Calculator",
       "metaDescription": "Calculate your exact age in years, months, weeks, days, and countdown to your next birthday.",
-      "keywords": ["age calculator", "date of birth calculator", "exact age"],
+      "keywords": [
+        "age calculator",
+        "date of birth calculator",
+        "exact age"
+      ],
       "answerSummary": "Enter your date of birth to find your exact age in years, months, and days plus days remaining until your next birthday.",
       "dataDependencies": [],
-      "related": ["date-difference-calculator", "working-days-calculator", "countdown-calculator"],
+      "related": [
+        "date-difference-calculator",
+        "working-days-calculator",
+        "countdown-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "date-difference-calculator",
       "silo": "date",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "📅",
       "title": "Date Difference Calculator (Days Between Dates)",
       "shortTitle": "Date Difference",
       "metaDescription": "Count exact calendar days, weeks, months, and years between any two start and end dates.",
-      "keywords": ["days between dates", "date duration calculator"],
+      "keywords": [
+        "days between dates",
+        "date duration calculator"
+      ],
       "answerSummary": "Calculate the exact number of days, weeks, and months between any two calendar dates.",
       "dataDependencies": [],
-      "related": ["working-days-calculator", "age-calculator", "countdown-calculator"],
+      "related": [
+        "working-days-calculator",
+        "age-calculator",
+        "countdown-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -790,10 +1172,18 @@
       "title": "Time Duration & Hours Calculator",
       "shortTitle": "Time Calculator",
       "metaDescription": "Add or subtract hours, minutes, and seconds or compute total shift duration.",
-      "keywords": ["hours calculator", "add time", "time duration"],
+      "keywords": [
+        "hours calculator",
+        "add time",
+        "time duration"
+      ],
       "answerSummary": "Add or subtract hours, minutes, and seconds to calculate total shift or task duration.",
       "dataDependencies": [],
-      "related": ["working-days-calculator", "date-difference-calculator", "salary-calculator"],
+      "related": [
+        "working-days-calculator",
+        "date-difference-calculator",
+        "salary-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -805,10 +1195,17 @@
       "title": "Business & Working Days Calculator",
       "shortTitle": "Working Days",
       "metaDescription": "Count weekdays (Monday–Friday) between two dates excluding weekends.",
-      "keywords": ["business days calculator", "working days between dates"],
+      "keywords": [
+        "business days calculator",
+        "working days between dates"
+      ],
       "answerSummary": "Calculate total working weekdays between two dates automatically excluding Saturday and Sunday.",
       "dataDependencies": [],
-      "related": ["date-difference-calculator", "time-calculator", "salary-calculator"],
+      "related": [
+        "date-difference-calculator",
+        "time-calculator",
+        "salary-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -820,10 +1217,17 @@
       "title": "Event Countdown Timer & Days Left Calculator",
       "shortTitle": "Countdown",
       "metaDescription": "Count down days, hours, minutes, and seconds left until any upcoming exam, wedding, or holiday.",
-      "keywords": ["days until", "countdown timer"],
+      "keywords": [
+        "days until",
+        "countdown timer"
+      ],
       "answerSummary": "See exact days, hours, and minutes remaining until your target date or event.",
       "dataDependencies": [],
-      "related": ["date-difference-calculator", "age-calculator", "working-days-calculator"],
+      "related": [
+        "date-difference-calculator",
+        "age-calculator",
+        "working-days-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -835,10 +1239,18 @@
       "title": "World Time Zone Converter (PKT, GMT, EST, GST)",
       "shortTitle": "Time Zone",
       "metaDescription": "Convert meeting times between Pakistan (PKT), UAE (GST), UK (GMT/BST), US (EST/PST), and UTC.",
-      "keywords": ["pkt to est", "pkt to uae time", "time zone converter"],
+      "keywords": [
+        "pkt to est",
+        "pkt to uae time",
+        "time zone converter"
+      ],
       "answerSummary": "Convert local time effortlessly across Pakistan, Middle East, Europe, and North American time zones.",
       "dataDependencies": [],
-      "related": ["time-calculator", "working-days-calculator", "date-difference-calculator"],
+      "related": [
+        "time-calculator",
+        "working-days-calculator",
+        "date-difference-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -850,40 +1262,65 @@
       "title": "Sleep Cycle & Bedtime Calculator",
       "shortTitle": "Sleep Cycle",
       "metaDescription": "Find the best bedtime or wake-up time based on 90-minute REM sleep cycles.",
-      "keywords": ["sleep calculator", "best time to wake up", "90 minute sleep cycle"],
+      "keywords": [
+        "sleep calculator",
+        "best time to wake up",
+        "90 minute sleep cycle"
+      ],
       "answerSummary": "Wake up refreshed between 90-minute sleep cycles by calculating ideal bedtimes for your target alarm.",
       "dataDependencies": [],
-      "related": ["time-calculator", "water-intake-calculator", "calorie-calculator"],
+      "related": [
+        "time-calculator",
+        "water-intake-calculator",
+        "calorie-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "unit-converter",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "🔄",
       "title": "All-in-One Unit Converter (Length, Weight, Temp & Area)",
       "shortTitle": "Unit Converter",
       "metaDescription": "Convert meters, feet, inches, kilometers, miles, kg, pounds, Celsius, Fahrenheit, and square feet.",
-      "keywords": ["unit converter", "kg to lbs", "cm to inches", "celsius to fahrenheit"],
+      "keywords": [
+        "unit converter",
+        "kg to lbs",
+        "cm to inches",
+        "celsius to fahrenheit"
+      ],
       "answerSummary": "Convert measurement units across length, weight, temperature, area, and speed instantly.",
       "dataDependencies": [],
-      "related": ["marla-kanal-converter", "tola-gold-converter", "cooking-converter"],
+      "related": [
+        "marla-kanal-converter",
+        "tola-gold-converter",
+        "cooking-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
       "slug": "discount-calculator",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "🏷️",
       "title": "Discount & Sale Price Calculator",
       "shortTitle": "Discount Calc",
       "metaDescription": "Calculate final price after percentage discount and total money saved while shopping.",
-      "keywords": ["discount calculator", "percent off calculator", "sale price"],
+      "keywords": [
+        "discount calculator",
+        "percent off calculator",
+        "sale price"
+      ],
       "answerSummary": "Enter the original price and discount percentage to instantly see your final price and total savings.",
       "dataDependencies": [],
-      "related": ["percentage-calculator", "profit-margin-calculator", "gst-vat-calculator"],
+      "related": [
+        "percentage-calculator",
+        "profit-margin-calculator",
+        "gst-vat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -895,10 +1332,17 @@
       "title": "Trip Fuel Cost & Mileage Calculator",
       "shortTitle": "Fuel Cost",
       "metaDescription": "Estimate fuel required and total trip fuel expense based on distance, fuel efficiency, and fuel price.",
-      "keywords": ["fuel cost calculator", "gas mileage trip cost"],
+      "keywords": [
+        "fuel cost calculator",
+        "gas mileage trip cost"
+      ],
       "answerSummary": "Calculate total liters needed and fuel expense for any journey from distance and vehicle efficiency.",
       "dataDependencies": [],
-      "related": ["petrol-cost-pakistan", "auto-loan-calculator", "unit-converter"],
+      "related": [
+        "petrol-cost-pakistan",
+        "auto-loan-calculator",
+        "unit-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -910,10 +1354,17 @@
       "title": "Tip & Restaurant Bill Split Calculator",
       "shortTitle": "Tip Calculator",
       "metaDescription": "Calculate tip amount, total bill, and per-person split for dining out with friends.",
-      "keywords": ["tip calculator", "split bill calculator"],
+      "keywords": [
+        "tip calculator",
+        "split bill calculator"
+      ],
       "answerSummary": "Quickly compute tip percentage and divide the total bill evenly among any number of people.",
       "dataDependencies": [],
-      "related": ["percentage-calculator", "discount-calculator", "gst-vat-calculator"],
+      "related": [
+        "percentage-calculator",
+        "discount-calculator",
+        "gst-vat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -925,10 +1376,18 @@
       "title": "Cooking & Kitchen Measurement Converter",
       "shortTitle": "Cooking Units",
       "metaDescription": "Convert cups, tablespoons, teaspoons, milliliters, ounces, and grams for baking and cooking.",
-      "keywords": ["cups to ml", "tablespoon to grams", "kitchen converter"],
+      "keywords": [
+        "cups to ml",
+        "tablespoon to grams",
+        "kitchen converter"
+      ],
       "answerSummary": "Convert kitchen volume and weight units between cups, spoons, milliliters, grams, and ounces.",
       "dataDependencies": [],
-      "related": ["unit-converter", "calorie-calculator", "ratio-calculator"],
+      "related": [
+        "unit-converter",
+        "calorie-calculator",
+        "ratio-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -940,10 +1399,17 @@
       "title": "Strong Random Password Generator",
       "shortTitle": "Password Gen",
       "metaDescription": "Generate cryptographically strong, random passwords locally in your browser without sending data anywhere.",
-      "keywords": ["password generator", "strong random password"],
+      "keywords": [
+        "password generator",
+        "strong random password"
+      ],
       "answerSummary": "Create high-entropy passwords with custom length, symbols, and numbers entirely offline in your browser.",
       "dataDependencies": [],
-      "related": ["random-number-generator", "age-calculator", "unit-converter"],
+      "related": [
+        "random-number-generator",
+        "age-calculator",
+        "unit-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -955,10 +1421,17 @@
       "title": "Aspect Ratio & Image Dimension Calculator",
       "shortTitle": "Aspect Ratio",
       "metaDescription": "Calculate 16:9, 9:16, 4:5, and 1:1 dimensions when resizing images or videos without distortion.",
-      "keywords": ["aspect ratio calculator", "16:9 dimensions"],
+      "keywords": [
+        "aspect ratio calculator",
+        "16:9 dimensions"
+      ],
       "answerSummary": "Find proportional width or height dimensions for any image, video, or screen aspect ratio.",
       "dataDependencies": [],
-      "related": ["ratio-calculator", "percentage-calculator", "unit-converter"],
+      "related": [
+        "ratio-calculator",
+        "percentage-calculator",
+        "unit-converter"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -970,10 +1443,17 @@
       "title": "Break-Even Point Calculator",
       "shortTitle": "Break-Even",
       "metaDescription": "Find how many units you need to sell to cover fixed and variable business costs.",
-      "keywords": ["break even calculator", "break even units"],
+      "keywords": [
+        "break even calculator",
+        "break even units"
+      ],
       "answerSummary": "Break-even units equal Fixed Costs divided by (Selling Price per Unit minus Variable Cost per Unit).",
       "dataDependencies": [],
-      "related": ["profit-margin-calculator", "roi-calculator", "gst-vat-calculator"],
+      "related": [
+        "profit-margin-calculator",
+        "roi-calculator",
+        "gst-vat-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -985,10 +1465,17 @@
       "title": "Concrete Volume & Bag Calculator",
       "shortTitle": "Concrete Calc",
       "metaDescription": "Estimate cubic meters, cubic feet, and cement bags required for slabs, footings, and columns.",
-      "keywords": ["concrete calculator", "cement volume"],
+      "keywords": [
+        "concrete calculator",
+        "cement volume"
+      ],
       "answerSummary": "Calculate total concrete volume in cubic feet and cubic meters from length, width, and thickness.",
       "dataDependencies": [],
-      "related": ["marla-kanal-converter", "unit-converter", "triangle-calculator"],
+      "related": [
+        "marla-kanal-converter",
+        "unit-converter",
+        "triangle-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     },
     {
@@ -1000,10 +1487,17 @@
       "title": "Ohm's Law & Electrical Power Calculator",
       "shortTitle": "Ohm's Law",
       "metaDescription": "Calculate Voltage (V), Current (I), Resistance (R), and Power (W) from any two known values.",
-      "keywords": ["ohms law calculator", "watts amps volts"],
+      "keywords": [
+        "ohms law calculator",
+        "watts amps volts"
+      ],
       "answerSummary": "Enter any two electrical values—voltage, current, resistance, or watts—to compute the remaining two.",
       "dataDependencies": [],
-      "related": ["solar-savings-pakistan", "electricity-bill-pakistan", "scientific-calculator"],
+      "related": [
+        "solar-savings-pakistan",
+        "electricity-bill-pakistan",
+        "scientific-calculator"
+      ],
       "lastReviewed": "2026-12-02"
     }
   ]
