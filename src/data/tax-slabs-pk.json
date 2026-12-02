@@ -1,0 +1,20 @@
+{
+  "taxYear": "2026-27",
+  "currency": "PKR",
+  "source": "Federal Board of Revenue (FBR) — Finance Act / Income Tax Ordinance",
+  "sourceUrl": "https://fbr.gov.pk/",
+  "lastReviewed": "2026-12-02",
+  "notes": "Salaried individual income tax slabs where salary exceeds 75% of taxable income. Verify latest Finance Act circulars for surcharge rules on high earners.",
+  "surcharge": {
+    "thresholdAnnual": 10000000,
+    "ratePercent": 10
+  },
+  "slabs": [
+    { "min": 0, "max": 600000, "fixedTax": 0, "ratePercent": 0 },
+    { "min": 600000, "max": 1200000, "fixedTax": 0, "ratePercent": 5 },
+    { "min": 1200000, "max": 2200000, "fixedTax": 30000, "ratePercent": 15 },
+    { "min": 2200000, "max": 3200000, "fixedTax": 180000, "ratePercent": 25 },
+    { "min": 3200000, "max": 4100000, "fixedTax": 430000, "ratePercent": 30 },
+    { "min": 4100000, "max": null, "fixedTax": 700000, "ratePercent": 35 }
+  ]
+}
