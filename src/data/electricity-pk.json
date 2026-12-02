@@ -1,0 +1,22 @@
+{
+  "currency": "PKR",
+  "source": "NEPRA / DISCO Residential Tariff Reference",
+  "sourceUrl": "https://nepra.org.pk/",
+  "lastReviewed": "2026-12-02",
+  "notes": "Base residential slab estimates excluding variable monthly Fuel Price Adjustments (FPA), QTA, and TV fee.",
+  "protectedSlabs": [
+    { "min": 1, "max": 100, "rate": 10.54 },
+    { "min": 101, "max": 200, "rate": 13.01 }
+  ],
+  "unprotectedSlabs": [
+    { "min": 1, "max": 100, "rate": 22.44 },
+    { "min": 101, "max": 200, "rate": 28.91 },
+    { "min": 201, "max": 300, "rate": 33.10 },
+    { "min": 301, "max": 400, "rate": 37.99 },
+    { "min": 401, "max": 500, "rate": 40.20 },
+    { "min": 501, "max": 600, "rate": 41.62 },
+    { "min": 601, "max": 700, "rate": 42.76 },
+    { "min": 701, "max": null, "rate": 47.69 }
+  ],
+  "estimatedTaxMultiplier": 1.18
+}
