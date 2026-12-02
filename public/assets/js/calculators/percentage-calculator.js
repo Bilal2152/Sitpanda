@@ -1,0 +1,81 @@
+(function initPercentageCalculator() {
+  const U = window.SitPandaUtils;
+  const C = window.SitPandaCalc;
+
+  function calculate() {
+    const mode = document.getElementById('pctMode').value;
+    const valA = U.num(document.getElementById('pctValA').value, 0);
+    const valB = U.num(document.getElementById('pctValB').value, 0);
+
+    const labelA = document.getElementById('pctLabelA');
+    const suffixA = document.getElementById('pctSuffixA');
+    const labelB = document.getElementById('pctLabelB');
+    const suffixB = document.getElementById('pctSuffixB');
+    const hintEl = document.getElementById('pctFormulaHint');
+
+    const resLabel = document.getElementById('resPctLabel');
+    const resMain = document.getElementById('resPctMain');
+    const resAdded = document.getElementById('resPctAdded');
+    const resSub = document.getElementById('resPctSubtracted');
+    const resDec = document.getElementById('resPctDecimal');
+
+    if (mode === 'of') {
+      labelA.textContent = 'Percentage (X %)';
+      suffixA.textContent = '%';
+      labelB.textContent = 'Total Value (Y)';
+      suffixB.textContent = 'Value';
+      hintEl.textContent = 'Formula: (X ÷ 100) × Y';
+
+      const result = (valA / 100) * valB;
+      resLabel.textContent = `${U.formatNumber(valA, 2)}% of ${U.formatNumber(valB, 2)}`;
+      resMain.textContent = U.formatNumber(result, 2);
+      resAdded.textContent = U.formatNumber(valB + result, 2);
+      resSub.textContent = U.formatNumber(valB - result, 2);
+      resDec.textContent = U.formatNumber(valA / 100, 4);
+    } else if (mode === 'iswhat') {
+      labelA.textContent = 'Part / Obtained Value (X)';
+      suffixA.textContent = 'Part';
+      labelB.textContent = 'Total / Whole Value (Y)';
+      suffixB.textContent = 'Total';
+      hintEl.textContent = 'Formula: (X ÷ Y) × 100';
+
+      const pct = valB !== 0 ? (valA / valB) * 100 : 0;
+      resLabel.textContent = `${U.formatNumber(valA, 2)} out of ${U.formatNumber(valB, 2)}`;
+      resMain.textContent = `${U.formatNumber(pct, 2)}%`;
+      resAdded.textContent = U.formatNumber(valB + valA, 2);
+      resSub.textContent = U.formatNumber(valB - valA, 2);
+      resDec.textContent = U.formatNumber(pct / 100, 4);
+    } else {
+      labelA.textContent = 'Initial Value (From X)';
+      suffixA.textContent = 'Old';
+      labelB.textContent = 'Final Value (To Y)';
+      suffixB.textContent = 'New';
+      hintEl.textContent = 'Formula: [(Y − X) ÷ |X|] × 100';
+
+      const diff = valB - valA;
+      const pctChange = valA !== 0 ? (diff / Math.abs(valA)) * 100 : 0;
+      const sign = pctChange > 0 ? '+' : '';
+      resLabel.textContent = `Change from ${U.formatNumber(valA, 2)} to ${U.formatNumber(valB, 2)}`;
+      resMain.textContent = `${sign}${U.formatNumber(pctChange, 2)}%`;
+      resAdded.textContent = `${diff >= 0 ? '+' : ''}${U.formatNumber(diff, 2)} (Net Diff)`;
+      resSub.textContent = U.formatNumber(valB, 2);
+      resDec.textContent = `${U.formatNumber(valA !== 0 ? valB / valA : 0, 4)}x`;
+    }
+  }
+
+  C.onAnyChange(calculate);
+
+  C.bindCopy('copyPctResult', () => {
+    const title = document.getElementById('resPctLabel').textContent;
+    const ans = document.getElementById('resPctMain').textContent;
+    return `SitPanda Percentage Result\n${title} = ${ans}\nhttps://sitpanda.com/math/percentage-calculator/`;
+  });
+
+  C.bindReset(
+    'resetPctForm',
+    { pctMode: 'of', pctValA: 15, pctValB: 2500 },
+    calculate
+  );
+
+  calculate();
+})();
