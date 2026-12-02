@@ -1,0 +1,11 @@
+{
+  "currency": "PKR",
+  "unit": "Liter",
+  "source": "OGRA / Ministry of Finance Pakistan Petroleum Notification",
+  "lastReviewed": "2026-12-02",
+  "defaultPrices": {
+    "petrol": 255.0,
+    "diesel": 260.0
+  },
+  "notes": "Reference prices for quick estimation; users can override the fuel rate per liter directly in the calculator."
+}
