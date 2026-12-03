@@ -2,6 +2,7 @@
   "name": "SitPanda",
   "tagline": "Calculate Anything. Instantly.",
   "url": "https://sitpanda.com",
+  "ogImage": "https://sitpanda.com/assets/img/og-image.svg",
   "description": "Free, fast, and accurate online calculators for Pakistan, finance, health, math, and everyday life. No signup required.",
   "language": "en",
   "locale": "en_US",
@@ -31,6 +32,7 @@
     { "label": "About Us", "href": "/about/" },
     { "label": "Editorial Policy", "href": "/editorial-policy/" },
     { "label": "Privacy Policy", "href": "/privacy/" },
+    { "label": "Terms & Conditions", "href": "/terms/" },
     { "label": "Disclaimer", "href": "/disclaimer/" },
     { "label": "Contact", "href": "/contact/" }
   ],
