@@ -3,112 +3,95 @@ ui: |
   <div class="calc-split">
     <div class="calc-inputs">
       <div class="form-group">
+        <label for="zakatNisabStandard">Nisab Standard</label>
+        <div class="input-row">
+          <select id="zakatNisabStandard">
+            <option value="silver" selected>Silver Nisab (52.5 Tola / 612.36g — Recommended for Cash)</option>
+            <option value="gold">Gold Nisab (7.5 Tola / 87.48g)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
         <label for="zakatCurrency">Currency</label>
         <div class="input-row">
           <select id="zakatCurrency">
             <option value="PKR" selected>PKR (Pakistani Rupee)</option>
-            <option value="USD">USD (US Dollar)</option>
-            <option value="GBP">GBP (British Pound)</option>
+            <option value="USD">USD ($)</option>
             <option value="SAR">SAR (Saudi Riyal)</option>
             <option value="AED">AED (UAE Dirham)</option>
-            <option value="INR">INR (Indian Rupee)</option>
+            <option value="GBP">GBP (£)</option>
           </select>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="nisabStandard">Nisab Benchmark Standard</label>
+        <label for="zakatCash">Cash in Hand & Bank Accounts</label>
         <div class="input-row">
-          <select id="nisabStandard">
-            <option value="silver" selected>Silver Nisab (52.5 Tola / 612.36 g) — Recommended for Cash/Mixed Wealth</option>
-            <option value="gold">Gold Nisab (7.5 Tola / 87.48 g)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="goldRateGram">Current 24K Gold Rate (per Gram)</label>
-        <div class="input-row">
-          <span class="input-prefix" id="pfxGoldRate">PKR</span>
-          <input type="number" id="goldRateGram" value="24000" min="0" step="10">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="silverRateGram">Current Silver Rate (per Gram)</label>
-        <div class="input-row">
-          <span class="input-prefix" id="pfxSilverRate">PKR</span>
-          <input type="number" id="silverRateGram" value="300" min="0" step="1">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="zakatCash">Cash in Hand & Bank Balances</label>
-        <div class="input-row">
-          <span class="input-prefix" id="pfxCash">PKR</span>
           <input type="number" id="zakatCash" value="500000" min="0" step="1000">
+          <span class="input-suffix" id="zakatCurr1">PKR</span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="zakatGoldGrams">Gold Owned (in Grams — 1 Tola = 11.6638 g)</label>
+        <label for="zakatGold">Gold Value (Jewelry, Bars, Coins)</label>
         <div class="input-row">
-          <input type="number" id="zakatGoldGrams" value="0" min="0" step="0.1">
-          <span class="input-suffix">grams</span>
+          <input type="number" id="zakatGold" value="0" min="0" step="1000">
+          <span class="input-suffix" id="zakatCurr2">PKR</span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="zakatSilverGrams">Silver Owned (in Grams — 1 Tola = 11.6638 g)</label>
+        <label for="zakatSilver">Silver Value</label>
         <div class="input-row">
-          <input type="number" id="zakatSilverGrams" value="0" min="0" step="1">
-          <span class="input-suffix">grams</span>
+          <input type="number" id="zakatSilver" value="0" min="0" step="500">
+          <span class="input-suffix" id="zakatCurr3">PKR</span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="zakatInvestments">Shares, Mutual Funds, Prize Bonds & Business Stock</label>
+        <label for="zakatInvestments">Investments, Shares, Prize Bonds & Business Inventory</label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxInv">PKR</span>
           <input type="number" id="zakatInvestments" value="0" min="0" step="1000">
+          <span class="input-suffix" id="zakatCurr4">PKR</span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="zakatDebts">Deductible Immediate Debts & Due Bills</label>
+        <label for="zakatLiabilities">Deductible Debts & Immediate Liabilities (Subtract)</label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxDebt">PKR</span>
-          <input type="number" id="zakatDebts" value="0" min="0" step="1000">
+          <input type="number" id="zakatLiabilities" value="0" min="0" step="1000">
+          <span class="input-suffix" id="zakatCurr5">PKR</span>
         </div>
       </div>
 
-      <p class="data-source-note" id="zakatSourceNote">Loading Nisab reference dataset...</p>
+      <p class="data-source-note">Zakat rate: 2.5% (1/40th) on net Zakatable assets held for one full lunar (Hijri) year above Nisab.</p>
     </div>
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Total Zakat Payable (2.5%)</div>
-      <div class="result-primary-value" id="resZakatPayable">PKR 12,500</div>
+      <div class="result-primary-value" id="resZakatDue">PKR 12,500</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
-          <span>Eligibility Status</span>
-          <strong id="resZakatStatus">Above Nisab (Zakat Due)</strong>
-        </div>
-        <div class="breakdown-row">
-          <span>Applicable Nisab Threshold</span>
-          <strong id="resNisabThreshold">PKR 183,708</strong>
-        </div>
-        <div class="breakdown-row">
           <span>Total Zakatable Assets</span>
-          <strong id="resTotalAssets">PKR 500,000</strong>
+          <strong id="resZakatAssets">PKR 500,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Less: Deductible Liabilities</span>
-          <strong id="resTotalDebts">PKR 0</strong>
+          <strong id="resZakatDebt">PKR 0</strong>
         </div>
         <div class="breakdown-row">
           <span>Net Zakatable Wealth</span>
-          <strong id="resNetWealth">PKR 500,000</strong>
+          <strong id="resZakatNet">PKR 500,000</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Applicable Nisab Threshold</span>
+          <strong id="resZakatNisab">PKR 165,000</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Eligibility Status</span>
+          <strong id="resZakatStatus">Above Nisab (Zakat Obligatory)</strong>
         </div>
       </div>
 
@@ -119,51 +102,60 @@ ui: |
     </div>
   </div>
 faqs:
-  - q: "What is the Nisab threshold for Zakat in grams and tola?"
-    a: "The Gold Nisab is 87.48 grams (7.5 Tola) of gold, while the Silver Nisab is 612.36 grams (52.5 Tola) of silver. If your net zakatable wealth meets or exceeds Nisab for one full lunar year (Hawl), 2.5% Zakat is obligatory."
-  - q: "Should I use the Gold Nisab or Silver Nisab standard?"
-    a: "If you hold only gold, the Gold Nisab (7.5 Tola) applies. If you hold cash, bank savings, investments, or a mix of gold and cash, most scholars—especially in South Asia (Hanafi jurisprudence)—recommend using the lower Silver Nisab (52.5 Tola) so more wealth benefits those in need."
-  - q: "How much Zakat is due on PKR 1,000,000?"
-    a: "Since PKR 1,000,000 exceeds the Nisab threshold, 2.5% Zakat is due, which equals PKR 25,000 (1,000,000 ÷ 40)."
+  - q: "How much is Zakat on 1 lakh (100,000) Pakistani Rupees?"
+    a: "Zakat on 1 lakh (PKR 100,000) is PKR 2,500 (2.5%), provided your total combined wealth (cash, gold, silver, and investments) equals or exceeds the current Nisab threshold for one lunar year."
+  - q: "What is the Nisab threshold for Zakat in Pakistan?"
+    a: "Nisab is equal to the market value of 52.5 Tola (612.36 grams) of silver or 7.5 Tola (87.48 grams) of gold. For individuals holding cash or mixed assets, the Silver Nisab threshold is recommended so more wealth reaches those in need."
+  - q: "How do you calculate Zakat on cash and bank savings?"
+    a: "Add all cash in hand, bank savings/current balances, foreign currency, and digital wallet balances on your annual Zakat date, subtract immediate due debts, and divide the remaining net amount by 40 (or multiply by 0.025)."
+  - q: "Is Zakat payable on personal gold jewelry in Pakistan?"
+    a: "According to the Hanafi school of thought followed by the majority in Pakistan, Zakat is obligatory on all gold and silver jewelry owned by an adult—even if worn regularly—if total wealth meets the Nisab threshold."
 ---
 
-## How to Use the Zakat Calculator
+## How to Calculate Zakat in Pakistan (Cash, Gold & Savings)
 
-1. **Select Currency & Nisab Benchmark:** Pick your local currency and choose between **Silver Nisab (52.5 Tola / 612.36 g)** or **Gold Nisab (7.5 Tola / 87.48 g)**.
-2. **Verify Today's Gold & Silver Per-Gram Rates:** Enter the current 24K gold and pure silver rate per gram in your city (need to convert from Tola? Divide the per-Tola rate by `11.6638`, or check our [Tola to Gram Gold Converter](/pakistan/tola-gold-converter/)).
-3. **Enter Zakatable Assets:** Input your cash in hand, bank savings accounts, gold weight in grams, silver weight in grams, and liquid investments/trade inventory.
-4. **Deduct Immediate Liabilities:** Enter short-term debts, unpaid bills, or loan installments due right now.
+1. **Choose Nisab Standard & Currency:** Select **Silver Nisab (52.5 Tola)** if you hold cash, savings, or mixed assets, and keep currency set to **PKR**.
+2. **Enter Cash & Bank Balances:** Include cash at home, bank accounts, prize bonds, and mobile wallet balances.
+3. **Add Gold, Silver & Business Assets:** Enter the current resale market value of gold (in Tola/grams) and any business inventory or shares held for resale. (Convert gold weight first using our [Tola to Gram Gold Converter](/pakistan/tola-gold-converter/)).
+4. **Subtract Immediate Debts:** Deduct short-term loans, unpaid utility bills, or immediate liabilities due on your Zakat date.
+
+## Zakat Quick Reference Table (PKR Amounts)
+
+Because Zakat is fixed at **2.5% ($\frac{1}{40}$)** of net eligible wealth above Nisab, here is how much Zakat applies to common PKR savings amounts:
+
+| Net Eligible Savings (PKR) | Zakat Calculation ($2.5\%$) | Zakat Payable (PKR) |
+| :--- | :--- | :--- |
+| **PKR 100,000 (1 Lakh)** | $100,000 \times 0.025$ | **PKR 2,500** |
+| **PKR 250,000 (2.5 Lakh)** | $250,000 \times 0.025$ | **PKR 6,250** |
+| **PKR 500,000 (5 Lakh)** | $500,000 \times 0.025$ | **PKR 12,500** |
+| **PKR 1,000,000 (10 Lakh)** | $1,000,000 \times 0.025$ | **PKR 25,000** |
+| **PKR 2,500,000 (25 Lakh)** | $2,500,000 \times 0.025$ | **PKR 62,500** |
 
 ## Zakat Formula & Nisab Rules
 
-$$\text{Net Zakatable Wealth} = (\text{Cash} + \text{Gold Value} + \text{Silver Value} + \text{Investments/Stock}) - \text{Immediate Debts}$$
-
-If $\text{Net Zakatable Wealth} \ge \text{Nisab Threshold}$ for one complete lunar year (*Hawl*):
+$$\text{Net Zakatable Wealth} = (\text{Cash} + \text{Gold} + \text{Silver} + \text{Investments/Inventory}) - \text{Immediate Debts}$$
 
 $$\text{Zakat Payable} = \text{Net Zakatable Wealth} \times 2.5\% \quad \left(\text{or } \frac{\text{Net Wealth}}{40}\right)$$
 
-### Worked Example
+- **Gold Nisab:** `7.5 Tola` (`87.48 grams`)
+- **Silver Nisab:** `52.5 Tola` (`612.36 grams`) — officially notified each year before Ramadan in Pakistan (e.g., State Bank of Pakistan Nisab notification).
 
-Suppose a saver holds **PKR 450,000** in a bank account and **10 grams** of gold (valued at **PKR 24,000/g = PKR 240,000**), with **PKR 40,000** in immediate credit card/personal debt due:
+## Assumptions & Religious Disclaimer
 
-1. **Total Zakatable Assets:** $\text{PKR } 450,000 + \text{PKR } 240,000 = \text{PKR } 690,000$
-2. **Net Zakatable Wealth:** $\text{PKR } 690,000 - \text{PKR } 40,000 = \mathbf{\text{PKR } 650,000}$
-3. **Nisab Comparison (Silver @ PKR 300/g):** $612.36 \times 300 = \text{PKR } 183,708$ (Net wealth exceeds Nisab)
-4. **Zakat Payable (2.5%):** $\text{PKR } 650,000 \times 0.025 = \mathbf{\text{PKR } 16,250}$
-
-## Assumptions & Limitations
-
-- Personal residence, primary vehicle, household furniture, and everyday clothing are **exempt** from Zakat and should not be entered as assets.
-- For long-term loans (such as a multi-year home mortgage), most scholars permit deducting only the current year's upcoming principal/installments rather than the entire multi-decade balance.
-- Consult a qualified Islamic scholar for complex business receivables, agricultural *Ushr*, or specific jewelry rulings.
+- Personal residence, primary vehicle, household furniture, and everyday clothing are **exempt** from Zakat.
+- Nisab values fluctuate daily with local gold and silver bullion rates in Karachi/Lahore Sarafa markets; verify the exact day's silver/gold rate before paying.
+- Calculating annual income tax alongside Zakat? Check our [Pakistan Salary Tax Calculator](/pakistan/salary-tax-pakistan/).
 
 ## Frequently Asked Questions
 
-### What is the Nisab threshold for Zakat in grams and tola?
-Gold Nisab is **87.48 grams (7.5 Tola)** and Silver Nisab is **612.36 grams (52.5 Tola)**.
+### How much is Zakat on 1 lakh (100,000) Pakistani Rupees?
+**PKR 2,500** (`2.5%` of `100,000`), assuming your total combined Zakatable wealth is above the Nisab threshold.
 
-### Should I use the Gold Nisab or Silver Nisab standard?
-For cash, savings, and mixed wealth, using the **Silver Nisab (52.5 Tola)** is widely recommended as it sets a lower threshold and ensures more eligible wealth reaches the poor.
+### What is the Nisab threshold for Zakat in Pakistan?
+Nisab equals the value of **52.5 Tola of silver** or **7.5 Tola of gold**. Most scholars in Pakistan advise using the **Silver Nisab** whenever cash or mixed assets are owned.
 
-### How much Zakat is due on PKR 1,000,000?
-2.5% of PKR 1,000,000 equals **PKR 25,000** ($\text{PKR } 1,000,000 \div 40$).
+### How do you calculate Zakat on cash and bank savings?
+Sum all cash and bank balances on your Zakat anniversary date, deduct immediate debts owed, and multiply the net balance by `0.025` (`2.5%`).
+
+### Is Zakat payable on personal gold jewelry in Pakistan?
+Yes, under Hanafi jurisprudence practiced widely in Pakistan, Zakat is due on personal gold and silver jewelry every lunar year once total wealth reaches Nisab.
