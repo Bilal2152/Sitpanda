@@ -47,3 +47,40 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+/* Lightweight AdSense & Analytics Cookie Consent Banner */
+(function initCookieConsent() {
+  const STORAGE_KEY = 'sitpanda_cookie_consent';
+  if (localStorage.getItem(STORAGE_KEY)) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'spCookieBanner';
+  banner.setAttribute('role', 'region');
+  banner.setAttribute('aria-label', 'Cookie Consent');
+  banner.style.cssText =
+    'position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;' +
+    'background:#0F172A;color:#F8FAFC;padding:14px 18px;border-radius:12px;' +
+    'box-shadow:0 10px 25px rgba(0,0,0,0.28);display:flex;flex-wrap:wrap;' +
+    'align-items:center;justify-content:space-between;gap:12px;z-index:9999;' +
+    'font-size:0.9rem;line-height:1.45;border:1px solid rgba(255,255,255,0.12);';
+
+  banner.innerHTML =
+    '<div style="flex:1 1 320px;">' +
+      'We use essential storage and cookies to improve performance and serve relevant ads. ' +
+      'Read our <a href="/privacy/" style="color:#5EEAD4;text-decoration:underline;">Privacy Policy</a> ' +
+      '&amp; <a href="/terms/" style="color:#5EEAD4;text-decoration:underline;">Terms</a>.' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;flex-shrink:0;">' +
+      '<button type="button" id="spCookieDecline" style="background:transparent;color:#CBD5E1;border:1px solid #475569;padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:600;">Essential Only</button>' +
+      '<button type="button" id="spCookieAccept" style="background:#0F766E;color:#FFFFFF;border:none;padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:600;">Accept All</button>' +
+    '</div>';
+
+  document.body.appendChild(banner);
+
+  function closeBanner(choice) {
+    localStorage.setItem(STORAGE_KEY, choice);
+    banner.remove();
+  }
+
+  document.getElementById('spCookieAccept').addEventListener('click', () => closeBanner('accepted'));
+  document.getElementById('spCookieDecline').addEventListener('click', () => closeBanner('essential'));
+})();
