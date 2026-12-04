@@ -1,61 +1,83 @@
-(function initPakistanSolarSavings() {
+(function initSolarCalculator() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
 
-  const PERFORMANCE_RATIO = 0.80; // Accounts for heat, dust & inverter losses
+  const CURR_PRESETS = {
+    USD: { tariff: 0.16, costPerKw: 1800 },
+    EUR: { tariff: 0.28, costPerKw: 1500 },
+    GBP: { tariff: 0.24, costPerKw: 1400 },
+    AED: { tariff: 0.30, costPerKw: 3500 },
+    SAR: { tariff: 0.18, costPerKw: 3200 },
+    PKR: { tariff: 55, costPerKw: 135000 },
+    INR: { tariff: 8, costPerKw: 55000 }
+  };
+
+  function applyCurrencyDefaults(curr) {
+    const p = CURR_PRESETS[curr] || CURR_PRESETS.USD;
+    document.getElementById('solTariff').value = p.tariff;
+    document.getElementById('solCostPerKw').value = p.costPerKw;
+  }
 
   function calculate() {
-    const peakSunHours = U.num(document.getElementById('solarCity').value, 5.2);
-    const monthlyUnits = Math.max(0, U.num(document.getElementById('solarMonthlyUnits').value, 0));
-    const avgTariff = Math.max(0, U.num(document.getElementById('solarAvgTariff').value, 0));
-    const costPerKw = Math.max(0, U.num(document.getElementById('solarCostPerKw').value, 0));
+    const curr = document.getElementById('solCurrency').value || 'USD';
+    const c1 = document.getElementById('solCurr1');
+    const c2 = document.getElementById('solCurr2');
+    if (c1) c1.textContent = `${curr} / kWh`;
+    if (c2) c2.textContent = `${curr} / kW`;
 
-    const rangeLabel = document.getElementById('solarUnitsLabel');
-    if (rangeLabel) rangeLabel.textContent = `${U.formatNumber(monthlyUnits, 0)} kWh`;
+    const monthlyUnits = Math.max(0, U.num('solMonthlyUnits', 900));
+    const tariff = Math.max(0, U.num('solTariff', 0.16));
+    const sunHours = U.clamp(U.num('solSunHours', 4.5), 1, 12);
+    const offsetPct = U.clamp(U.num('solOffset', 100), 10, 200);
+    const costPerKw = Math.max(0, U.num('solCostPerKw', 1800));
 
-    const monthlyKwhPerKw = peakSunHours * PERFORMANCE_RATIO * 30;
-    const rawKw = monthlyKwhPerKw > 0 ? monthlyUnits / monthlyKwhPerKw : 0;
-    // Round up to nearest 0.5 kW standard installation size
-    const recommendedKw = rawKw > 0 ? Math.max(1, Math.ceil(rawKw * 2) / 2) : 0;
+    const dailyTargetKwh = (monthlyUnits / 30) * (offsetPct / 100);
+    const effectiveSun = sunHours * 0.8;
+    const systemKw = effectiveSun > 0 ? dailyTargetKwh / effectiveSun : 0;
 
-    const estMonthlyGen = recommendedKw * monthlyKwhPerKw;
-    const offsetUnits = Math.min(monthlyUnits, estMonthlyGen);
-    const monthlySavings = offsetUnits * avgTariff;
-    const annualSavings = monthlySavings * 12;
-    const totalSystemCost = recommendedKw * costPerKw;
-    const paybackYears = annualSavings > 0 ? totalSystemCost / annualSavings : 0;
+    const monthlyKwhGenerated = dailyTargetKwh * 30;
+    const monthlySavings = monthlyKwhGenerated * tariff;
+    const yearlySavings = monthlySavings * 12;
+    const totalCost = systemKw * costPerKw;
+    const paybackYears = yearlySavings > 0 ? totalCost / yearlySavings : 0;
 
-    document.getElementById('resSolarKw').textContent = `${U.formatNumber(recommendedKw, 1)} kW`;
-    document.getElementById('resSolarGen').textContent = `${U.formatNumber(estMonthlyGen, 0)} kWh`;
-    document.getElementById('resSolarMonthlySave').textContent = U.formatCurrency(monthlySavings, 'PKR', 0);
-    document.getElementById('resSolarAnnualSave').textContent = U.formatCurrency(annualSavings, 'PKR', 0);
-    document.getElementById('resSolarTotalCost').textContent = U.formatCurrency(totalSystemCost, 'PKR', 0);
-    document.getElementById('resSolarPayback').textContent =
+    document.getElementById('resSolSize').textContent = `${U.formatNumber(systemKw, 2)} kW`;
+    document.getElementById('resSolDailyKwh').textContent = `${U.formatNumber(dailyTargetKwh, 1)} kWh / day`;
+    document.getElementById('resSolMonthlySave').textContent = `${curr} ${U.formatNumber(monthlySavings, 0)}`;
+    document.getElementById('resSolYearlySave').textContent = `${curr} ${U.formatNumber(yearlySavings, 0)}`;
+    document.getElementById('resSolTotalCost').textContent = `${curr} ${U.formatNumber(totalCost, 0)}`;
+    document.getElementById('resSolPayback').textContent =
       paybackYears > 0 ? `${U.formatNumber(paybackYears, 1)} Years` : '—';
   }
 
-  C.bindSlider('solarMonthlyUnits', 'solarUnitsSlider', calculate);
+  const currSelect = document.getElementById('solCurrency');
+  if (currSelect) {
+    currSelect.addEventListener('change', (e) => {
+      applyCurrencyDefaults(e.target.value);
+      calculate();
+    });
+  }
+
   C.onAnyChange(calculate);
 
-  C.bindCopy('copySolarResult', () => {
-    const kw = document.getElementById('resSolarKw').textContent;
-    const save = document.getElementById('resSolarMonthlySave').textContent;
-    const cost = document.getElementById('resSolarTotalCost').textContent;
-    const payback = document.getElementById('resSolarPayback').textContent;
-    return `SitPanda Solar Estimate\nRecommended Size: ${kw}\nEst. Monthly Savings: ${save}\nEst. Cost: ${cost} | Payback: ${payback}\nhttps://sitpanda.com/pakistan/solar-savings-pakistan/`;
+  C.bindCopy('copySolResult', () => {
+    const size = document.getElementById('resSolSize').textContent;
+    const annual = document.getElementById('resSolYearlySave').textContent;
+    const payback = document.getElementById('resSolPayback').textContent;
+    return `SitPanda Solar Estimate\nRecommended Size: ${size}\nAnnual Savings: ${annual}\nPayback Period: ${payback}\nhttps://sitpanda.com/everyday/solar-savings-pakistan/`;
   });
 
-  C.bindReset(
-    'resetSolarForm',
-    {
-      solarCity: '5.2',
-      solarMonthlyUnits: 700,
-      solarUnitsSlider: 700,
-      solarAvgTariff: 55,
-      solarCostPerKw: 135000
-    },
-    calculate
-  );
+  const resetBtn = document.getElementById('resetSolForm');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      document.getElementById('solCurrency').value = 'USD';
+      document.getElementById('solMonthlyUnits').value = 900;
+      applyCurrencyDefaults('USD');
+      document.getElementById('solSunHours').value = 4.5;
+      document.getElementById('solOffset').value = 100;
+      calculate();
+    });
+  }
 
   calculate();
 })();
