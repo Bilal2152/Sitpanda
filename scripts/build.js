@@ -124,7 +124,7 @@ function buildSite() {
       canonical,
       ogType,
       siteName: site.name,
-      ogImage: `${baseUrl}/assets/img/og-default.png`,
+      ogImage: site.ogImage || `${baseUrl}/assets/img/og-image.svg`,
       extraCss,
       schemaBlock: buildJsonLd(schemas)
     });
