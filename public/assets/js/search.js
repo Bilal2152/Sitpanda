@@ -53,27 +53,35 @@
   const resultsBox = document.getElementById('globalSearchResults');
   const input404 = document.getElementById('globalSearchInput404');
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderResults(items, query) {
     if (!resultsBox) return;
     if (!items.length) {
-      resultsBox.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.9rem;">No calculators found for "${query}".</div>`;
+      resultsBox.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.9rem;">No calculators found for "${escapeHtml(query)}".</div>`;
       return;
     }
     resultsBox.innerHTML = items
       .slice(0, 12)
       .map(
         (item) => `
-        <a href="${item.url}" class="search-result-item">
-          <span style="font-size:1.35rem;">${item.icon || '🧮'}</span>
+        <a href="${escapeHtml(item.url)}" class="search-result-item">
+          <span style="font-size:1.35rem;">${escapeHtml(item.icon || '🧮')}</span>
           <div>
-            <div class="search-result-title">${item.title}</div>
-            <div class="search-result-meta">${item.siloTitle} • ${item.description}</div>
+            <div class="search-result-title">${escapeHtml(item.title)}</div>
+            <div class="search-result-meta">${escapeHtml(item.siloTitle)} • ${escapeHtml(item.description)}</div>
           </div>
         </a>`
       )
       .join('');
   }
-
   async function filterAndRender(query) {
     const data = await loadSearchIndex();
     const q = query.toLowerCase().trim();
