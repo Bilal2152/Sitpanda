@@ -1,8 +1,21 @@
-# Purane /calculators/ URLs -> Naye Silo URLs (301 Permanent Redirects)
+# Old /pakistan/ Silo URLs -> New Global Silo URLs (301 Permanent Redirects)
+/pakistan/ /everyday/ 301
+/pakistan/marla-kanal-converter /everyday/marla-kanal-converter/ 301
+/pakistan/marla-kanal-converter/ /everyday/marla-kanal-converter/ 301
+/pakistan/tola-gold-converter /everyday/tola-gold-converter/ 301
+/pakistan/tola-gold-converter/ /everyday/tola-gold-converter/ 301
+/pakistan/electricity-bill-pakistan /everyday/electricity-bill-pakistan/ 301
+/pakistan/electricity-bill-pakistan/ /everyday/electricity-bill-pakistan/ 301
+/pakistan/solar-savings-pakistan /everyday/solar-savings-pakistan/ 301
+/pakistan/solar-savings-pakistan/ /everyday/solar-savings-pakistan/ 301
+/pakistan/salary-tax-pakistan /finance/salary-tax-pakistan/ 301
+/pakistan/salary-tax-pakistan/ /finance/salary-tax-pakistan/ 301
+
+# Old /calculators/ URLs -> New Global Silo URLs
 /calculators/salary-calculator /finance/salary-calculator/ 301
 /calculators/salary-calculator/ /finance/salary-calculator/ 301
-/calculators/income-tax-calculator /pakistan/salary-tax-pakistan/ 301
-/calculators/income-tax-calculator/ /pakistan/salary-tax-pakistan/ 301
+/calculators/income-tax-calculator /finance/salary-tax-pakistan/ 301
+/calculators/income-tax-calculator/ /finance/salary-tax-pakistan/ 301
 /calculators/zakat-calculator /finance/zakat-calculator/ 301
 /calculators/zakat-calculator/ /finance/zakat-calculator/ 301
 /calculators/loan-calculator /finance/loan-calculator/ 301
@@ -26,7 +39,7 @@
 /calculators/ideal-weight-calculator /health/bmi-calculator/ 301
 /calculators/ideal-weight-calculator/ /health/bmi-calculator/ 301
 
-# Purane /pages/ URLs -> Naye Clean Root URLs
+# Old /pages/ URLs -> Clean Root URLs
 /pages/about.html /about/ 301
 /pages/about /about/ 301
 /pages/contact.html /contact/ 301
