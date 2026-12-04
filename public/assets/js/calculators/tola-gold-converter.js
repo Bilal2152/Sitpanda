@@ -63,7 +63,7 @@
     const tola = document.getElementById('resGoldTola').textContent;
     const masha = document.getElementById('resGoldMasha').textContent;
     const val = document.getElementById('resGoldValue').textContent;
-    return `SitPanda Gold Weight Conversion\nGrams: ${grams} | Tola: ${tola} | Masha: ${masha}\nEstimated Value: ${val}\nhttps://sitpanda.com/pakistan/tola-gold-converter/`;
+    return `SitPanda Gold Weight Conversion\nGrams: ${grams} | Tola: ${tola} | Masha: ${masha}\nEstimated Value: ${val}\nhttps://sitpanda.com/everyday/tola-gold-converter/`;
   });
 
   C.bindReset(
