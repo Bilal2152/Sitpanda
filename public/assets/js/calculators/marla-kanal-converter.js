@@ -68,7 +68,7 @@
     const marla = document.getElementById('resMarla').textContent;
     const kanal = document.getElementById('resKanal').textContent;
     const gaj = document.getElementById('resSqYd').textContent;
-    return `SitPanda Land Conversion (${std} sq ft/Marla)\nArea: ${sqFt}\nMarla: ${marla} | Kanal: ${kanal} | Gaj: ${gaj}\nhttps://sitpanda.com/pakistan/marla-kanal-converter/`;
+    return `SitPanda Land Conversion (${std} sq ft/Marla)\nArea: ${sqFt}\nMarla: ${marla} | Kanal: ${kanal} | Gaj: ${gaj}\nhttps://sitpanda.com/everyday/marla-kanal-converter/`;
   });
 
   C.bindReset(
