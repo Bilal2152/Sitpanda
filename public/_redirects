@@ -28,3 +28,9 @@
 /percentage-calculator /math/percentage-calculator/ 301
 /age-calculator /date/age-calculator/ 301
 /unit-converter /everyday/unit-converter/ 301
+/calculators/water-intake-calculator /health/calorie-calculator/ 301
+/calculators/water-intake-calculator/ /health/calorie-calculator/ 301
+/calculators/body-fat-calculator /health/bmi-calculator/ 301
+/calculators/body-fat-calculator/ /health/bmi-calculator/ 301
+/calculators/ideal-weight-calculator /health/bmi-calculator/ 301
+/calculators/ideal-weight-calculator/ /health/bmi-calculator/ 301
