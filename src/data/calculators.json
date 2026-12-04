@@ -1,13 +1,7 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-04",
   "silos": {
-    "pakistan": {
-      "title": "Pakistan Calculators",
-      "shortTitle": "Pakistan",
-      "badge": "Local Edge",
-      "description": "FBR salary tax, Marla/Kanal land units, Tola gold, NEPRA electricity bill, and solar savings tools for Pakistan."
-    },
     "finance": {
       "title": "Finance Calculators",
       "shortTitle": "Finance",
@@ -48,11 +42,11 @@
   "calculators": [
     {
       "slug": "salary-tax-pakistan",
-      "silo": "pakistan",
+      "silo": "finance",
       "published": true,
-      "featured": true,
+      "featured": false,
       "icon": "🇵🇰",
-      "title": "Pakistan Salary Tax Calculator (2026-27)",
+      "title": "Pakistan Salary & Income Tax Calculator (2026-27)",
       "shortTitle": "PK Salary Tax",
       "metaDescription": "Calculate monthly and annual FBR income tax on salary in Pakistan with latest tax slabs and net take-home pay breakdown.",
       "keywords": [
@@ -74,20 +68,21 @@
     },
     {
       "slug": "marla-kanal-converter",
-      "silo": "pakistan",
+      "silo": "everyday",
       "published": true,
       "featured": true,
       "icon": "📐",
-      "title": "Marla to Kanal & Square Feet Converter Pakistan",
+      "title": "Marla to Kanal, Square Feet (Sq Ft), Gaj & Acre Land Converter",
       "shortTitle": "Marla / Kanal",
-      "metaDescription": "Convert Marla, Kanal, Square Feet (Sq Ft), Square Yards (Gaj), and Acres using 225, 250, and 272.25 sq ft standards in Pakistan.",
+      "metaDescription": "Convert Marla, Kanal, Square Feet (Sq Ft), Square Yards (Gaj), and Acres accurately using 225, 250, and 272.25 sq ft standards.",
       "keywords": [
         "marla to sq ft",
         "kanal to marla",
-        "plot size calculator pakistan",
-        "225 vs 272 marla"
+        "plot size calculator",
+        "gaj to sq ft",
+        "land area converter"
       ],
-      "answerSummary": "1 Kanal equals 20 Marlas. Depending on city and housing society standards in Pakistan, 1 Marla equals 272.25 sq ft, 250 sq ft, or 225 sq ft.",
+      "answerSummary": "1 Kanal equals 20 Marlas. Convert Marla, Kanal, Square Feet, Square Yards (Gaj), and Acres instantly across 272.25, 250, and 225 sq ft standards.",
       "dataDependencies": [],
       "related": [
         "unit-converter",
@@ -98,20 +93,20 @@
     },
     {
       "slug": "tola-gold-converter",
-      "silo": "pakistan",
+      "silo": "everyday",
       "published": true,
       "featured": true,
       "icon": "🪙",
-      "title": "Tola to Gram, Masha & Ratti Gold Converter",
+      "title": "Tola to Gram, Masha, Ratti & Troy Ounce Gold Converter",
       "shortTitle": "Tola Gold",
-      "metaDescription": "Convert Tola, Masha, Ratti, Grams, and Troy Ounces accurately for gold jewelry and Zakat valuation in Pakistan and South Asia.",
+      "metaDescription": "Convert Tola, Masha, Ratti, Grams, and Troy Ounces accurately for gold jewelry, bullion, and Zakat valuation worldwide.",
       "keywords": [
         "1 tola in grams",
         "masha to gram",
-        "gold weight converter pakistan",
-        "tola calculator"
+        "gold weight converter",
+        "tola to troy ounce"
       ],
-      "answerSummary": "1 standard Pakistani Tola equals 11.6638 grams (12 Mashas or 96 Rattis). Use this tool to convert between Tola, Grams, and Troy Ounces instantly.",
+      "answerSummary": "1 standard Tola equals 11.6638 grams (12 Mashas or 96 Rattis). Convert between Tola, Grams, and Troy Ounces instantly.",
       "dataDependencies": [],
       "related": [
         "zakat-calculator",
@@ -122,20 +117,20 @@
     },
     {
       "slug": "electricity-bill-pakistan",
-      "silo": "pakistan",
+      "silo": "everyday",
       "published": true,
-      "featured": true,
+      "featured": false,
       "icon": "⚡",
-      "title": "Pakistan Electricity Bill Calculator (WAPDA / K-Electric)",
-      "shortTitle": "Electricity Bill PK",
-      "metaDescription": "Estimate your monthly residential electricity bill in Pakistan based on consumed kWh units, slab rates, and protected vs unprotected status.",
+      "title": "Electricity Bill & kWh Cost Calculator (Multi-Currency)",
+      "shortTitle": "Electricity Bill",
+      "metaDescription": "Estimate your monthly residential electricity bill from consumed kWh units, per-unit tariff rates, and slab tiers.",
       "keywords": [
-        "wapda bill calculator",
-        "lesco bill estimator",
-        "k electric unit rate",
-        "electricity slab pakistan"
+        "electricity bill calculator",
+        "kwh cost estimator",
+        "electric unit calculator",
+        "monthly power bill"
       ],
-      "answerSummary": "Enter your consumed electricity units (kWh) to estimate slab charges, protected vs. unprotected tariff impact, and approximate monthly bill in PKR.",
+      "answerSummary": "Enter your consumed electricity units (kWh) and tariff rate to estimate monthly electricity charges and total bill.",
       "dataDependencies": [
         "electricity-pk.json"
       ],
@@ -148,19 +143,20 @@
     },
     {
       "slug": "solar-savings-pakistan",
-      "silo": "pakistan",
+      "silo": "everyday",
       "published": true,
       "featured": false,
       "icon": "☀️",
-      "title": "Solar System Size & Savings Calculator Pakistan",
-      "shortTitle": "Solar Savings PK",
-      "metaDescription": "Calculate required solar kW system size, daily unit generation, monthly bill savings, and payback period in Pakistan.",
+      "title": "Solar System Size & Savings Calculator (kW & Payback)",
+      "shortTitle": "Solar Savings",
+      "metaDescription": "Calculate required solar kW system size, daily kWh generation, monthly bill savings, and payback period.",
       "keywords": [
-        "solar calculator pakistan",
+        "solar calculator",
         "solar panel sizing",
-        "net metering savings pakistan"
+        "solar payback period",
+        "kw system size calculator"
       ],
-      "answerSummary": "A 1kW solar system in Pakistan generates roughly 3.5 to 4.5 units (kWh) per day on average, helping offset high peak grid tariffs.",
+      "answerSummary": "Calculate the ideal solar kW system size, daily kWh generation, monthly bill savings, and payback period for your home or business.",
       "dataDependencies": [
         "electricity-pk.json"
       ],
@@ -173,7 +169,7 @@
     },
     {
       "slug": "petrol-cost-pakistan",
-      "silo": "pakistan",
+      "silo": "everyday",
       "published": false,
       "featured": false,
       "icon": "⛽",
@@ -477,21 +473,23 @@
       "published": true,
       "featured": true,
       "icon": "💵",
-      "title": "Salary Converter (Hourly, Daily, Monthly & Annual)",
+      "title": "Salary & Wage Converter (Hourly, Daily, Monthly & Yearly)",
       "shortTitle": "Salary Converter",
-      "metaDescription": "Convert hourly wage into daily, weekly, bi-weekly, monthly, and annual salary equivalents.",
+      "metaDescription": "Convert hourly wage into daily, weekly, bi-weekly, monthly, and annual salary equivalents in USD, GBP, EUR, AED, SAR, and PKR.",
       "keywords": [
-        "hourly to salary",
-        "annual to monthly pay"
+        "wage calculator",
+        "hourly wage calculator",
+        "daily salary calculator",
+        "yearly salary calculator"
       ],
-      "answerSummary": "Convert any pay frequency—hourly, daily, weekly, monthly, or annual—based on your working hours per week.",
+      "answerSummary": "Convert any pay frequency—hourly, daily, weekly, bi-weekly, monthly, or annual—based on your working hours and days per week.",
       "dataDependencies": [],
       "related": [
         "salary-tax-pakistan",
         "savings-goal-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-04"
     },
     {
       "slug": "income-tax-calculator",
