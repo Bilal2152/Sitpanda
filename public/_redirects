@@ -50,3 +50,91 @@
 /pages/privacy /privacy/ 301
 /pages/disclaimer.html /disclaimer/ 301
 /pages/disclaimer /disclaimer/ 301
+
+# Legacy v1 Root URLs (.html and extensionless) -> New Silo URLs
+/about.html /about/ 301
+/about /about/ 301
+/contact.html /contact/ 301
+/contact /contact/ 301
+/privacy.html /privacy/ 301
+/privacy /privacy/ 301
+/request.html /contact/ 301
+/request /contact/ 301
+
+# Legacy v1 Finance Calculators -> /finance/
+/mortgage-calculator.html /finance/mortgage-calculator/ 301
+/mortgage-calculator /finance/mortgage-calculator/ 301
+/loan-calculator.html /finance/loan-calculator/ 301
+/loan-calculator /finance/loan-calculator/ 301
+/compound-interest-calculator.html /finance/compound-interest-calculator/ 301
+/compound-interest-calculator /finance/compound-interest-calculator/ 301
+/salary-calculator.html /finance/salary-calculator/ 301
+/salary-calculator /finance/salary-calculator/ 301
+/inflation-calculator.html /finance/inflation-calculator/ 301
+/inflation-calculator /finance/inflation-calculator/ 301
+/zakat-calculator.html /finance/zakat-calculator/ 301
+/zakat-calculator /finance/zakat-calculator/ 301
+/emi-calculator.html /finance/emi-calculator/ 301
+/emi-calculator /finance/emi-calculator/ 301
+/tax-calculator.html /finance/salary-tax-pakistan/ 301
+/tax-calculator /finance/salary-tax-pakistan/ 301
+/savings-goal-calculator.html /finance/compound-interest-calculator/ 301
+/savings-goal-calculator /finance/compound-interest-calculator/ 301
+/retirement-calculator.html /finance/compound-interest-calculator/ 301
+/retirement-calculator /finance/compound-interest-calculator/ 301
+
+# Legacy v1 Health Calculators -> /health/
+/bmi-calculator.html /health/bmi-calculator/ 301
+/bmi-calculator /health/bmi-calculator/ 301
+/calorie-calculator.html /health/calorie-calculator/ 301
+/calorie-calculator /health/calorie-calculator/ 301
+/bmr-calculator.html /health/calorie-calculator/ 301
+/bmr-calculator /health/calorie-calculator/ 301
+/body-fat-calculator.html /health/bmi-calculator/ 301
+/body-fat-calculator /health/bmi-calculator/ 301
+/ideal-weight-calculator.html /health/bmi-calculator/ 301
+/ideal-weight-calculator /health/bmi-calculator/ 301
+/water-intake-calculator.html /health/calorie-calculator/ 301
+/water-intake-calculator /health/calorie-calculator/ 301
+/heart-rate-calculator.html /health/ 301
+/heart-rate-calculator /health/ 301
+/pregnancy-calculator.html /health/ 301
+/pregnancy-calculator /health/ 301
+
+# Legacy v1 Math Calculators -> /math/
+/percentage-calculator.html /math/percentage-calculator/ 301
+/percentage-calculator /math/percentage-calculator/ 301
+/average-calculator.html /math/ 301
+/average-calculator /math/ 301
+/fraction-calculator.html /math/ 301
+/fraction-calculator /math/ 301
+/ratio-calculator.html /math/ 301
+/ratio-calculator /math/ 301
+/standard-deviation-calculator.html /math/ 301
+/standard-deviation-calculator /math/ 301
+/triangle-calculator.html /math/ 301
+/triangle-calculator /math/ 301
+/gpa-calculator.html /math/ 301
+/gpa-calculator /math/ 301
+
+# Legacy v1 Date & Everyday Calculators -> /date/ and /everyday/
+/age-calculator.html /date/age-calculator/ 301
+/age-calculator /date/age-calculator/ 301
+/countdown-calculator.html /date/ 301
+/countdown-calculator /date/ 301
+/date-difference-calculator.html /date/ 301
+/date-difference-calculator /date/ 301
+/time-calculator.html /date/ 301
+/time-calculator /date/ 301
+/discount-calculator.html /everyday/ 301
+/discount-calculator /everyday/ 301
+/fuel-cost-calculator.html /everyday/ 301
+/fuel-cost-calculator /everyday/ 301
+/tip-calculator.html /everyday/ 301
+/tip-calculator /everyday/ 301
+/unit-converter.html /everyday/marla-kanal-converter/ 301
+/unit-converter /everyday/marla-kanal-converter/ 301
+
+# Legacy v1 Blog URLs
+/blog/compound-interest-guide/ /finance/compound-interest-calculator/ 301
+/blog/compound-interest-guide /finance/compound-interest-calculator/ 301
