@@ -474,8 +474,8 @@
     {
       "slug": "salary-calculator",
       "silo": "finance",
-      "published": false,
-      "featured": false,
+      "published": true,
+      "featured": true,
       "icon": "💵",
       "title": "Salary Converter (Hourly, Daily, Monthly & Annual)",
       "shortTitle": "Salary Converter",
