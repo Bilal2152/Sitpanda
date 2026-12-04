@@ -4,15 +4,17 @@
 
   let taxConfig = {
     taxYear: '2026-27',
-    lastReviewed: '2026-12-02',
-    surcharge: { thresholdAnnual: 10000000, ratePercent: 10 },
+    lastReviewed: '2026-12-04',
+    surcharge: { thresholdAnnual: 0, ratePercent: 0 },
     slabs: [
       { min: 0, max: 600000, fixedTax: 0, ratePercent: 0 },
-      { min: 600000, max: 1200000, fixedTax: 0, ratePercent: 5 },
-      { min: 1200000, max: 2200000, fixedTax: 30000, ratePercent: 15 },
-      { min: 2200000, max: 3200000, fixedTax: 180000, ratePercent: 25 },
-      { min: 3200000, max: 4100000, fixedTax: 430000, ratePercent: 30 },
-      { min: 4100000, max: null, fixedTax: 700000, ratePercent: 35 }
+      { min: 600000, max: 1200000, fixedTax: 0, ratePercent: 1 },
+      { min: 1200000, max: 2200000, fixedTax: 6000, ratePercent: 11 },
+      { min: 2200000, max: 3200000, fixedTax: 116000, ratePercent: 23 },
+      { min: 3200000, max: 4100000, fixedTax: 346000, ratePercent: 30 },
+      { min: 4100000, max: 10000000, fixedTax: 616000, ratePercent: 35 },
+      { min: 10000000, max: 50000000, fixedTax: 2681000, ratePercent: 35 },
+      { min: 50000000, max: null, fixedTax: 16681000, ratePercent: 35 }
     ]
   };
 
@@ -36,6 +38,7 @@
 
     if (
       taxConfig.surcharge &&
+      taxConfig.surcharge.ratePercent > 0 &&
       annualTaxable > taxConfig.surcharge.thresholdAnnual
     ) {
       tax += (tax * taxConfig.surcharge.ratePercent) / 100;
@@ -77,7 +80,7 @@
     const net = document.getElementById('resMonthlyNet').textContent;
     const tax = document.getElementById('resMonthlyTax').textContent;
     const gross = document.getElementById('resAnnualGross').textContent;
-    return `SitPanda PK Salary Tax (${taxConfig.taxYear})\nAnnual Gross: ${gross}\nMonthly Tax: ${tax}\nNet Monthly Pay: ${net}\nhttps://sitpanda.com/pakistan/salary-tax-pakistan/`;
+    return `SitPanda PK Salary Tax (${taxConfig.taxYear})\nAnnual Gross: ${gross}\nMonthly Tax: ${tax}\nNet Monthly Pay: ${net}\nhttps://sitpanda.com/finance/salary-tax-pakistan/`;
   });
 
   C.bindReset(
