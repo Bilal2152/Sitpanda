@@ -1,0 +1,79 @@
+(function initSalaryCalculator() {
+  const U = window.SitPandaUtils;
+  const C = window.SitPandaCalc;
+
+  function fmtMoney(val, curr, decimals = 0) {
+    return `${curr} ${U.formatNumber(val, decimals)}`;
+  }
+
+  function calculate() {
+    const amount = Math.max(0, U.num('salAmount', 0));
+    const curr = document.getElementById('salCurrency').value || 'PKR';
+    const freq = document.getElementById('salFrequency').value || 'monthly';
+    const hoursPerWeek = U.clamp(U.num('salHoursPerWeek', 40), 1, 168);
+    const daysPerWeek = U.clamp(U.num('salDaysPerWeek', 5), 1, 7);
+
+    const annualHours = hoursPerWeek * 52;
+    const annualDays = daysPerWeek * 52;
+
+    let yearly = 0;
+    switch (freq) {
+      case 'hourly':
+        yearly = amount * annualHours;
+        break;
+      case 'daily':
+        yearly = amount * annualDays;
+        break;
+      case 'weekly':
+        yearly = amount * 52;
+        break;
+      case 'biweekly':
+        yearly = amount * 26;
+        break;
+      case 'monthly':
+        yearly = amount * 12;
+        break;
+      case 'yearly':
+      default:
+        yearly = amount;
+        break;
+    }
+
+    const monthly = yearly / 12;
+    const biweekly = yearly / 26;
+    const weekly = yearly / 52;
+    const daily = annualDays > 0 ? yearly / annualDays : 0;
+    const hourly = annualHours > 0 ? yearly / annualHours : 0;
+
+    document.getElementById('resSalYearly').textContent = fmtMoney(yearly, curr, 0);
+    document.getElementById('resSalMonthly').textContent = fmtMoney(monthly, curr, 0);
+    document.getElementById('resSalBiweekly').textContent = fmtMoney(biweekly, curr, 0);
+    document.getElementById('resSalWeekly').textContent = fmtMoney(weekly, curr, 0);
+    document.getElementById('resSalDaily').textContent = fmtMoney(daily, curr, 2);
+    document.getElementById('resSalHourly').textContent = fmtMoney(hourly, curr, 2);
+  }
+
+  C.onAnyChange(calculate);
+
+  C.bindCopy('copySalResult', () => {
+    const yearly = document.getElementById('resSalYearly').textContent;
+    const monthly = document.getElementById('resSalMonthly').textContent;
+    const daily = document.getElementById('resSalDaily').textContent;
+    const hourly = document.getElementById('resSalHourly').textContent;
+    return `SitPanda Salary Breakdown\nAnnual: ${yearly}\nMonthly: ${monthly}\nDaily: ${daily}\nHourly: ${hourly}\nhttps://sitpanda.com/finance/salary-calculator/`;
+  });
+
+  const resetBtn = document.getElementById('resetSalForm');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      document.getElementById('salAmount').value = 100000;
+      document.getElementById('salCurrency').value = 'PKR';
+      document.getElementById('salFrequency').value = 'monthly';
+      document.getElementById('salHoursPerWeek').value = 40;
+      document.getElementById('salDaysPerWeek').value = 5;
+      calculate();
+    });
+  }
+
+  calculate();
+})();
