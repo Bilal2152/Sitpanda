@@ -124,7 +124,8 @@ From **Annual Salary**, every other period is derived consistently:
 ## Assumptions & Related Tools
 
 - Figures represent **gross pay** before income tax, EOBI/provident fund, or health insurance deductions.
-- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](/pakistan/salary-tax-pakistan/).
+- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](/finance/salary-tax-pakistan/).
+).
 
 ## Frequently Asked Questions
 
