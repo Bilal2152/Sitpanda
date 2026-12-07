@@ -69,10 +69,12 @@ ui: |
     </div>
   </div>
 faqs:
-  - q: "What is the tax-free salary limit in Pakistan?"
-    a: "Under standard FBR salaried individual tax slabs, annual taxable salary up to PKR 600,000 (PKR 50,000 per month) is exempt from income tax."
+  - q: "What is the tax-free salary limit in Pakistan for Tax Year 2026-27?"
+    a: "Under the Finance Act 2026 salaried individual tax slabs, annual taxable salary up to PKR 600,000 (PKR 50,000 per month) is 0% tax-free."
   - q: "How is monthly salary tax calculated by employers in Pakistan?"
     a: "Employers annualize your taxable monthly salary (multiply by 12), apply the progressive FBR slab formula to find total annual tax, and divide the annual tax by 12 to deduct monthly withholding tax."
+  - q: "Does the 10% high-earner surcharge apply to salaried individuals in Tax Year 2026-27?"
+    a: "No. Under the Finance Act 2026 salaried table, no surcharge applies to salaried individuals across any of the 8 income brackets."
   - q: "Is medical allowance exempt from salary tax in Pakistan?"
     a: "Under the Second Schedule of the Income Tax Ordinance, medical allowance up to 10% of basic salary is generally exempt if free medical treatment or hospitalization reimbursement is not provided by the employer."
 ---
@@ -84,14 +86,22 @@ faqs:
 3. **Optional Exempt Allowance:** If your salary package includes a tax-exempt medical allowance, enter the monthly exempt portion so it is deducted before slab computation.
 4. **Review Breakdown:** The panel immediately displays your **Net Monthly Take-Home Pay**, monthly withholding tax, annual tax liability, and effective tax rate.
 
-## How FBR Salaried Income Tax Works
+## FBR Salaried Income Tax Slabs (Tax Year 2026–27)
 
-In Pakistan, salaried individuals (where salary income exceeds 75% of total taxable income) are taxed on a **progressive slab system**:
+Per the **Finance Act 2026** (First Schedule, Part I, Division I of the Income Tax Ordinance, 2001), where salary income exceeds 75% of total taxable income, the following **8 progressive slabs** apply with **zero surcharge**:
 
-- Your **monthly taxable income** is multiplied by **12** to determine your **annual taxable income**.
-- Each income bracket has a **fixed base tax** plus a **marginal percentage** applied only to the amount exceeding that slab's minimum threshold.
+| Annual Taxable Salary (PKR) | Fixed Base Tax (PKR) | Marginal Rate on Excess |
+| :--- | :--- | :--- |
+| Up to 600,000 | 0 | **0%** |
+| 600,001 – 1,200,000 | 0 | **1%** of amount exceeding 600,000 |
+| 1,200,001 – 2,200,000 | 6,000 | **11%** of amount exceeding 1,200,000 |
+| 2,200,001 – 3,200,000 | 116,000 | **20%** of amount exceeding 2,200,000 |
+| 3,200,001 – 4,100,000 | 316,000 | **25%** of amount exceeding 3,200,000 |
+| 4,100,001 – 5,600,000 | 541,000 | **29%** of amount exceeding 4,100,000 |
+| 5,600,001 – 7,000,000 | 976,000 | **32%** of amount exceeding 5,600,000 |
+| Above 7,000,000 | 1,424,000 | **35%** of amount exceeding 7,000,000 |
 
-### Worked Example (FY 2026-27)
+### Worked Example (Tax Year 2026–27)
 
 Suppose an employee earns a taxable monthly salary of **PKR 150,000**:
 
@@ -111,11 +121,11 @@ Suppose an employee earns a taxable monthly salary of **PKR 150,000**:
 
 ## Frequently Asked Questions
 
-### What is the tax-free salary limit in Pakistan?
-Under standard FBR salaried individual tax slabs, annual taxable salary up to **PKR 600,000** (**PKR 50,000 per month**) is 0% tax-free.
+### What is the tax-free salary limit in Pakistan for Tax Year 2026-27?
+Under the Finance Act 2026 salaried individual tax slabs, annual taxable salary up to **PKR 600,000** (**PKR 50,000 per month**) is 0% tax-free.
 
 ### How is monthly salary tax calculated by employers in Pakistan?
 Employers project your annual taxable salary by multiplying monthly taxable pay by 12, compute the annual tax from the applicable slab, and deduct one-twelfth (1/12) each month.
 
-### Is medical allowance exempt from salary tax in Pakistan?
-Generally, medical allowance up to **10% of basic salary** is exempt from income tax provided the employment contract does not include separate medical reimbursement or hospitalization coverage.
+### Does the 10% high-earner surcharge apply to salaried individuals in Tax Year 2026-27?
+No. Under the Finance Act 2026 salaried table, no surcharge applies to salaried individuals across any income bracket.
