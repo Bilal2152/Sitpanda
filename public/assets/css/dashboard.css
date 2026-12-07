@@ -1,0 +1,300 @@
+/* ============================================
+   SitPanda — Jellykit-Style Dashboard UI
+   ============================================ */
+
+.dash-hero {
+  padding: 40px 0 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  background: radial-gradient(circle at 50% 0%, rgba(15, 118, 110, 0.08), transparent 68%);
+}
+
+.dash-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary, #0f766e);
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  margin-bottom: 14px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+/* Quick Actions Bar */
+.quick-actions-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 960px;
+  margin: 18px auto 0;
+}
+
+.qa-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+}
+
+.qa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.qa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text, #0f172a);
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.qa-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary, #0f766e);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Category Filter Bar with Live Counts */
+.dash-cat-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 18px 0 6px;
+  scrollbar-width: none;
+}
+
+.dash-cat-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text, #0f172a);
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  transition: all 0.15s ease;
+}
+
+.cat-chip:hover {
+  border-color: var(--primary, #0f766e);
+}
+
+.cat-chip.active {
+  background: var(--primary, #0f766e);
+  color: #ffffff;
+  border-color: var(--primary, #0f766e);
+}
+
+.cat-count {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.cat-chip.active .cat-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Browser Shelves: Recent & Pinned Favorites */
+.dash-shelves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 8px;
+}
+
+@media (max-width: 768px) {
+  .dash-shelves {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shelf-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.shelf-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary, #0f766e);
+}
+
+.shelf-head h2 {
+  font-size: 1.05rem;
+  margin: 2px 0 0;
+}
+
+.shelf-clear-btn {
+  background: transparent;
+  border: 1px solid var(--border, #e2e8f0);
+  color: var(--muted, #64748b);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.shelf-empty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted, #64748b);
+  line-height: 1.45;
+}
+
+.shelf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shelf-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text, #0f172a);
+  background: var(--bg, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+}
+
+.shelf-tool-pill:hover {
+  border-color: var(--primary, #0f766e);
+}
+
+/* Enhanced Calculator Cards with Star Pin & Visual Preview Strip */
+.calc-card {
+  position: relative;
+}
+
+.fav-pin-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--bg, #f8fafc);
+  color: var(--muted, #94a3b8);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.15s ease;
+}
+
+.fav-pin-btn:hover {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.fav-pin-btn.pinned {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: #f59e0b;
+  color: #d97706;
+}
+
+.card-mini-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary, #0f766e);
+  background: rgba(15, 118, 110, 0.07);
+  border: 1px dashed rgba(15, 118, 110, 0.28);
+}
+
+.card-open-badge {
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* Dark Mode Adjustments */
+body.dark .qa-pill,
+body.dark .cat-chip,
+body.dark .shelf-card {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark .shelf-tool-pill,
+body.dark .fav-pin-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark .cat-count {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.dark .card-mini-preview {
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.08);
+  border-color: rgba(94, 234, 212, 0.25);
+}
