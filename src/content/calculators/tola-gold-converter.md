@@ -27,7 +27,7 @@ ui: |
         <label for="goldRatePerTola">Today's Gold Rate per Tola (Optional — PKR)</label>
         <div class="input-row">
           <span class="input-prefix">PKR</span>
-          <input type="number" id="goldRatePerTola" value="280000" min="0" step="500">
+          <input type="number" id="goldRatePerTola" min="0" step="500" placeholder="Enter local Sarafa rate (e.g. 280000)">
         </div>
       </div>
 
@@ -57,7 +57,7 @@ ui: |
         </div>
         <div class="breakdown-row">
           <span>Estimated Value (PKR)</span>
-          <strong id="resGoldValue">PKR 280,000</strong>
+          <strong id="resGoldValue">Enter rate above</strong>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ faqs:
 
 1. **Choose Input Unit:** Select whether your jewelry or bullion weight is in **Tola**, **Grams**, **Masha**, **Ratti**, or **Troy Ounces**.
 2. **Enter Weight:** Type the numeric weight (decimals supported, e.g., `2.5` Tola or `18.5` Grams).
-3. **Optional Market Rate:** Enter the current 24K or 22K gold rate per Tola in PKR to estimate the total value of your gold weight.
+3. **Optional Market Rate:** Because bullion prices change daily across Karachi, Lahore, and Islamabad Sarafa markets, the rate field starts blank. Enter today's local 24K or 22K gold rate per Tola in PKR to estimate the total value of your gold weight.
 
 ## Traditional South Asian Gold Weight Units
 
@@ -93,14 +93,14 @@ In Pakistan, India, and across South Asian bullion markets, jewelers weigh gold 
 | **1 Ratti** | $\frac{1}{96}$ Tola (0.0104) | **0.1215 g** | 8 Rattis = 1 Masha (96 Rattis = 1 Tola) |
 | **1 Troy Ounce** | 2.6667 Tola | **31.1035 g** | International bullion pricing standard |
 
-### Worked Example
+### Worked Example (Illustrative Market Rate)
 
-Suppose you have a gold bracelet weighing **2 Tola and 6 Masha** (`2.5` Tola) and the current gold rate is **PKR 280,000 per Tola**:
+Suppose you have a gold bracelet weighing **2 Tola and 6 Masha** (`2.5` Tola) and you enter an **illustrative example gold rate** of **PKR 280,000 per Tola** (check your local Sarafa bazaar rate for live pricing):
 
 1. **Weight in Grams:** $2.5 \times 11.6638 = \mathbf{29.1595\text{ grams}}$
 2. **Weight in Masha:** $2.5 \times 12 = \mathbf{30\text{ Masha}}$
 3. **Weight in Ratti:** $2.5 \times 96 = \mathbf{240\text{ Ratti}}$
-4. **Estimated Value:** $2.5 \times \text{PKR } 280,000 = \mathbf{\text{PKR } 700,000}$
+4. **Illustrative Value:** $2.5 \times \text{PKR } 280,000 = \mathbf{\text{PKR } 700,000}$
 
 ## Assumptions & Limitations
 
