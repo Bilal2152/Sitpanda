@@ -18,7 +18,10 @@
   function calculate() {
     const unit = document.getElementById('goldUnit').value;
     const weight = Math.max(0, U.num(document.getElementById('goldWeight').value, 0));
-    const ratePerTola = Math.max(0, U.num(document.getElementById('goldRatePerTola').value, 0));
+    const rateInput = document.getElementById('goldRatePerTola');
+    const rawRate = rateInput ? String(rateInput.value || '').trim() : '';
+    const hasRate = rawRate !== '' && Number.isFinite(parseFloat(rawRate)) && parseFloat(rawRate) > 0;
+    const ratePerTola = hasRate ? Math.max(0, parseFloat(rawRate)) : 0;
 
     const suffixEl = document.getElementById('goldUnitSuffix');
     if (suffixEl) suffixEl.textContent = UNIT_LABELS[unit] || unit;
@@ -53,7 +56,9 @@
     document.getElementById('resGoldMasha').textContent = U.formatNumber(masha, 2);
     document.getElementById('resGoldRatti').textContent = U.formatNumber(ratti, 2);
     document.getElementById('resGoldOz').textContent = U.formatNumber(oz, 4);
-    document.getElementById('resGoldValue').textContent = U.formatCurrency(estValue, 'PKR', 0);
+    document.getElementById('resGoldValue').textContent = hasRate
+      ? U.formatCurrency(estValue, 'PKR', 0)
+      : 'Enter rate above';
   }
 
   C.onAnyChange(calculate);
@@ -68,7 +73,7 @@
 
   C.bindReset(
     'resetGoldForm',
-    { goldUnit: 'tola', goldWeight: 1, goldRatePerTola: 280000 },
+    { goldUnit: 'tola', goldWeight: 1, goldRatePerTola: '' },
     calculate
   );
 
