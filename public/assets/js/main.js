@@ -84,3 +84,17 @@ if ('serviceWorker' in navigator) {
   document.getElementById('spCookieAccept').addEventListener('click', () => closeBanner('accepted'));
   document.getElementById('spCookieDecline').addEventListener('click', () => closeBanner('essential'));
 })();
+// 4. Track Recently Opened Calculator in Browser LocalStorage
+(function trackRecentCalculator() {
+  const app = document.getElementById('calculatorApp');
+  if (!app) return;
+  const path = window.location.pathname.endsWith('/')
+    ? window.location.pathname
+    : `${window.location.pathname}/`;
+  const RECENT_KEY = 'sitpanda_recent_v1';
+  try {
+    const existing = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    const updated = [path, ...existing.filter((u) => u !== path)].slice(0, 10);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(updated));
+  } catch (_) {}
+})();
