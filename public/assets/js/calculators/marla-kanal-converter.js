@@ -2,78 +2,65 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
 
-  const SQFT_PER_SQYD = 9;
-  const SQFT_PER_SQM = 10.7639104167;
-  const UNIT_LABELS = {
-    marla: 'Marla',
-    kanal: 'Kanal',
-    sqft: 'Sq Ft',
-    sqyd: 'Gaj',
-    sqm: 'Sq M',
-    acre: 'Acre'
-  };
+  const SQFT_PER_GAJ = 9;
+  const SQFT_PER_ACRE = 43560;
+  const SQM_PER_SQFT = 0.09290304;
 
   function calculate() {
-    const marlaSqFt = U.num(document.getElementById('marlaStandard').value, 272.25);
-    const unit = document.getElementById('inputUnit').value;
-    const val = Math.max(0, U.num(document.getElementById('areaValue').value, 0));
+    const std = U.num(document.getElementById('marlaStandard').value, 272.25);
+    const unit = document.getElementById('marlaUnit').value;
+    const val = Math.max(0, U.num(document.getElementById('marlaInput').value, 0));
 
-    const suffixEl = document.getElementById('unitSuffix');
-    if (suffixEl) suffixEl.textContent = UNIT_LABELS[unit] || unit;
-
-    const kanalSqFt = marlaSqFt * 20;
-    const acreSqFt = kanalSqFt * 8; // 160 Marlas
-
-    let totalSqFt = 0;
+    let sqFt = 0;
     switch (unit) {
       case 'marla':
-        totalSqFt = val * marlaSqFt;
+        sqFt = val * std;
         break;
       case 'kanal':
-        totalSqFt = val * kanalSqFt;
+        sqFt = val * 20 * std;
         break;
       case 'sqft':
-        totalSqFt = val;
+        sqFt = val;
         break;
       case 'sqyd':
-        totalSqFt = val * SQFT_PER_SQYD;
-        break;
-      case 'sqm':
-        totalSqFt = val * SQFT_PER_SQM;
+        sqFt = val * SQFT_PER_GAJ;
         break;
       case 'acre':
-        totalSqFt = val * acreSqFt;
+        sqFt = val * SQFT_PER_ACRE;
+        break;
+      case 'sqm':
+        sqFt = val / SQM_PER_SQFT;
         break;
     }
 
-    const marlas = totalSqFt / marlaSqFt;
-    const kanals = totalSqFt / kanalSqFt;
-    const sqYds = totalSqFt / SQFT_PER_SQYD;
-    const sqMs = totalSqFt / SQFT_PER_SQM;
-    const acres = totalSqFt / acreSqFt;
+    const marla = sqFt / std;
+    const kanal = marla / 20;
+    const gaj = sqFt / SQFT_PER_GAJ;
+    const sqM = sqFt * SQM_PER_SQFT;
+    const acre = sqFt / SQFT_PER_ACRE;
 
-    document.getElementById('resSqFt').textContent = `${U.formatNumber(totalSqFt, 2)} sq ft`;
-    document.getElementById('resMarla').textContent = U.formatNumber(marlas, 2);
-    document.getElementById('resKanal').textContent = U.formatNumber(kanals, 3);
-    document.getElementById('resSqYd').textContent = U.formatNumber(sqYds, 2);
-    document.getElementById('resSqM').textContent = U.formatNumber(sqMs, 2);
-    document.getElementById('resAcre').textContent = U.formatNumber(acres, 4);
+    document.getElementById('resAreaSqFt').textContent = `${U.formatNumber(sqFt, 2)} sq ft`;
+    document.getElementById('resAreaMarla').textContent = `${U.formatNumber(marla, 4)} Marla`;
+    document.getElementById('resAreaKanal').textContent = `${U.formatNumber(kanal, 4)} Kanal`;
+    document.getElementById('resAreaGaj').textContent = `${U.formatNumber(gaj, 2)} sq yd`;
+    document.getElementById('resAreaSqM').textContent = `${U.formatNumber(sqM, 2)} sq m`;
+    document.getElementById('resAreaAcre').textContent = `${U.formatNumber(acre, 4)} Acres`;
   }
 
   C.onAnyChange(calculate);
 
   C.bindCopy('copyMarlaResult', () => {
     const std = document.getElementById('marlaStandard').value;
-    const sqFt = document.getElementById('resSqFt').textContent;
-    const marla = document.getElementById('resMarla').textContent;
-    const kanal = document.getElementById('resKanal').textContent;
-    const gaj = document.getElementById('resSqYd').textContent;
+    const sqFt = document.getElementById('resAreaSqFt').textContent;
+    const marla = document.getElementById('resAreaMarla').textContent;
+    const kanal = document.getElementById('resAreaKanal').textContent;
+    const gaj = document.getElementById('resAreaGaj').textContent;
     return `SitPanda Land Conversion (${std} sq ft/Marla)\nArea: ${sqFt}\nMarla: ${marla} | Kanal: ${kanal} | Gaj: ${gaj}\nhttps://sitpanda.com/everyday/marla-kanal-converter/`;
   });
 
   C.bindReset(
     'resetMarlaForm',
-    { marlaStandard: '272.25', inputUnit: 'marla', areaValue: 5 },
+    { marlaStandard: '272.25', marlaUnit: 'marla', marlaInput: 5 },
     calculate
   );
 
