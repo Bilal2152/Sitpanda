@@ -19,9 +19,16 @@ window.SitPandaUtils = {
     return `${sign}${currency} ${formatted}`;
   },
 
-  // Safe numeric input parser (prevents NaN or negative crashes)
-  num(val, fallback = 0) {
-    const parsed = parseFloat(val);
+  // Safe numeric parser: accepts raw value, DOM element, or element ID string
+  num(valOrId, fallback = 0) {
+    let raw = valOrId;
+    if (typeof valOrId === 'string') {
+      const el = document.getElementById(valOrId);
+      if (el) raw = el.value;
+    } else if (valOrId && typeof valOrId === 'object' && 'value' in valOrId) {
+      raw = valOrId.value;
+    }
+    const parsed = parseFloat(raw);
     return Number.isFinite(parsed) ? parsed : fallback;
   },
 
