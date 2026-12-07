@@ -1,88 +1,115 @@
-/* ============================================
-   SitPanda — Jellykit-Style Dashboard UI
-   ============================================ */
+/* =========================================================
+   SitPanda — Crisp Cobalt & Porcelain Slate Dashboard UI
+   ========================================================= */
 
-.dash-hero {
-  padding: 40px 0 28px;
-  text-align: center;
-  border-bottom: 1px solid var(--border, #e2e8f0);
-  background: radial-gradient(circle at 50% 0%, rgba(15, 118, 110, 0.08), transparent 68%);
+:root {
+  --sp-canvas: #f8fafc;
+  --sp-card: #ffffff;
+  --sp-border: #e2e8f0;
+  --sp-border-hover: #93c5fd;
+  --sp-ink: #0f172a;
+  --sp-muted: #475569;
+  --sp-cobalt: #1d4ed8;
+  --sp-cobalt-hover: #1e40af;
+  --sp-cobalt-soft: #eff6ff;
+  --sp-cobalt-border: #bfdbfe;
+  --sp-pill-bg: #f1f5f9;
 }
 
-.dash-pill-badge {
+body.dash-body,
+main.dash-main {
+  background-color: var(--sp-canvas);
+  color: var(--sp-ink);
+}
+
+/* Top Command Header Strip */
+.dash-top-bar {
+  background: var(--sp-card);
+  border-bottom: 1px solid var(--sp-border);
+  padding: 20px 0 14px;
+}
+
+.dash-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-title-wrap h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  color: var(--sp-ink);
+}
+
+.ver-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--primary, #0f766e);
-  background: rgba(15, 118, 110, 0.1);
-  border: 1px solid rgba(15, 118, 110, 0.22);
-  margin-bottom: 14px;
+  background: var(--sp-pill-bg);
+  color: var(--sp-muted);
+  border: 1px solid var(--sp-border);
 }
 
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+.dash-title-wrap p {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--sp-muted);
 }
 
-/* Quick Actions Bar */
-.quick-actions-wrap {
+.dash-search-box {
+  flex: 1 1 360px;
+  max-width: 480px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  max-width: 960px;
-  margin: 18px auto 0;
+  background: var(--sp-canvas);
+  border: 1px solid var(--sp-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.qa-label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted, #64748b);
+.dash-search-box:focus-within {
+  background: var(--sp-card);
+  border-color: var(--sp-cobalt);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
-.qa-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px;
+.dash-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--sp-ink);
 }
 
-.qa-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--text, #0f172a);
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+.dash-search-box kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  color: var(--sp-muted);
 }
 
-.qa-pill:hover {
-  transform: translateY(-1px);
-  border-color: var(--primary, #0f766e);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-}
-
-/* Category Filter Bar with Live Counts */
+/* Single-Row Category Filter Pills */
 .dash-cat-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   overflow-x: auto;
-  padding: 18px 0 6px;
+  padding-top: 14px;
   scrollbar-width: none;
 }
 
@@ -95,34 +122,36 @@
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  color: var(--text, #0f172a);
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  transition: all 0.15s ease;
+  color: var(--sp-ink);
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  transition: all 0.14s ease;
 }
 
 .cat-chip:hover {
-  border-color: var(--primary, #0f766e);
+  border-color: var(--sp-cobalt);
+  background: var(--sp-cobalt-soft);
 }
 
 .cat-chip.active {
-  background: var(--primary, #0f766e);
+  background: var(--sp-cobalt);
   color: #ffffff;
-  border-color: var(--primary, #0f766e);
+  border-color: var(--sp-cobalt);
 }
 
 .cat-count {
   display: inline-block;
   padding: 1px 7px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  background: rgba(15, 23, 42, 0.08);
+  background: var(--sp-pill-bg);
+  color: var(--sp-muted);
 }
 
 .cat-chip.active .cat-count {
@@ -130,11 +159,11 @@
   color: #ffffff;
 }
 
-/* Browser Shelves: Recent & Pinned Favorites */
+/* Compact Shelves: Recently Used & Pinned Favorites */
 .dash-shelves {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin: 16px 0 8px;
 }
 
@@ -145,156 +174,228 @@
 }
 
 .shelf-card {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 14px;
-  padding: 16px 18px;
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+  padding: 13px 16px;
 }
 
 .shelf-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.shelf-eyebrow {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary, #0f766e);
+  margin-bottom: 8px;
 }
 
 .shelf-head h2 {
-  font-size: 1.05rem;
-  margin: 2px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--sp-ink);
 }
 
 .shelf-clear-btn {
   background: transparent;
-  border: 1px solid var(--border, #e2e8f0);
-  color: var(--muted, #64748b);
-  font-size: 0.76rem;
+  border: 1px solid var(--sp-border);
+  color: var(--sp-muted);
+  font-size: 0.73rem;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
   cursor: pointer;
+}
+
+.shelf-clear-btn:hover {
+  border-color: var(--sp-cobalt);
+  color: var(--sp-cobalt);
 }
 
 .shelf-empty {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted, #64748b);
-  line-height: 1.45;
+  font-size: 0.81rem;
+  color: var(--sp-muted);
 }
 
 .shelf-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .shelf-tool-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
-  border-radius: 9px;
-  font-size: 0.83rem;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
-  color: var(--text, #0f172a);
-  background: var(--bg, #f8fafc);
-  border: 1px solid var(--border, #e2e8f0);
+  color: var(--sp-ink);
+  background: var(--sp-canvas);
+  border: 1px solid var(--sp-border);
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 
 .shelf-tool-pill:hover {
-  border-color: var(--primary, #0f766e);
+  border-color: var(--sp-cobalt);
+  background: var(--sp-cobalt-soft);
 }
 
-/* Enhanced Calculator Cards with Star Pin & Visual Preview Strip */
-.calc-card {
+/* Dense 4-Column Compact Utility Cards */
+.dash-main .section {
+  padding: 18px 0 8px;
+}
+
+.dash-main .section-header {
+  margin-bottom: 12px;
+}
+
+.dash-main .section-header h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sp-ink);
+}
+
+.dash-main .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .dash-main .calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dash-main .calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-main .calc-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
+.dash-main .calc-card:hover {
+  border-color: var(--sp-cobalt);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
+  transform: translateY(-1px);
+}
+
+.dash-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 26px;
+  margin-bottom: 5px;
+}
+
+.dash-card-top .calc-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  margin: 0;
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.dash-card-top h3 {
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--sp-ink);
+  line-height: 1.25;
+}
+
+.dash-main .calc-card p {
+  font-size: 0.79rem;
+  line-height: 1.38;
+  color: var(--sp-muted);
+  margin: 0 0 9px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Hide bulky default tag so card stays ~105px tall */
+.dash-main .calc-card .calc-tag {
+  display: none;
+}
+
+/* Crisp Slate-Blue Monospace Formula Tag */
+.card-formula-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sp-cobalt);
+  background: var(--sp-cobalt-soft);
+  border: 1px solid var(--sp-cobalt-border);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Minimal Star Pin Icon */
 .fav-pin-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid var(--border, #e2e8f0);
-  background: var(--bg, #f8fafc);
-  color: var(--muted, #94a3b8);
-  font-size: 0.95rem;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1rem;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 2;
-  transition: all 0.15s ease;
+  transition: color 0.14s ease, background 0.14s ease;
 }
 
 .fav-pin-btn:hover {
-  border-color: #f59e0b;
-  color: #f59e0b;
+  color: var(--sp-cobalt);
+  background: var(--sp-cobalt-soft);
 }
 
 .fav-pin-btn.pinned {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: #f59e0b;
-  color: #d97706;
+  color: #eab308;
 }
 
-.card-mini-preview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 10px 0 12px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--primary, #0f766e);
-  background: rgba(15, 118, 110, 0.07);
-  border: 1px dashed rgba(15, 118, 110, 0.28);
-}
-
-.card-open-badge {
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  opacity: 0.85;
-}
-
-/* Dark Mode Adjustments */
-body.dark .qa-pill,
-body.dark .cat-chip,
-body.dark .shelf-card {
-  background: #1e293b;
-  border-color: #334155;
-  color: #f8fafc;
-}
-
-body.dark .shelf-tool-pill,
-body.dark .fav-pin-btn {
-  background: #0f172a;
-  border-color: #334155;
-  color: #e2e8f0;
-}
-
-body.dark .cat-count {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-body.dark .card-mini-preview {
-  color: #5eead4;
-  background: rgba(94, 234, 212, 0.08);
-  border-color: rgba(94, 234, 212, 0.25);
+/* =========================================================
+   Dark Mode Support (Midnight Ink & Cobalt)
+   ========================================================= */
+body.dark {
+  --sp-canvas: #0b1120;
+  --sp-card: #111827;
+  --sp-border: #1e293b;
+  --sp-border-hover: #3b82f6;
+  --sp-ink: #f8fafc;
+  --sp-muted: #94a3b8;
+  --sp-cobalt: #3b82f6;
+  --sp-cobalt-hover: #60a5fa;
+  --sp-cobalt-soft: rgba(59, 130, 246, 0.12);
+  --sp-cobalt-border: rgba(59, 130, 246, 0.3);
+  --sp-pill-bg: #1e293b;
 }
