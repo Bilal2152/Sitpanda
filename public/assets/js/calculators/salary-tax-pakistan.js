@@ -4,17 +4,17 @@
 
   let taxConfig = {
     taxYear: '2026-27',
-    lastReviewed: '2026-12-04',
+    lastReviewed: '2026-12-08',
     surcharge: { thresholdAnnual: 0, ratePercent: 0 },
     slabs: [
       { min: 0, max: 600000, fixedTax: 0, ratePercent: 0 },
       { min: 600000, max: 1200000, fixedTax: 0, ratePercent: 1 },
       { min: 1200000, max: 2200000, fixedTax: 6000, ratePercent: 11 },
-      { min: 2200000, max: 3200000, fixedTax: 116000, ratePercent: 23 },
-      { min: 3200000, max: 4100000, fixedTax: 346000, ratePercent: 30 },
-      { min: 4100000, max: 10000000, fixedTax: 616000, ratePercent: 35 },
-      { min: 10000000, max: 50000000, fixedTax: 2681000, ratePercent: 35 },
-      { min: 50000000, max: null, fixedTax: 16681000, ratePercent: 35 }
+      { min: 2200000, max: 3200000, fixedTax: 116000, ratePercent: 20 },
+      { min: 3200000, max: 4100000, fixedTax: 316000, ratePercent: 25 },
+      { min: 4100000, max: 5600000, fixedTax: 541000, ratePercent: 29 },
+      { min: 5600000, max: 7000000, fixedTax: 976000, ratePercent: 32 },
+      { min: 7000000, max: null, fixedTax: 1424000, ratePercent: 35 }
     ]
   };
 
@@ -24,7 +24,7 @@
 
   const sourceNote = document.getElementById('taxSourceNote');
   if (sourceNote) {
-    sourceNote.textContent = `Dataset: FBR Tax Year ${taxConfig.taxYear} • Reviewed: ${taxConfig.lastReviewed}`;
+    sourceNote.textContent = `Dataset: FBR Tax Year ${taxConfig.taxYear} (Finance Act 2026) • Reviewed: ${taxConfig.lastReviewed}`;
   }
 
   function computeAnnualTax(annualTaxable) {
