@@ -1,22 +1,28 @@
 {
   "currency": "PKR",
-  "source": "NEPRA / DISCO Residential Tariff Reference",
+  "source": "NEPRA / Ministry of Energy Uniform Tariff Schedule (S.R.O. 279(I)/2026 — K-Electric & All XWDISCOs)",
   "sourceUrl": "https://nepra.org.pk/",
-  "lastReviewed": "2026-12-02",
-  "notes": "Base residential slab estimates excluding variable monthly Fuel Price Adjustments (FPA), QTA, and TV fee.",
+  "lastReviewed": "2026-12-08",
+  "notes": "Official 2026 residential tariff (Tariff A-1, below 5 kW). Protected consumers receive one previous slab benefit; Unprotected consumers are billed on full-slab non-telescopic rates plus per-kW fixed charges.",
   "protectedSlabs": [
-    { "min": 1, "max": 100, "rate": 10.54 },
-    { "min": 101, "max": 200, "rate": 13.01 }
+    { "min": 1, "max": 100, "rate": 10.54, "fixedPerKw": 200 },
+    { "min": 101, "max": 200, "rate": 13.01, "fixedPerKw": 300 }
   ],
   "unprotectedSlabs": [
-    { "min": 1, "max": 100, "rate": 22.44 },
-    { "min": 101, "max": 200, "rate": 28.91 },
-    { "min": 201, "max": 300, "rate": 33.10 },
-    { "min": 301, "max": 400, "rate": 37.99 },
-    { "min": 401, "max": 500, "rate": 40.20 },
-    { "min": 501, "max": 600, "rate": 41.62 },
-    { "min": 601, "max": 700, "rate": 42.76 },
-    { "min": 701, "max": null, "rate": 47.69 }
+    { "min": 1, "max": 100, "rate": 22.44, "fixedPerKw": 275 },
+    { "min": 101, "max": 200, "rate": 28.91, "fixedPerKw": 300 },
+    { "min": 201, "max": 300, "rate": 33.10, "fixedPerKw": 350 },
+    { "min": 301, "max": 400, "rate": 36.46, "fixedPerKw": 400 },
+    { "min": 401, "max": 500, "rate": 38.95, "fixedPerKw": 500 },
+    { "min": 501, "max": 600, "rate": 40.22, "fixedPerKw": 675 },
+    { "min": 601, "max": 700, "rate": 41.85, "fixedPerKw": 675 },
+    { "min": 701, "max": null, "rate": 47.20, "fixedPerKw": 675 }
   ],
-  "estimatedTaxMultiplier": 1.18
+  "taxes": {
+    "electricityDutyPct": 1.5,
+    "gstPct": 18,
+    "tvFee": 35,
+    "nonFilerIncomeTaxThreshold": 25000,
+    "nonFilerIncomeTaxPct": 7.5
+  }
 }
