@@ -1,24 +1,24 @@
-(function initSitPandaDashboard() {
+(function initSitPandaCobaltDashboard() {
   const FAV_KEY = 'sitpanda_favorites_v1';
   const RECENT_KEY = 'sitpanda_recent_v1';
 
-  const VISUAL_PREVIEWS = {
-    '/finance/salary-tax-pakistan/': 'PKR 150k → PKR 144k Net',
-    '/everyday/solar-savings-pakistan/': '6.5 kW → Net Billing 2026',
-    '/everyday/electricity-bill-pakistan/': '350 kWh → Slab + Tax',
-    '/finance/zakat-calculator/': 'Wealth ≥ Nisab → 2.5%',
-    '/everyday/marla-kanal-converter/': '5 Marla → 1,361 sq ft',
-    '/everyday/tola-gold-converter/': '1 Tola → 11.6638 g',
-    '/finance/emi-calculator/': 'PKR 500k @ 16% → EMI',
-    '/finance/loan-calculator/': 'Extra Pay → Save Interest',
-    '/finance/mortgage-calculator/': 'P&I + Escrow Breakdown',
-    '/finance/compound-interest-calculator/': 'Principal + APY Growth',
-    '/finance/salary-calculator/': 'Hourly ↔ Monthly ↔ Annual',
-    '/finance/inflation-calculator/': 'Future Cost & Buying Power',
-    '/health/bmi-calculator/': 'kg / cm → WHO BMI Score',
-    '/health/calorie-calculator/': 'BMR + TDEE Daily kcal',
-    '/math/percentage-calculator/': 'X% of Y · % Change',
-    '/date/age-calculator/': 'Years · Months · Days'
+  const FORMULA_TAGS = {
+    '/finance/salary-tax-pakistan/': '[PKR 150k → PKR 144k Net]',
+    '/everyday/solar-savings-pakistan/': '[6.5 kW → Net Billing]',
+    '/everyday/electricity-bill-pakistan/': '[350 kWh → Slab + Tax]',
+    '/finance/zakat-calculator/': '[Wealth ≥ Nisab → 2.5%]',
+    '/everyday/marla-kanal-converter/': '[5 Marla → 1,361 sq ft]',
+    '/everyday/tola-gold-converter/': '[1 Tola → 11.6638 g]',
+    '/finance/emi-calculator/': '[PKR 500k @ 16% → EMI]',
+    '/finance/loan-calculator/': '[Extra Pay → Save Interest]',
+    '/finance/mortgage-calculator/': '[P&I + Escrow Split]',
+    '/finance/compound-interest-calculator/': '[Principal + APY Growth]',
+    '/finance/salary-calculator/': '[Hourly ↔ Monthly ↔ Annual]',
+    '/finance/inflation-calculator/': '[Future Cost · Buying Power]',
+    '/health/bmi-calculator/': '[kg/cm → WHO BMI]',
+    '/health/calorie-calculator/': '[BMR + TDEE Daily kcal]',
+    '/math/percentage-calculator/': '[X% of Y · % Change]',
+    '/date/age-calculator/': '[Years · Months · Days]'
   };
 
   function readList(key) {
@@ -39,15 +39,14 @@
   const cards = [...document.querySelectorAll('.calc-card')];
   if (!cards.length) return;
 
-  // Build catalog map from rendered DOM cards
   const catalog = {};
   const counts = { all: 0, finance: 0, everyday: 0, health: 0, math: 0, date: 0 };
 
   cards.forEach((card) => {
     const href = card.getAttribute('href') || '';
     const silo = href.split('/').filter(Boolean)[0] || 'everyday';
-    const titleEl = card.querySelector('h3');
     const iconEl = card.querySelector('.calc-icon');
+    const titleEl = card.querySelector('h3');
     const title = titleEl ? titleEl.textContent.trim() : href;
     const icon = iconEl ? iconEl.textContent.trim() : '🧮';
 
@@ -57,27 +56,32 @@
     counts.all++;
     if (counts[silo] !== undefined) counts[silo]++;
 
-    // 1. Inject Jellykit-style Visual Preview Strip if available
-    if (VISUAL_PREVIEWS[href] && !card.querySelector('.card-mini-preview')) {
-      const preview = document.createElement('div');
-      preview.className = 'card-mini-preview';
-      preview.innerHTML = `<span>${VISUAL_PREVIEWS[href]}</span><span class="card-open-badge">Open →</span>`;
-      const tag = card.querySelector('.calc-tag');
-      if (tag) {
-        card.insertBefore(preview, tag);
-      } else {
-        card.appendChild(preview);
-      }
+    // Compact horizontal header inside each card: [Icon + Title]
+    if (iconEl && titleEl && !card.querySelector('.dash-card-top')) {
+      const topRow = document.createElement('div');
+      topRow.className = 'dash-card-top';
+      card.insertBefore(topRow, iconEl);
+      topRow.appendChild(iconEl);
+      topRow.appendChild(titleEl);
     }
 
-    // 2. Inject Star Pin Button
+    // Crisp slate-blue monospace formula tag
+    if (!card.querySelector('.card-formula-pill')) {
+      const tagText = FORMULA_TAGS[href] || `[Open ${silo} tool]`;
+      const pill = document.createElement('span');
+      pill.className = 'card-formula-pill';
+      pill.textContent = tagText;
+      card.appendChild(pill);
+    }
+
+    // Star pin button
     if (!card.querySelector('.fav-pin-btn')) {
       const starBtn = document.createElement('button');
       starBtn.type = 'button';
       starBtn.className = 'fav-pin-btn';
       starBtn.setAttribute('aria-label', `Pin ${title} to favorites`);
       starBtn.title = 'Pin to Favorites';
-      starBtn.textContent = '★';
+      starBtn.textContent = '☆';
       starBtn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -87,7 +91,7 @@
     }
   });
 
-  // Update Category Counts
+  // Populate Category Counts
   const countMap = {
     countAll: counts.all,
     countFinance: counts.finance,
@@ -101,7 +105,7 @@
     if (el) el.textContent = String(val);
   });
 
-  // Render Pinned Favorites Shelf & Star States
+  // Render Pinned Favorites
   function renderFavorites() {
     const favUrls = readList(FAV_KEY).filter((u) => catalog[u]);
     const listBox = document.getElementById('favoriteToolsList');
@@ -109,14 +113,16 @@
     cards.forEach((card) => {
       const btn = card.querySelector('.fav-pin-btn');
       if (btn) {
-        btn.classList.toggle('pinned', favUrls.includes(card.getAttribute('href')));
+        const isPinned = favUrls.includes(card.getAttribute('href'));
+        btn.classList.toggle('pinned', isPinned);
+        btn.textContent = isPinned ? '★' : '☆';
       }
     });
 
     if (!listBox) return;
     if (!favUrls.length) {
       listBox.innerHTML =
-        '<p class="shelf-empty">Tap the <strong>★</strong> star on any tool card below to pin your daily calculators here.</p>';
+        '<p class="shelf-empty">Click the <strong>☆</strong> icon on any card below to pin your daily tools here.</p>';
       return;
     }
 
@@ -139,7 +145,7 @@
     renderFavorites();
   }
 
-  // Render Recently Used Shelf
+  // Render Recently Used
   function renderRecent() {
     const recentUrls = readList(RECENT_KEY).filter((u) => catalog[u]);
     const listBox = document.getElementById('recentToolsList');
@@ -152,7 +158,7 @@
     if (!listBox) return;
     if (!recentUrls.length) {
       listBox.innerHTML =
-        '<p class="shelf-empty">Tools you open appear here automatically so you can jump back in one tap. Stored only in this browser.</p>';
+        '<p class="shelf-empty">Opened calculators appear here automatically for 1-tap access.</p>';
       return;
     }
 
@@ -173,7 +179,7 @@
     });
   }
 
-  // Category Filter Pills
+  // Category Filter Pills + Live Search
   let activeCategory = 'all';
   const catChips = [...document.querySelectorAll('.cat-chip')];
   const sections = [...document.querySelectorAll('main .section')];
