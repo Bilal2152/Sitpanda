@@ -25,8 +25,7 @@
     { "label": "Health", "href": "/health/" },
     { "label": "Math", "href": "/math/" },
     { "label": "Date", "href": "/date/" },
-    { "label": "Everyday", "href": "/everyday/" },
-    { "label": "Blog", "href": "/blog/" }
+    { "label": "Everyday", "href": "/everyday/" }
   ],
   "footerLegal": [
     { "label": "About Us", "href": "/about/" },
