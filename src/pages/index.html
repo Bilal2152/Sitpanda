@@ -8,94 +8,65 @@
   {{header}}
 
   <main class="dash-main">
-    <!-- ===== JELLYKIT-STYLE COMPACT HERO ===== -->
-    <section class="dash-hero">
+    <!-- ===== CRISP COBALT & SLATE COMMAND BAR ===== -->
+    <section class="dash-top-bar">
       <div class="container">
-        <div class="dash-pill-badge">
-          <span class="pulse-dot"></span>
-          <span>SitPanda · Runs 100% in your browser · Zero signup</span>
-        </div>
+        <div class="dash-search-row">
+          <div class="dash-title-wrap">
+            <h1>SitPanda <span class="ver-badge">v1.4</span></h1>
+            <p>Instant, browser-local calculators &amp; utilities. Zero signup.</p>
+          </div>
 
-        <h1>Everything you need to calculate. <span class="highlight">Instantly.</span></h1>
-        <p class="hero-sub">
-          Fast, private calculators and everyday utilities for finance, tax, solar, health, math, and property.
-          Your numbers never leave your device.
-        </p>
-
-        <div class="hero-search">
-          <div class="search-box">
-            <span class="icon">🔍</span>
-            <input type="text" id="homeSearchInput" placeholder="Search all tools — try “FBR tax”, “Solar”, “Marla”, “Zakat”, or “BMI”..." autocomplete="off">
-            <kbd>Ctrl K</kbd>
+          <div class="dash-search-box">
+            <span class="s-icon">🔍</span>
+            <input type="text" id="homeSearchInput" placeholder="Search tools or jump to calculator... (Ctrl+K)" autocomplete="off">
+            <kbd>K</kbd>
           </div>
         </div>
 
-        <!-- Quick Actions Row -->
-        <div class="quick-actions-wrap" aria-label="Quick Actions">
-          <span class="qa-label">Quick actions:</span>
-          <div class="qa-pills">
-            <a href="/finance/salary-tax-pakistan/" class="qa-pill">🇵🇰 PK Salary Tax</a>
-            <a href="/everyday/solar-savings-pakistan/" class="qa-pill">☀️ Solar Net Billing</a>
-            <a href="/everyday/electricity-bill-pakistan/" class="qa-pill">⚡ Electricity Bill</a>
-            <a href="/finance/zakat-calculator/" class="qa-pill">🕌 Zakat Nisab</a>
-            <a href="/everyday/marla-kanal-converter/" class="qa-pill">📐 Marla / Kanal</a>
-            <a href="/everyday/tola-gold-converter/" class="qa-pill">🪙 Tola Gold</a>
-            <a href="/finance/emi-calculator/" class="qa-pill">🏦 EMI Calculator</a>
-            <a href="/health/bmi-calculator/" class="qa-pill">⚖️ BMI</a>
-            <a href="/date/age-calculator/" class="qa-pill">🎂 Exact Age</a>
-            <a href="/math/percentage-calculator/" class="qa-pill">📊 Percentage</a>
-          </div>
-        </div>
+        <!-- Category Filter Pills with Live Counts -->
+        <nav class="dash-cat-bar" id="dashCategoryBar" aria-label="Filter tools by category">
+          <button type="button" class="cat-chip active" data-filter="all">
+            All <span class="cat-count" id="countAll">0</span>
+          </button>
+          <button type="button" class="cat-chip" data-filter="finance">
+            💰 Finance <span class="cat-count" id="countFinance">0</span>
+          </button>
+          <button type="button" class="cat-chip" data-filter="everyday">
+            🛠️ Everyday <span class="cat-count" id="countEveryday">0</span>
+          </button>
+          <button type="button" class="cat-chip" data-filter="health">
+            ❤️ Health <span class="cat-count" id="countHealth">0</span>
+          </button>
+          <button type="button" class="cat-chip" data-filter="math">
+            🔢 Math <span class="cat-count" id="countMath">0</span>
+          </button>
+          <button type="button" class="cat-chip" data-filter="date">
+            📅 Date <span class="cat-count" id="countDate">0</span>
+          </button>
+        </nav>
       </div>
     </section>
 
     <div class="container">
-      <!-- ===== CATEGORY FILTER BAR WITH LIVE COUNTS ===== -->
-      <nav class="dash-cat-bar" id="dashCategoryBar" aria-label="Filter tools by category">
-        <button type="button" class="cat-chip active" data-filter="all">
-          All Tools <span class="cat-count" id="countAll">0</span>
-        </button>
-        <button type="button" class="cat-chip" data-filter="finance">
-          💰 Finance <span class="cat-count" id="countFinance">0</span>
-        </button>
-        <button type="button" class="cat-chip" data-filter="everyday">
-          🛠️ Everyday &amp; PK <span class="cat-count" id="countEveryday">0</span>
-        </button>
-        <button type="button" class="cat-chip" data-filter="health">
-          ❤️ Health <span class="cat-count" id="countHealth">0</span>
-        </button>
-        <button type="button" class="cat-chip" data-filter="math">
-          🔢 Math <span class="cat-count" id="countMath">0</span>
-        </button>
-        <button type="button" class="cat-chip" data-filter="date">
-          📅 Date &amp; Time <span class="cat-count" id="countDate">0</span>
-        </button>
-      </nav>
-
-      <!-- ===== BROWSER-SAVED SHELVES: RECENT & PINNED FAVORITES ===== -->
+      <!-- ===== RECENTLY USED & PINNED FAVORITES SHELVES ===== -->
       <div class="dash-shelves">
         <section class="shelf-card" id="recentToolsShelf">
           <div class="shelf-head">
-            <div>
-              <span class="shelf-eyebrow">Browser History</span>
-              <h2>Recently Used</h2>
-            </div>
+            <h2>🕒 Recently Used</h2>
             <button type="button" class="shelf-clear-btn" id="clearRecentBtn" style="display:none;">Clear</button>
           </div>
           <div class="shelf-body" id="recentToolsList">
-            <p class="shelf-empty">Tools you open appear here automatically so you can jump back in one tap. Stored only in this browser.</p>
+            <p class="shelf-empty">Opened calculators appear here automatically for 1-tap access.</p>
           </div>
         </section>
 
         <section class="shelf-card" id="favoriteToolsShelf">
           <div class="shelf-head">
-            <div>
-              <span class="shelf-eyebrow">Your Toolkit</span>
-              <h2>Pinned Favorites</h2>
-            </div>
+            <h2>☆ Pinned Favorites</h2>
           </div>
           <div class="shelf-body" id="favoriteToolsList">
-            <p class="shelf-empty">Tap the <strong>★</strong> star on any tool card below to pin your daily calculators here.</p>
+            <p class="shelf-empty">Click the <strong>☆</strong> icon on any card below to pin your daily tools here.</p>
           </div>
         </section>
       </div>
@@ -107,7 +78,7 @@
       </div>
     </div>
 
-    <!-- ===== DYNAMIC SILO SECTIONS (Populated from calculators.json & enhanced by dashboard.js) ===== -->
+    <!-- ===== DYNAMIC 4-COLUMN COMPACT SILO SECTIONS ===== -->
     {{siloSections}}
   </main>
 
