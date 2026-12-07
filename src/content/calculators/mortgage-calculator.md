@@ -149,7 +149,8 @@ Suppose you purchase a home for **PKR 15,000,000** with a **20% down payment (PK
 
 - Models a **fixed-rate** reducing-balance mortgage. In markets like Pakistan (where home finance is often linked to 1-Year KIBOR + bank spread) or adjustable-rate mortgages (ARMs), monthly payments reset periodically when benchmark rates change.
 - Upfront closing costs—such as stamp duty, property registration fees, bank legal/valuation charges, and Takaful/life insurance—are separate from the loan principal.
-- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](/pakistan/marla-kanal-converter/).
+- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](/everyday/marla-kanal-converter/).
+).
 
 ## Frequently Asked Questions
 
