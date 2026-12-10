@@ -1,0 +1,216 @@
+/* =========================================================
+   SitPanda — Global Mobile, Tablet & Desktop-Mode Fix
+   ========================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+img, svg, video, canvas, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 1. Prevent any container, grid or flex child from overflowing screen */
+.site-header,
+.header-inner,
+.breadcrumb,
+.answer-box,
+.calc-split,
+.calc-grid,
+.calc-inputs,
+.calc-results,
+.result-panel,
+.calc-article,
+.dash-top-bar,
+.dash-search-row,
+.dash-search-box,
+.dash-cat-bar,
+.dash-shelves,
+.shelf-card,
+.container,
+.footer-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* 2. Fix Top Header on 360px Phones (Keep Logo + Search + Theme + Hamburger inside screen) */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.logo {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .header-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-trigger-text {
+    display: none !important;
+  }
+}
+
+/* 3. Fix Calculator Inputs & Prefix/Suffix Rows on Narrow Phones */
+.input-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.input-row input,
+.input-row select {
+  flex: 1 1 0%;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.input-prefix,
+.input-suffix {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Stop Mobile Browser Auto-Zoom on Input Tap (Must be >= 16px) */
+@media (max-width: 860px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="email"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* 4. Fix KaTeX Math Equations & Tables Stretching Page Width */
+.katex-display {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex {
+  font-size: 1em !important;
+}
+
+.calc-article table,
+.article-body table,
+main table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+}
+
+pre, code {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* 5. Fix Homepage Dashboard Search Row on 360px Phones */
+.dash-search-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.dash-search-box {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 769px) {
+  .dash-search-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .dash-search-box {
+    flex: 1 1 320px !important;
+    max-width: 460px !important;
+  }
+}
+
+/* 6. Tablet & Phone "Desktop Site" Mode (~980px) Layout Fit */
+@media (max-width: 1024px) {
+  .calc-split,
+  .calc-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .calc-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .calc-actions button {
+    flex: 1 1 130px;
+  }
+
+  .result-primary-value {
+    font-size: clamp(1.45rem, 6.5vw, 2rem) !important;
+    word-break: break-word;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+}
