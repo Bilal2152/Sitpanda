@@ -102,6 +102,8 @@ Suppose you have a gold bracelet weighing **2 Tola and 6 Masha** (`2.5` Tola) an
 3. **Weight in Ratti:** 2.5 × 96 = **240 Ratti**
 4. **Illustrative Value:** 2.5 × PKR 280,000 = **PKR 700,000**
 
+<div class="formula-block">1 Tola = 11.6638 g = 12 Masha = 96 Ratti · 1 Troy Ounce = 31.1035 g</div>
+
 ## Assumptions & Limitations
 
 - Conversions use the official **11.6638038 grams per Tola** standard (exact (3 ÷ 8) Troy Ounce). Some local retail jewelers round 1 Tola to `11.66 g` or `11.664 g`.

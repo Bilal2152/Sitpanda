@@ -2,11 +2,12 @@
   "name": "sitpanda",
   "version": "1.0.0",
   "private": true,
-  "description": "SitPanda — Fast, accurate online calculators for finance, health, math, and everyday life.",
+  "description": "SitPanda \u2014 Fast, accurate online calculators for finance, health, math, and everyday life.",
   "scripts": {
     "build": "node scripts/build.js",
-    "validate": "node scripts/validate-site.js",
-    "ping": "node scripts/ping-indexnow.js"
+    "validate": "node scripts/validate-site.js && node scripts/test-calculators.js",
+    "ping": "node scripts/ping-indexnow.js",
+    "test": "node scripts/test-calculators.js"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

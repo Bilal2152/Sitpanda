@@ -84,6 +84,8 @@ Suppose someone was born on **December 15, 1995**, and checks their age on **Dec
 3. **Remaining Days:** From Nov 15, 2026 to Dec 2, 2026 is **17 days** (since November has 30 days: 30 - 15 + 2 = 17).
 4. **Exact Age:** **30 Years, 11 Months, 17 Days** (with **13 days** left until turning 31).
 
+<div class="formula-block">Exact Age = calendar subtraction of Date of Birth from Target Date (borrow days from the preceding month, then 12 months, then years)</div>
+
 ## Assumptions & Limitations
 
 - Uses the standard **Gregorian calendar** (local timezone midnight) to prevent daylight-saving or UTC time-zone day shifts.

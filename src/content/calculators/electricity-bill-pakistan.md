@@ -169,6 +169,8 @@ Under the **Federal Government Uniform Tariff Notification (`S.R.O. 279(I)/2026`
    * PTV Fee = PKR 35 | Filer Income Tax = PKR 0
 5. **Estimated Total Bill:** **PKR 16,763** (**PKR 47.89 / kWh** all-in)
 
+<div class="formula-block">Total Bill = Energy Charge + Fixed Charge + Fuel Price Adjustment + Electricity Duty + GST + PTV Fee (+ 7.5% advance income tax for non-filers above the threshold)</div>
+
 ## Related Tools
 
 * Want to cut high slab bills with rooftop solar under NEPRA 2026 Net Billing rules? Use our [Solar Savings & Payback Calculator](/everyday/solar-savings-pakistan/).
