@@ -50,7 +50,7 @@ Have a suggestion for a new calculator, noticed a tax slab or tariff update we s
   <div id="spFormFeedback" role="alert" style="font-weight:600;font-size:0.95rem;"></div>
 
   <button type="submit"
-    style="width:fit-content;background:#0F766E;color:#FFFFFF;border:none;padding:11px 22px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;">
+    style="width:fit-content;background:#1D4ED8;color:#FFFFFF;border:none;padding:11px 22px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;">
     Send Message
   </button>
 </form>
@@ -95,7 +95,7 @@ Have a suggestion for a new calculator, noticed a tax slab or tariff update we s
     }
 
     // 3. Verified mailto dispatch (zero backend secrets exposed)
-    feedback.style.color = '#0F766E';
+    feedback.style.color = '#1D4ED8';
     feedback.textContent = 'Verified! Opening your email client to send message to support@sitpanda.com...';
     const subject = encodeURIComponent('[SitPanda ' + topic + '] from ' + name);
     const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message);

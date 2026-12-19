@@ -1,18 +1,18 @@
 /* ===== DESIGN TOKENS ===== */
 :root {
-  --brand: #0F766E;
-  --brand-hover: #0D9488;
-  --brand-glow: rgba(15, 118, 110, 0.14);
+  --brand: #1D4ED8;
+  --brand-hover: #1E40AF;
+  --brand-glow: rgba(29, 78, 216, 0.12);
   --bg: #F8FAFC;
   --bg-elevated: #FFFFFF;
   --card: #FFFFFF;
   --ink: #0F172A;
   --ink-secondary: #475569;
-  --muted: #64748B;
+  --muted: #475569;
   --border: #E2E8F0;
-  --border-hover: #CBD5E1;
+  --border-hover: #93C5FD;
   --radius-sm: 10px;
-  --radius: 16px;
+  --radius: 12px;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.12);
@@ -29,9 +29,9 @@ body.dark {
   --muted: #94A3B8;
   --border: #1E293B;
   --border-hover: #334155;
-  --brand: #2DD4BF;
-  --brand-hover: #5EEAD4;
-  --brand-glow: rgba(45, 212, 191, 0.12);
+  --brand: #3B82F6;
+  --brand-hover: #60A5FA;
+  --brand-glow: rgba(59, 130, 246, 0.14);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
@@ -216,15 +216,17 @@ input, select { font-family: inherit; }
 .section-desc { font-size: 0.9rem; color: var(--muted); }
 
 .calc-grid {
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+@media (max-width: 1024px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .calc-grid { grid-template-columns: 1fr; } }
 .calc-card-wrap { position: relative; display: flex; min-width: 0; }
 .calc-card-wrap > .calc-card { flex: 1; min-width: 0; }
 .calc-card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 20px;
-  display: flex; flex-direction: column; gap: 6px;
+  border-radius: 11px; padding: 13px 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   transition: all var(--transition); position: relative; overflow: hidden;
 }
 .calc-card::after {
@@ -233,8 +235,8 @@ input, select { font-family: inherit; }
   opacity: 0; transition: opacity var(--transition);
 }
 .calc-card:hover {
-  transform: translateY(-3px); border-color: var(--border-hover);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px); border-color: var(--border-hover);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
 }
 .calc-card:hover::after { opacity: 1; }
 .calc-icon {
@@ -242,8 +244,12 @@ input, select { font-family: inherit; }
   display: grid; place-items: center; font-size: 1.25rem;
   background: var(--brand-glow); margin-bottom: 6px;
 }
-.calc-card h3 { font-size: 1rem; font-weight: 700; }
-.calc-card p { font-size: 0.84rem; color: var(--muted); flex-grow: 1; }
+.calc-card h3 { font-size: 0.93rem; font-weight: 700; line-height: 1.25; }
+.calc-card p {
+  font-size: 0.79rem; line-height: 1.38; color: var(--muted); flex-grow: 1; margin: 0 0 9px;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
 .calc-tag {
   font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.6px; color: var(--brand); margin-top: 6px;
