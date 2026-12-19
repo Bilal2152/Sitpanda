@@ -11,62 +11,33 @@
     "url": "https://sitpanda.com/about/"
   },
   "contactEmail": "support@sitpanda.com",
-  "adsense": {
+  "ads": {
     "enabled": false,
     "publisherId": "",
     "slots": {
-      "topBanner": "",
-      "inContent": "",
-      "sidebar": ""
+      "home-top": "",
+      "home-bottom": "",
+      "calc-before-faq": "",
+      "calc-after-faq": "",
+      "guide-before-faq": "",
+      "guides-hub": "",
+      "category-bottom": ""
     }
   },
   "nav": [
-    {
-      "label": "Finance",
-      "href": "/finance/"
-    },
-    {
-      "label": "Health",
-      "href": "/health/"
-    },
-    {
-      "label": "Math",
-      "href": "/math/"
-    },
-    {
-      "label": "Date",
-      "href": "/date/"
-    },
-    {
-      "label": "Everyday",
-      "href": "/everyday/"
-    }
+    { "label": "Finance", "href": "/finance/" },
+    { "label": "Health", "href": "/health/" },
+    { "label": "Math", "href": "/math/" },
+    { "label": "Date", "href": "/date/" },
+    { "label": "Everyday", "href": "/everyday/" }
   ],
   "footerLegal": [
-    {
-      "label": "About Us",
-      "href": "/about/"
-    },
-    {
-      "label": "Editorial Policy",
-      "href": "/editorial-policy/"
-    },
-    {
-      "label": "Privacy Policy",
-      "href": "/privacy/"
-    },
-    {
-      "label": "Terms & Conditions",
-      "href": "/terms/"
-    },
-    {
-      "label": "Disclaimer",
-      "href": "/disclaimer/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
+    { "label": "About Us", "href": "/about/" },
+    { "label": "Editorial Policy", "href": "/editorial-policy/" },
+    { "label": "Privacy Policy", "href": "/privacy/" },
+    { "label": "Terms & Conditions", "href": "/terms/" },
+    { "label": "Disclaimer", "href": "/disclaimer/" },
+    { "label": "Contact", "href": "/contact/" }
   ],
   "copyrightYear": 2026,
   "lastUpdated": "2026-12-20"
