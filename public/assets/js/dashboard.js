@@ -226,6 +226,12 @@
 
   if (homeSearchInput) {
     homeSearchInput.addEventListener('input', applyFilters);
+    // Support sitelinks SearchAction / shared links: /?q=zakat prefills search.
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery) {
+      homeSearchInput.value = initialQuery;
+      applyFilters();
+    }
   }
 
   renderFavorites();

@@ -134,13 +134,3 @@ For an adult weighing **72 kg** with a height of **173 cm (`1.73 m`)**:
 - Children and teenagers require age- and sex-specific CDC/WHO BMI-for-age growth percentiles rather than adult cutoffs.
 - Planning daily nutrition to reach your healthy weight range? Calculate your daily maintenance and weight-loss calorie targets using our [Calorie Calculator](/health/calorie-calculator/).
 
-## Frequently Asked Questions
-
-### How is Body Mass Index (BMI) calculated?
-Divide your weight in kilograms by the square of your height in meters (kg/m²).
-
-### What is a healthy BMI range for adults?
-The WHO standard healthy range for adults is **18.5 to 24.9 kg/m²**.
-
-### Does BMI have limitations for athletes or South Asians?
-BMI cannot separate lean muscle from fat tissue, and South Asian clinical guidelines often treat a BMI of **23.0 kg/m² or above** as an early indicator of elevated metabolic risk.

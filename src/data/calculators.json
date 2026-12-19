@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-20",
   "silos": {
     "finance": {
       "title": "Finance Calculators",
@@ -46,25 +46,26 @@
       "published": true,
       "featured": false,
       "icon": "🇵🇰",
-      "title": "Pakistan Salary & Income Tax Calculator (2026-27)",
+      "title": "Pakistan Salary Tax Calculator 2026-27 (FBR Slabs)",
       "shortTitle": "PK Salary Tax",
-      "metaDescription": "Calculate monthly and annual FBR income tax on salary in Pakistan with latest tax slabs and net take-home pay breakdown.",
+      "metaDescription": "Free Pakistan salary tax calculator for 2026-27: enter monthly pay to see FBR slab tax, annual deduction and net take-home salary instantly.",
       "keywords": [
         "fbr tax calculator",
         "pakistan income tax",
         "salary tax slabs 2026",
         "take home salary pakistan"
       ],
-      "answerSummary": "Enter your gross monthly or annual salary in PKR to instantly calculate your FBR income tax slab, annual tax deduction, and net monthly take-home pay.",
+      "answerSummary": "On a PKR 150,000 monthly salary, FBR tax for Tax Year 2026-27 is PKR 6,000 per month, leaving PKR 144,000 net take-home pay.",
       "dataDependencies": [
         "tax-slabs-pk.json"
       ],
       "related": [
         "zakat-calculator",
-        "electricity-bill-pakistan",
+        "salary-calculator",
         "emi-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20",
+      "sourceNote": "Source: FBR salaried income tax slabs, Tax Year 2026-27 (Finance Act 2026) • Reviewed 20 December 2026."
     },
     {
       "slug": "marla-kanal-converter",
@@ -72,9 +73,9 @@
       "published": true,
       "featured": true,
       "icon": "📐",
-      "title": "Marla to Kanal, Square Feet (Sq Ft), Gaj & Acre Land Converter",
+      "title": "Marla to Kanal & Square Feet Converter Pakistan",
       "shortTitle": "Marla / Kanal",
-      "metaDescription": "Convert Marla, Kanal, Square Feet (Sq Ft), Square Yards (Gaj), and Acres accurately using 225, 250, and 272.25 sq ft standards.",
+      "metaDescription": "Free Marla to Kanal converter for Pakistan: 1 Kanal = 20 Marla. Convert sq ft, gaj and acres using 272.25, 250 and 225 sq ft standards instantly.",
       "keywords": [
         "marla to sq ft",
         "kanal to marla",
@@ -85,11 +86,11 @@
       "answerSummary": "1 Kanal equals 20 Marlas. Convert Marla, Kanal, Square Feet, Square Yards (Gaj), and Acres instantly across 272.25, 250, and 225 sq ft standards.",
       "dataDependencies": [],
       "related": [
-        "unit-converter",
+        "mortgage-calculator",
         "electricity-bill-pakistan",
-        "mortgage-calculator"
+        "solar-savings-pakistan"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "tola-gold-converter",
@@ -97,9 +98,9 @@
       "published": true,
       "featured": true,
       "icon": "🪙",
-      "title": "Tola to Gram, Masha, Ratti & Troy Ounce Gold Converter",
+      "title": "Tola to Gram Gold Converter (Masha, Ratti, Ounce)",
       "shortTitle": "Tola Gold",
-      "metaDescription": "Convert Tola, Masha, Ratti, Grams, and Troy Ounces accurately for gold jewelry, bullion, and Zakat valuation worldwide.",
+      "metaDescription": "Free tola to gram converter: 1 tola = 11.6638 grams, 12 masha or 96 ratti. Convert gold weight and value per tola instantly for Pakistan rates.",
       "keywords": [
         "1 tola in grams",
         "masha to gram",
@@ -110,10 +111,10 @@
       "dataDependencies": [],
       "related": [
         "zakat-calculator",
-        "unit-converter",
-        "inflation-calculator"
+        "inflation-calculator",
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "electricity-bill-pakistan",
@@ -121,25 +122,26 @@
       "published": true,
       "featured": false,
       "icon": "⚡",
-      "title": "Electricity Bill & kWh Cost Calculator (Multi-Currency)",
+      "title": "Pakistan Electricity Bill Calculator 2026 (kWh Units)",
       "shortTitle": "Electricity Bill",
-      "metaDescription": "Estimate your monthly residential electricity bill from consumed kWh units, per-unit tariff rates, and slab tiers.",
+      "metaDescription": "Free Pakistan electricity bill calculator 2026: enter kWh units to estimate your NEPRA slab bill with fixed charges, FPA, GST and taxes instantly.",
       "keywords": [
         "electricity bill calculator",
         "kwh cost estimator",
         "electric unit calculator",
         "monthly power bill"
       ],
-      "answerSummary": "Enter your consumed electricity units (kWh) and tariff rate to estimate monthly electricity charges and total bill.",
+      "answerSummary": "A 350-unit unprotected residential bill in Pakistan costs roughly PKR 16,700 in 2026 once slab energy, fixed charges, FPA and taxes are included.",
       "dataDependencies": [
         "electricity-pk.json"
       ],
       "related": [
         "solar-savings-pakistan",
         "salary-tax-pakistan",
-        "petrol-cost-pakistan"
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20",
+      "sourceNote": "Source: NEPRA / K-Electric uniform tariff dataset (S.R.O. 279(I)/2026), reviewed 8 December 2026."
     },
     {
       "slug": "solar-savings-pakistan",
@@ -147,25 +149,25 @@
       "published": true,
       "featured": false,
       "icon": "☀️",
-      "title": "Solar System Size & Savings Calculator (kW & Payback)",
+      "title": "Solar Panel Size & Savings Calculator Pakistan",
       "shortTitle": "Solar Savings",
-      "metaDescription": "Calculate required solar kW system size, daily kWh generation, monthly bill savings, and payback period.",
+      "metaDescription": "Free solar calculator for Pakistan: find the kW system size for your monthly units, estimated generation, bill savings and payback period instantly.",
       "keywords": [
         "solar calculator",
         "solar panel sizing",
         "solar payback period",
         "kw system size calculator"
       ],
-      "answerSummary": "Calculate the ideal solar kW system size, daily kWh generation, monthly bill savings, and payback period for your home or business.",
+      "answerSummary": "In Pakistan, a 1 kW solar system typically generates about 3.6–4.8 kWh per day; system size equals daily units divided by peak sun hours × 0.80.",
       "dataDependencies": [
         "electricity-pk.json"
       ],
       "related": [
         "electricity-bill-pakistan",
-        "roi-calculator",
-        "savings-goal-calculator"
+        "compound-interest-calculator",
+        "loan-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "petrol-cost-pakistan",
@@ -198,25 +200,26 @@
       "published": true,
       "featured": true,
       "icon": "🕌",
-      "title": "Zakat Calculator (Cash, Gold, Silver & Investments)",
+      "title": "Zakat Calculator Pakistan 2026 — Nisab, Gold & Cash",
       "shortTitle": "Zakat Calculator",
-      "metaDescription": "Calculate your exact 2.5% annual Zakat on cash, bank balance, gold, silver, stocks, and business inventory based on current Nisab.",
+      "metaDescription": "Free Zakat calculator Pakistan 2026: check 2.5% Zakat on cash, gold, silver and investments against the silver Nisab (612.36g) or gold Nisab (87.48g).",
       "keywords": [
         "zakat calculator",
         "nisab rate",
         "gold zakat calculation",
         "2.5 percent zakat"
       ],
-      "answerSummary": "Zakat is 2.5% (1/40th) of your net eligible wealth held for one lunar year above the Silver or Gold Nisab threshold.",
+      "answerSummary": "Zakat is 2.5% of net eligible wealth above Nisab — at the 19 Dec 2026 silver reference rate of PKR 409/g, the silver Nisab is about PKR 250,455.",
       "dataDependencies": [
         "zakat-nisab.json"
       ],
       "related": [
         "tola-gold-converter",
         "salary-tax-pakistan",
-        "savings-goal-calculator"
+        "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20",
+      "sourceNote": "Reference rates: APGJSA announced 19 December 2026 (gold PKR 33,285/g, silver PKR 409/g) — replace with today’s rate before paying."
     },
     {
       "slug": "emi-calculator",
@@ -226,20 +229,20 @@
       "icon": "📊",
       "title": "EMI Calculator (Home, Car & Personal Loan)",
       "shortTitle": "EMI Calculator",
-      "metaDescription": "Calculate Equated Monthly Installment (EMI), total interest payable, and principal breakdown for any loan.",
+      "metaDescription": "Free EMI calculator: PKR 500,000 at 16% over 36 months costs PKR 17,579/month. See total interest and principal split for home, car and personal loans.",
       "keywords": [
         "emi calculator",
         "monthly installment",
         "loan emi"
       ],
-      "answerSummary": "Calculate your fixed monthly loan installment (EMI) and total interest cost using loan amount, annual interest rate, and tenure.",
+      "answerSummary": "A PKR 500,000 loan at 16% annual interest over 36 months has an EMI of PKR 17,579 per month; at 0% interest it is PKR 13,889 per month.",
       "dataDependencies": [],
       "related": [
         "loan-calculator",
         "mortgage-calculator",
-        "auto-loan-calculator"
+        "salary-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "loan-calculator",
@@ -247,22 +250,22 @@
       "published": true,
       "featured": true,
       "icon": "🏦",
-      "title": "Loan Calculator with Payment Breakdown",
+      "title": "Loan Calculator — Monthly Payment & Total Interest",
       "shortTitle": "Loan Calculator",
-      "metaDescription": "Estimate monthly payments, total interest, and payoff timeline for personal, auto, or business loans.",
+      "metaDescription": "Free loan calculator with extra-payment savings: see monthly payment, total interest and payoff date for personal, car and business loans instantly.",
       "keywords": [
         "loan calculator",
         "personal loan payment",
         "interest calculator"
       ],
-      "answerSummary": "Enter your loan principal, interest rate, and repayment term to view monthly payments and total borrowing cost.",
+      "answerSummary": "Monthly loan payment depends on principal, annual interest rate and term; extra monthly payments cut total interest and shorten the payoff period.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
         "mortgage-calculator",
-        "debt-payoff-calculator"
+        "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "compound-interest-calculator",
@@ -270,22 +273,22 @@
       "published": true,
       "featured": true,
       "icon": "📈",
-      "title": "Compound Interest Calculator",
+      "title": "Compound Interest Calculator — Savings Growth & APY",
       "shortTitle": "Compound Interest",
-      "metaDescription": "See how your savings and investments grow over time with compound interest and regular monthly contributions.",
+      "metaDescription": "Free compound interest calculator: PKR 100,000 at 10% for 10 years grows to PKR 259,374. Add monthly contributions and compare compounding frequency.",
       "keywords": [
         "compound interest",
         "investment growth",
         "compounding calculator"
       ],
-      "answerSummary": "Calculate future investment value with initial deposit, recurring monthly contributions, interest rate, and compounding frequency.",
+      "answerSummary": "PKR 100,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about PKR 259,374 before any monthly contributions.",
       "dataDependencies": [],
       "related": [
-        "simple-interest-calculator",
-        "savings-goal-calculator",
-        "retirement-calculator"
+        "inflation-calculator",
+        "salary-calculator",
+        "zakat-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "savings-goal-calculator",
@@ -341,20 +344,20 @@
       "icon": "🏠",
       "title": "Mortgage Calculator with Amortization Schedule",
       "shortTitle": "Mortgage Calculator",
-      "metaDescription": "Estimate monthly mortgage payments, down payment impact, total interest, and full amortization schedule.",
+      "metaDescription": "Free mortgage calculator: estimate monthly payment, down-payment impact, total interest and a full amortization schedule for your home loan instantly.",
       "keywords": [
         "mortgage calculator",
         "home loan",
         "amortization"
       ],
-      "answerSummary": "Calculate monthly mortgage payments based on home price, down payment, interest rate, and loan term.",
+      "answerSummary": "A mortgage payment combines principal and interest over the loan term; a larger down payment lowers both the monthly payment and total interest.",
       "dataDependencies": [],
       "related": [
-        "mortgage-payoff-calculator",
-        "refinance-calculator",
-        "loan-calculator"
+        "emi-calculator",
+        "loan-calculator",
+        "marla-kanal-converter"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "mortgage-payoff-calculator",
@@ -473,23 +476,23 @@
       "published": true,
       "featured": true,
       "icon": "💵",
-      "title": "Salary & Wage Converter (Hourly, Daily, Monthly & Yearly)",
+      "title": "Salary Converter — Hourly, Monthly & Yearly Pay",
       "shortTitle": "Salary Converter",
-      "metaDescription": "Convert hourly wage into daily, weekly, bi-weekly, monthly, and annual salary equivalents in USD, GBP, EUR, AED, SAR, and PKR.",
+      "metaDescription": "Free salary converter: turn hourly wages into daily, weekly, monthly and yearly pay (and back) in PKR, USD, GBP, EUR, AED and SAR instantly.",
       "keywords": [
         "wage calculator",
         "hourly wage calculator",
         "daily salary calculator",
         "yearly salary calculator"
       ],
-      "answerSummary": "Convert any pay frequency—hourly, daily, weekly, bi-weekly, monthly, or annual—based on your working hours and days per week.",
+      "answerSummary": "A PKR 150,000 monthly salary equals PKR 1,800,000 per year; hourly, daily and weekly equivalents depend on your working hours and days per week.",
       "dataDependencies": [],
       "related": [
         "salary-tax-pakistan",
-        "savings-goal-calculator",
-        "percentage-calculator"
+        "percentage-calculator",
+        "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-04"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "income-tax-calculator",
@@ -519,21 +522,21 @@
       "published": true,
       "featured": true,
       "icon": "📉",
-      "title": "Inflation & Purchasing Power Calculator",
+      "title": "Inflation Calculator Pakistan — Purchasing Power",
       "shortTitle": "Inflation Calculator",
-      "metaDescription": "See how annual inflation erodes purchasing power and what future money will be worth.",
+      "metaDescription": "Free inflation calculator: PKR 100,000 at 8% inflation costs PKR 215,892 in 10 years. See future prices and lost purchasing power instantly.",
       "keywords": [
         "inflation calculator",
         "purchasing power"
       ],
-      "answerSummary": "Calculate the future cost of goods or the future purchasing power of today's savings under steady inflation.",
+      "answerSummary": "At 8% annual inflation, something costing PKR 100,000 today will cost about PKR 215,892 in 10 years, halving purchasing power roughly every 9 years.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
-        "retirement-calculator",
+        "salary-calculator",
         "salary-tax-pakistan"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "retirement-calculator",
@@ -631,9 +634,9 @@
       "published": true,
       "featured": true,
       "icon": "⚖️",
-      "title": "BMI Calculator (Metric & Imperial)",
+      "title": "BMI Calculator — Body Mass Index (kg/cm & lb/ft)",
       "shortTitle": "BMI Calculator",
-      "metaDescription": "Calculate your Body Mass Index (BMI) in kg/cm or lb/ft and check your healthy weight category.",
+      "metaDescription": "Free BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm gives BMI 24.1, in the healthy range. Check your WHO weight category instantly, no signup.",
       "keywords": [
         "bmi calculator",
         "body mass index",
@@ -642,11 +645,11 @@
       "answerSummary": "BMI is calculated as weight in kilograms divided by height in meters squared (kg/m²), categorizing adults from underweight to obese.",
       "dataDependencies": [],
       "related": [
-        "ideal-weight-calculator",
         "calorie-calculator",
-        "body-fat-calculator"
+        "age-calculator",
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "calorie-calculator",
@@ -654,22 +657,22 @@
       "published": true,
       "featured": false,
       "icon": "🍎",
-      "title": "Daily Calorie & TDEE Calculator",
+      "title": "Calorie Calculator — Daily TDEE for Weight Loss & Gain",
       "shortTitle": "Calorie Calculator",
-      "metaDescription": "Estimate your Total Daily Energy Expenditure (TDEE) and daily calories for weight loss, maintenance, or muscle gain.",
+      "metaDescription": "Free calorie calculator: estimate daily TDEE with the Mifflin-St Jeor equation, plus calorie targets for weight loss, maintenance and muscle gain.",
       "keywords": [
         "calorie calculator",
         "tdee calculator",
         "weight loss calories"
       ],
-      "answerSummary": "Calculate your daily maintenance calories (TDEE) using the Mifflin-St Jeor equation adjusted for your weekly activity level.",
+      "answerSummary": "Daily maintenance calories (TDEE) equal BMR from the Mifflin-St Jeor equation multiplied by an activity factor; a 500 kcal daily deficit loses ~0.5 kg/week.",
       "dataDependencies": [],
       "related": [
-        "bmr-calculator",
-        "macro-calculator",
-        "bmi-calculator"
+        "bmi-calculator",
+        "age-calculator",
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "bmi-kids-calculator",
@@ -901,20 +904,20 @@
       "icon": "％",
       "title": "Percentage Calculator (Change, Increase & Decrease)",
       "shortTitle": "Percentage",
-      "metaDescription": "Solve X% of Y, what percent X is of Y, and percentage increase or decrease instantly.",
+      "metaDescription": "Free percentage calculator: 15% of 2,500 is 375. Solve X% of Y, percentage share, and percentage increase or decrease instantly with worked formulas.",
       "keywords": [
         "percentage calculator",
         "percent change",
         "percentage formula"
       ],
-      "answerSummary": "Calculate percentages, percentage differences, and percentage increases or decreases in one click.",
+      "answerSummary": "15% of 2,500 is 375; 50 out of 200 is 25%; and a rise from 100 to 150 is a 50% increase. All three percentage modes are solved instantly.",
       "dataDependencies": [],
       "related": [
-        "discount-calculator",
-        "profit-margin-calculator",
-        "fraction-calculator"
+        "salary-calculator",
+        "inflation-calculator",
+        "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "average-calculator",
@@ -1124,20 +1127,20 @@
       "icon": "🎂",
       "title": "Exact Age Calculator (Years, Months & Days)",
       "shortTitle": "Age Calculator",
-      "metaDescription": "Calculate your exact age in years, months, weeks, days, and countdown to your next birthday.",
+      "metaDescription": "Free exact age calculator: get your age in years, months and days, total days lived, day of birth and countdown to your next birthday instantly.",
       "keywords": [
         "age calculator",
         "date of birth calculator",
         "exact age"
       ],
-      "answerSummary": "Enter your date of birth to find your exact age in years, months, and days plus days remaining until your next birthday.",
+      "answerSummary": "Exact age counts completed years, months and days from your date of birth, plus total days lived and the days remaining until your next birthday.",
       "dataDependencies": [],
       "related": [
-        "date-difference-calculator",
-        "working-days-calculator",
-        "countdown-calculator"
+        "percentage-calculator",
+        "bmi-calculator",
+        "calorie-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "date-difference-calculator",

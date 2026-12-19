@@ -132,13 +132,3 @@ For a **30-year-old man** weighing **75 kg**, **173 cm** tall, who is **Lightly 
 - For safety, the weight-loss target floors recommended intake at `1,200 kcal/day` for women and `1,500 kcal/day` for men unless supervised by a doctor.
 - Check where your current weight stands relative to height using our [BMI Calculator](/health/bmi-calculator/).
 
-## Frequently Asked Questions
-
-### How are daily maintenance calories (TDEE) calculated?
-Your resting **BMR** (via Mifflin-St Jeor) is multiplied by your daily physical activity multiplier (`1.2` for sedentary up to `1.9` for extra active).
-
-### How many calories should I cut to lose 0.5 kg (1 lb) per week?
-A daily deficit of **500 kcal** below maintenance equals 3,500 kcal per week, leading to roughly **0.45–0.5 kg** of fat loss weekly.
-
-### Should I eat fewer calories than my BMR?
-Eating far below your resting BMR for prolonged periods is not recommended without medical guidance, as it can impair recovery and lean muscle retention.

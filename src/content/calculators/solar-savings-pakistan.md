@@ -120,10 +120,3 @@ faqs:
 - Standard **0.80** performance ratio reflects real-world DC-to-AC inverter efficiency, dust, shading, and temperature derating.
 - Net-metering export credits and government solar tax rebates vary by utility and country; deduct any local subsidy from your cost per kW for exact payback.
 
-## Frequently Asked Questions
-
-### How do I calculate what size solar system I need?
-Divide daily kWh usage by `(Peak Sun Hours × 0.80)`. For example, `30 kWh/day` at `4.5` sun hours requires `30 ÷ 3.6 = 8.33 kW`.
-
-### How many kWh units does a 1kW solar system generate per day?
-Typically **3.6 to 4.8 kWh/day** in sunny regions (`4.5–6.0` peak sun hours).

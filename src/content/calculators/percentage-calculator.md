@@ -100,13 +100,3 @@ faqs:
 - Calculations are exact up to standard floating-point precision and formatted cleanly for readability.
 - In **Percentage Change** mode, the starting value (X) cannot be zero because division by zero is undefined.
 
-## Frequently Asked Questions
-
-### How do you calculate a percentage of a number?
-Convert the percentage to a decimal by dividing by `100` and multiply by the base number: (X ÷ 100) × Y.
-
-### How do I find what percentage one number is of another (such as exam marks)?
-Divide the obtained score by the maximum total and multiply by `100`: (Part ÷ Whole) × 100.
-
-### How do you calculate percentage increase or decrease between two numbers?
-Compute (New Value - Old Value ÷ Old Value) × 100. A positive answer indicates an increase; a negative answer indicates a decrease.

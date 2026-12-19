@@ -62,6 +62,24 @@ function buildJsonLd(schemas) {
     .join('\n');
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Visible FAQ rendered from the same frontmatter faqs used for FAQPage
+// schema, so the two always match exactly (single source of truth).
+function renderFaqs(faqs) {
+  if (!faqs || !faqs.length) return '';
+  const items = faqs
+    .map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`)
+    .join('\n');
+  return `<h2>Frequently Asked Questions</h2>\n${items}\n`;
+}
+
 function renderCard(calc, siloShortTitle) {
   const featuredClass = calc.featured ? ' featured' : '';
   const keywords = [calc.slug, ...(calc.keywords || [])].join(' ');
@@ -82,6 +100,13 @@ function buildSite() {
 
   // Copy public/ -> dist/ and src/data/ -> dist/data/
   copyDir(PUBLIC, DIST);
+  // Write generated binary brand assets (og-image/favicon PNG+ICO) into dist
+  const generatedAssets = require('./generated-assets');
+  const imgDir = path.join(DIST, 'assets', 'img');
+  fs.mkdirSync(imgDir, { recursive: true });
+  for (const [name, b64] of Object.entries(generatedAssets)) {
+    fs.writeFileSync(path.join(imgDir, name), Buffer.from(b64, 'base64'));
+  }
   copyDir(path.join(SRC, 'data'), path.join(DIST, 'data'));
 
   const site = readJson('data/site.json');
@@ -136,7 +161,7 @@ function buildSite() {
       canonical,
       ogType,
       siteName: site.name,
-      ogImage: site.ogImage || `${baseUrl}/assets/img/og-image.svg`,
+      ogImage: site.ogImage || `${baseUrl}/assets/img/og-image.png`,
       extraCss,
       schemaBlock: buildJsonLd(schemas)
     });
@@ -178,10 +203,27 @@ function buildSite() {
       schemas: [
         {
           '@context': 'https://schema.org',
-          '@type': 'WebSite',
+          '@type': 'Organization',
+          '@id': `${baseUrl}/#organization`,
           name: site.name,
           url: `${baseUrl}/`,
-          description: site.description
+          logo: `${baseUrl}/assets/img/apple-touch-icon.png`,
+          founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${baseUrl}/#website`,
+          name: site.name,
+          url: `${baseUrl}/`,
+          description: site.description,
+          inLanguage: 'en-PK',
+          publisher: { '@id': `${baseUrl}/#organization` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: { '@type': 'EntryPoint', urlTemplate: `${baseUrl}/?q={search_term_string}` },
+            'query-input': 'required name=search_term_string'
+          }
         }
       ]
     }),
@@ -278,7 +320,11 @@ function buildSite() {
         applicationCategory: 'UtilityApplication',
         operatingSystem: 'Any',
         description: calc.metaDescription,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+        inLanguage: 'en-PK',
+        author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+        publisher: { '@id': `${baseUrl}/#organization` },
+        dateModified: calc.lastReviewed,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' }
       },
       {
         '@context': 'https://schema.org',
@@ -326,12 +372,15 @@ function buildSite() {
       slug: calc.slug,
       answerBox: renderVars(answerBoxTpl, {
         lastReviewed: calc.lastReviewed,
-        answerSummary: calc.answerSummary
+        answerSummary: calc.answerSummary,
+        sourceNote: calc.sourceNote
+          ? `<p class="answer-source">${escapeHtml(calc.sourceNote)}</p>`
+          : ''
       }),
       adTop: getAdHtml('topBanner'),
       adMiddle: getAdHtml('inContent'),
       calculatorUi: uiHtml,
-      contentHtml: guideHtml,
+      contentHtml: guideHtml + renderFaqs(faqs),
       relatedTools: relatedHtml
     });
 
@@ -408,7 +457,7 @@ function buildSite() {
               headline: post.title,
               datePublished: post.date,
               dateModified: post.lastReviewed || post.date,
-              author: { '@type': 'Organization', name: site.author.name }
+              author: { '@type': 'Person', name: site.author.name, url: site.author.url }
             }
           ]
         }),

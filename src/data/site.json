@@ -1,13 +1,13 @@
 {
   "name": "SitPanda",
-  "tagline": "Calculate Anything. Instantly.",
+  "tagline": "Free Online Calculators for Pakistan",
   "url": "https://sitpanda.com",
-  "ogImage": "https://sitpanda.com/assets/img/og-image.svg",
-  "description": "Free, fast, and accurate online calculators for finance, health, math, date, and everyday life. No signup required.",
-  "language": "en",
-  "locale": "en_US",
+  "ogImage": "https://sitpanda.com/assets/img/og-image.png",
+  "description": "Free online calculators for Pakistan: FBR salary tax 2026-27, Zakat, electricity bill, Marla/Kanal, EMI, BMI and everyday math — instant, no signup.",
+  "language": "en-PK",
+  "locale": "en_PK",
   "author": {
-    "name": "SitPanda Editorial Team",
+    "name": "Bilal",
     "url": "https://sitpanda.com/about/"
   },
   "contactEmail": "support@sitpanda.com",
@@ -21,19 +21,53 @@
     }
   },
   "nav": [
-    { "label": "Finance", "href": "/finance/" },
-    { "label": "Health", "href": "/health/" },
-    { "label": "Math", "href": "/math/" },
-    { "label": "Date", "href": "/date/" },
-    { "label": "Everyday", "href": "/everyday/" }
+    {
+      "label": "Finance",
+      "href": "/finance/"
+    },
+    {
+      "label": "Health",
+      "href": "/health/"
+    },
+    {
+      "label": "Math",
+      "href": "/math/"
+    },
+    {
+      "label": "Date",
+      "href": "/date/"
+    },
+    {
+      "label": "Everyday",
+      "href": "/everyday/"
+    }
   ],
   "footerLegal": [
-    { "label": "About Us", "href": "/about/" },
-    { "label": "Editorial Policy", "href": "/editorial-policy/" },
-    { "label": "Privacy Policy", "href": "/privacy/" },
-    { "label": "Terms & Conditions", "href": "/terms/" },
-    { "label": "Disclaimer", "href": "/disclaimer/" },
-    { "label": "Contact", "href": "/contact/" }
+    {
+      "label": "About Us",
+      "href": "/about/"
+    },
+    {
+      "label": "Editorial Policy",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/terms/"
+    },
+    {
+      "label": "Disclaimer",
+      "href": "/disclaimer/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
   ],
-  "copyrightYear": 2026
+  "copyrightYear": 2026,
+  "lastUpdated": "2026-12-20"
 }

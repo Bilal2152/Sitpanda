@@ -155,13 +155,3 @@ Suppose you start with **PKR 100,000** and invest **PKR 10,000 every month** for
 - Withholding taxes on profit/dividends, capital gains tax (CGT), fund management fees, and inflation are not deducted from the nominal future value.
 - Want to see how much your future savings will actually buy after inflation? Check our [Inflation Calculator](/finance/inflation-calculator/).
 
-## Frequently Asked Questions
-
-### What is the compound interest formula?
-The lump-sum compound formula is A = P(1 + (r ÷ n))<sup>nt</sup>, combined with the future value of an annuity series when recurring monthly deposits are included.
-
-### How does compounding frequency affect investment returns?
-Compounding more frequently (such as **monthly** instead of **annually**) increases your **Effective Annual Rate (APY)** because interest earns interest sooner.
-
-### What is the Rule of 72 in compound investing?
-Divide **72** by your annual return percentage to estimate doubling time—for example, at **9%**, an investment doubles in roughly 72 ÷ 9 = **8 years**.

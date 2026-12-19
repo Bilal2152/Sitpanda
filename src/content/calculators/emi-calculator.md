@@ -138,13 +138,3 @@ Suppose you finance a vehicle or appliance worth **PKR 500,000** at **16% annual
 - Processing fees, FED (Federal Excise Duty), comprehensive vehicle/device insurance, and late payment charges are excluded.
 - Want to simulate paying extra each month to close your debt early? Try our [Loan Calculator](/finance/loan-calculator/).
 
-## Frequently Asked Questions
-
-### What does EMI stand for and how is it calculated?
-EMI stands for **Equated Monthly Installment**, calculated via EMI = P × (r(1+r)<sup>n</sup> ÷ (1+r)<sup>n</sup> - 1) so each monthly payment covers both accrued monthly interest and principal reduction.
-
-### Does a longer EMI tenure reduce total cost?
-A longer tenure lowers each individual monthly EMI, but increases the **total interest** paid because the principal remains outstanding for more months.
-
-### What is the difference between reducing-balance EMI and flat-rate EMI?
-Reducing-balance EMI calculates interest only on the declining unpaid balance each month, whereas flat-rate plans charge interest on the original principal throughout the entire loan.

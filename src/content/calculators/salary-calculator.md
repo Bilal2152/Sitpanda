@@ -127,13 +127,3 @@ From **Annual Salary**, every other period is derived consistently:
 - Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](/finance/salary-tax-pakistan/).
 ).
 
-## Frequently Asked Questions
-
-### How do I calculate per-day salary from monthly salary?
-Multiply monthly pay by `12` and divide by your annual working days (`260` for 5 days/week or `312` for 6 days/week).
-
-### How much is 30 or33 an hour per year?
-At `40` hours/week (`2,080` hours/year), `30/hr` = **`62,400/year`** and `33.03/hr` = **`68,702.40/year`**.
-
-### How do I convert annual salary to bi-weekly pay?
-Divide your annual gross salary by **`26`** (`52 weeks ÷ 2`).

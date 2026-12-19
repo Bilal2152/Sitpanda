@@ -119,13 +119,3 @@ Suppose an employee earns a taxable monthly salary of **PKR 150,000**:
 - Need to convert hourly, daily, or weekly pay into monthly/annual figures first? Use our [Salary & Wage Converter](/finance/salary-calculator/).
 - Always verify final annual tax returns with your payroll department or a certified tax consultant using official [FBR Pakistan](https://fbr.gov.pk/) notifications.
 
-## Frequently Asked Questions
-
-### What is the tax-free salary limit in Pakistan for Tax Year 2026-27?
-Under the Finance Act 2026 salaried individual tax slabs, annual taxable salary up to **PKR 600,000** (**PKR 50,000 per month**) is 0% tax-free.
-
-### How is monthly salary tax calculated by employers in Pakistan?
-Employers project your annual taxable salary by multiplying monthly taxable pay by 12, compute the annual tax from the applicable slab, and deduct one-twelfth (1/12) each month.
-
-### Does the 10% high-earner surcharge apply to salaried individuals in Tax Year 2026-27?
-No. Under the Finance Act 2026 salaried table, no surcharge applies to salaried individuals across any income bracket.
