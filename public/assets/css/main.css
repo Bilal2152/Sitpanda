@@ -400,3 +400,45 @@ body.dark .btn-primary { color: #0B1120; }
 }
 .fav-pin-btn:hover { color: var(--brand); background: var(--brand-glow); }
 .fav-pin-btn.pinned { color: #eab308; }
+
+/* ===== CATEGORY COLOR ACCENTS ===== */
+.cat-finance { --cat: #1D4ED8; }
+.cat-health { --cat: #059669; }
+.cat-everyday { --cat: #D97706; }
+.cat-math { --cat: #7C3AED; }
+.cat-date { --cat: #E11D48; }
+body.dark .cat-finance { --cat: #60A5FA; }
+body.dark .cat-health { --cat: #34D399; }
+body.dark .cat-everyday { --cat: #FBBF24; }
+body.dark .cat-math { --cat: #A78BFA; }
+body.dark .cat-date { --cat: #FB7185; }
+
+/* 3px top accent + tinted icon chip + tinted formula pill; cards otherwise identical */
+.calc-card::after { background: var(--cat, linear-gradient(90deg, var(--brand), var(--brand-hover))); opacity: 1; }
+.calc-card:hover { border-color: color-mix(in srgb, var(--cat, var(--brand)) 55%, var(--border)); }
+.calc-card .calc-icon { background: color-mix(in srgb, var(--cat, var(--brand)) 14%, transparent); }
+.calc-card .calc-tag { color: var(--cat, var(--brand)); }
+.calc-card .card-formula-pill {
+  color: var(--cat, var(--brand));
+  background: color-mix(in srgb, var(--cat, var(--brand)) 10%, transparent);
+  border-color: color-mix(in srgb, var(--cat, var(--brand)) 35%, transparent);
+}
+.dash-card-top .calc-icon {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--cat, var(--brand)) 14%, transparent);
+}
+
+/* Category hub + homepage silo heading accent underline */
+.hub-hero .section-title, .section[class*="cat-"] .section-title {
+  position: relative; padding-bottom: 10px;
+}
+.hub-hero .section-title::after, .section[class*="cat-"] .section-title::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 56px; height: 4px; border-radius: 999px;
+  background: var(--cat, var(--brand));
+}
+.hub-hero .badge {
+  background: color-mix(in srgb, var(--cat, var(--brand)) 12%, transparent);
+  color: var(--cat, var(--brand));
+}

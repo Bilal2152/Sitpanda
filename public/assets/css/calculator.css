@@ -77,28 +77,39 @@ input[type="range"] {
 
 /* ===== RESULT PANEL ===== */
 .result-panel {
-  background: linear-gradient(160deg, var(--brand-glow) 0%, var(--bg) 100%);
-  border: 1px solid var(--brand);
-  border-radius: var(--radius); padding: 22px;
+  background: color-mix(in srgb, var(--brand) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 14px; padding: 20px;
+  min-width: 0;
 }
 .result-primary-label {
-  font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.5px; color: var(--muted);
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted);
 }
 .result-primary-value {
-  font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-  font-weight: 800; color: var(--brand); margin: 4px 0 16px;
-  word-break: break-word;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+  color: var(--brand); margin: 4px 0 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
+.result-primary-value.is-blank, .breakdown-row strong.is-blank { color: var(--muted); }
 .result-breakdown {
-  border-top: 1px solid var(--border); padding-top: 14px;
-  display: flex; flex-direction: column; gap: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--brand) 18%, var(--border));
+  display: flex; flex-direction: column;
 }
 .breakdown-row {
-  display: flex; justify-content: space-between; font-size: 0.9rem;
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; font-size: 0.9rem; padding: 7px 0;
+}
+.breakdown-row + .breakdown-row {
+  border-top: 1px solid color-mix(in srgb, var(--brand) 12%, var(--border));
 }
 .breakdown-row span:first-child { color: var(--ink-secondary); }
-.breakdown-row strong { color: var(--ink); }
+.breakdown-row strong {
+  color: var(--ink); font-weight: 700; text-align: right; margin-left: auto;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
 
 .calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .btn-copy, .btn-reset, .btn-share {

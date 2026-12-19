@@ -83,7 +83,7 @@ function renderFaqs(faqs) {
 function renderCard(calc, siloShortTitle) {
   const featuredClass = calc.featured ? ' featured' : '';
   const keywords = [calc.slug, ...(calc.keywords || [])].join(' ');
-  return `<div class="calc-card-wrap"><a href="/${calc.silo}/${calc.slug}/" class="calc-card${featuredClass}" data-name="${keywords}">
+  return `<div class="calc-card-wrap"><a href="/${calc.silo}/${calc.slug}/" class="calc-card cat-${calc.silo}${featuredClass}" data-category="${calc.silo}" data-name="${keywords}">
   <div class="calc-icon">${calc.icon || '🧮'}</div>
   <h3>${calc.shortTitle}</h3>
   <p>${calc.metaDescription}</p>
@@ -219,7 +219,7 @@ function buildSite() {
       if (!tools.length) return '';
       const badgeHtml = siloInfo.badge ? `<span class="badge">${siloInfo.badge}</span>` : '';
       const cardsHtml = tools.map((c) => renderCard(c, siloInfo.shortTitle)).join('\n');
-      return `<section class="section" id="${siloKey}">
+      return `<section class="section cat-${siloKey}" id="${siloKey}">
   <div class="container">
     <div class="section-header">
       <div>
@@ -235,6 +235,16 @@ function buildSite() {
     })
     .filter(Boolean)
     .join('\n\n');
+
+  // Curated "Most used" row: Pakistan traffic drivers, same card component
+  // as the main grid (duplicates are excluded from counts/filter totals in
+  // dashboard.js and the row hides while searching/filtering).
+  const mostUsedSlugs = ['salary-tax-pakistan', 'zakat-calculator', 'emi-calculator', 'electricity-bill-pakistan'];
+  const mostUsedCardsHtml = mostUsedSlugs
+    .map((slug) => calcMap[slug])
+    .filter(Boolean)
+    .map((c) => renderCard(c, calculatorsData.silos[c.silo]?.shortTitle || c.silo))
+    .join('\n');
 
   const homePageRaw = readText('pages/index.html');
   const homeHtml = renderVars(homePageRaw, {
@@ -272,6 +282,7 @@ function buildSite() {
     header: headerHtml,
     footer: footerHtml,
     adTop: getAdHtml('topBanner'),
+    mostUsedCards: mostUsedCardsHtml,
     siloSections: siloSectionsHtml
   });
   fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml, 'utf8');
@@ -319,6 +330,7 @@ function buildSite() {
       header: headerHtml,
       footer: footerHtml,
       adTop: getAdHtml('topBanner'),
+      siloKey,
       siloShortTitle: siloInfo.shortTitle,
       siloTitle: siloInfo.title,
       siloBadgeHtml: siloInfo.badge ? `<span class="badge">${siloInfo.badge}</span>` : '',
@@ -399,7 +411,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=19">\n<link rel="stylesheet" href="/assets/css/blog.css?v=19">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=20">\n<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
         schemas
       }),
       header: headerHtml,
@@ -458,7 +470,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=19">'
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">'
         }),
         header: headerHtml,
         footer: footerHtml,
@@ -566,7 +578,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=19">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
           schemas
         }),
         header: headerHtml,
@@ -598,7 +610,7 @@ function buildSite() {
         title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
         metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=19">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
         schemas: [
           {
             '@context': 'https://schema.org',

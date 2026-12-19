@@ -2,7 +2,7 @@
 <html lang="en-PK">
 <head>
   {{head}}
-  <link rel="stylesheet" href="/assets/css/dashboard.css?v=19">
+  <link rel="stylesheet" href="/assets/css/dashboard.css?v=20">
 </head>
 <body>
   {{header}}
@@ -71,6 +71,26 @@
         </section>
       </div>
 
+      <!-- ===== MOST USED + COMMON TASKS (hidden while searching/filtering) ===== -->
+      <section class="most-used-section" id="mostUsedSection" aria-label="Most used calculators">
+        <div class="section-header most-used-header">
+          <h2 class="section-title">🔥 Most used</h2>
+        </div>
+        <div class="calc-grid most-used-grid">
+          {{mostUsedCards}}
+        </div>
+      </section>
+
+      <nav class="common-tasks" id="commonTasks" aria-label="Common tasks">
+        <a class="task-pill" href="/guides/pakistan-salary-tax-slabs-guide/">Salary tax 2026-27</a>
+        <a class="task-pill" href="/finance/zakat-calculator/">Zakat on savings</a>
+        <a class="task-pill" href="/everyday/marla-kanal-converter/?inputUnit=marla&amp;areaValue=5">5 Marla in sq ft</a>
+        <a class="task-pill" href="/everyday/electricity-bill-pakistan/">Electricity bill estimate</a>
+        <a class="task-pill" href="/finance/emi-calculator/?emiCurrency=PKR&amp;emiPrincipal=1000000&amp;emiRate=16&amp;emiTenureUnit=months&amp;emiTenure=36">EMI for 10 lakh loan</a>
+        <a class="task-pill" href="/health/bmi-calculator/">BMI check</a>
+        <a class="task-pill" href="/everyday/tola-gold-converter/?goldUnit=tola&amp;goldWeight=1">Gold tola to grams</a>
+      </nav>
+
       {{adTop}}
 
       <div class="no-results" id="homeNoResults">
@@ -97,8 +117,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=19"></script>
-  <script src="/assets/js/search.js?v=19"></script>
-  <script src="/assets/js/dashboard.js?v=19"></script>
+  <script src="/assets/js/main.js?v=20"></script>
+  <script src="/assets/js/search.js?v=20"></script>
+  <script src="/assets/js/dashboard.js?v=20"></script>
 </body>
 </html>

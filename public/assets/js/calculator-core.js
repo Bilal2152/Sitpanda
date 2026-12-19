@@ -45,14 +45,23 @@ window.SitPandaCalc = {
       box.textContent = message.charAt(0).toUpperCase() + message.slice(1);
       box.style.display = 'block';
     }
+    this._blankedIds = resultIds.slice();
     resultIds.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.textContent = '—';
+      if (el) {
+        el.textContent = '—';
+        if (el.classList) el.classList.add('is-blank');
+      }
     });
     return false;
   },
 
   clearError() {
+    (this._blankedIds || []).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el.classList) el.classList.remove('is-blank');
+    });
+    this._blankedIds = [];
     const box = document.querySelector('#calculatorApp .calc-error');
     if (box) {
       box.textContent = '';
