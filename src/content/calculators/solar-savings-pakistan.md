@@ -115,6 +115,8 @@ faqs:
 - **System Size (kW)** = Daily Target kWh ÷ (Peak Sun Hours × 0.80)
 - **Payback Period (Years)** = (System Size in kW × Cost per kW) ÷ Annual Bill Savings
 
+<div class="formula-block">System Size (kW) = Daily Target kWh ÷ (Peak Sun Hours × 0.80) · Payback (Years) = Total Cost ÷ Annual Savings</div>
+
 ## Assumptions & Disclaimer
 
 - Standard **0.80** performance ratio reflects real-world DC-to-AC inverter efficiency, dust, shading, and temperature derating.

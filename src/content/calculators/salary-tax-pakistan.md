@@ -112,6 +112,8 @@ Suppose an employee earns a taxable monthly salary of **PKR 150,000**:
 5. **Monthly Tax Deduction:** PKR 72,000 ÷ 12 = **PKR 6,000**
 6. **Net Monthly Take-Home:** PKR 150,000 − PKR 6,000 = **PKR 144,000**
 
+<div class="formula-block">Annual Tax = Fixed Tax of Slab + Rate % × (Annual Taxable Salary − Slab Minimum) · Monthly Tax = Annual Tax ÷ 12</div>
+
 ## Assumptions & Limitations
 
 - Calculations assume standard **salaried individual** status (salary > 75% of total income). Non-salaried / business AOP slabs differ.

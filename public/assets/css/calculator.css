@@ -100,14 +100,24 @@ input[type="range"] {
 .breakdown-row span:first-child { color: var(--ink-secondary); }
 .breakdown-row strong { color: var(--ink); }
 
-.calc-actions { display: flex; gap: 10px; margin-top: 18px; }
-.btn-copy, .btn-reset {
+.calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn-copy, .btn-reset, .btn-share {
   flex: 1; padding: 10px 14px; border-radius: var(--radius-sm);
   font-size: 0.85rem; font-weight: 600; transition: all var(--transition);
 }
 .btn-copy { background: var(--brand); color: #fff; }
 body.dark .btn-copy { color: #0B1120; }
 .btn-reset { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
+.btn-share {
+  background: var(--card); border: 1.5px solid #F59E0B; color: var(--ink);
+  cursor: pointer;
+}
+.btn-share:hover { background: rgba(245, 158, 11, 0.12); }
+@media (max-width: 480px) {
+  .calc-actions .btn-copy, .calc-actions .btn-reset, .calc-actions .btn-share {
+    flex: 1 1 30%;
+  }
+}
 
 .data-source-note {
   margin-top: 14px; font-size: 0.78rem; color: var(--muted);

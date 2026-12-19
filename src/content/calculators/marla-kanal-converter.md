@@ -105,6 +105,8 @@ Suppose you are checking the covered area of a **10 Marla** house in **DHA or Ba
 3. **Equivalent in Kanal:** 10 ÷ 20 = **0.50 Kanal**
 4. **Equivalent in Square Meters:** 2,250 × 0.092903 = **209.03 sq m**
 
+<div class="formula-block">1 Kanal = 20 Marla · 1 Marla = 272.25 sq ft (standard) / 250 / 225 sq ft by society · 1 Acre = 160 Marla = 43,560 sq ft</div>
+
 ## Assumptions & Limitations
 
 - **1 Kanal = 20 Marlas** and **1 Acre (Killa) = 8 Kanals (160 Marlas)** remain constant across all three Marla definitions.
