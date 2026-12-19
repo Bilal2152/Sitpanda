@@ -255,9 +255,10 @@ input, select { font-family: inherit; }
   letter-spacing: 0.6px; color: var(--brand); margin-top: 6px;
 }
 .calc-card.featured {
-  background: linear-gradient(160deg, var(--brand-glow) 0%, var(--card) 65%);
-  border-color: var(--brand);
+  background: var(--card);
+  border-color: var(--border);
 }
+.calc-card:has(.card-formula-pill) .calc-tag { display: none; }
 
 /* ===== BREADCRUMB ===== */
 .breadcrumb ol {
