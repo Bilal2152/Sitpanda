@@ -1,13 +1,13 @@
-const CACHE_VERSION = 'sitpanda-v12';
+const CACHE_VERSION = 'sitpanda-v13';
 const CORE_ASSETS = [
   '/',
   '/offline/',
-  '/assets/css/main.css?v=12',
-  '/assets/css/calculator.css?v=12',
-  '/assets/js/main.js?v=12',
-  '/assets/js/search.js?v=12',
-  '/assets/js/utils.js?v=12',
-  '/assets/js/calculator-core.js?v=12',
+  '/assets/css/main.css?v=13',
+  '/assets/css/calculator.css?v=13',
+  '/assets/js/main.js?v=13',
+  '/assets/js/search.js?v=13',
+  '/assets/js/utils.js?v=13',
+  '/assets/js/calculator-core.js?v=13',
   '/assets/img/favicon.svg',
   '/manifest.json'
 ];
