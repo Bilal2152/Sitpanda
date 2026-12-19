@@ -6,12 +6,12 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)" />
-  <circle cx="1050" cy="120" r="220" fill="#0F766E" opacity="0.22" />
+  <circle cx="1050" cy="120" r="220" fill="#1D4ED8" opacity="0.22" />
   <circle cx="160" cy="540" r="180" fill="#14B8A6" opacity="0.14" />
 
   
   <g transform="translate(110, 165)">
-    <rect width="116" height="116" rx="28" fill="#0F766E" />
+    <rect width="116" height="116" rx="28" fill="#1D4ED8" />
     <circle cx="33" cy="33" r="13" fill="#0F172A" />
     <circle cx="83" cy="33" r="13" fill="#0F172A" />
     <circle cx="58" cy="62" r="34" fill="#FFFFFF" />
@@ -29,6 +29,6 @@
   <text x="110" y="405" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="26" fill="#CBD5E1">Pakistan Tax &amp; Utility Tools • Finance &amp; Zakat • Health &amp; Math</text>
 
   
-  <rect x="110" y="468" width="290" height="52" rx="26" fill="#0F766E" />
+  <rect x="110" y="468" width="290" height="52" rx="26" fill="#1D4ED8" />
   <text x="255" y="502" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">sitpanda.com</text>
 </svg>

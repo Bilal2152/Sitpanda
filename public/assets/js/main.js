@@ -66,12 +66,12 @@ if ('serviceWorker' in navigator) {
   banner.innerHTML =
     '<div style="flex:1 1 320px;">' +
       'We use essential storage and cookies to improve performance and serve relevant ads. ' +
-      'Read our <a href="/privacy/" style="color:#5EEAD4;text-decoration:underline;">Privacy Policy</a> ' +
-      '&amp; <a href="/terms/" style="color:#5EEAD4;text-decoration:underline;">Terms</a>.' +
+      'Read our <a href="/privacy/" style="color:#93C5FD;text-decoration:underline;">Privacy Policy</a> ' +
+      '&amp; <a href="/terms/" style="color:#93C5FD;text-decoration:underline;">Terms</a>.' +
     '</div>' +
     '<div style="display:flex;gap:8px;flex-shrink:0;">' +
       '<button type="button" id="spCookieDecline" style="background:transparent;color:#CBD5E1;border:1px solid #475569;padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:600;">Essential Only</button>' +
-      '<button type="button" id="spCookieAccept" style="background:#0F766E;color:#FFFFFF;border:none;padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:600;">Accept All</button>' +
+      '<button type="button" id="spCookieAccept" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:600;">Accept All</button>' +
     '</div>';
 
   document.body.appendChild(banner);

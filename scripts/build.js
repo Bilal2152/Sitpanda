@@ -311,7 +311,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=11">\n<link rel="stylesheet" href="/assets/css/blog.css?v=11">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=12">\n<link rel="stylesheet" href="/assets/css/blog.css?v=12">',
         schemas
       }),
       header: headerHtml,
@@ -359,7 +359,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=11">'
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=12">'
         }),
         header: headerHtml,
         footer: footerHtml,
@@ -400,7 +400,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/blog/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=11">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=12">',
           schemas: [
             {
               '@context': 'https://schema.org',
