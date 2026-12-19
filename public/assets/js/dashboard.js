@@ -74,8 +74,9 @@
       card.appendChild(pill);
     }
 
-    // Star pin button
-    if (!card.querySelector('.fav-pin-btn')) {
+    // Star pin button (sibling of the card link, never nested inside it)
+    const wrap = card.closest('.calc-card-wrap') || card;
+    if (!wrap.querySelector('.fav-pin-btn')) {
       const starBtn = document.createElement('button');
       starBtn.type = 'button';
       starBtn.className = 'fav-pin-btn';
@@ -88,7 +89,7 @@
         e.stopPropagation();
         toggleFavorite(href);
       });
-      card.appendChild(starBtn);
+      wrap.appendChild(starBtn);
     }
   });
 
@@ -112,7 +113,8 @@
     const listBox = document.getElementById('favoriteToolsList');
 
     cards.forEach((card) => {
-      const btn = card.querySelector('.fav-pin-btn');
+      const wrap = card.closest('.calc-card-wrap') || card;
+      const btn = wrap.querySelector('.fav-pin-btn');
       if (btn) {
         const isPinned = favUrls.includes(card.getAttribute('href'));
         btn.classList.toggle('pinned', isPinned);
@@ -197,12 +199,13 @@
       const hay = (card.innerText + ' ' + (card.dataset.name || '')).toLowerCase();
       const textMatch = !q || hay.includes(q);
       const show = catMatch && textMatch;
-      card.classList.toggle('hidden', !show);
+      const wrap = card.closest('.calc-card-wrap') || card;
+      wrap.classList.toggle('hidden', !show);
       if (show) visibleCount++;
     });
 
     sections.forEach((sec) => {
-      const hasVisible = [...sec.querySelectorAll('.calc-card')].some(
+      const hasVisible = [...sec.querySelectorAll('.calc-card-wrap')].some(
         (c) => !c.classList.contains('hidden')
       );
       sec.classList.toggle('hidden', !hasVisible);

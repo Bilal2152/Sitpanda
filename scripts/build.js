@@ -65,12 +65,12 @@ function buildJsonLd(schemas) {
 function renderCard(calc, siloShortTitle) {
   const featuredClass = calc.featured ? ' featured' : '';
   const keywords = [calc.slug, ...(calc.keywords || [])].join(' ');
-  return `<a href="/${calc.silo}/${calc.slug}/" class="calc-card${featuredClass}" data-name="${keywords}">
+  return `<div class="calc-card-wrap"><a href="/${calc.silo}/${calc.slug}/" class="calc-card${featuredClass}" data-name="${keywords}">
   <div class="calc-icon">${calc.icon || '🧮'}</div>
   <h3>${calc.shortTitle}</h3>
   <p>${calc.metaDescription}</p>
   <span class="calc-tag">${siloShortTitle}</span>
-</a>`;
+</a></div>`;
 }
 
 function buildSite() {
@@ -311,7 +311,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=9">\n<link rel="stylesheet" href="/assets/css/blog.css?v=9">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=10">\n<link rel="stylesheet" href="/assets/css/blog.css?v=10">',
         schemas
       }),
       header: headerHtml,
@@ -359,7 +359,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=9">'
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=10">'
         }),
         header: headerHtml,
         footer: footerHtml,
@@ -400,7 +400,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/blog/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=9">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=10">',
           schemas: [
             {
               '@context': 'https://schema.org',
