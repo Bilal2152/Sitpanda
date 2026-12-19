@@ -98,3 +98,25 @@ if ('serviceWorker' in navigator) {
     localStorage.setItem(RECENT_KEY, JSON.stringify(updated));
   } catch (_) {}
 })();
+
+// 5. Guides Hub Category Filter
+(function initGuideFilter() {
+  const chips = document.querySelectorAll('.guide-chip[data-guide-filter]');
+  if (!chips.length) return;
+  const cards = document.querySelectorAll('[data-guide-category]');
+  const empty = document.getElementById('guideEmpty');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.getAttribute('data-guide-filter');
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === 'All' || card.getAttribute('data-guide-category') === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      if (empty) empty.classList.toggle('hidden', visible > 0);
+    });
+  });
+})();

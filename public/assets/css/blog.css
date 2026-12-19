@@ -64,3 +64,128 @@
 @media (max-width: 640px) {
   .article-body { padding: 20px 18px; }
 }
+
+/* ===== GUIDES HUB ===== */
+.guides-hero { margin-bottom: 18px; }
+.guides-hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 800; letter-spacing: -0.6px; line-height: 1.15; margin-bottom: 8px;
+}
+.guides-hero p { font-size: 1.05rem; color: var(--muted); max-width: 78ch; }
+.guide-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.guide-chip {
+  font-size: 0.8rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  transition: all var(--transition);
+}
+.guide-chip:hover { border-color: var(--border-hover); color: var(--brand); }
+.guide-chip.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+body.dark .guide-chip.active { color: #0B1120; }
+.guide-badge {
+  display: inline-block; background: var(--brand); color: #FFFFFF;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.4px;
+  padding: 3px 10px; border-radius: 999px; text-transform: uppercase;
+}
+body.dark .guide-badge { color: #0B1120; }
+.guide-badge-amber { background: #F59E0B; color: #1A1205; }
+body.dark .guide-badge-amber { color: #1A1205; }
+.guide-featured {
+  display: block; border: 1.5px solid var(--brand); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--brand-glow), transparent 65%), var(--card);
+  transition: all var(--transition);
+}
+.guide-featured:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.guide-featured h2 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 800;
+  line-height: 1.25; letter-spacing: -0.4px; margin: 12px 0 8px; color: var(--ink);
+}
+.guide-featured p { color: var(--ink-secondary); max-width: 78ch; }
+.guide-card-meta { margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
+.guide-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1024px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .guide-grid { grid-template-columns: 1fr; } }
+.guide-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 11px; padding: 16px;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+  transition: all var(--transition);
+}
+.guide-card:hover {
+  transform: translateY(-1px); border-color: var(--border-hover);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
+}
+.guide-card h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.guide-card p {
+  font-size: 0.85rem; line-height: 1.45; color: var(--muted); flex-grow: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.guide-empty { color: var(--muted); padding: 18px 2px; }
+
+/* ===== GUIDE ARTICLE ===== */
+.blog-header .guide-badge { margin-bottom: 14px; }
+.blog-header .blog-meta { margin-top: 14px; }
+.blog-meta a { color: var(--brand); font-weight: 600; }
+.guide-qa {
+  border: 1.5px solid var(--brand); border-radius: var(--radius);
+  padding: 16px 20px; margin-top: 20px;
+  background: linear-gradient(135deg, var(--brand-glow), transparent 65%), var(--card);
+}
+.guide-qa .answer-badge {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--brand);
+  background: var(--brand-glow); padding: 3px 10px; border-radius: 999px;
+}
+.guide-qa p { margin-top: 10px; font-size: 1rem; line-height: 1.6; color: var(--ink-secondary); max-width: 78ch; }
+.guide-toc {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 22px; margin-bottom: 22px;
+}
+.guide-toc h2 { font-size: 0.95rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.guide-toc ol { margin-left: 20px; }
+.guide-toc li { padding: 3px 0; font-size: 0.92rem; }
+.guide-toc a { color: var(--ink-secondary); }
+.guide-toc a:hover { color: var(--brand); }
+.guide-body h2 { scroll-margin-top: 90px; }
+.article-body th { background: var(--brand); color: #FFFFFF; }
+body.dark .article-body th { color: #0B1120; }
+.guide-cta {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  border: 1.5px solid #F59E0B; border-radius: var(--radius);
+  background: var(--card); padding: 18px 22px; margin: 24px 0;
+}
+.guide-cta h2 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.guide-cta p { color: var(--muted); font-size: 0.92rem; }
+.guide-cta .btn-primary { margin-left: auto; white-space: nowrap; }
+@media (max-width: 640px) { .guide-cta .btn-primary { margin-left: 0; } }
+.related-guides { margin: 28px 0 8px; }
+.related-guides > h2 {
+  font-size: 1.4rem; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 14px;
+}
+.author-box {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; margin: 24px 0;
+}
+.author-avatar {
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.6rem; background: var(--brand-glow);
+}
+.author-name { font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.author-bio { font-size: 0.92rem; color: var(--ink-secondary); max-width: 78ch; }
+.author-bio a { color: var(--brand); text-decoration: underline; }
+
+/* Calculator pages: link to the matching guide */
+.guide-link-card {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1.5px solid #F59E0B; border-radius: var(--radius);
+  background: var(--card); padding: 14px 18px; margin-top: 16px;
+}
+.guide-link-card p { color: var(--ink-secondary); font-size: 0.95rem; }
+.guide-link-card a { color: var(--brand); font-weight: 700; margin-left: auto; white-space: nowrap; }
+.guide-link-card a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .guide-link-card a { margin-left: 0; } }

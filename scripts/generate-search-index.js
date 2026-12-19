@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function generateSearchIndex({ calculatorsData, distDir }) {
+function generateSearchIndex({ calculatorsData, blogData, distDir }) {
   const publishedCalcs = calculatorsData.calculators.filter((c) => c.published);
 
   const index = publishedCalcs.map((calc) => {
@@ -19,12 +19,27 @@ function generateSearchIndex({ calculatorsData, distDir }) {
     };
   });
 
+  const publishedPosts = ((blogData && blogData.posts) || []).filter((p) => p.published);
+  publishedPosts.forEach((post) => {
+    index.push({
+      slug: post.slug,
+      silo: 'guides',
+      siloTitle: 'Guides',
+      icon: '📖',
+      title: post.title,
+      shortTitle: post.title,
+      description: post.metaDescription,
+      keywords: ['guide', post.category.toLowerCase()],
+      url: `/guides/${post.slug}/`
+    });
+  });
+
   fs.writeFileSync(
     path.join(distDir, 'search-index.json'),
     JSON.stringify(index, null, 2),
     'utf8'
   );
-  console.log(`✓ Generated search-index.json (${index.length} tools)`);
+  console.log(`✓ Generated search-index.json (${index.length} entries)`);
 }
 
 module.exports = { generateSearchIndex };

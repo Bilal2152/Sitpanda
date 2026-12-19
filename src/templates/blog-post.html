@@ -10,30 +10,47 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li aria-current="page">{{shortTitle}}</li>
       </ol>
     </nav>
 
     <article class="blog-wrapper">
       <header class="blog-header">
+        <span class="guide-badge">{{category}}</span>
+        <h1>{{h1}}</h1>
+        <p class="blog-lead">{{metaDescription}}</p>
         <div class="blog-meta">
-          <span class="answer-badge">{{category}}</span>
+          <span>By <a href="/about/">Bilal</a></span>
+          <span>•</span>
           <span>Published: {{date}}</span>
           <span>•</span>
           <span>Last reviewed: {{lastReviewed}}</span>
           <span>•</span>
           <span>{{readTime}}</span>
         </div>
-        <h1>{{h1}}</h1>
-        <p class="blog-lead">{{metaDescription}}</p>
+        {{quickAnswer}}
       </header>
 
       {{adTop}}
 
-      <div class="article-body">
+      {{toc}}
+
+      <div class="article-body guide-body">
         {{contentHtml}}
       </div>
+
+      {{guideCta}}
+
+      {{relatedGuides}}
+
+      <aside class="author-box" aria-label="About the author">
+        <div class="author-avatar" aria-hidden="true">🐼</div>
+        <div>
+          <p class="author-name">Bilal</p>
+          <p class="author-bio">Owner and founder of SitPanda. Bilal builds and reviews SitPanda's Pakistan-first calculators and guides so every number can be checked against its source. <a href="/about/">More about SitPanda</a></p>
+        </div>
+      </aside>
 
       {{relatedTools}}
     </article>
@@ -53,7 +70,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=17"></script>
-  <script src="/assets/js/search.js?v=17"></script>
+  <script src="/assets/js/main.js?v=18"></script>
+  <script src="/assets/js/search.js?v=18"></script>
 </body>
 </html>

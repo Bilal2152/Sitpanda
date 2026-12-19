@@ -91,6 +91,47 @@ function renderCard(calc, siloShortTitle) {
 </a></div>`;
 }
 
+function slugifyHeading(text) {
+  return text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[a-z]+;/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// Add id anchors to article H2s and build a table of contents from them.
+function addHeadingIdsAndToc(html) {
+  const tocItems = [];
+  const seen = {};
+  const withIds = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (match, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    let id = slugifyHeading(text) || 'section';
+    if (seen[id]) id = `${id}-${++seen[id]}`;
+    else seen[id] = 1;
+    tocItems.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  const tocHtml = tocItems.length
+    ? `<nav class="guide-toc" aria-label="Table of contents">
+      <h2>On this page</h2>
+      <ol>
+        ${tocItems.map((t) => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`).join('\n        ')}
+      </ol>
+    </nav>`
+    : '';
+  return { html: withIds, tocHtml };
+}
+
+function renderGuideCard(post) {
+  return `<a href="/guides/${post.slug}/" class="guide-card" data-guide-category="${escapeHtml(post.category)}">
+  <span class="guide-badge">${escapeHtml(post.category)}</span>
+  <h3>${escapeHtml(post.title)}</h3>
+  <p>${escapeHtml(post.metaDescription)}</p>
+  <span class="guide-card-meta">${escapeHtml(post.readTime || '5 min read')} · Reviewed ${formatDate(post.lastReviewed || post.date)}</span>
+</a>`;
+}
+
 function buildSite() {
   console.log('🐼 Building SitPanda...');
 
@@ -126,6 +167,7 @@ function buildSite() {
   const calcTpl = readText('templates/calculator.html');
   const hubTpl = readText('templates/category-hub.html');
   const blogTpl = readText('templates/blog-post.html');
+  const guidesHubTpl = readText('templates/guides-hub.html');
   const legalTpl = readText('templates/legal.html');
 
   const navLinksHtml = site.nav
@@ -357,7 +399,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=17">\n<link rel="stylesheet" href="/assets/css/blog.css?v=17">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=18">\n<link rel="stylesheet" href="/assets/css/blog.css?v=18">',
         schemas
       }),
       header: headerHtml,
@@ -377,6 +419,14 @@ function buildSite() {
           ? `<p class="answer-source">${escapeHtml(calc.sourceNote)}</p>`
           : ''
       }),
+      guideLink: (() => {
+        const guide = (blogData.posts || []).find(
+          (p) => p.published && p.ctaTool === calc.slug
+        );
+        return guide
+          ? `<div class="guide-link-card"><span aria-hidden="true">📖</span><p><strong>Want the full explanation?</strong> Read our guide: ${escapeHtml(guide.title)}</p><a href="/guides/${guide.slug}/">Read the full guide →</a></div>`
+          : '';
+      })(),
       adTop: getAdHtml('topBanner'),
       adMiddle: getAdHtml('inContent'),
       calculatorUi: uiHtml,
@@ -408,7 +458,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=17">'
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=18">'
         }),
         header: headerHtml,
         footer: footerHtml,
@@ -421,16 +471,19 @@ function buildSite() {
     }
   }
 
-  // 6. BUILD PUBLISHED BLOG POSTS + BLOG HUB
+  // 6. BUILD PUBLISHED GUIDES + GUIDES HUB (dist/guides/...)
   const publishedPosts = (blogData.posts || []).filter((p) => p.published);
   if (publishedPosts.length > 0) {
-    const blogOutDir = path.join(DIST, 'blog');
-    ensureDir(blogOutDir);
+    const guidesOutDir = path.join(DIST, 'guides');
+    ensureDir(guidesOutDir);
 
     publishedPosts.forEach((post) => {
       const mdPath = path.join(SRC, 'content/blog', `${post.slug}.md`);
       if (!fs.existsSync(mdPath)) return;
       const parsed = matter(fs.readFileSync(mdPath, 'utf8'));
+      const faqs = Array.isArray(parsed.data.faqs) ? parsed.data.faqs : [];
+      const { html: bodyHtml, tocHtml } = addHeadingIdsAndToc(marked.parse(parsed.content));
+
       const relatedItems = (post.relatedTools || []).map((s) => calcMap[s]).filter(Boolean);
       const relatedHtml = relatedItems.length
         ? renderVars(relatedTpl, {
@@ -440,74 +493,163 @@ function buildSite() {
           })
         : '';
 
-      const postDir = path.join(blogOutDir, post.slug);
+      const ctaCalc = post.ctaTool ? calcMap[post.ctaTool] : null;
+      const guideCtaHtml = ctaCalc
+        ? `<section class="guide-cta" aria-label="Related calculator">
+        <div>
+          <h2>${escapeHtml(post.ctaTitle || ctaCalc.title)}</h2>
+          <p>${escapeHtml(post.ctaText || ctaCalc.metaDescription)}</p>
+        </div>
+        <a class="btn-primary" href="/${ctaCalc.silo}/${ctaCalc.slug}/">Open Calculator →</a>
+      </section>`
+        : '';
+
+      const siblingGuides = publishedPosts.filter((p) => p.slug !== post.slug);
+      const relatedGuidesHtml = siblingGuides.length
+        ? `<section class="related-guides" aria-labelledby="relatedGuidesHeading">
+        <h2 id="relatedGuidesHeading">📖 Related Guides</h2>
+        <div class="guide-grid">
+          ${siblingGuides.map((p) => renderGuideCard(p)).join('\n          ')}
+        </div>
+      </section>`
+        : '';
+
+      const quickAnswerHtml = parsed.data.quickAnswer
+        ? `<div class="guide-qa" role="region" aria-label="Quick Answer">
+          <span class="answer-badge">⚡ Quick Answer</span>
+          <p>${escapeHtml(parsed.data.quickAnswer)}</p>
+        </div>`
+        : '';
+
+      const schemas = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: post.title,
+          description: post.metaDescription,
+          url: `${baseUrl}/guides/${post.slug}/`,
+          mainEntityOfPage: `${baseUrl}/guides/${post.slug}/`,
+          inLanguage: 'en-PK',
+          datePublished: post.date,
+          dateModified: post.lastReviewed || post.date,
+          author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+          publisher: { '@id': `${baseUrl}/#organization` }
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Guides', item: `${baseUrl}/guides/` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: `${baseUrl}/guides/${post.slug}/` }
+          ]
+        }
+      ];
+      if (faqs.length > 0) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        });
+      }
+
+      const postDir = path.join(guidesOutDir, post.slug);
       ensureDir(postDir);
 
       const outHtml = renderVars(blogTpl, {
         head: buildHead({
           title: `${post.title} — ${site.name}`,
           metaDescription: post.metaDescription,
-          canonical: `${baseUrl}/blog/${post.slug}/`,
+          canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=17">',
-          schemas: [
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Article',
-              headline: post.title,
-              datePublished: post.date,
-              dateModified: post.lastReviewed || post.date,
-              author: { '@type': 'Person', name: site.author.name, url: site.author.url }
-            }
-          ]
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=18">',
+          schemas
         }),
         header: headerHtml,
         footer: footerHtml,
         shortTitle: post.title,
         category: post.category,
-        date: post.date,
-        lastReviewed: post.lastReviewed || post.date,
+        date: formatDate(post.date),
+        lastReviewed: formatDate(post.lastReviewed || post.date),
         readTime: post.readTime || '5 min read',
         h1: post.title,
         metaDescription: post.metaDescription,
+        quickAnswer: quickAnswerHtml,
         adTop: getAdHtml('topBanner'),
-        contentHtml: marked.parse(parsed.content),
+        toc: tocHtml,
+        contentHtml: bodyHtml + renderFaqs(faqs),
+        guideCta: guideCtaHtml,
+        relatedGuides: relatedGuidesHtml,
         relatedTools: relatedHtml
       });
       fs.writeFileSync(path.join(postDir, 'index.html'), outHtml, 'utf8');
     });
 
-    // Blog Hub Index
-    const blogHubHtml = renderVars(hubTpl, {
+    // Guides Hub Index
+    const guideCategories = ['All', 'Pakistan', 'Finance', 'Property', 'Health', 'Everyday'];
+    const featuredPost = publishedPosts.find((p) => p.featured) || publishedPosts[0];
+    const gridPosts = publishedPosts.filter((p) => p !== featuredPost);
+    const guidesHubHtml = renderVars(guidesHubTpl, {
       head: buildHead({
-        title: `Guides & Calculators Blog — ${site.name}`,
-        metaDescription: 'Practical financial, tax, land measurement, and everyday calculation guides.',
-        canonical: `${baseUrl}/blog/`
+        title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
+        metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
+        canonical: `${baseUrl}/guides/`,
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=18">',
+        schemas: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'SitPanda Guides',
+            url: `${baseUrl}/guides/`,
+            inLanguage: 'en-PK',
+            publisher: { '@id': `${baseUrl}/#organization` },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: publishedPosts.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: p.title,
+                url: `${baseUrl}/guides/${p.slug}/`
+              }))
+            }
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Guides', item: `${baseUrl}/guides/` }
+            ]
+          }
+        ]
       }),
       header: headerHtml,
       footer: footerHtml,
       adTop: getAdHtml('topBanner'),
-      siloShortTitle: 'Blog',
-      siloTitle: '📝 Guides & Explainers',
-      siloBadgeHtml: '',
-      siloDescription: 'In-depth guides on Pakistan tax slabs, Zakat calculation, property units, and personal finance.',
-      siloCards: publishedPosts
+      guideChips: guideCategories
         .map(
-          (p) => `<a href="/blog/${p.slug}/" class="calc-card">
-  <div class="calc-icon">📖</div>
-  <h3>${p.title}</h3>
-  <p>${p.metaDescription}</p>
-  <span class="calc-tag">${p.category} • ${p.readTime || '5 min'}</span>
-</a>`
+          (c, i) =>
+            `<button type="button" class="guide-chip${i === 0 ? ' active' : ''}" data-guide-filter="${c}">${c}</button>`
         )
-        .join('\n')
+        .join('\n      '),
+      featuredGuide: `<a href="/guides/${featuredPost.slug}/" class="guide-featured" data-guide-category="${escapeHtml(featuredPost.category)}">
+      <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
+      <h2>${escapeHtml(featuredPost.title)}</h2>
+      <p>${escapeHtml(featuredPost.metaDescription)}</p>
+      <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal</div>
+    </a>`,
+      guideCards: gridPosts.map((p) => renderGuideCard(p)).join('\n        ')
     });
-    fs.writeFileSync(path.join(blogOutDir, 'index.html'), blogHubHtml, 'utf8');
+    fs.writeFileSync(path.join(guidesOutDir, 'index.html'), guidesHubHtml, 'utf8');
   }
 
   // 7. GENERATE SITEMAP, SEARCH INDEX & LLMS.TXT
   generateSitemap({ site, calculatorsData, blogData, legalSlugs, distDir: DIST });
-  generateSearchIndex({ calculatorsData, distDir: DIST });
+  generateSearchIndex({ calculatorsData, blogData, distDir: DIST });
   generateLlmsTxt({ site, calculatorsData, blogData, distDir: DIST });
 
   console.log(`✅ Build complete! Published ${publishedCalcs.length} calculators & ${legalSlugs.length} legal pages.`);

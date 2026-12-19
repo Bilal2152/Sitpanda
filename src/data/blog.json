@@ -1,39 +1,61 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-20",
   "posts": [
     {
       "slug": "pakistan-salary-tax-slabs-guide",
-      "published": false,
-      "title": "Pakistan Salary Tax Slabs & Income Tax Calculation Guide (2026-27)",
-      "metaDescription": "Complete guide to FBR salaried income tax slabs in Pakistan with step-by-step worked examples and tax-saving tips.",
+      "published": true,
+      "featured": true,
+      "title": "Pakistan Salary Tax Slabs & Income Tax Guide (2026-27)",
+      "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples — see exactly how much tax is deducted from a PKR 150,000 salary.",
       "category": "Pakistan",
-      "date": "2026-12-02",
-      "lastReviewed": "2026-12-02",
-      "readTime": "6 min read",
-      "relatedTools": ["salary-tax-pakistan", "zakat-calculator", "inflation-calculator"]
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "7 min read",
+      "relatedTools": [
+        "salary-tax-pakistan",
+        "zakat-calculator",
+        "inflation-calculator"
+      ],
+      "ctaTool": "salary-tax-pakistan",
+      "ctaTitle": "Calculate your exact salary tax",
+      "ctaText": "Instant result with the official 2026-27 FBR slabs."
     },
     {
       "slug": "marla-to-square-feet-pakistan-guide",
-      "published": false,
+      "published": true,
       "title": "Marla to Square Feet in Pakistan: 225 vs 250 vs 272.25 Explained",
-      "metaDescription": "Understand why Marla size varies across Lahore, Islamabad, Karachi, and housing societies like DHA and Bahria Town.",
-      "category": "Pakistan",
-      "date": "2026-12-02",
-      "lastReviewed": "2026-12-02",
-      "readTime": "5 min read",
-      "relatedTools": ["marla-kanal-converter", "mortgage-calculator", "electricity-bill-pakistan"]
+      "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town — with conversion tables for Marla, Kanal, Gaj and square feet.",
+      "category": "Property",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "marla-kanal-converter",
+        "mortgage-calculator",
+        "electricity-bill-pakistan"
+      ],
+      "ctaTool": "marla-kanal-converter",
+      "ctaTitle": "Convert Marla, Kanal and square feet",
+      "ctaText": "Pick your regional standard — 225, 250 or 272.25 sq ft — and convert instantly."
     },
     {
       "slug": "zakat-calculation-complete-guide",
-      "published": false,
+      "published": true,
       "title": "How to Calculate Zakat on Cash, Gold, Silver & Investments",
-      "metaDescription": "Step-by-step guide to calculating 2.5% annual Zakat, understanding Gold vs Silver Nisab, and deductible liabilities.",
+      "metaDescription": "Step-by-step 2.5% Zakat calculation: gold vs silver Nisab, dated PKR thresholds, worked examples, and which debts you may deduct.",
       "category": "Finance",
-      "date": "2026-12-02",
-      "lastReviewed": "2026-12-02",
-      "readTime": "7 min read",
-      "relatedTools": ["zakat-calculator", "tola-gold-converter", "savings-goal-calculator"]
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "zakat-calculator",
+        "tola-gold-converter",
+        "salary-tax-pakistan"
+      ],
+      "ctaTool": "zakat-calculator",
+      "ctaTitle": "Calculate your Zakat in seconds",
+      "ctaText": "Dated APGJSA reference rates prefilled — replace with today's rate and get your exact amount."
     }
   ]
 }

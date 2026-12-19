@@ -102,6 +102,27 @@ input, select { font-family: inherit; }
   transition: all var(--transition);
 }
 .search-trigger:hover { border-color: var(--brand); color: var(--brand); }
+.guides-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 16px; border-radius: 999px;
+  background: #F59E0B; color: #1A1205;
+  font-size: 0.86rem; font-weight: 800; line-height: 1.2;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.45);
+  transition: all var(--transition); white-space: nowrap;
+}
+.guides-pill:hover { background: #FBBF24; color: #1A1205; transform: translateY(-1px); }
+.mobile-nav a.guides-pill-mobile {
+  align-self: flex-start; color: #1A1205; padding: 9px 18px;
+}
+.mobile-nav a.guides-pill-mobile:hover { background: #FBBF24; color: #1A1205; }
+@media (max-width: 640px) {
+  .guides-pill { padding: 7px 12px; font-size: 0.8rem; }
+}
+@media (max-width: 420px) {
+  .guides-pill-text { display: none; }
+  .guides-pill { padding: 7px 10px; }
+  .mobile-nav a.guides-pill-mobile .guides-pill-text { display: inline; }
+}
 .theme-toggle, .mobile-menu-btn {
   width: 40px; height: 40px; border-radius: 50%;
   background: var(--bg-elevated); border: 1px solid var(--border);
