@@ -156,7 +156,7 @@ class El {
 function parseDefaults(slug) {
   const md = fs.readFileSync(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
   const fields = [];
-  const re = /<(input|select)\b[^>]*\bid="([^"]+)"[^>]*>/g;
+  const re = /<(input|select|textarea)\b[^>]*\bid="([^"]+)"[^>]*>/g;
   let m;
   while ((m = re.exec(md)) !== null) {
     const [tag, kind, id] = m;
@@ -183,6 +183,10 @@ function parseDefaults(slug) {
         if (/\bselected\b/.test(o[2])) field.value = o[1];
       }
       if (!field.value && field.options.length) field.value = field.options[0].value;
+    }
+    if (kind === 'textarea') {
+      const end = md.indexOf('</textarea>', re.lastIndex);
+      field.value = md.slice(re.lastIndex, end === -1 ? undefined : end).trim();
     }
     fields.push(field);
   }
@@ -553,7 +557,74 @@ const CASES = [
       expect: { resSolSize: '5.00 kW', resSolMonthlySave: 'PKR 33,000', resSolPayback: '1.7 Years' }
     },
     invalid: { set: { solSunHours: '0' }, primary: 'resSolSize' }
+  }  ,
+  {
+    slug: 'petrol-cost-pakistan',
+    // 100 km / 14 km/L = 7.142857 L x PKR 301 = PKR 2,150; per km 21.50; x22 trips = 47,300.
+    defaults: { resPetrolCost: 'PKR 2,150', resPetrolLitres: '7.14 L', resPetrolPerKm: 'PKR 21.50', resPetrolMonthly: 'PKR 47,300' },
+    // 50 km / 50 km/L = 1 L x 301 = 301; x30 trips = 9,030.
+    changed: { set: { petrolDistance: '50', petrolMileage: '50', petrolTrips: '30' }, expect: { resPetrolCost: 'PKR 301', resPetrolMonthly: 'PKR 9,030' } },
+    invalid: { set: { petrolMileage: '0' }, primary: 'resPetrolCost' }
+  },
+  {
+    slug: 'savings-goal-calculator',
+    // (1,000,000 - 200,000) / 24 = 33,333.33 -> 33,333; contributions 800,000; no return.
+    defaults: { resSaveMonthly: 'PKR 33,333', resSaveContrib: 'PKR 800,000', resSaveInterest: 'PKR 0' },
+    // 12%/yr = 1%/mo: saved grows 200,000x1.01^24=253,947; gap 746,053;
+    // monthly = 746,053x0.01/(1.01^24-1) = 27,658.78 -> 27,659.
+    changed: { set: { saveReturn: '12' }, expect: { resSaveMonthly: 'PKR 27,659' } },
+    invalid: { set: { saveMonths: '0' }, primary: 'resSaveMonthly' }
+  },
+  {
+    slug: 'profit-margin-calculator',
+    // 1,000-800=200; margin 200/1,000=20%; markup 200/800=25%.
+    defaults: { resPmProfit: 'PKR 200', resPmMargin: '20.00%', resPmMarkup: '25.00%', resPmStatus: 'Profit' },
+    // Loss: 800-1,000=-200; margin -200/800=-25%; markup -200/1,000=-20%.
+    changed: { set: { pmCost: '1000', pmSelling: '800' }, expect: { resPmProfit: '-PKR 200', resPmMargin: '-25.00%', resPmMarkup: '-20.00%', resPmStatus: 'Loss' } },
+    invalid: { set: { pmCost: '0' }, primary: 'resPmProfit' }
+  },
+  {
+    slug: 'discount-calculator',
+    // 20% of 5,000 = 1,000 saved; sale 4,000.
+    defaults: { resDiscSale: 'PKR 4,000', resDiscSave: 'PKR 1,000' },
+    // 15% of 2,500 = 375 saved; sale 2,125.
+    changed: { set: { discPrice: '2500', discPercent: '15' }, expect: { resDiscSale: 'PKR 2,125', resDiscSave: 'PKR 375' } },
+    invalid: { set: { discPercent: '101' }, primary: 'resDiscSale' }
+  },
+  {
+    slug: 'simple-interest-calculator',
+    // I = 100,000 x 10% x 3 = 30,000; total 130,000; monthly equiv 30,000/36=833.
+    defaults: { resSiTotal: 'PKR 130,000', resSiInterest: 'PKR 30,000', resSiMonthly: 'PKR 833' },
+    // 50,000 x 12.5% x 2 = 12,500; total 62,500.
+    changed: { set: { siPrincipal: '50000', siRate: '12.5', siYears: '2' }, expect: { resSiTotal: 'PKR 62,500', resSiInterest: 'PKR 12,500' } },
+    invalid: { set: { siYears: '0' }, primary: 'resSiTotal' }
+  },
+  {
+    slug: 'bmr-calculator',
+    // Mifflin-St Jeor man: 10x72 + 6.25x173 - 5x30 + 5 = 1,656.25 -> 1,656;
+    // TDEE moderate x1.55 = 2,567.19 -> 2,567.
+    defaults: { resBmrValue: '1,656 kcal/day', resBmrTdee: '2,567 kcal/day' },
+    // Woman 25y 60kg 165cm: 600+1,031.25-125-161=1,345.25 -> 1,345; sedentary x1.2=1,614.3 -> 1,614.
+    changed: { set: { bmrSex: 'female', bmrAge: '25', bmrWeight: '60', bmrHeight: '165', bmrActivity: '1.2' }, expect: { resBmrValue: '1,345 kcal/day', resBmrTdee: '1,614 kcal/day' } },
+    invalid: { set: { bmrWeight: '0' }, primary: 'resBmrValue' }
+  },
+  {
+    slug: 'date-difference-calculator',
+    // 2026-01-01 -> 2026-12-20: Dec 20 is day 354 of non-leap 2026, diff 353 = 50w 3d.
+    defaults: { resDdDays: '353 days', resDdWeeks: '50 weeks, 3 days' },
+    // 2025-12-20 -> 2026-12-20 = 365 days (2026 non-leap span).
+    changed: { set: { ddStart: '2025-12-20' }, expect: { resDdDays: '365 days' } },
+    invalid: { set: { ddStart: '2026-12-20', ddEnd: '2026-01-01' }, primary: 'resDdDays' }
+  },
+  {
+    slug: 'average-calculator',
+    // 10,20,30,40,50: sum 150, mean 30, median 30, no mode, range 40.
+    defaults: { resAvgMean: '30.00', resAvgMedian: '30.00', resAvgMode: 'No mode', resAvgRange: '40.00', resAvgSum: '150.00', resAvgCount: '5' },
+    // 5,5,10,15: sum 35, mean 8.75, median (5+10)/2=7.50, mode 5.
+    changed: { set: { avgInput: '5, 5, 10, 15' }, expect: { resAvgMean: '8.75', resAvgMedian: '7.50', resAvgMode: '5.00' } },
+    invalid: { set: { avgInput: '10, abc, 30' }, primary: 'resAvgMean' }
   }
+
 ];
 
 /* ------------------------------------------------------------------ */

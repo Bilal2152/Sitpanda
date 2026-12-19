@@ -73,7 +73,7 @@ window.SitPandaCalc = {
   onAnyChange(callback) {
     const app = document.getElementById('calculatorApp');
     if (!app) return;
-    app.querySelectorAll('input, select').forEach((el) => {
+    app.querySelectorAll('input, select, textarea').forEach((el) => {
       el.addEventListener('input', callback);
       el.addEventListener('change', callback);
     });
@@ -106,7 +106,7 @@ window.SitPandaCalc = {
     if (!app || app.dataset.shareInit) return;
     app.dataset.shareInit = '1';
 
-    const fields = Array.from(app.querySelectorAll('input, select')).filter(
+    const fields = Array.from(app.querySelectorAll('input, select, textarea')).filter(
       (el) => el.id && el.type !== 'range' && el.type !== 'hidden'
     );
     if (!fields.length) return;
