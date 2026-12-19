@@ -136,9 +136,9 @@
         "electricity-pk.json"
       ],
       "related": [
+        "petrol-cost-pakistan",
         "solar-savings-pakistan",
-        "salary-tax-pakistan",
-        "percentage-calculator"
+        "salary-tax-pakistan"
       ],
       "lastReviewed": "2026-12-20",
       "sourceNote": "Source: NEPRA / K-Electric uniform tariff dataset (S.R.O. 279(I)/2026), reviewed 8 December 2026."
@@ -172,27 +172,26 @@
     {
       "slug": "petrol-cost-pakistan",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "⛽",
-      "title": "Petrol & Bike/Car Fuel Cost Calculator Pakistan",
+      "title": "Petrol Cost Calculator Pakistan — Trip & Monthly Fuel",
       "shortTitle": "Petrol Cost PK",
-      "metaDescription": "Calculate daily commute and long-route petrol or diesel expenses in Pakistan based on vehicle mileage (km/l).",
+      "metaDescription": "Free petrol cost calculator for Pakistan: 100 km at 14 km/l and PKR 301/litre costs PKR 2,150. Find litres, cost per km and monthly fuel spend.",
       "keywords": [
         "petrol price pakistan",
         "bike fuel average calculator",
         "trip fuel cost pkr"
       ],
-      "answerSummary": "Divide total trip distance (km) by your bike or car mileage (km/l) and multiply by the current PKR fuel rate per liter.",
-      "dataDependencies": [
-        "fuel-prices-pk.json"
-      ],
+      "answerSummary": "A 100 km trip in a car giving 14 km/l uses 7.14 litres; at PKR 301 per litre that is PKR 2,150, or PKR 21.50 per km. Enter your distance, mileage and pump price for your exact cost.",
+      "dataDependencies": [],
       "related": [
-        "fuel-cost-calculator",
         "electricity-bill-pakistan",
-        "salary-tax-pakistan"
+        "solar-savings-pakistan",
+        "discount-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20",
+      "sourceNote": "Reference price: OGRA petrol PKR 301/litre effective 19 December 2026 (reported by Dawn) — replace with today's pump price."
     },
     {
       "slug": "zakat-calculator",
@@ -284,57 +283,57 @@
       "answerSummary": "PKR 100,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about PKR 259,374 before any monthly contributions.",
       "dataDependencies": [],
       "related": [
-        "inflation-calculator",
-        "salary-calculator",
-        "zakat-calculator"
+        "savings-goal-calculator",
+        "simple-interest-calculator",
+        "inflation-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
     {
       "slug": "savings-goal-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🎯",
-      "title": "Savings Goal Calculator",
+      "title": "Savings Goal Calculator — Monthly Saving Needed",
       "shortTitle": "Savings Goal",
-      "metaDescription": "Find out how much you need to save every month—or how long it will take—to reach your financial target.",
+      "metaDescription": "Free savings goal calculator: to reach PKR 1,000,000 in 24 months with PKR 200,000 saved, set aside PKR 33,333 a month. Optional return included.",
       "keywords": [
         "savings calculator",
         "monthly savings target",
         "financial goal"
       ],
-      "answerSummary": "Determine the exact monthly deposit required to reach your target savings amount within your chosen timeframe.",
+      "answerSummary": "To reach PKR 1,000,000 in 24 months starting with PKR 200,000 saved, you need to save PKR 33,333 per month with no return. Add an expected annual return and the required monthly saving falls.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
-        "retirement-calculator",
+        "simple-interest-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "profit-margin-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💼",
-      "title": "Profit Margin & Markup Calculator",
+      "title": "Profit Margin & Markup Calculator — Margin vs Markup",
       "shortTitle": "Profit Margin",
-      "metaDescription": "Calculate gross profit margin, markup percentage, and net profit per unit for e-commerce and retail products.",
+      "metaDescription": "Free profit margin calculator: buy at PKR 800, sell at PKR 1,000 and profit is PKR 200 — a 20% margin but 25% markup. See both figures instantly, free.",
       "keywords": [
         "profit margin calculator",
         "markup vs margin",
         "ecommerce pricing"
       ],
-      "answerSummary": "Enter your product cost and selling price to instantly see gross profit, profit margin percentage, and markup percentage.",
+      "answerSummary": "Buying at PKR 800 and selling at PKR 1,000 gives PKR 200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
       "dataDependencies": [],
       "related": [
         "discount-calculator",
-        "break-even-calculator",
-        "gst-vat-calculator"
+        "percentage-calculator",
+        "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "mortgage-calculator",
@@ -428,24 +427,24 @@
     {
       "slug": "simple-interest-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "➕",
-      "title": "Simple Interest Calculator",
+      "title": "Simple Interest Calculator — I = P × R × T",
       "shortTitle": "Simple Interest",
-      "metaDescription": "Calculate simple interest and total maturity amount using principal, rate, and time.",
+      "metaDescription": "Free simple interest calculator: PKR 100,000 at 10% for 3 years earns PKR 30,000 interest, PKR 130,000 total. Uses I = P × R × T with no compounding.",
       "keywords": [
         "simple interest",
         "interest formula"
       ],
-      "answerSummary": "Simple interest is calculated as Principal × Rate × Time without compounding on prior interest.",
+      "answerSummary": "PKR 100,000 at 10% simple interest for 3 years earns PKR 30,000, for a total of PKR 130,000. Simple interest is principal × rate × time, with no interest on interest.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
-        "loan-calculator",
-        "savings-goal-calculator"
+        "savings-goal-calculator",
+        "loan-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "investment-return-calculator",
@@ -645,9 +644,9 @@
       "answerSummary": "BMI is calculated as weight in kilograms divided by height in meters squared (kg/m²), categorizing adults from underweight to obese.",
       "dataDependencies": [],
       "related": [
+        "bmr-calculator",
         "calorie-calculator",
-        "age-calculator",
-        "percentage-calculator"
+        "age-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -668,9 +667,9 @@
       "answerSummary": "Daily maintenance calories (TDEE) equal BMR from the Mifflin-St Jeor equation multiplied by an activity factor; a 500 kcal daily deficit loses ~0.5 kg/week.",
       "dataDependencies": [],
       "related": [
+        "bmr-calculator",
         "bmi-calculator",
-        "age-calculator",
-        "percentage-calculator"
+        "age-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -744,24 +743,24 @@
     {
       "slug": "bmr-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔥",
-      "title": "BMR Calculator (Basal Metabolic Rate)",
+      "title": "BMR Calculator — Basal Metabolic Rate & TDEE",
       "shortTitle": "BMR Calculator",
-      "metaDescription": "Calculate how many calories your body burns at complete rest using the Mifflin-St Jeor formula.",
+      "metaDescription": "Free BMR calculator using Mifflin-St Jeor: a 30-year-old man, 72 kg, 173 cm burns 1,656 kcal/day at rest and about 2,567 kcal/day moderately active.",
       "keywords": [
         "bmr calculator",
         "basal metabolic rate"
       ],
-      "answerSummary": "Your BMR is the number of calories your body requires each day to maintain basic vital functions at complete rest.",
+      "answerSummary": "A 30-year-old man weighing 72 kg at 173 cm has a BMR of 1,656 kcal/day by Mifflin-St Jeor. Moderately active, his total daily burn (TDEE) is about 2,567 kcal/day.",
       "dataDependencies": [],
       "related": [
         "calorie-calculator",
-        "macro-calculator",
-        "bmi-calculator"
+        "bmi-calculator",
+        "age-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ideal-weight-calculator",
@@ -913,34 +912,34 @@
       "answerSummary": "15% of 2,500 is 375; 50 out of 200 is 25%; and a rise from 100 to 150 is a 50% increase. All three percentage modes are solved instantly.",
       "dataDependencies": [],
       "related": [
-        "salary-calculator",
-        "inflation-calculator",
-        "compound-interest-calculator"
+        "discount-calculator",
+        "average-calculator",
+        "profit-margin-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
     {
       "slug": "average-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "📐",
-      "title": "Average Calculator (Mean, Median, Mode & Range)",
+      "title": "Average Calculator — Mean, Median, Mode & Range",
       "shortTitle": "Average",
-      "metaDescription": "Compute arithmetic mean, median, mode, sum, count, and range from any comma-separated list of numbers.",
+      "metaDescription": "Free average calculator: the mean of 10, 20, 30, 40, 50 is 30, median 30, range 40. Paste any list for mean, median, mode, sum, count and range fast.",
       "keywords": [
         "average calculator",
         "mean median mode",
         "number average"
       ],
-      "answerSummary": "Paste or type any list of numbers to instantly find the mean (average), median, mode, sum, and range.",
+      "answerSummary": "The numbers 10, 20, 30, 40 and 50 have a mean of 30, a median of 30, no mode, a sum of 150 and a range of 40. Paste any comma-separated list to get all six instantly.",
       "dataDependencies": [],
       "related": [
-        "standard-deviation-calculator",
         "percentage-calculator",
-        "gpa-calculator"
+        "date-difference-calculator",
+        "bmi-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "scientific-calculator",
@@ -1136,7 +1135,7 @@
       "answerSummary": "Exact age counts completed years, months and days from your date of birth, plus total days lived and the days remaining until your next birthday.",
       "dataDependencies": [],
       "related": [
-        "percentage-calculator",
+        "date-difference-calculator",
         "bmi-calculator",
         "calorie-calculator"
       ],
@@ -1145,24 +1144,24 @@
     {
       "slug": "date-difference-calculator",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "📅",
-      "title": "Date Difference Calculator (Days Between Dates)",
+      "title": "Date Difference Calculator — Days Between Dates",
       "shortTitle": "Date Difference",
-      "metaDescription": "Count exact calendar days, weeks, months, and years between any two start and end dates.",
+      "metaDescription": "Free date difference calculator: 1 January 2026 to 20 December 2026 is 353 days, or 50 weeks and 3 days. Count days, weeks and months between dates.",
       "keywords": [
         "days between dates",
         "date duration calculator"
       ],
-      "answerSummary": "Calculate the exact number of days, weeks, and months between any two calendar dates.",
+      "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days — 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
       "dataDependencies": [],
       "related": [
-        "working-days-calculator",
         "age-calculator",
-        "countdown-calculator"
+        "average-calculator",
+        "salary-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "time-calculator",
@@ -1304,25 +1303,25 @@
     {
       "slug": "discount-calculator",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🏷️",
-      "title": "Discount & Sale Price Calculator",
+      "title": "Discount Calculator — Sale Price & Money Saved",
       "shortTitle": "Discount Calc",
-      "metaDescription": "Calculate final price after percentage discount and total money saved while shopping.",
+      "metaDescription": "Free discount calculator: 20% off PKR 5,000 is PKR 4,000, saving PKR 1,000. Enter any price and percent off for sale price and savings instantly.",
       "keywords": [
         "discount calculator",
         "percent off calculator",
         "sale price"
       ],
-      "answerSummary": "Enter the original price and discount percentage to instantly see your final price and total savings.",
+      "answerSummary": "20% off PKR 5,000 gives a sale price of PKR 4,000 and saves PKR 1,000. Enter the original price and discount percentage to see the final price and exactly how much you save.",
       "dataDependencies": [],
       "related": [
         "percentage-calculator",
         "profit-margin-calculator",
-        "gst-vat-calculator"
+        "petrol-cost-pakistan"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "fuel-cost-calculator",
