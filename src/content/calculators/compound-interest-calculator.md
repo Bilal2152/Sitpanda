@@ -131,21 +131,21 @@ faqs:
 
 ## Compound Interest Mathematical Formula
 
-For an initial deposit $P$ compounded $n$ times per year at annual rate $r$ over $t$ years:
+For an initial deposit P compounded n times per year at annual rate r over t years:
 
-$$A_{\text{principal}} = P \left(1 + \frac{r}{n}\right)^{nt}$$
+<p class="formula-block">Future Value of Principal = P × (1 + r ÷ n)<sup>n×t</sup></p>
 
-For recurring monthly contributions ($PMT$), the effective monthly growth rate $i = \left(1 + \frac{r}{n}\right)^{n/12} - 1$ compounds each deposit across $N = 12t$ months:
+For recurring monthly contributions (PMT), the effective monthly growth rate i = ≤ft(1 + (r ÷ n))<sup>n/12</sup> - 1 compounds each deposit across N = 12t months:
 
-$$A_{\text{contributions}} = PMT \times \frac{(1 + i)^N - 1}{i}$$
+<p class="formula-block">Future Value of Contributions = PMT × [((1 + i)<sup>N</sup> − 1) ÷ i]</p>
 
-$$\text{Total Future Value} = A_{\text{principal}} + A_{\text{contributions}}$$
+<p class="formula-block">Total Future Value = Principal Growth + Contributions Growth</p>
 
 ### Worked Example
 
 Suppose you start with **PKR 100,000** and invest **PKR 10,000 every month** for **10 years** at **12% annual return** compounded monthly:
 
-1. **Total Principal Put In:** $\text{PKR } 100,000 + (\text{PKR } 10,000 \times 120\text{ months}) = \mathbf{\text{PKR } 1,300,000}$
+1. **Total Principal Put In:** PKR 100,000 + (PKR 10,000 × 120 months) = **PKR 1,300,000**
 2. **Total Compound Growth Earned:** **PKR 1,330,425** (more than doubling your invested cash)
 3. **Final Portfolio Value:** **PKR 2,630,425**
 
@@ -158,10 +158,10 @@ Suppose you start with **PKR 100,000** and invest **PKR 10,000 every month** for
 ## Frequently Asked Questions
 
 ### What is the compound interest formula?
-The lump-sum compound formula is $A = P(1 + \frac{r}{n})^{nt}$, combined with the future value of an annuity series when recurring monthly deposits are included.
+The lump-sum compound formula is A = P(1 + (r ÷ n))<sup>nt</sup>, combined with the future value of an annuity series when recurring monthly deposits are included.
 
 ### How does compounding frequency affect investment returns?
 Compounding more frequently (such as **monthly** instead of **annually**) increases your **Effective Annual Rate (APY)** because interest earns interest sooner.
 
 ### What is the Rule of 72 in compound investing?
-Divide **72** by your annual return percentage to estimate doubling time—for example, at **9%**, an investment doubles in roughly $72 \div 9 = \mathbf{8\text{ years}}$.
+Divide **72** by your annual return percentage to estimate doubling time—for example, at **9%**, an investment doubles in roughly 72 ÷ 9 = **8 years**.

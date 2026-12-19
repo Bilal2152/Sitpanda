@@ -102,21 +102,21 @@ faqs:
 
 ## Inflation & Purchasing Power Formulas
 
-$$\text{Future Cost} = P \times (1 + r)^t$$
+<p class="formula-block">Future Cost = P × (1 + r)<sup>t</sup></p>
 
-$$\text{Future Purchasing Power} = \frac{P}{(1 + r)^t}$$
+<p class="formula-block">Future Purchasing Power = P ÷ (1 + r)<sup>t</sup></p>
 
 Where:
-- **$P$** = Today's amount
-- **$r$** = Annual inflation rate ($\frac{\text{Inflation \%}}{100}$)
-- **$t$** = Number of years
+- **P** = Today's amount
+- **r** = Annual inflation rate ((Inflation % ÷ 100))
+- **t** = Number of years
 
 ### Worked Example
 
 Suppose your household monthly expenses today are **PKR 100,000**, and average annual inflation is **9.5%** over the next **10 years**:
 
-1. **Future Equivalent Cost:** $\text{PKR } 100,000 \times (1 + 0.095)^{10} = \mathbf{\text{PKR } 247,823}$ (you will need nearly $2.5\times$ as much income just to maintain the exact same lifestyle).
-2. **Purchasing Power of Idle Cash:** $\text{PKR } 100,000 \div (1.095)^{10} = \mathbf{\text{PKR } 40,351}$ (an uninvested PKR 100,000 note loses nearly **60%** of its real buying power).
+1. **Future Equivalent Cost:** PKR 100,000 × (1 + 0.095)<sup>10</sup> = **PKR 247,823** (you will need nearly 2.5× as much income just to maintain the exact same lifestyle).
+2. **Purchasing Power of Idle Cash:** PKR 100,000 ÷ (1.095)<sup>10</sup> = **PKR 40,351** (an uninvested PKR 100,000 note loses nearly **60%** of its real buying power).
 
 ## Assumptions & Limitations
 
@@ -127,10 +127,10 @@ Suppose your household monthly expenses today are **PKR 100,000**, and average a
 ## Frequently Asked Questions
 
 ### How is future cost with inflation calculated?
-Multiply today's price by $(1 + r)^t$, where $r$ is the annual inflation rate and $t$ is the number of years.
+Multiply today's price by (1 + r)<sup>t</sup>, where r is the annual inflation rate and t is the number of years.
 
 ### How do you calculate the future purchasing power of money?
-Divide today's cash amount by $(1 + r)^t$ to find what that sum will buy in today's real terms after $t$ years.
+Divide today's cash amount by (1 + r)<sup>t</sup> to find what that sum will buy in today's real terms after t years.
 
 ### Why does inflation erode cash savings over time?
-Because prices compound upward every year, any cash held at `0%` return loses real buying power at rate $\frac{1}{(1+r)^t}$.
+Because prices compound upward every year, any cash held at `0%` return loses real buying power at rate (1 ÷ (1+r)<sup>t</sup>).

@@ -32,7 +32,7 @@ ui: |
         </div>
       </div>
 
-      <p class="data-source-note" id="taxSourceNote">Loading FBR slab dataset...</p>
+      <p class="data-source-note" id="taxSourceNote">Dataset: FBR Tax Year 2026-27 (Finance Act 2026) • Reviewed: 2026-12-08</p>
     </div>
 
     <div class="result-panel" aria-live="polite">

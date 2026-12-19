@@ -88,23 +88,23 @@ In Pakistan, India, and across South Asian bullion markets, jewelers weigh gold 
 
 | Unit | Equivalent in Tola | Equivalent in Grams | Relationship |
 | :--- | :--- | :--- | :--- |
-| **1 Tola** | 1.0000 Tola | **11.6638 g** | Exactly $\frac{3}{8}$ (0.375) of a Troy Ounce |
-| **1 Masha** | $\frac{1}{12}$ Tola (0.0833) | **0.9720 g** | 12 Mashas = 1 Tola |
-| **1 Ratti** | $\frac{1}{96}$ Tola (0.0104) | **0.1215 g** | 8 Rattis = 1 Masha (96 Rattis = 1 Tola) |
+| **1 Tola** | 1.0000 Tola | **11.6638 g** | Exactly (3 ÷ 8) (0.375) of a Troy Ounce |
+| **1 Masha** | (1 ÷ 12) Tola (0.0833) | **0.9720 g** | 12 Mashas = 1 Tola |
+| **1 Ratti** | (1 ÷ 96) Tola (0.0104) | **0.1215 g** | 8 Rattis = 1 Masha (96 Rattis = 1 Tola) |
 | **1 Troy Ounce** | 2.6667 Tola | **31.1035 g** | International bullion pricing standard |
 
 ### Worked Example (Illustrative Market Rate)
 
 Suppose you have a gold bracelet weighing **2 Tola and 6 Masha** (`2.5` Tola) and you enter an **illustrative example gold rate** of **PKR 280,000 per Tola** (check your local Sarafa bazaar rate for live pricing):
 
-1. **Weight in Grams:** $2.5 \times 11.6638 = \mathbf{29.1595\text{ grams}}$
-2. **Weight in Masha:** $2.5 \times 12 = \mathbf{30\text{ Masha}}$
-3. **Weight in Ratti:** $2.5 \times 96 = \mathbf{240\text{ Ratti}}$
-4. **Illustrative Value:** $2.5 \times \text{PKR } 280,000 = \mathbf{\text{PKR } 700,000}$
+1. **Weight in Grams:** 2.5 × 11.6638 = **29.1595 grams**
+2. **Weight in Masha:** 2.5 × 12 = **30 Masha**
+3. **Weight in Ratti:** 2.5 × 96 = **240 Ratti**
+4. **Illustrative Value:** 2.5 × PKR 280,000 = **PKR 700,000**
 
 ## Assumptions & Limitations
 
-- Conversions use the official **11.6638038 grams per Tola** standard (exact $\frac{3}{8}$ Troy Ounce). Some local retail jewelers round 1 Tola to `11.66 g` or `11.664 g`.
+- Conversions use the official **11.6638038 grams per Tola** standard (exact (3 ÷ 8) Troy Ounce). Some local retail jewelers round 1 Tola to `11.66 g` or `11.664 g`.
 - Jewelry valuation depends on karat purity (**24K**, **22K**, or **21K**), stone weight deductions, and jeweler making charges (*mazdoori*), which are not deducted automatically.
 - For annual Zakat assessment on gold jewelry and cash combined, use our [Zakat Calculator](/finance/zakat-calculator/).
 

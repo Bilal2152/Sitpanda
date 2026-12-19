@@ -112,19 +112,19 @@ faqs:
 
 Clinical dietitians widely rely on the **Mifflin-St Jeor** formula to estimate resting Basal Metabolic Rate (BMR):
 
-$$\text{BMR (Men)} = (10 \times \text{Weight in kg}) + (6.25 \times \text{Height in cm}) - (5 \times \text{Age}) + 5$$
+<p class="formula-block">BMR (Men) = (10 × Weight in kg) + (6.25 × Height in cm) − (5 × Age) + 5</p>
 
-$$\text{BMR (Women)} = (10 \times \text{Weight in kg}) + (6.25 \times \text{Height in cm}) - (5 \times \text{Age}) - 161$$
+<p class="formula-block">BMR (Women) = (10 × Weight in kg) + (6.25 × Height in cm) − (5 × Age) − 161</p>
 
-$$\text{Maintenance Calories (TDEE)} = \text{BMR} \times \text{Activity Multiplier}$$
+<p class="formula-block">Maintenance Calories (TDEE) = BMR × Activity Multiplier</p>
 
 ### Worked Example
 
 For a **30-year-old man** weighing **75 kg**, **173 cm** tall, who is **Lightly Active (`1.375`)**:
 
-1. **BMR:** $(10 \times 75) + (6.25 \times 173) - (5 \times 30) + 5 = 750 + 1081.25 - 150 + 5 = \mathbf{1,686\text{ kcal/day}}$
-2. **Maintenance (TDEE):** $1,686.25 \times 1.375 = \mathbf{2,319\text{ kcal/day}}$
-3. **Steady Weight Loss (-500 kcal):** $2,319 - 500 = \mathbf{1,819\text{ kcal/day}}$
+1. **BMR:** (10 × 75) + (6.25 × 173) - (5 × 30) + 5 = 750 + 1081.25 - 150 + 5 = **1,686 kcal/day**
+2. **Maintenance (TDEE):** 1,686.25 × 1.375 = **2,319 kcal/day**
+3. **Steady Weight Loss (-500 kcal):** 2,319 - 500 = **1,819 kcal/day**
 
 ## Assumptions & Limitations
 

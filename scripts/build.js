@@ -37,6 +37,18 @@ function copyDir(srcDir, destDir) {
   }
 }
 
+// gray-matter parses unquoted YAML dates into JS Date objects; format them
+// (and ISO date strings) as e.g. "2 December 2026" instead of the raw
+// "Sat Dec 20 2026 ... GMT+0500" String(Date) output.
+function formatDate(value) {
+  if (!value) return '';
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+}
+
 function renderVars(template, vars) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) =>
     vars[key] !== undefined ? String(vars[key]) : ''
@@ -337,7 +349,7 @@ function buildSite() {
       const parsed = matter(fs.readFileSync(path.join(legalDir, file), 'utf8'));
       const title = parsed.data.title || slug;
       const shortTitle = parsed.data.shortTitle || title;
-      const lastUpdated = parsed.data.lastUpdated || '2026-12-02';
+      const lastUpdated = formatDate(parsed.data.lastUpdated || parsed.data.lastReviewed || '2026-12-02');
 
       const outDir = path.join(DIST, slug);
       ensureDir(outDir);

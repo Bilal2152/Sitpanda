@@ -86,8 +86,8 @@ ui: |
 faqs:
   - q: "How do I calculate per-day salary from monthly salary?"
     a: "Multiply your monthly salary by 12 to get your annual salary, then divide by total annual working days (260 days for a 5-day workweek, or 312 days for a 6-day workweek). For a 30-day calendar month, divide monthly pay by 30."
-  - q: "How much is $30 or $33 an hour per year?"
-    a: "Working a standard 40-hour week for 52 weeks (2,080 hours/year), $30/hour equals $62,400 per year ($5,200/month), and $33.03/hour equals $68,702.40 per year ($5,725.20/month) before taxes."
+  - q: "How much is 30 or33 an hour per year?"
+    a: "Working a standard 40-hour week for 52 weeks (2,080 hours/year), 30/hour equals62,400 per year (5,200/month), and33.03/hour equals 68,702.40 per year (5,725.20/month) before taxes."
   - q: "How do I convert annual salary to bi-weekly pay?"
     a: "Divide your annual gross salary by 26 (since there are 52 weeks in a year and bi-weekly pay occurs every 2 weeks). For example, 112,000 per year divided by 26 equals 4,307.69 per bi-weekly paycheck."
   - q: "How do I calculate Pakistani income tax on my monthly or annual salary?"
@@ -105,20 +105,20 @@ faqs:
 
 To avoid rounding errors between 4-week and 4.33-week months, all conversions first compute your **Annual Salary** using a 52-week year:
 
-$$\text{Annual Salary} = \begin{cases} \text{Hourly Rate} \times \text{Hours/Week} \times 52 \\ \text{Daily Rate} \times \text{Days/Week} \times 52 \\ \text{Weekly Pay} \times 52 \\ \text{Bi-Weekly Pay} \times 26 \\ \text{Monthly Salary} \times 12 \end{cases}$$
+<p class="formula-block">Annual Salary = Hourly Rate × Hours/Week × 52<br>or Daily Rate × Days/Week × 52<br>or Weekly Pay × 52<br>or Bi-Weekly Pay × 26<br>or Monthly Salary × 12</p>
 
 From **Annual Salary**, every other period is derived consistently:
 
-- **Monthly:** $\frac{\text{Annual}}{12}$
-- **Bi-Weekly:** $\frac{\text{Annual}}{26}$
-- **Weekly:** $\frac{\text{Annual}}{52}$
-- **Daily:** $\frac{\text{Annual}}{52 \times \text{Days/Week}}$
-- **Hourly:** $\frac{\text{Annual}}{52 \times \text{Hours/Week}}$
+- **Monthly:** (Annual ÷ 12)
+- **Bi-Weekly:** (Annual ÷ 26)
+- **Weekly:** (Annual ÷ 52)
+- **Daily:** (Annual ÷ 52 × Days/Week)
+- **Hourly:** (Annual ÷ 52 × Hours/Week)
 
 ### Worked Examples
 
 - **Example 1 (Pakistan Monthly to Per-Day Salary):** A monthly salary of **PKR 100,000** equals **PKR 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **PKR 4,615.38/day** and hourly rate is **PKR 576.92/hour**.
-- **Example 2 (Hourly to Yearly Wage):** Earning **33.03/hour** at `40` hours/week equals $33.03 \times 2,080 = \mathbf{68,702.40/year}$ (**5,725.20/month**).
+- **Example 2 (Hourly to Yearly Wage):** Earning **33.03/hour** at `40` hours/week equals 33.03 × 2,080 = **68,702.40/year** (**5,725.20/month**).
 - **Example 3 (Annual to Bi-Weekly Pay):** An annual salary of **112,000/year** divided by `26` pay periods equals **4,307.69 bi-weekly**.
 
 ## Assumptions & Related Tools
@@ -132,8 +132,8 @@ From **Annual Salary**, every other period is derived consistently:
 ### How do I calculate per-day salary from monthly salary?
 Multiply monthly pay by `12` and divide by your annual working days (`260` for 5 days/week or `312` for 6 days/week).
 
-### How much is $30 or $33 an hour per year?
-At `40` hours/week (`2,080` hours/year), `$30/hr` = **`$62,400/year`** and `$33.03/hr` = **`$68,702.40/year`**.
+### How much is 30 or33 an hour per year?
+At `40` hours/week (`2,080` hours/year), `30/hr` = **`62,400/year`** and `33.03/hr` = **`68,702.40/year`**.
 
 ### How do I convert annual salary to bi-weekly pay?
 Divide your annual gross salary by **`26`** (`52 weeks ÷ 2`).

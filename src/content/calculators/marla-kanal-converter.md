@@ -100,10 +100,10 @@ Unlike metric units, the **Marla** has three established definitions in Pakistan
 
 Suppose you are checking the covered area of a **10 Marla** house in **DHA or Bahria Town (225 sq ft standard)**:
 
-1. **Total Square Feet:** $10 \times 225 = \mathbf{2,250\text{ sq ft}}$
-2. **Total Square Yards (Gaj):** $2,250 \div 9 = \mathbf{250\text{ sq yd (Gaj)}}$
-3. **Equivalent in Kanal:** $10 \div 20 = \mathbf{0.50\text{ Kanal}}$
-4. **Equivalent in Square Meters:** $2,250 \times 0.092903 = \mathbf{209.03\text{ sq m}}$
+1. **Total Square Feet:** 10 × 225 = **2,250 sq ft**
+2. **Total Square Yards (Gaj):** 2,250 ÷ 9 = **250 sq yd (Gaj)**
+3. **Equivalent in Kanal:** 10 ÷ 20 = **0.50 Kanal**
+4. **Equivalent in Square Meters:** 2,250 × 0.092903 = **209.03 sq m**
 
 ## Assumptions & Limitations
 

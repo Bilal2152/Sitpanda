@@ -9,11 +9,21 @@
       if (el) el.textContent = currency;
     });
 
-    const homePrice = Math.max(0, U.num(document.getElementById('homePrice').value, 0));
-    const downPct = U.clamp(U.num(document.getElementById('downPaymentPercent').value, 20), 0, 99);
-    const annualRate = Math.max(0, U.num(document.getElementById('mortRate').value, 0));
-    const years = Math.max(1, U.num(document.getElementById('mortTermYears').value, 15));
-    const annualTaxIns = Math.max(0, U.num(document.getElementById('annualTaxIns').value, 0));
+    const v = U.validateFields({
+      homePrice: ['homePrice', { label: 'the home price', min: 0, minExclusive: true }],
+      downPct: ['downPaymentPercent', { label: 'the down payment percentage', min: 0, max: 100 }],
+      annualRate: ['mortRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
+      years: ['mortTermYears', { label: 'the mortgage term in years', min: 0, minExclusive: true }],
+      annualTaxIns: ['annualTaxIns', { label: 'the annual tax & insurance', min: 0 }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resMortTotalMonthly', 'resMortPI', 'resMortEscrow',
+        'resMortLoanAmt', 'resMortDownAmt', 'resMortTotalInterest'
+      ]);
+    }
+    C.clearError();
+    const { homePrice, downPct, annualRate, years, annualTaxIns } = v.values;
 
     const downPaymentAmt = homePrice * (downPct / 100);
     const loanAmount = Math.max(0, homePrice - downPaymentAmt);
@@ -30,7 +40,7 @@
     if (rateLabel) rateLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const termLabel = document.getElementById('mortTermLabel');
-    if (termLabel) termLabel.textContent = `${U.formatNumber(years, 0)} Years`;
+    if (termLabel) termLabel.textContent = `${U.formatNumber(years, 0)} ${years === 1 ? 'Year' : 'Years'}`;
 
     let monthlyPI = 0;
     if (loanAmount > 0 && totalMonths > 0) {

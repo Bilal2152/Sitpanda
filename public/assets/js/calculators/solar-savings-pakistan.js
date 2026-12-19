@@ -25,11 +25,21 @@
     if (c1) c1.textContent = `${curr} / kWh`;
     if (c2) c2.textContent = `${curr} / kW`;
 
-    const monthlyUnits = Math.max(0, U.num('solMonthlyUnits', 900));
-    const tariff = Math.max(0, U.num('solTariff', 0.16));
-    const sunHours = U.clamp(U.num('solSunHours', 4.5), 1, 12);
-    const offsetPct = U.clamp(U.num('solOffset', 100), 10, 200);
-    const costPerKw = Math.max(0, U.num('solCostPerKw', 1800));
+    const v = U.validateFields({
+      monthlyUnits: ['solMonthlyUnits', { label: 'your monthly units (kWh)', min: 0 }],
+      tariff: ['solTariff', { label: 'the tariff per kWh', min: 0 }],
+      sunHours: ['solSunHours', { label: 'peak sun hours per day', min: 0, minExclusive: true, max: 24 }],
+      offsetPct: ['solOffset', { label: 'the bill offset percentage', min: 0, minExclusive: true, max: 200 }],
+      costPerKw: ['solCostPerKw', { label: 'the cost per kW', min: 0 }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resSolSize', 'resSolDailyKwh', 'resSolMonthlySave',
+        'resSolYearlySave', 'resSolTotalCost', 'resSolPayback'
+      ]);
+    }
+    C.clearError();
+    const { monthlyUnits, tariff, sunHours, offsetPct, costPerKw } = v.values;
 
     const dailyTargetKwh = (monthlyUnits / 30) * (offsetPct / 100);
     const effectiveSun = sunHours * 0.8;
@@ -43,9 +53,9 @@
 
     document.getElementById('resSolSize').textContent = `${U.formatNumber(systemKw, 2)} kW`;
     document.getElementById('resSolDailyKwh').textContent = `${U.formatNumber(dailyTargetKwh, 1)} kWh / day`;
-    document.getElementById('resSolMonthlySave').textContent = `${curr} ${U.formatNumber(monthlySavings, 0)}`;
-    document.getElementById('resSolYearlySave').textContent = `${curr} ${U.formatNumber(yearlySavings, 0)}`;
-    document.getElementById('resSolTotalCost').textContent = `${curr} ${U.formatNumber(totalCost, 0)}`;
+    document.getElementById('resSolMonthlySave').textContent = U.formatCurrency(monthlySavings, curr, 0);
+    document.getElementById('resSolYearlySave').textContent = U.formatCurrency(yearlySavings, curr, 0);
+    document.getElementById('resSolTotalCost').textContent = U.formatCurrency(totalCost, curr, 0);
     document.getElementById('resSolPayback').textContent =
       paybackYears > 0 ? `${U.formatNumber(paybackYears, 1)} Years` : '—';
   }

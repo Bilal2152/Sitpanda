@@ -7,9 +7,19 @@
     const pfxEl = document.getElementById('pfxInfAmount');
     if (pfxEl) pfxEl.textContent = currency;
 
-    const amount = Math.max(0, U.num(document.getElementById('infAmount').value, 0));
-    const ratePct = Math.max(0, U.num(document.getElementById('infRate').value, 0));
-    const years = Math.max(1, U.num(document.getElementById('infYears').value, 10));
+    const v = U.validateFields({
+      amount: ['infAmount', { label: "today's amount", min: 0 }],
+      ratePct: ['infRate', { label: 'the annual inflation rate', min: 0 }],
+      years: ['infYears', { label: 'the time period in years', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resInfFutureCost', 'resInfToday', 'resInfPurchasingPower',
+        'resInfCumulativePct', 'resInfValueLost'
+      ]);
+    }
+    C.clearError();
+    const { amount, ratePct, years } = v.values;
 
     const amtLabel = document.getElementById('infAmountLabel');
     if (amtLabel) amtLabel.textContent = U.formatCurrency(amount, currency, 0);
@@ -18,7 +28,7 @@
     if (rateLabel) rateLabel.textContent = `${U.formatNumber(ratePct, 1)}%`;
 
     const yearsLabel = document.getElementById('infYearsLabel');
-    if (yearsLabel) yearsLabel.textContent = `${U.formatNumber(years, 0)} Years`;
+    if (yearsLabel) yearsLabel.textContent = `${U.formatNumber(years, 0)} ${years === 1 ? 'Year' : 'Years'}`;
 
     const factor = Math.pow(1 + ratePct / 100, years);
     const futureCost = amount * factor;

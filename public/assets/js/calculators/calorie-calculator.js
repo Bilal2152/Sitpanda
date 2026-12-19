@@ -4,9 +4,18 @@
 
   function calculate() {
     const gender = document.getElementById('calGender').value;
-    const age = U.clamp(U.num(document.getElementById('calAge').value, 30), 10, 110);
-    const weight = Math.max(20, U.num(document.getElementById('calWeight').value, 75));
-    const height = Math.max(80, U.num(document.getElementById('calHeight').value, 173));
+    const v = U.validateFields({
+      age: ['calAge', { label: 'your age', min: 0, minExclusive: true, max: 120 }],
+      weight: ['calWeight', { label: 'your weight in kg', min: 0, minExclusive: true }],
+      height: ['calHeight', { label: 'your height in cm', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resCalMaintain', 'resCalBmr', 'resCalMildLoss', 'resCalLoss', 'resCalGain'
+      ]);
+    }
+    C.clearError();
+    const { age, weight, height } = v.values;
     const activity = U.num(document.getElementById('calActivity').value, 1.375);
 
     const ageLabel = document.getElementById('calAgeLabel');

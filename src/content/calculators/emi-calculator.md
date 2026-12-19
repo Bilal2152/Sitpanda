@@ -116,32 +116,32 @@ faqs:
 
 ## EMI Mathematical Formula
 
-$$\text{EMI} = P \times \frac{r(1 + r)^n}{(1 + r)^n - 1}$$
+<p class="formula-block">EMI = P × [ r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1) ]</p>
 
 Where:
-- **$P$** = Financed principal amount
-- **$r$** = Monthly interest rate ($\frac{\text{Annual Rate}}{12 \times 100}$)
-- **$n$** = Total number of monthly installments
+- **P** = Financed principal amount
+- **r** = Monthly interest rate ((Annual Rate ÷ 12 × 100))
+- **n** = Total number of monthly installments
 
 ### Worked Example
 
 Suppose you finance a vehicle or appliance worth **PKR 500,000** at **16% annual markup** for **36 months (3 years)**:
 
-1. **Monthly Interest Rate ($r$):** $16\% \div 12 = 1.3333\%$ ($0.013333$)
+1. **Monthly Interest Rate (r):** 16% ÷ 12 = 1.3333% (0.013333)
 2. **Monthly EMI:** **PKR 17,579**
-3. **Total Amount Payable:** $\text{PKR } 17,578.56 \times 36 = \mathbf{\text{PKR } 632,828}$
-4. **Total Interest Cost:** $\text{PKR } 632,828 - \text{PKR } 500,000 = \mathbf{\text{PKR } 132,828}$
+3. **Total Amount Payable:** PKR 17,578.56 × 36 = **PKR 632,828**
+4. **Total Interest Cost:** PKR 632,828 - PKR 500,000 = **PKR 132,828**
 
 ## Assumptions & Limitations
 
-- Uses the standard **reducing-balance** method used by commercial banks and regulated auto/personal finance institutions. Some retail buy-now-pay-later or dealer installment schemes quote "flat markup rates," which cost roughly $1.8\times$ to $1.9\times$ more in effective interest than the same reducing rate.
+- Uses the standard **reducing-balance** method used by commercial banks and regulated auto/personal finance institutions. Some retail buy-now-pay-later or dealer installment schemes quote "flat markup rates," which cost roughly 1.8× to 1.9× more in effective interest than the same reducing rate.
 - Processing fees, FED (Federal Excise Duty), comprehensive vehicle/device insurance, and late payment charges are excluded.
 - Want to simulate paying extra each month to close your debt early? Try our [Loan Calculator](/finance/loan-calculator/).
 
 ## Frequently Asked Questions
 
 ### What does EMI stand for and how is it calculated?
-EMI stands for **Equated Monthly Installment**, calculated via $\text{EMI} = P \times \frac{r(1+r)^n}{(1+r)^n - 1}$ so each monthly payment covers both accrued monthly interest and principal reduction.
+EMI stands for **Equated Monthly Installment**, calculated via EMI = P × (r(1+r)<sup>n</sup> ÷ (1+r)<sup>n</sup> - 1) so each monthly payment covers both accrued monthly interest and principal reduction.
 
 ### Does a longer EMI tenure reduce total cost?
 A longer tenure lowers each individual monthly EMI, but increases the **total interest** paid because the principal remains outstanding for more months.

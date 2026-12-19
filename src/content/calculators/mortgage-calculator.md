@@ -130,18 +130,18 @@ faqs:
 
 Lenders break a complete monthly housing payment into **PITI** (**P**rincipal, **I**nterest, **T**axes, and **I**nsurance):
 
-$$\text{Loan Principal } (P) = \text{Home Price} \times \left(1 - \frac{\text{Down Payment \%}}{100}\right)$$
+<p class="formula-block">Loan Principal (P) = Home Price × (1 − Down Payment % ÷ 100)</p>
 
-$$\text{Monthly P\&I} = P \times \frac{r(1 + r)^n}{(1 + r)^n - 1}$$
+<p class="formula-block">Monthly P&amp;I = P × [ r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1) ]</p>
 
-$$\text{Total Monthly Payment} = \text{Monthly P\&I} + \frac{\text{Annual Property Tax + Insurance}}{12}$$
+<p class="formula-block">Total Monthly Payment = Monthly P&amp;I + (Annual Property Tax + Insurance) ÷ 12</p>
 
 ### Worked Example
 
 Suppose you purchase a home for **PKR 15,000,000** with a **20% down payment (PKR 3,000,000)** at **14.5% annual interest** over **15 years (180 months)**:
 
-1. **Mortgage Loan Amount ($P$):** $\text{PKR } 15,000,000 - \text{PKR } 3,000,000 = \mathbf{\text{PKR } 12,000,000}$
-2. **Monthly Interest Rate ($r$):** $14.5\% \div 12 = 1.2083\%$
+1. **Mortgage Loan Amount (P):** PKR 15,000,000 - PKR 3,000,000 = **PKR 12,000,000**
+2. **Monthly Interest Rate (r):** 14.5% ÷ 12 = 1.2083%
 3. **Monthly P&I Installment:** **PKR 163,860**
 4. **Total Interest Over 15 Years:** **PKR 17,494,812**
 
@@ -155,7 +155,7 @@ Suppose you purchase a home for **PKR 15,000,000** with a **20% down payment (PK
 ## Frequently Asked Questions
 
 ### How is a monthly mortgage payment calculated?
-It combines your amortized **Principal & Interest (P&I)** on the financed balance plus one-twelfth ($\frac{1}{12}$) of annual property taxes and home insurance.
+It combines your amortized **Principal & Interest (P&I)** on the financed balance plus one-twelfth ((1 ÷ 12)) of annual property taxes and home insurance.
 
 ### How much down payment is typically required for a home loan?
 Banks generally require **15% to 30%** upfront equity, financing the remaining **70% to 85%** of the property's assessed value.

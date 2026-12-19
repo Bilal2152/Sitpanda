@@ -1,4 +1,4 @@
-(async function initPakistanSalaryTax() {
+(function initPakistanSalaryTax() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
 
@@ -18,14 +18,13 @@
     ]
   };
 
-  try {
-    taxConfig = await U.loadData('tax-slabs-pk.json');
-  } catch (_) {}
-
-  const sourceNote = document.getElementById('taxSourceNote');
-  if (sourceNote) {
-    sourceNote.textContent = `Dataset: FBR Tax Year ${taxConfig.taxYear} (Finance Act 2026) • Reviewed: ${taxConfig.lastReviewed}`;
+  function updateSourceNote() {
+    const sourceNote = document.getElementById('taxSourceNote');
+    if (sourceNote) {
+      sourceNote.textContent = `Dataset: FBR Tax Year ${taxConfig.taxYear} (Finance Act 2026) • Reviewed: ${taxConfig.lastReviewed}`;
+    }
   }
+  updateSourceNote();
 
   function computeAnnualTax(annualTaxable) {
     if (annualTaxable <= 0) return 0;
@@ -48,8 +47,18 @@
 
   function calculate() {
     const period = document.getElementById('payPeriod').value;
-    const rawSalary = Math.max(0, U.num(document.getElementById('salaryInput').value, 0));
-    const monthlyExempt = Math.max(0, U.num(document.getElementById('exemptAllowance').value, 0));
+    const v = U.validateFields({
+      rawSalary: ['salaryInput', { label: 'your salary', min: 0 }],
+      monthlyExempt: ['exemptAllowance', { label: 'the exempt allowance', min: 0 }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resMonthlyNet', 'resMonthlyTax', 'resAnnualGross',
+        'resAnnualTax', 'resAnnualNet', 'resEffectiveRate'
+      ]);
+    }
+    C.clearError();
+    const { rawSalary, monthlyExempt } = v.values;
 
     const rangeLabel = document.getElementById('salaryRangeLabel');
     if (rangeLabel) rangeLabel.textContent = U.formatCurrency(rawSalary, 'PKR', 0);
@@ -89,5 +98,16 @@
     calculate
   );
 
+  // Bind and calculate immediately with the embedded fallback slabs so the
+  // tool works instantly; refresh from the versioned dataset when it loads.
   calculate();
+  U.loadData('tax-slabs-pk.json')
+    .then((data) => {
+      if (data && Array.isArray(data.slabs)) {
+        taxConfig = data;
+        updateSourceNote();
+        calculate();
+      }
+    })
+    .catch(() => {});
 })();

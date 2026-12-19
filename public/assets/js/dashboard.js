@@ -3,22 +3,22 @@
   const RECENT_KEY = 'sitpanda_recent_v1';
 
   const FORMULA_TAGS = {
-    '/finance/salary-tax-pakistan/': '[PKR 150k → PKR 144k Net]',
-    '/everyday/solar-savings-pakistan/': '[6.5 kW → Net Billing]',
-    '/everyday/electricity-bill-pakistan/': '[350 kWh → Slab + Tax]',
-    '/finance/zakat-calculator/': '[Wealth ≥ Nisab → 2.5%]',
-    '/everyday/marla-kanal-converter/': '[5 Marla → 1,361 sq ft]',
-    '/everyday/tola-gold-converter/': '[1 Tola → 11.6638 g]',
-    '/finance/emi-calculator/': '[PKR 500k @ 16% → EMI]',
-    '/finance/loan-calculator/': '[Extra Pay → Save Interest]',
-    '/finance/mortgage-calculator/': '[P&I + Escrow Split]',
-    '/finance/compound-interest-calculator/': '[Principal + APY Growth]',
-    '/finance/salary-calculator/': '[Hourly ↔ Monthly ↔ Annual]',
-    '/finance/inflation-calculator/': '[Future Cost · Buying Power]',
-    '/health/bmi-calculator/': '[kg/cm → WHO BMI]',
-    '/health/calorie-calculator/': '[BMR + TDEE Daily kcal]',
-    '/math/percentage-calculator/': '[X% of Y · % Change]',
-    '/date/age-calculator/': '[Years · Months · Days]'
+    '/finance/salary-tax-pakistan/': 'PKR 150k → PKR 144k Net',
+    '/everyday/solar-savings-pakistan/': '6.5 kW → Net Billing',
+    '/everyday/electricity-bill-pakistan/': '350 kWh → Slab + Tax',
+    '/finance/zakat-calculator/': 'Wealth ≥ Nisab → 2.5%',
+    '/everyday/marla-kanal-converter/': '5 Marla → 1,361 sq ft',
+    '/everyday/tola-gold-converter/': '1 Tola → 11.6638 g',
+    '/finance/emi-calculator/': 'PKR 500k @ 16% → EMI',
+    '/finance/loan-calculator/': 'Extra Pay → Save Interest',
+    '/finance/mortgage-calculator/': 'P&I + Escrow Split',
+    '/finance/compound-interest-calculator/': 'Principal + APY Growth',
+    '/finance/salary-calculator/': 'Hourly ↔ Monthly ↔ Annual',
+    '/finance/inflation-calculator/': 'Future Cost · Buying Power',
+    '/health/bmi-calculator/': 'kg/cm → WHO BMI',
+    '/health/calorie-calculator/': 'BMR + TDEE Daily kcal',
+    '/math/percentage-calculator/': 'X% of Y · % Change',
+    '/date/age-calculator/': 'Years · Months · Days'
   };
 
   function readList(key) {
@@ -67,7 +67,7 @@
 
     // Crisp slate-blue monospace formula tag
     if (!card.querySelector('.card-formula-pill')) {
-      const tagText = FORMULA_TAGS[href] || `[Open ${silo} tool]`;
+      const tagText = FORMULA_TAGS[href] || `Open ${silo} tool`;
       const pill = document.createElement('span');
       pill.className = 'card-formula-pill';
       pill.textContent = tagText;
@@ -80,6 +80,7 @@
       starBtn.type = 'button';
       starBtn.className = 'fav-pin-btn';
       starBtn.setAttribute('aria-label', `Pin ${title} to favorites`);
+      starBtn.setAttribute('aria-pressed', 'false');
       starBtn.title = 'Pin to Favorites';
       starBtn.textContent = '☆';
       starBtn.addEventListener('click', (e) => {
@@ -115,6 +116,7 @@
       if (btn) {
         const isPinned = favUrls.includes(card.getAttribute('href'));
         btn.classList.toggle('pinned', isPinned);
+        btn.setAttribute('aria-pressed', String(isPinned));
         btn.textContent = isPinned ? '★' : '☆';
       }
     });
