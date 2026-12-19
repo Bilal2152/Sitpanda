@@ -55,7 +55,7 @@ main { flex: 1; }
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
 input, select { font-family: inherit; }
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .page-main { padding-top: 28px; padding-bottom: 48px; }
 .hidden { display: none !important; }
 

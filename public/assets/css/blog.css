@@ -1,5 +1,5 @@
 /* ===== LONG-FORM GUIDE, BLOG & LEGAL TYPOGRAPHY ===== */
-.blog-wrapper, .legal-wrapper { max-width: 820px; margin: 0 auto; }
+.blog-wrapper, .legal-wrapper { width: 100%; max-width: 1080px; margin: 0 auto; }
 .blog-header, .legal-header { margin-bottom: 28px; }
 .blog-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
@@ -13,7 +13,7 @@
 
 .article-body {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 32px;
+  border-radius: var(--radius); padding: 36px 44px;
   font-size: 1rem; line-height: 1.78; color: var(--ink-secondary);
 }
 .article-body h2 {
@@ -50,4 +50,17 @@
   border-radius: var(--radius-sm); padding: 14px 18px; margin: 18px 0;
   font-size: 1.02rem; font-weight: 600; color: var(--ink);
   text-align: center; overflow-x: auto; white-space: nowrap;
+}
+
+/* Keep guide text at a readable measure even though the card aligns
+   with the 1080px site container on desktop. */
+.article-body > p,
+.article-body > ul,
+.article-body > ol,
+.article-body > blockquote {
+  max-width: 78ch;
+}
+
+@media (max-width: 640px) {
+  .article-body { padding: 20px 18px; }
 }
