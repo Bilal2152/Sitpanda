@@ -43,3 +43,11 @@
 @media (max-width: 640px) {
   .article-body { padding: 20px 18px; }
 }
+
+.article-body .formula-block {
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm); padding: 14px 18px; margin: 18px 0;
+  font-size: 1.02rem; font-weight: 600; color: var(--ink);
+  text-align: center; overflow-x: auto; white-space: nowrap;
+}

@@ -9,10 +9,20 @@
       if (el) el.textContent = currency;
     });
 
-    const principal = Math.max(0, U.num(document.getElementById('ciPrincipal').value, 0));
-    const monthlyAdd = Math.max(0, U.num(document.getElementById('ciMonthlyAdd').value, 0));
-    const annualRate = Math.max(0, U.num(document.getElementById('ciRate').value, 0));
-    const years = Math.max(1, U.num(document.getElementById('ciYears').value, 10));
+    const v = U.validateFields({
+      principal: ['ciPrincipal', { label: 'the initial deposit', min: 0 }],
+      monthlyAdd: ['ciMonthlyAdd', { label: 'the monthly contribution', min: 0 }],
+      annualRate: ['ciRate', { label: 'the annual return rate', min: 0 }],
+      years: ['ciYears', { label: 'the investment period in years', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resCiFutureValue', 'resCiInitial', 'resCiContributions',
+        'resCiTotalPrincipal', 'resCiInterestEarned', 'resCiApy'
+      ]);
+    }
+    C.clearError();
+    const { principal, monthlyAdd, annualRate, years } = v.values;
     const compFreq = Math.max(1, U.num(document.getElementById('ciCompoundFreq').value, 12));
 
     const pLabel = document.getElementById('ciPrincipalLabel');
@@ -25,7 +35,7 @@
     if (rLabel) rLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const yLabel = document.getElementById('ciYearsLabel');
-    if (yLabel) yLabel.textContent = `${U.formatNumber(years, 0)} Years`;
+    if (yLabel) yLabel.textContent = `${U.formatNumber(years, 0)} ${years === 1 ? 'Year' : 'Years'}`;
 
     const r = annualRate / 100;
     const totalMonths = Math.round(years * 12);

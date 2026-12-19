@@ -9,6 +9,10 @@ lastUpdated: 2026-12-02
 
 **SitPanda** was built with one straightforward goal: to give users instant, accurate answers to everyday financial, health, mathematical, and local measurement questions without bloated pages, confusing forms, or mandatory signups.
 
+## Who Runs SitPanda
+
+SitPanda is built and maintained by **Bilal**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site.
+
 ## What Makes SitPanda Different
 
 - **Instant Client-Side Calculations:** Every calculator runs directly inside your web browser. You see live results as you type, and your numbers are never uploaded to or stored on our servers.

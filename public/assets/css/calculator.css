@@ -104,3 +104,11 @@ body.dark .btn-copy { color: #0B1120; }
   .calc-split { grid-template-columns: 1fr; }
   .calc-app-card { padding: 18px; }
 }
+
+.calc-error {
+  display: none; margin-bottom: 14px; padding: 10px 14px;
+  border: 1px solid #DC2626; border-radius: var(--radius-sm);
+  background: rgba(220, 38, 38, 0.08); color: #B91C1C;
+  font-size: 0.88rem; font-weight: 600;
+}
+body.dark .calc-error { color: #FCA5A5; }

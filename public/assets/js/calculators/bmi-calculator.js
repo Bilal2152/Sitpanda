@@ -23,26 +23,36 @@
 
     let weightKg = 0;
     let heightM = 0;
+    const RESULT_IDS = ['resBmiValue', 'resBmiCategory', 'resBmiHealthyRange', 'resBmiPrime'];
 
     if (system === 'metric') {
-      weightKg = Math.max(1, U.num(document.getElementById('bmiWeightKg').value, 72));
-      const heightCm = Math.max(50, U.num(document.getElementById('bmiHeightCm').value, 173));
-      heightM = heightCm / 100;
+      const v = U.validateFields({
+        weightKg: ['bmiWeightKg', { label: 'your weight in kg', min: 0, minExclusive: true }],
+        heightCm: ['bmiHeightCm', { label: 'your height in cm', min: 0, minExclusive: true }]
+      });
+      if (!v.ok) return C.showError(v.error, RESULT_IDS);
+      weightKg = v.values.weightKg;
+      heightM = v.values.heightCm / 100;
 
       const wLabel = document.getElementById('bmiWeightKgLabel');
       if (wLabel) wLabel.textContent = `${U.formatNumber(weightKg, 1)} kg`;
 
       const hLabel = document.getElementById('bmiHeightCmLabel');
-      if (hLabel) hLabel.textContent = `${U.formatNumber(heightCm, 1)} cm`;
+      if (hLabel) hLabel.textContent = `${U.formatNumber(v.values.heightCm, 1)} cm`;
     } else {
-      const weightLbs = Math.max(1, U.num(document.getElementById('bmiWeightLbs').value, 159));
-      const ft = Math.max(1, U.num(document.getElementById('bmiHeightFt').value, 5));
-      const inches = Math.max(0, U.num(document.getElementById('bmiHeightIn').value, 8));
-      const totalInches = ft * 12 + inches;
+      const v = U.validateFields({
+        weightLbs: ['bmiWeightLbs', { label: 'your weight in lbs', min: 0, minExclusive: true }],
+        ft: ['bmiHeightFt', { label: 'your height in feet', min: 0 }],
+        inches: ['bmiHeightIn', { label: 'your height in inches', min: 0 }]
+      });
+      if (!v.ok) return C.showError(v.error, RESULT_IDS);
+      const totalInches = v.values.ft * 12 + v.values.inches;
+      if (totalInches <= 0) return C.showError('Please enter your height.', RESULT_IDS);
 
-      weightKg = weightLbs * 0.45359237;
+      weightKg = v.values.weightLbs * 0.45359237;
       heightM = totalInches * 0.0254;
     }
+    C.clearError();
 
     const bmi = heightM > 0 ? weightKg / (heightM * heightM) : 0;
     const bmiPrime = bmi / 25;

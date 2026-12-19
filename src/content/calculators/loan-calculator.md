@@ -115,25 +115,25 @@ faqs:
 
 ## Standard Loan Amortization Formula
 
-For a fixed-rate reducing-balance loan, your regular monthly installment ($M$) is calculated as:
+For a fixed-rate reducing-balance loan, your regular monthly installment (M) is calculated as:
 
-$$M = P \times \frac{r(1 + r)^n}{(1 + r)^n - 1}$$
+<p class="formula-block">Monthly Payment (M) = P × [ r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1) ]</p>
 
 Where:
-- **$P$** = Loan principal amount
-- **$r$** = Monthly interest rate ($\frac{\text{Annual Rate}}{12 \times 100}$)
-- **$n$** = Total number of monthly payments ($\text{Years} \times 12$)
+- **P** = Loan principal amount
+- **r** = Monthly interest rate ((Annual Rate ÷ 12 × 100))
+- **n** = Total number of monthly payments (Years × 12)
 
-*(If the interest rate is `0%`, the formula simplifies to $M = \frac{P}{n}$.)*
+*(If the interest rate is `0%`, the formula simplifies to M = (P ÷ n).)*
 
 ### Worked Example
 
 Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual interest** for **5 years (60 months)**:
 
-1. **Monthly Interest Rate ($r$):** $14\% \div 12 = 1.1667\%$ ($0.011667$)
-2. **Scheduled Monthly Payment ($M$):** **PKR 23,268**
-3. **Total Repayment over 60 Months:** $\text{PKR } 23,268.25 \times 60 = \mathbf{\text{PKR } 1,396,095}$
-4. **Total Interest Cost:** $\text{PKR } 1,396,095 - \text{PKR } 1,000,000 = \mathbf{\text{PKR } 396,095}$
+1. **Monthly Interest Rate (r):** 14% ÷ 12 = 1.1667% (0.011667)
+2. **Scheduled Monthly Payment (M):** **PKR 23,268**
+3. **Total Repayment over 60 Months:** PKR 23,268.25 × 60 = **PKR 1,396,095**
+4. **Total Interest Cost:** PKR 1,396,095 - PKR 1,000,000 = **PKR 396,095**
 
 ## Assumptions & Limitations
 
@@ -144,7 +144,7 @@ Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual inter
 ## Frequently Asked Questions
 
 ### How is a monthly loan payment calculated?
-Lenders calculate fixed monthly payments using the reducing-balance formula $M = P \times \frac{r(1+r)^n}{(1+r)^n - 1}$, ensuring early payments cover more interest while later payments pay down more principal.
+Lenders calculate fixed monthly payments using the reducing-balance formula M = P × (r(1+r)<sup>n</sup> ÷ (1+r)<sup>n</sup> - 1), ensuring early payments cover more interest while later payments pay down more principal.
 
 ### How does making an extra monthly payment reduce loan interest?
 Extra payments directly shrink your principal balance each month, compounding interest savings and allowing you to become debt-free months or years ahead of schedule.

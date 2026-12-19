@@ -7,10 +7,20 @@
     const pfxEl = document.getElementById('pfxEmiPrincipal');
     if (pfxEl) pfxEl.textContent = currency;
 
-    const principal = Math.max(0, U.num(document.getElementById('emiPrincipal').value, 0));
-    const annualRate = Math.max(0, U.num(document.getElementById('emiRate').value, 0));
     const tenureUnit = document.getElementById('emiTenureUnit').value;
-    const rawTenure = Math.max(1, U.num(document.getElementById('emiTenure').value, 1));
+    const v = U.validateFields({
+      principal: ['emiPrincipal', { label: 'the financed amount', min: 0, minExclusive: true }],
+      annualRate: ['emiRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
+      rawTenure: ['emiTenure', { label: 'the loan tenure', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resEmiMonthly', 'resEmiPrincipal', 'resEmiInterest',
+        'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
+      ]);
+    }
+    C.clearError();
+    const { principal, annualRate, rawTenure } = v.values;
 
     const totalMonths = tenureUnit === 'years' ? Math.round(rawTenure * 12) : Math.round(rawTenure);
     const monthlyRate = annualRate / 100 / 12;
@@ -22,14 +32,14 @@
     if (rateLabel) rateLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const suffixEl = document.getElementById('emiTenureSuffix');
-    if (suffixEl) suffixEl.textContent = tenureUnit === 'years' ? 'Years' : 'Months';
+    if (suffixEl) suffixEl.textContent = tenureUnit === 'years' ? (rawTenure === 1 ? 'Year' : 'Years') : (rawTenure === 1 ? 'Month' : 'Months');
 
     const tenureLabel = document.getElementById('emiTenureLabel');
     if (tenureLabel) {
       tenureLabel.textContent =
         tenureUnit === 'years'
-          ? `${U.formatNumber(rawTenure, 0)} Years (${totalMonths} mos)`
-          : `${totalMonths} Months`;
+          ? `${U.formatNumber(rawTenure, 0)} ${rawTenure === 1 ? 'Year' : 'Years'} (${totalMonths} ${totalMonths === 1 ? 'mo' : 'mos'})`
+          : `${totalMonths} ${totalMonths === 1 ? 'Month' : 'Months'}`;
     }
 
     let emi = 0;
@@ -50,7 +60,7 @@
     document.getElementById('resEmiInterest').textContent = U.formatCurrency(totalInterest, currency, 0);
     document.getElementById('resEmiTotal').textContent = U.formatCurrency(totalPayable, currency, 0);
     document.getElementById('resEmiInterestShare').textContent = `${U.formatNumber(interestShare, 2)}%`;
-    document.getElementById('resEmiMonths').textContent = `${totalMonths} Months`;
+    document.getElementById('resEmiMonths').textContent = `${totalMonths} ${totalMonths === 1 ? 'Month' : 'Months'}`;
   }
 
   C.bindSlider('emiPrincipal', 'emiPrincipalSlider', calculate);

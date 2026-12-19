@@ -12,7 +12,7 @@ Your privacy matters to us. **SitPanda.com** is designed so that all calculator 
 ## Information We Collect
 
 - **Calculator Inputs:** Processed strictly in your browser memory and never transmitted to our servers.
-- **Local Preferences:** We use browser `localStorage` solely to remember your display preferences (such as Day/Night theme mode) and offline PWA cache.
+- **Local Preferences:** We use browser `localStorage` only on your own device to remember your Day/Night theme choice, your pinned favorite calculators, your recently used calculators, and your cookie-consent choice. A service worker also caches site files on your device so SitPanda can work offline as a PWA. None of this local data is transmitted to our servers, and you can clear it anytime from your browser's site-data settings.
 - **Standard Server Logs & Analytics:** Like most websites, our hosting provider (Cloudflare) may process standard technical logs (such as anonymized IP addresses, browser type, and page load metrics) to maintain security and performance.
 
 ## Cookies & Advertising (Google AdSense)

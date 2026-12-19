@@ -44,10 +44,20 @@
       if (el) el.textContent = currency;
     });
 
-    const principal = Math.max(0, U.num(document.getElementById('loanAmount').value, 0));
-    const annualRate = Math.max(0, U.num(document.getElementById('loanRate').value, 0));
-    const years = Math.max(0.1, U.num(document.getElementById('loanTermYears').value, 1));
-    const extraPayment = Math.max(0, U.num(document.getElementById('loanExtraPayment').value, 0));
+    const v = U.validateFields({
+      principal: ['loanAmount', { label: 'the loan amount', min: 0, minExclusive: true }],
+      annualRate: ['loanRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
+      years: ['loanTermYears', { label: 'the loan term in years', min: 0, minExclusive: true }],
+      extraPayment: ['loanExtraPayment', { label: 'the extra monthly payment', min: 0 }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resLoanMonthly', 'resLoanPrincipal', 'resLoanInterest',
+        'resLoanTotalPaid', 'resLoanPayoffTime', 'resLoanSaved'
+      ]);
+    }
+    C.clearError();
+    const { principal, annualRate, years, extraPayment } = v.values;
 
     const totalMonths = Math.max(1, Math.round(years * 12));
     const monthlyRate = annualRate / 100 / 12;
@@ -74,7 +84,7 @@
     document.getElementById('resLoanPrincipal').textContent = U.formatCurrency(principal, currency, 0);
     document.getElementById('resLoanInterest').textContent = U.formatCurrency(actual.totalInterest, currency, 0);
     document.getElementById('resLoanTotalPaid').textContent = U.formatCurrency(actual.totalPaid, currency, 0);
-    document.getElementById('resLoanPayoffTime').textContent = `${actual.actualMonths} Months (${U.formatNumber(actual.actualMonths / 12, 1)} yrs)`;
+    document.getElementById('resLoanPayoffTime').textContent = `${actual.actualMonths} ${actual.actualMonths === 1 ? 'Month' : 'Months'} (${U.formatNumber(actual.actualMonths / 12, 1)} yrs)`;
     document.getElementById('resLoanSaved').textContent = U.formatCurrency(interestSaved, currency, 0);
   }
 

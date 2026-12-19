@@ -81,7 +81,7 @@ Suppose someone was born on **December 15, 1995**, and checks their age on **Dec
 
 1. **Completed Years:** From Dec 15, 1995 to Dec 15, 2025 is **30 years**.
 2. **Completed Months:** From Dec 15, 2025 to Nov 15, 2026 is **11 months**.
-3. **Remaining Days:** From Nov 15, 2026 to Dec 2, 2026 is **17 days** (since November has 30 days: $30 - 15 + 2 = 17$).
+3. **Remaining Days:** From Nov 15, 2026 to Dec 2, 2026 is **17 days** (since November has 30 days: 30 - 15 + 2 = 17).
 4. **Exact Age:** **30 Years, 11 Months, 17 Days** (with **13 days** left until turning 31).
 
 ## Assumptions & Limitations

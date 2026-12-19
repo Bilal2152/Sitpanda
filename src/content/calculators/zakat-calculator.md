@@ -153,11 +153,11 @@ Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that 
 
 ### Standard Zakat Formula
 
-$$\text{Net Zakatable Wealth} = (\text{Cash} + \text{Gold} + \text{Silver} + \text{Investments}) - \text{Due Liabilities}$$
+<p class="formula-block">Net Zakatable Wealth = (Cash + Gold + Silver + Investments) − Due Liabilities</p>
 
-$$\text{Applicable Nisab} = \begin{cases} 612.36 \times \text{Silver Price per Gram} & \text{(Silver Standard)} \\ 87.48 \times \text{Gold 24K Price per Gram} & \text{(Gold Standard)} \end{cases}$$
+<p class="formula-block">Nisab (Silver Standard) = 612.36 × Silver Price per Gram<br>Nisab (Gold Standard) = 87.48 × Gold 24K Price per Gram</p>
 
-$$\text{Zakat Payable} = \begin{cases} \text{Net Zakatable Wealth} \times 0.025 & \text{if Net Wealth} \ge \text{Nisab} \\ 0 & \text{if Net Wealth} < \text{Nisab} \end{cases}$$
+<p class="formula-block">Zakat Payable = Net Zakatable Wealth × 2.5% &nbsp;if Net Wealth ≥ Nisab<br>Zakat Payable = 0 &nbsp;if Net Wealth &lt; Nisab</p>
 
 ---
 
@@ -165,14 +165,14 @@ $$\text{Zakat Payable} = \begin{cases} \text{Net Zakatable Wealth} \times 0.025 
 
 Suppose on **8 December 2026**, you check your local bullion rate and enter an illustrative silver rate of **PKR 310 per gram** under the **Silver Nisab (612.36g)** standard:
 
-1. **Calculate Silver Nisab:** $612.36\text{ g} \times \text{PKR } 310 = \text{PKR } 189,831.60$
+1. **Calculate Silver Nisab:** 612.36 g × PKR 310 = PKR 189,831.60
 2. **Sum Zakatable Assets:**
    * Cash & bank savings: **PKR 450,000**
    * Gold jewelry value: **PKR 120,000**
    * Short-term credit card / utility debt due: **PKR 20,000**
-3. **Net Zakatable Wealth:** $\text{PKR } 450,000 + \text{PKR } 120,000 - \text{PKR } 20,000 = \text{PKR } 550,000$
-4. **Compare Against Nisab:** Since $\text{PKR } 550,000 \ge \text{PKR } 189,832$, Zakat is obligatory.
-5. **Annual Zakat Due (2.5%):** $\text{PKR } 550,000 \times 0.025 = \mathbf{\text{PKR } 13,750}$
+3. **Net Zakatable Wealth:** PKR 450,000 + PKR 120,000 - PKR 20,000 = PKR 550,000
+4. **Compare Against Nisab:** Since PKR 550,000 ≥ PKR 189,832, Zakat is obligatory.
+5. **Annual Zakat Due (2.5%):** PKR 550,000 × 0.025 = **PKR 13,750**
 
 *(Note: If your net wealth were PKR 100,000 at the same silver rate, it would fall below the PKR 189,832 Nisab threshold and **PKR 0** Zakat would be due.)*
 

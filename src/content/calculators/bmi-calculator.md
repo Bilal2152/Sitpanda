@@ -107,11 +107,11 @@ faqs:
 
 ## BMI Formula & WHO Classification Table
 
-$$\text{BMI (Metric)} = \frac{\text{Weight (kg)}}{\left[\text{Height (m)}\right]^2}$$
+<p class="formula-block">BMI (Metric) = Weight (kg) ÷ [Height (m)]²</p>
 
-$$\text{BMI (Imperial)} = 703 \times \frac{\text{Weight (lbs)}}{\left[\text{Height (in)}\right]^2}$$
+<p class="formula-block">BMI (Imperial) = 703 × Weight (lbs) ÷ [Height (in)]²</p>
 
-| BMI Range ($\text{kg/m}^2$) | WHO Adult Classification |
+| BMI Range (kg/m²) | WHO Adult Classification |
 | :--- | :--- |
 | **Below 18.5** | Underweight |
 | **18.5 – 24.9** | Normal / Healthy Weight |
@@ -124,9 +124,9 @@ $$\text{BMI (Imperial)} = 703 \times \frac{\text{Weight (lbs)}}{\left[\text{Heig
 
 For an adult weighing **72 kg** with a height of **173 cm (`1.73 m`)**:
 
-1. **Height Squared:** $1.73 \times 1.73 = 2.9929\text{ m}^2$
-2. **BMI Calculation:** $72 \div 2.9929 = \mathbf{24.06\text{ kg/m}^2}$ (**Normal Weight**)
-3. **Healthy Weight Range:** $18.5 \times 2.9929 = \mathbf{55.4\text{ kg}}$ to $24.9 \times 2.9929 = \mathbf{74.5\text{ kg}}$
+1. **Height Squared:** 1.73 × 1.73 = 2.9929 m²
+2. **BMI Calculation:** 72 ÷ 2.9929 = **24.06 kg/m²** (**Normal Weight**)
+3. **Healthy Weight Range:** 18.5 × 2.9929 = **55.4 kg** to 24.9 × 2.9929 = **74.5 kg**
 
 ## Assumptions & Limitations
 
@@ -137,7 +137,7 @@ For an adult weighing **72 kg** with a height of **173 cm (`1.73 m`)**:
 ## Frequently Asked Questions
 
 ### How is Body Mass Index (BMI) calculated?
-Divide your weight in kilograms by the square of your height in meters ($\text{kg/m}^2$).
+Divide your weight in kilograms by the square of your height in meters (kg/m²).
 
 ### What is a healthy BMI range for adults?
 The WHO standard healthy range for adults is **18.5 to 24.9 kg/m²**.

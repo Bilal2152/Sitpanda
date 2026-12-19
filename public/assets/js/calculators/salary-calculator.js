@@ -3,15 +3,25 @@
   const C = window.SitPandaCalc;
 
   function fmtMoney(val, curr, decimals = 0) {
-    return `${curr} ${U.formatNumber(val, decimals)}`;
+    return U.formatCurrency(val, curr, decimals);
   }
 
   function calculate() {
-    const amount = Math.max(0, U.num('salAmount', 0));
     const curr = document.getElementById('salCurrency').value || 'PKR';
     const freq = document.getElementById('salFrequency').value || 'monthly';
-    const hoursPerWeek = U.clamp(U.num('salHoursPerWeek', 40), 1, 168);
-    const daysPerWeek = U.clamp(U.num('salDaysPerWeek', 5), 1, 7);
+    const v = U.validateFields({
+      amount: ['salAmount', { label: 'the salary amount', min: 0 }],
+      hoursPerWeek: ['salHoursPerWeek', { label: 'hours per week', min: 0, minExclusive: true, max: 168 }],
+      daysPerWeek: ['salDaysPerWeek', { label: 'days per week', min: 0, minExclusive: true, max: 7 }]
+    });
+    if (!v.ok) {
+      return C.showError(v.error, [
+        'resSalYearly', 'resSalMonthly', 'resSalBiweekly',
+        'resSalWeekly', 'resSalDaily', 'resSalHourly'
+      ]);
+    }
+    C.clearError();
+    const { amount, hoursPerWeek, daysPerWeek } = v.values;
 
     const annualHours = hoursPerWeek * 52;
     const annualDays = daysPerWeek * 52;

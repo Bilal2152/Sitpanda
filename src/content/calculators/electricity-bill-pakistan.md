@@ -160,14 +160,14 @@ Under the **Federal Government Uniform Tariff Notification (`S.R.O. 279(I)/2026`
 
 ## Worked Example (350 Units — Unprotected Residential, 2 kW Load, Active Filer)
 
-1. **Base Energy Charge:** $350 \text{ units} \times \text{PKR } 36.46 = \mathbf{\text{PKR } 12,761}$
-2. **Fixed Capacity Charge:** $2 \text{ kW} \times \text{PKR } 400 = \mathbf{\text{PKR } 800}$
-3. **QTA / FPA Adjustment:** $350 \times \text{PKR } 1.19 = \mathbf{\text{PKR } 417}$
+1. **Base Energy Charge:** 350 units × PKR 36.46 = **PKR 12,761**
+2. **Fixed Capacity Charge:** 2 kW × PKR 400 = **PKR 800**
+3. **QTA / FPA Adjustment:** 350 × PKR 1.19 = **PKR 417**
 4. **Taxes & Duties:**
-   * Electricity Duty ($1.5\%$ of $\text{PKR } 13,178$) = $\text{PKR } 198$
-   * GST ($18\%$ of $\text{PKR } 14,176$) = $\text{PKR } 2,552$
-   * PTV Fee = $\text{PKR } 35$ | Filer Income Tax = $\text{PKR } 0$
-5. **Estimated Total Bill:** $\mathbf{\text{PKR } 16,763}$ (**PKR 47.89 / kWh** all-in)
+   * Electricity Duty (1.5% of PKR 13,178) = PKR 198
+   * GST (18% of PKR 14,176) = PKR 2,552
+   * PTV Fee = PKR 35 | Filer Income Tax = PKR 0
+5. **Estimated Total Bill:** **PKR 16,763** (**PKR 47.89 / kWh** all-in)
 
 ## Related Tools
 
