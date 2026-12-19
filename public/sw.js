@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'sitpanda-v16';
+const CACHE_VERSION = 'sitpanda-v17';
 const CORE_ASSETS = [
   '/',
   '/offline/',
