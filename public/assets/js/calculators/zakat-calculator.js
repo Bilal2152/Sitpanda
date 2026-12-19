@@ -147,9 +147,10 @@
     resetBtn.addEventListener('click', () => {
       document.getElementById('zakatCurrency').value = 'PKR';
       document.getElementById('zakatNisabStandard').value = 'silver';
-      document.getElementById('zakatSilverPerGram').value = '';
-      document.getElementById('zakatGoldPerGram').value = '';
-      document.getElementById('zakatRateDate').value = todayIso();
+      // Restore APGJSA reference rates announced 19 December 2026.
+      document.getElementById('zakatSilverPerGram').value = '409';
+      document.getElementById('zakatGoldPerGram').value = '33285';
+      document.getElementById('zakatRateDate').value = '2026-12-19';
       document.getElementById('zakatCash').value = '';
       document.getElementById('zakatGold').value = '';
       document.getElementById('zakatSilver').value = '';

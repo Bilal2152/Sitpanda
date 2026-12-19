@@ -124,13 +124,3 @@ Suppose your household monthly expenses today are **PKR 100,000**, and average a
 - Personal inflation rates may differ from national headline CPI depending on your spending mix (healthcare, education, rent, and imported goods often inflate faster than core goods).
 - Want to plan investments that outpace inflation? Model your savings growth with our [Compound Interest Calculator](/finance/compound-interest-calculator/).
 
-## Frequently Asked Questions
-
-### How is future cost with inflation calculated?
-Multiply today's price by (1 + r)<sup>t</sup>, where r is the annual inflation rate and t is the number of years.
-
-### How do you calculate the future purchasing power of money?
-Divide today's cash amount by (1 + r)<sup>t</sup> to find what that sum will buy in today's real terms after t years.
-
-### Why does inflation erode cash savings over time?
-Because prices compound upward every year, any cash held at `0%` return loses real buying power at rate (1 ÷ (1+r)<sup>t</sup>).

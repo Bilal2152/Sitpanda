@@ -89,13 +89,3 @@ Suppose someone was born on **December 15, 1995**, and checks their age on **Dec
 - Uses the standard **Gregorian calendar** (local timezone midnight) to prevent daylight-saving or UTC time-zone day shifts.
 - Target date must be on or after the Date of Birth; if an earlier date is entered, the calculator prompts you to select a valid target date.
 
-## Frequently Asked Questions
-
-### How is exact chronological age in years, months, and days calculated?
-It borrows exact days from the previous calendar month (`28`–`31` days) and `12` months per year whenever needed, matching official government and legal age-verification standards.
-
-### How do I check my exact age on a specific cutoff date for job applications?
-Set **Calculate Age on Date** to the official closing/cutoff date listed on the recruitment notice to see your exact years, months, and days on that deadline.
-
-### How does a February 29 leap-year birthday work in non-leap years?
-The calculator uses real leap-year rules (divisible by 4, except centuries not divisible by 400) when counting exact days lived and next-birthday countdowns.

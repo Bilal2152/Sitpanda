@@ -141,13 +141,3 @@ Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual inter
 - Upfront loan processing fees, stamp duty, life/vehicle insurance premiums, and early-settlement penalties (if charged by your lender) are not included in the principal balance.
 - Buying a home with property tax, insurance, and down payment inputs? Use our dedicated [Mortgage Calculator](/finance/mortgage-calculator/).
 
-## Frequently Asked Questions
-
-### How is a monthly loan payment calculated?
-Lenders calculate fixed monthly payments using the reducing-balance formula M = P × (r(1+r)<sup>n</sup> ÷ (1+r)<sup>n</sup> - 1), ensuring early payments cover more interest while later payments pay down more principal.
-
-### How does making an extra monthly payment reduce loan interest?
-Extra payments directly shrink your principal balance each month, compounding interest savings and allowing you to become debt-free months or years ahead of schedule.
-
-### What is the difference between a Loan Calculator and an EMI Calculator?
-The underlying amortization formula is identical; EMI calculators focus on standard monthly installment breakdowns, whereas this loan calculator also models accelerated payoff with extra monthly payments.

@@ -111,13 +111,3 @@ Suppose you are checking the covered area of a **10 Marla** house in **DHA or Ba
 - Note that in Karachi, residential plots are primarily measured directly in **Square Yards (Gaj)** (e.g., 120, 240, 400, or 500 Gaj) rather than Marlas; you can select **Square Yards (Gaj)** as your input unit to convert directly to Square Feet or Marlas.
 - Always confirm the exact plot dimension on your allotment letter, registry, or society bye-laws before calculating construction FAR or Stamp Duty.
 
-## Frequently Asked Questions
-
-### How many square feet are in 1 Marla in Pakistan?
-Depending on the city and authority, 1 Marla equals **272.25 sq ft** (British revenue standard), **250 sq ft** (Islamabad/Rawalpindi), or **225 sq ft** (Lahore, DHA, Bahria Town).
-
-### How many Marlas are in 1 Kanal?
-There are always **20 Marlas in 1 Kanal**. Therefore, 1 Kanal equals 5,445 sq ft (at 272.25), 5,000 sq ft (at 250), or 4,500 sq ft (at 225).
-
-### How many Square Yards (Gaj) are in 5 Marla and 10 Marla plots?
-At 225 sq ft per Marla, a **5 Marla** plot is **125 Gaj** (1,125 sq ft) and a **10 Marla** plot is **250 Gaj** (2,250 sq ft). At 272.25 sq ft per Marla, 5 Marla equals **151.25 Gaj**.

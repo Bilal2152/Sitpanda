@@ -108,13 +108,3 @@ Suppose you have a gold bracelet weighing **2 Tola and 6 Masha** (`2.5` Tola) an
 - Jewelry valuation depends on karat purity (**24K**, **22K**, or **21K**), stone weight deductions, and jeweler making charges (*mazdoori*), which are not deducted automatically.
 - For annual Zakat assessment on gold jewelry and cash combined, use our [Zakat Calculator](/finance/zakat-calculator/).
 
-## Frequently Asked Questions
-
-### How many grams are in 1 Tola of gold in Pakistan?
-1 standard Tola equals **11.6638 grams** (12 Mashas or 96 Rattis).
-
-### How many Mashas and Rattis are in 1 Tola?
-There are **12 Mashas** in 1 Tola, and **8 Rattis** in 1 Masha, making **96 Rattis** per Tola.
-
-### How much is the Gold Nisab for Zakat in Tola and Grams?
-The Nisab threshold for gold is **7.5 Tola**, which converts to **87.48 grams** of fine gold.

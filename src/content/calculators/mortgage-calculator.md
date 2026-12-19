@@ -152,13 +152,3 @@ Suppose you purchase a home for **PKR 15,000,000** with a **20% down payment (PK
 - Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](/everyday/marla-kanal-converter/).
 ).
 
-## Frequently Asked Questions
-
-### How is a monthly mortgage payment calculated?
-It combines your amortized **Principal & Interest (P&I)** on the financed balance plus one-twelfth ((1 ÷ 12)) of annual property taxes and home insurance.
-
-### How much down payment is typically required for a home loan?
-Banks generally require **15% to 30%** upfront equity, financing the remaining **70% to 85%** of the property's assessed value.
-
-### Does a 15-year or 20-year mortgage save more money?
-A **15-year** term requires a higher monthly payment but reduces total interest paid substantially compared to a 20-year or 30-year mortgage.

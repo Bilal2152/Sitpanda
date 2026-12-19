@@ -24,6 +24,7 @@
 }
 .reviewed-tag { font-size: 0.78rem; color: var(--muted); }
 .answer-box p { font-size: 0.95rem; color: var(--ink-secondary); }
+.answer-box .answer-source { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
 
 /* ===== INTERACTIVE CALCULATOR CARD ===== */
 .calc-app-card {
