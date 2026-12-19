@@ -351,3 +351,24 @@ body.dark .btn-primary { color: #0B1120; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
   .status-card { padding: 36px 20px; }
 }
+
+/* ===== CARD PIN + FORMULA PILL (all card grids) ===== */
+.dash-card-top { display: flex; align-items: center; gap: 7px; padding-right: 48px; margin-bottom: 5px; }
+.dash-card-top .calc-icon { font-size: 1.05rem; line-height: 1; margin: 0; width: auto; height: auto; background: transparent; }
+.dash-card-top h3 { font-size: 0.93rem; font-weight: 700; margin: 0; line-height: 1.25; }
+.card-formula-pill {
+  display: inline-block; align-self: flex-start; padding: 3px 8px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--brand);
+  background: var(--brand-glow); border: 1px solid var(--border);
+  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.fav-pin-btn {
+  position: absolute; top: 6px; right: 6px; width: 40px; height: 40px;
+  border-radius: 6px; border: 1px solid transparent; background: transparent;
+  color: var(--muted); font-size: 1rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 2;
+}
+.fav-pin-btn:hover { color: var(--brand); background: var(--brand-glow); }
+.fav-pin-btn.pinned { color: #eab308; }
