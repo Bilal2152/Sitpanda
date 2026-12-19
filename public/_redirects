@@ -165,3 +165,8 @@
 # Legacy v1 Blog URLs
 /blog/compound-interest-guide/ /finance/compound-interest-calculator/ 301
 /blog/compound-interest-guide /finance/compound-interest-calculator/ 301
+
+# Guides (formerly Blog) — keep old /blog/ URLs working
+/blog/ /guides/ 301
+/blog /guides/ 301
+/blog/* /guides/:splat 301

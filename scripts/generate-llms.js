@@ -21,7 +21,7 @@ function generateLlmsTxt({ site, calculatorsData, blogData, distDir }) {
   if (publishedPosts.length > 0) {
     lines.push('## Guides & Articles');
     publishedPosts.forEach((p) => {
-      lines.push(`- [${p.title}](${baseUrl}/blog/${p.slug}/): ${p.metaDescription}`);
+      lines.push(`- [${p.title}](${baseUrl}/guides/${p.slug}/): ${p.metaDescription}`);
     });
     lines.push('');
   }
@@ -49,6 +49,13 @@ Summary: ${c.answerSummary}
 `
     )
   ];
+
+  if (publishedPosts.length > 0) {
+    fullLines.push('## Guides & Articles');
+    publishedPosts.forEach((p) => {
+      fullLines.push(`### ${p.title}\nURL: ${baseUrl}/guides/${p.slug}/\nCategory: ${p.category}\nLast Reviewed: ${p.lastReviewed || p.date}\nSummary: ${p.metaDescription}\n`);
+    });
+  }
 
   fs.writeFileSync(path.join(distDir, 'llms-full.txt'), fullLines.join('\n'), 'utf8');
   console.log(`✓ Generated llms.txt & llms-full.txt`);

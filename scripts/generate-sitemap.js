@@ -33,17 +33,17 @@ function generateSitemap({ site, calculatorsData, blogData, legalSlugs, distDir 
     });
   });
 
-  // 4. Published Blog Posts + Blog Hub
+  // 4. Published Guides + Guides Hub
   const publishedPosts = (blogData.posts || []).filter((p) => p.published);
   if (publishedPosts.length > 0) {
     urls.push({
-      loc: `${baseUrl}/blog/`,
+      loc: `${baseUrl}/guides/`,
       lastmod: blogData.lastUpdated || '2026-12-02',
       priority: '0.7'
     });
     publishedPosts.forEach((post) => {
       urls.push({
-        loc: `${baseUrl}/blog/${post.slug}/`,
+        loc: `${baseUrl}/guides/${post.slug}/`,
         lastmod: post.lastReviewed || post.date || '2026-12-02',
         priority: '0.7'
       });
