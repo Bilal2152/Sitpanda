@@ -37,16 +37,50 @@
     const rateDate = rateDateEl && rateDateEl.value ? rateDateEl.value : 'Not specified';
     document.getElementById('resZakatDate').textContent = rateDate;
 
+    const RESULT_IDS = [
+      'resZakatAssets', 'resZakatDebt', 'resZakatNet',
+      'resZakatNisab', 'resZakatDue', 'resZakatStatus'
+    ];
+
+    // Optional amount: empty counts as 0, but an entered value must be >= 0.
+    function optionalAmount(id, label) {
+      const el = document.getElementById(id);
+      if (!el || String(el.value).trim() === '') return { value: 0, error: null };
+      return U.field(id, { label, min: 0 });
+    }
+
+    // Any entered metal rate must be > 0 (empty keeps the prompt flow below).
+    for (const [id, label] of [
+      ['zakatSilverPerGram', 'the silver price per gram'],
+      ['zakatGoldPerGram', 'the gold price per gram']
+    ]) {
+      const el = document.getElementById(id);
+      if (el && String(el.value).trim() !== '') {
+        const r = U.field(id, { label, min: 0, minExclusive: true });
+        if (r.error) return C.showError(r.error, RESULT_IDS);
+      }
+    }
+
+    const amounts = {};
+    for (const [key, id, label] of [
+      ['cash', 'zakatCash', 'cash and bank balance'],
+      ['gold', 'zakatGold', 'gold value'],
+      ['silver', 'zakatSilver', 'silver value'],
+      ['investments', 'zakatInvestments', 'investments and business assets'],
+      ['liabilities', 'zakatLiabilities', 'debts and liabilities']
+    ]) {
+      const r = optionalAmount(id, label);
+      if (r.error) return C.showError(r.error, RESULT_IDS);
+      amounts[key] = r.value;
+    }
+    C.clearError();
+
     const rateInputId = standard === 'gold' ? 'zakatGoldPerGram' : 'zakatSilverPerGram';
     const rateEntered = hasNumber(rateInputId);
-    const ratePerGram = Math.max(0, U.num(rateInputId, 0));
+    const ratePerGram = rateEntered ? U.num(rateInputId, 0) : 0;
     const nisabGrams = standard === 'gold' ? GOLD_NISAB_GRAMS : SILVER_NISAB_GRAMS;
 
-    const cash = Math.max(0, U.num('zakatCash', 0));
-    const gold = Math.max(0, U.num('zakatGold', 0));
-    const silver = Math.max(0, U.num('zakatSilver', 0));
-    const investments = Math.max(0, U.num('zakatInvestments', 0));
-    const liabilities = Math.max(0, U.num('zakatLiabilities', 0));
+    const { cash, gold, silver, investments, liabilities } = amounts;
 
     const totalAssets = cash + gold + silver + investments;
     const netWealth = Math.max(0, totalAssets - liabilities);

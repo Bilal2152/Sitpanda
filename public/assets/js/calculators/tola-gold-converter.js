@@ -17,11 +17,29 @@
 
   function calculate() {
     const unit = document.getElementById('goldUnit').value;
-    const weight = Math.max(0, U.num(document.getElementById('goldWeight').value, 0));
+    const RESULT_IDS = [
+      'resGoldGrams', 'resGoldTola', 'resGoldMasha',
+      'resGoldRatti', 'resGoldOz', 'resGoldValue'
+    ];
+    const v = U.validateFields({
+      weight: ['goldWeight', { label: 'the gold weight', min: 0 }]
+    });
+    if (!v.ok) return C.showError(v.error, RESULT_IDS);
+
+    // Rate is optional (empty shows "Enter rate above"), but if entered it must be > 0.
     const rateInput = document.getElementById('goldRatePerTola');
     const rawRate = rateInput ? String(rateInput.value || '').trim() : '';
-    const hasRate = rawRate !== '' && Number.isFinite(parseFloat(rawRate)) && parseFloat(rawRate) > 0;
-    const ratePerTola = hasRate ? Math.max(0, parseFloat(rawRate)) : 0;
+    let ratePerTola = 0;
+    if (rawRate !== '') {
+      const r = U.field('goldRatePerTola', {
+        label: 'the gold rate per tola', min: 0, minExclusive: true
+      });
+      if (r.error) return C.showError(r.error, RESULT_IDS);
+      ratePerTola = r.value;
+    }
+    C.clearError();
+    const weight = v.values.weight;
+    const hasRate = rawRate !== '';
 
     const suffixEl = document.getElementById('goldUnitSuffix');
     if (suffixEl) suffixEl.textContent = UNIT_LABELS[unit] || unit;
