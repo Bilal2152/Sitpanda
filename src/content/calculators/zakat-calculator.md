@@ -10,9 +10,9 @@ lastReviewed: "2026-12-20"
 keywords: ["zakat calculator", "zakat nisab calculator", "gold silver nisab", "2.5 percent zakat", "zakat on cash and gold"]
 ui: |
   <form class="calc-form" id="zakatForm" onsubmit="return false;">
-    <div class="calc-grid">
+    <div class="calc-split">
       <div class="calc-inputs">
-        <div class="input-row">
+        <div class="form-grid-2">
           <div class="input-group">
             <label for="zakatCurrency">Currency</label>
             <select id="zakatCurrency">
@@ -34,17 +34,17 @@ ui: |
           </div>
         </div>
 
-        <div class="input-row">
+        <div class="form-grid-2">
           <div class="input-group">
             <label for="zakatSilverPerGram">Silver Price / Gram (Required for Silver Nisab)</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurrRate1">PKR</span>
               <input type="number" id="zakatSilverPerGram" min="0" step="any" value="409" placeholder="e.g. 409">
             </div>
           </div>
           <div class="input-group">
             <label for="zakatGoldPerGram">Gold 24K Price / Gram (Required for Gold Nisab)</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurrRate2">PKR</span>
               <input type="number" id="zakatGoldPerGram" min="0" step="any" value="33285" placeholder="e.g. 33285">
             </div>
@@ -60,40 +60,40 @@ ui: |
 
         <div class="input-group">
           <label for="zakatCash">Cash in Hand &amp; Bank Balances</label>
-          <div class="input-wrap">
+          <div class="input-row">
             <span class="input-prefix" id="zakatCurr1">PKR</span>
             <input type="number" id="zakatCash" min="0" step="any" placeholder="0">
           </div>
         </div>
 
-        <div class="input-row">
+        <div class="form-grid-2">
           <div class="input-group">
             <label for="zakatGold">Gold Value (Jewelry / Bullion)</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurr2">PKR</span>
               <input type="number" id="zakatGold" min="0" step="any" placeholder="0">
             </div>
           </div>
           <div class="input-group">
             <label for="zakatSilver">Silver Value</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurr3">PKR</span>
               <input type="number" id="zakatSilver" min="0" step="any" placeholder="0">
             </div>
           </div>
         </div>
 
-        <div class="input-row">
+        <div class="form-grid-2">
           <div class="input-group">
             <label for="zakatInvestments">Shares, Mutual Funds &amp; Business Stock</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurr4">PKR</span>
               <input type="number" id="zakatInvestments" min="0" step="any" placeholder="0">
             </div>
           </div>
           <div class="input-group">
             <label for="zakatLiabilities">Short-Term Debts &amp; Due Bills</label>
-            <div class="input-wrap">
+            <div class="input-row">
               <span class="input-prefix" id="zakatCurr5">PKR</span>
               <input type="number" id="zakatLiabilities" min="0" step="any" placeholder="0">
             </div>
@@ -101,36 +101,36 @@ ui: |
         </div>
 
         <div class="calc-actions">
-          <button type="button" class="btn-secondary" id="resetZakatForm">Clear All</button>
-          <button type="button" class="btn-primary" id="copyZakatResult">Copy Summary</button>
+          <button type="button" class="btn-reset" id="resetZakatForm">Clear All</button>
+          <button type="button" class="btn-copy" id="copyZakatResult">Copy Summary</button>
         </div>
       </div>
 
-      <div class="calc-results" aria-live="polite">
-        <div class="result-primary-card">
-          <span class="result-label">Annual Zakat Payable (2.5%)</span>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-primary">
+          <span class="result-primary-label">Annual Zakat Payable (2.5%)</span>
           <div class="result-primary-value" id="resZakatDue">—</div>
           <span class="result-sub" id="resZakatStatus">Enter your assets to calculate — reference rates prefilled (19 Dec 2026)</span>
         </div>
 
         <div class="result-breakdown">
-          <div class="result-row">
+          <div class="breakdown-row">
             <span>Total Zakatable Assets</span>
             <strong id="resZakatAssets">—</strong>
           </div>
-          <div class="result-row">
+          <div class="breakdown-row">
             <span>Less: Deductible Liabilities</span>
             <strong id="resZakatDebt">—</strong>
           </div>
-          <div class="result-row">
+          <div class="breakdown-row">
             <span>Net Zakatable Wealth</span>
             <strong id="resZakatNet">—</strong>
           </div>
-          <div class="result-row">
+          <div class="breakdown-row">
             <span>Applicable Nisab Threshold</span>
             <strong id="resZakatNisab">PKR 250,455</strong>
           </div>
-          <div class="result-row">
+          <div class="breakdown-row">
             <span>Rate Reference Date</span>
             <strong id="resZakatDate">—</strong>
           </div>
