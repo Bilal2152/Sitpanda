@@ -47,7 +47,8 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
-/* Lightweight AdSense & Analytics Cookie Consent Banner */
+/* Cookie/storage consent banner (no ads or tracking cookies run today;
+   see Privacy Policy > Advertising). Consent choice storage unchanged. */
 (function initCookieConsent() {
   const STORAGE_KEY = 'sitpanda_cookie_consent';
   if (localStorage.getItem(STORAGE_KEY)) return;
@@ -65,7 +66,8 @@ if ('serviceWorker' in navigator) {
 
   banner.innerHTML =
     '<div style="flex:1 1 320px;">' +
-      'We use essential storage and cookies to improve performance and serve relevant ads. ' +
+      'We use essential browser storage for your theme, favorites and recent tools. ' +
+      'No ads or tracking cookies run today; if advertising is enabled in future, we will update our policy first. ' +
       'Read our <a href="/privacy/" style="color:#93C5FD;text-decoration:underline;">Privacy Policy</a> ' +
       '&amp; <a href="/terms/" style="color:#93C5FD;text-decoration:underline;">Terms</a>.' +
     '</div>' +

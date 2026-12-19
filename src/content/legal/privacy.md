@@ -1,8 +1,8 @@
 ---
 title: Privacy Policy
 shortTitle: Privacy Policy
-metaDescription: Read SitPanda's Privacy Policy covering browser-side calculations, local storage, analytics, and Google AdSense cookie disclosures.
-lastUpdated: 2026-12-02
+metaDescription: Read SitPanda's Privacy Policy covering browser-side calculations, local storage, and our advertising disclosures.
+lastUpdated: 2026-12-20
 ---
 
 ## Overview
@@ -15,13 +15,15 @@ Your privacy matters to us. **SitPanda.com** is designed so that all calculator 
 - **Local Preferences:** We use browser `localStorage` only on your own device to remember your Day/Night theme choice, your pinned favorite calculators, your recently used calculators, and your cookie-consent choice. A service worker also caches site files on your device so SitPanda can work offline as a PWA. None of this local data is transmitted to our servers, and you can clear it anytime from your browser's site-data settings.
 - **Standard Server Logs & Analytics:** Like most websites, our hosting provider (Cloudflare) may process standard technical logs (such as anonymized IP addresses, browser type, and page load metrics) to maintain security and performance.
 
-## Cookies & Advertising (Google AdSense)
+## Advertising
 
-We may display advertisements served by **Google AdSense** and third-party ad networks to keep our tools free:
+**SitPanda currently shows no third-party advertisements.** No advertising scripts (including Google AdSense) are loaded on this site today, and no advertising cookies are set.
 
-- Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
-- Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to SitPanda.com and/or other sites on the Internet.
-- Users may opt out of personalized advertising by visiting [Google Ads Settings](https://www.google.com/settings/ads) or [www.aboutads.info](https://www.aboutads.info/).
+To keep the tools free, we may enable **Google AdSense** in the future. If and when that happens:
+
+- Google and its partners may use cookies to serve ads based on your visits to SitPanda.com and/or other websites.
+- You will be able to opt out of personalized advertising via [Google Ads Settings](https://www.google.com/settings/ads) or [www.aboutads.info](https://www.aboutads.info/).
+- We will update this policy (and its date above) **before** any advertising is switched on, so this page always describes what is actually running.
 
 ## Third-Party Links
 

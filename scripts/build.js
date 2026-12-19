@@ -184,18 +184,47 @@ function buildSite() {
     copyrightYear: site.copyrightYear
   });
 
-  function getAdHtml(slotKey) {
-    if (!site.adsense || !site.adsense.enabled || !site.adsense.publisherId) return '';
-    const slotId = site.adsense.slots?.[slotKey];
-    if (!slotId) return '';
-    const raw = `<div class="ad-container">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="${site.adsense.publisherId}" data-ad-slot="${slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>`;
-    return renderVars(adSlotTpl, { adSlotHtml: raw });
+  // ---- AdSense-ready slots (Phase 3) ----
+  // Single switch: site.ads in src/data/site.json. While enabled=false (or
+  // publisher/slot IDs are empty) every slot renders collapsed
+  // (.ad-slot--off, display:none) and NO Google script is loaded, so the
+  // current UX is unchanged. Going live is config-only: fill publisherId +
+  // slot unit IDs, set enabled=true, uncomment public/ads.txt. See ADSENSE.md.
+  // Placements are deliberately never above/beside calculator controls and
+  // never between input and result.
+  const adsConfig = site.ads || site.adsense || {};
+  const AD_SLOT_FORMATS = {
+    'home-top': 'leaderboard',
+    'home-bottom': 'leaderboard',
+    'calc-before-faq': 'rectangle',
+    'calc-after-faq': 'leaderboard',
+    'guide-before-faq': 'rectangle',
+    'guides-hub': 'leaderboard',
+    'category-bottom': 'leaderboard'
+  };
+  const adsLive = Boolean(adsConfig.enabled && adsConfig.publisherId);
+  // Loader script is emitted only when ads are actually enabled with a real
+  // publisher ID; with no ID (current state) nothing Google loads at all.
+  const adScriptHtml = adsLive
+    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(adsConfig.publisherId)}" crossorigin="anonymous"></script>`
+    : '';
+
+  function getAdHtml(slotName) {
+    const format = AD_SLOT_FORMATS[slotName] || 'leaderboard';
+    const slotId = adsConfig.slots?.[slotName];
+    const live = adsLive && Boolean(slotId);
+    const adInner = live
+      ? `<ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(adsConfig.publisherId)}" data-ad-slot="${escapeHtml(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`
+      : '<!-- AdSense unit goes here when enabled (see ADSENSE.md) -->';
+    return renderVars(adSlotTpl, {
+      slotName,
+      formatClass: `ad-slot--${format}`,
+      stateClass: live ? '' : ' ad-slot--off',
+      adInner
+    });
   }
 
-  function buildHead({ title, metaDescription, canonical, robots = 'index, follow', ogType = 'website', extraCss = '', schemas = [] }) {
+  function buildHead({ title, metaDescription, canonical, robots = 'index, follow', ogType = 'website', extraCss = '', schemas = [], ads = true }) {
     return renderVars(headTpl, {
       title,
       metaDescription,
@@ -205,6 +234,7 @@ function buildSite() {
       siteName: site.name,
       ogImage: site.ogImage || `${baseUrl}/assets/img/og-image.png`,
       extraCss,
+      adScript: ads ? adScriptHtml : '',
       schemaBlock: buildJsonLd(schemas)
     });
   }
@@ -281,7 +311,8 @@ function buildSite() {
     }),
     header: headerHtml,
     footer: footerHtml,
-    adTop: getAdHtml('topBanner'),
+    adHomeTop: getAdHtml('home-top'),
+    adHomeBottom: getAdHtml('home-bottom'),
     mostUsedCards: mostUsedCardsHtml,
     siloSections: siloSectionsHtml
   });
@@ -296,7 +327,8 @@ function buildSite() {
         title,
         metaDescription: site.description,
         canonical: `${baseUrl}/${pageName}/`,
-        robots: 'noindex, nofollow'
+        robots: 'noindex, nofollow',
+        ads: false
       }),
       header: headerHtml,
       footer: footerHtml
@@ -329,7 +361,7 @@ function buildSite() {
       }),
       header: headerHtml,
       footer: footerHtml,
-      adTop: getAdHtml('topBanner'),
+      adCategoryBottom: getAdHtml('category-bottom'),
       siloKey,
       siloShortTitle: siloInfo.shortTitle,
       siloTitle: siloInfo.title,
@@ -411,7 +443,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=20">\n<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=21">\n<link rel="stylesheet" href="/assets/css/blog.css?v=21">',
         schemas
       }),
       header: headerHtml,
@@ -439,10 +471,9 @@ function buildSite() {
           ? `<div class="guide-link-card"><span aria-hidden="true">📖</span><p><strong>Want the full explanation?</strong> Read our guide: ${escapeHtml(guide.title)}</p><a href="/guides/${guide.slug}/">Read the full guide →</a></div>`
           : '';
       })(),
-      adTop: getAdHtml('topBanner'),
-      adMiddle: getAdHtml('inContent'),
+      adCalcAfterFaq: getAdHtml('calc-after-faq'),
       calculatorUi: uiHtml,
-      contentHtml: guideHtml + renderFaqs(faqs),
+      contentHtml: guideHtml + getAdHtml('calc-before-faq') + renderFaqs(faqs),
       relatedTools: relatedHtml
     });
 
@@ -470,7 +501,8 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">'
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=21">',
+          ads: false
         }),
         header: headerHtml,
         footer: footerHtml,
@@ -578,7 +610,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=21">',
           schemas
         }),
         header: headerHtml,
@@ -591,9 +623,8 @@ function buildSite() {
         h1: post.title,
         metaDescription: post.metaDescription,
         quickAnswer: quickAnswerHtml,
-        adTop: getAdHtml('topBanner'),
         toc: tocHtml,
-        contentHtml: bodyHtml + renderFaqs(faqs),
+        contentHtml: bodyHtml + getAdHtml('guide-before-faq') + renderFaqs(faqs),
         guideCta: guideCtaHtml,
         relatedGuides: relatedGuidesHtml,
         relatedTools: relatedHtml
@@ -610,7 +641,7 @@ function buildSite() {
         title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
         metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=20">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=21">',
         schemas: [
           {
             '@context': 'https://schema.org',
@@ -641,7 +672,7 @@ function buildSite() {
       }),
       header: headerHtml,
       footer: footerHtml,
-      adTop: getAdHtml('topBanner'),
+      adGuidesHub: getAdHtml('guides-hub'),
       guideChips: guideCategories
         .map(
           (c, i) =>
