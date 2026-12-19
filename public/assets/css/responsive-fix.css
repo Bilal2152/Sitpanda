@@ -188,8 +188,14 @@ pre, code {
 /* 6. Tablet & Phone "Desktop Site" Mode (~980px) Layout Fit */
 @media (max-width: 1024px) {
   .calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .calc-grid {
     grid-template-columns: 1fr !important;
-    gap: 16px;
   }
 }
 
@@ -211,8 +217,8 @@ pre, code {
   }
 
   .result-primary-value {
-    font-size: clamp(1.45rem, 6.5vw, 2rem) !important;
-    word-break: break-word;
+    font-size: clamp(2rem, 9vw, 2.75rem) !important;
+    overflow-wrap: anywhere;
   }
 
   .footer-grid {

@@ -53,8 +53,12 @@
     card.dataset.silo = silo;
     catalog[href] = { url: href, title, icon, silo };
 
-    counts.all++;
-    if (counts[silo] !== undefined) counts[silo]++;
+    // "Most used" cards duplicate main-grid cards: pin/formula behavior is
+    // shared, but they must not inflate the category counts.
+    if (!card.closest('#mostUsedSection')) {
+      counts.all++;
+      if (counts[silo] !== undefined) counts[silo]++;
+    }
 
     // Compact horizontal header inside each card: [Icon + Title]
     if (iconEl && titleEl && !card.querySelector('.dash-card-top')) {
@@ -190,9 +194,17 @@
   const homeSearchInput = document.getElementById('homeSearchInput');
   const noResults = document.getElementById('homeNoResults');
 
+  const mostUsedSection = document.getElementById('mostUsedSection');
+  const commonTasks = document.getElementById('commonTasks');
+
   function applyFilters() {
     const q = homeSearchInput ? homeSearchInput.value.toLowerCase().trim() : '';
     let visibleCount = 0;
+
+    // Curated row + task pills only make sense in the unfiltered view.
+    const filtering = Boolean(q) || activeCategory !== 'all';
+    if (mostUsedSection) mostUsedSection.classList.toggle('hidden', filtering);
+    if (commonTasks) commonTasks.classList.toggle('hidden', filtering);
 
     cards.forEach((card) => {
       const catMatch = activeCategory === 'all' || card.dataset.silo === activeCategory;
@@ -201,7 +213,7 @@
       const show = catMatch && textMatch;
       const wrap = card.closest('.calc-card-wrap') || card;
       wrap.classList.toggle('hidden', !show);
-      if (show) visibleCount++;
+      if (show && !card.closest('#mostUsedSection')) visibleCount++;
     });
 
     sections.forEach((sec) => {
