@@ -4,8 +4,6 @@
 
   function calculate() {
     const mode = document.getElementById('pctMode').value;
-    const valA = U.num(document.getElementById('pctValA').value, 0);
-    const valB = U.num(document.getElementById('pctValB').value, 0);
 
     const labelA = document.getElementById('pctLabelA');
     const suffixA = document.getElementById('pctSuffixA');
@@ -18,6 +16,53 @@
     const resAdded = document.getElementById('resPctAdded');
     const resSub = document.getElementById('resPctSubtracted');
     const resDec = document.getElementById('resPctDecimal');
+    const RESULT_IDS = [
+      'resPctLabel', 'resPctMain', 'resPctAdded',
+      'resPctSubtracted', 'resPctDecimal'
+    ];
+
+    const v = U.validateFields({
+      valA: ['pctValA', { label: 'the first value', min: 0 }],
+      valB: ['pctValB', { label: 'the second value', min: 0 }]
+    });
+    if (!v.ok) {
+      // Still refresh mode labels/hint below via the mode branches is skipped;
+      // set them here so the form stays coherent while results are blanked.
+      const labels = {
+        of: ['Percentage (X %)', '%', 'Total Value (Y)', 'Value', 'Formula: (X ÷ 100) × Y'],
+        iswhat: ['Part / Obtained Value (X)', 'Part', 'Total / Whole Value (Y)', 'Total', 'Formula: (X ÷ Y) × 100'],
+        change: ['Initial Value (From X)', 'Old', 'Final Value (To Y)', 'New', 'Formula: [(Y − X) ÷ |X|] × 100']
+      }[mode] || [];
+      [labelA, suffixA, labelB, suffixB, hintEl].forEach((el, i) => {
+        if (el && labels[i]) el.textContent = labels[i];
+      });
+      return C.showError(v.error, RESULT_IDS);
+    }
+    const { valA, valB } = v.values;
+
+    if (mode === 'iswhat' && valB === 0) {
+      labelA.textContent = 'Part / Obtained Value (X)';
+      suffixA.textContent = 'Part';
+      labelB.textContent = 'Total / Whole Value (Y)';
+      suffixB.textContent = 'Total';
+      hintEl.textContent = 'Formula: (X ÷ Y) × 100';
+      return C.showError(
+        'The total value cannot be 0 — a part cannot be a percentage of zero.',
+        RESULT_IDS
+      );
+    }
+    if (mode === 'change' && valA === 0) {
+      labelA.textContent = 'Initial Value (From X)';
+      suffixA.textContent = 'Old';
+      labelB.textContent = 'Final Value (To Y)';
+      suffixB.textContent = 'New';
+      hintEl.textContent = 'Formula: [(Y − X) ÷ |X|] × 100';
+      return C.showError(
+        'The initial value cannot be 0 — percentage change from zero is undefined.',
+        RESULT_IDS
+      );
+    }
+    C.clearError();
 
     if (mode === 'of') {
       labelA.textContent = 'Percentage (X %)';

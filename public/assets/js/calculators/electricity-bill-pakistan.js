@@ -126,7 +126,25 @@
     if (rCurr) rCurr.textContent = `${curr} / kWh`;
     if (fCurr) fCurr.textContent = curr;
 
-    const units = Math.max(0, U.num('elecUnits', 350));
+    const RESULT_IDS = [
+      'resElecTotal', 'resElecEnergy', 'resElecFixed',
+      'resElecFpa', 'resElecTax', 'resElecEffective'
+    ];
+    const specs = {
+      units: ['elecUnits', { label: 'the units consumed (kWh)', min: 0, max: 100000 }]
+    };
+    if (isPkr) {
+      specs.sanctionedKw = ['elecSanctionedLoad', { label: 'the sanctioned load (kW)', min: 1, max: 50 }];
+      specs.fpaRate = ['elecFpaRate', { label: 'the fuel price adjustment rate', min: 0 }];
+    } else {
+      specs.unitRate = ['elecUnitRate', { label: 'the per-kWh rate', min: 0 }];
+      specs.fixedCharge = ['elecFixedCharge', { label: 'the fixed charge', min: 0 }];
+      specs.taxPct = ['elecTaxPct', { label: 'the tax percentage', min: 0, max: 100 }];
+    }
+    const v = U.validateFields(specs);
+    if (!v.ok) return C.showError(v.error, RESULT_IDS);
+    C.clearError();
+    const units = v.values.units;
 
     let energyCharge = 0;
     let fixedCharge = 0;
@@ -136,8 +154,8 @@
 
     if (isPkr) {
       const category = document.getElementById('elecConsumerCategory').value || 'unprotected';
-      const sanctionedKw = Math.max(1, U.num('elecSanctionedLoad', 2));
-      const fpaRate = U.num('elecFpaRate', 1.19);
+      const sanctionedKw = v.values.sanctionedKw;
+      const fpaRate = v.values.fpaRate;
       const isFiler = (document.getElementById('elecFilerStatus').value || 'filer') === 'filer';
 
       const res = computePkrBill(units, category, sanctionedKw, fpaRate, isFiler);
@@ -147,9 +165,9 @@
       taxAmount = res.taxAmount;
       totalBill = res.totalBill;
     } else {
-      const unitRate = Math.max(0, U.num('elecUnitRate', 0.16));
-      fixedCharge = Math.max(0, U.num('elecFixedCharge', 12));
-      const taxPct = Math.max(0, U.num('elecTaxPct', 8));
+      const unitRate = v.values.unitRate;
+      fixedCharge = v.values.fixedCharge;
+      const taxPct = v.values.taxPct;
 
       energyCharge = units * unitRate;
       const subtotal = energyCharge + fixedCharge;

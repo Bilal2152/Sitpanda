@@ -45,22 +45,30 @@
     const nextBdayEl = document.getElementById('resAgeNextBday');
     const bornDayEl = document.getElementById('resAgeBornDay');
 
-    if (!dob || !target) {
-      if (primaryEl) primaryEl.textContent = 'Enter valid dates';
-      return;
+    const RESULT_IDS = [
+      'resAgePrimary', 'resAgeMonths', 'resAgeWeeks',
+      'resAgeDays', 'resAgeNextBday', 'resAgeBornDay'
+    ];
+
+    if (!dobInput.value || !dob) {
+      return C.showError('Please enter a valid date of birth.', RESULT_IDS);
     }
+    if (!target) {
+      return C.showError('Please enter a valid target date.', RESULT_IDS);
+    }
+    if (dob.getFullYear() < 1900) {
+      return C.showError('Date of birth must be in 1900 or later.', RESULT_IDS);
+    }
+    if (dob > today) {
+      return C.showError('Date of birth cannot be in the future.', RESULT_IDS);
+    }
+    if (target < dob) {
+      return C.showError('Target date must be on or after the birth date.', RESULT_IDS);
+    }
+    C.clearError();
 
     if (bornDayEl) {
       bornDayEl.textContent = DAYS_OF_WEEK[dob.getDay()];
-    }
-
-    if (target < dob) {
-      if (primaryEl) primaryEl.textContent = 'Target date must be after birth date';
-      if (monthsEl) monthsEl.textContent = '—';
-      if (weeksEl) weeksEl.textContent = '—';
-      if (daysEl) daysEl.textContent = '—';
-      if (nextBdayEl) nextBdayEl.textContent = '—';
-      return;
     }
 
     let years = target.getFullYear() - dob.getFullYear();
