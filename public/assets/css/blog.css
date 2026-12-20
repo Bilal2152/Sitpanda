@@ -252,6 +252,7 @@ body.dark .article-body th { color: #0B1120; }
     grid-template-columns: 240px minmax(0, 1fr);
   }
   .blog-wrapper > .blog-header,
+  .blog-wrapper > .guide-video,
   .blog-wrapper > .guide-cta,
   .blog-wrapper > .related-guides,
   .blog-wrapper > .author-box,
@@ -268,4 +269,15 @@ body.dark .article-body th { color: #0B1120; }
 @media (prefers-reduced-motion: reduce) {
   .guide-card:hover, .guide-featured:hover { transform: none; }
   .reading-progress span { transition: none; }
+}
+
+/* Guide video embed (self-hosted MP4, 16:9) */
+.guide-video { margin: 0 0 22px; }
+.guide-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #0B1120; border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.guide-video figcaption {
+  margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;
 }

@@ -251,7 +251,18 @@
       "ctaTool": "loan-calculator",
       "ctaTitle": "Calculate your loan payment",
       "ctaText": "Monthly payment, total interest, APR with fees and extra-payment savings for any loan amount, rate and term.",
-      "featured": false
+      "featured": false,
+      "video": {
+        "src": "/media/guides/how-loan-payments-work.mp4",
+        "poster": "/media/guides/how-loan-payments-work-poster.png",
+        "captions": "/media/guides/how-loan-payments-work-captions.vtt",
+        "name": "How Loan Payments Work \u2014 36-Second Walkthrough",
+        "description": "Watch the SitPanda Loan Calculator work a $25,000 loan at 11% APR over 5 years: $543.56 a month, $7,614 total interest, and how adding $100 extra a month clears the debt 11 months early, saving $1,567 in interest.",
+        "uploadDate": "2026-12-20",
+        "duration": "PT36S",
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "slug": "date-calculator-guide",
