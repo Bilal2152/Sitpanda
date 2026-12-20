@@ -483,3 +483,7 @@ body.dark .cat-date { --cat: #FB7185; }
   .ad-slot { margin: 20px auto; }
   .ad-slot--leaderboard .adsbygoogle { min-height: 100px; }
 }
+
+/* Category hub SEO intro + content */
+.hub-intro{max-width:78ch;margin-top:10px;color:var(--ink-secondary);line-height:1.7}
+.hub-content{margin-top:28px}
