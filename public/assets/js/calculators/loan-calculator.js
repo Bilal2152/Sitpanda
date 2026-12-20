@@ -111,10 +111,10 @@
     'resetLoanForm',
     {
       loanCurrency: 'USD',
-      loanAmount: 1000000,
-      loanAmountSlider: 1000000,
-      loanRate: 14,
-      loanRateSlider: 14,
+      loanAmount: 25000,
+      loanAmountSlider: 25000,
+      loanRate: 11,
+      loanRateSlider: 11,
       loanTermYears: 5,
       loanTermSlider: 5,
       loanExtraPayment: 0
