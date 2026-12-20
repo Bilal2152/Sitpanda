@@ -789,6 +789,69 @@ const CASES = [
     changed: { set: { sleepMode: 'bed', sleepTime: '23:00' }, expect: { resSleepPrimary: '06:45', resSleep6: '08:15', resSleep4: '05:15' } },
     invalid: { set: { sleepTime: '' }, primary: 'resSleepPrimary' }
   }
+  ,
+  {
+    slug: 'mortgage-payoff-calculator',
+    // 300k 6% 25y: pmt 1933, interest 279871; +200/mo -> 244mo, 219558, saved 60313.
+    defaults: { resMpSaved: 'USD 60,313', resMpPayment: 'USD 1,933', resMpTime: '20 years 4 months (244 months)', resMpInterest: 'USD 219,558' },
+    changed: { set: { mpExtra: '0' }, expect: { resMpSaved: 'USD 0', resMpTime: '25 years 0 months (300 months)' } },
+    invalid: { set: { mpBalance: '0' }, primary: 'resMpSaved' }
+  },
+  {
+    slug: 'refinance-calculator',
+    // 300k 6.5%->5.5% 25y: 2026->1842 saving 183, break-even ceil(6000/183.36)=33, interest saved 55008.
+    defaults: { resRfSaving: 'USD 183', resRfCurPay: 'USD 2,026', resRfNewPay: 'USD 1,842', resRfBreakEven: '33 months', resRfInterestSaved: 'USD 55,008' },
+    // New rate 7%: payment 2120, saving -95, never breaks even.
+    changed: { set: { rfNewRate: '7' }, expect: { resRfSaving: '-USD 95', resRfBreakEven: 'Never \u2014 no monthly saving' } },
+    invalid: { set: { rfClosing: '-1' }, primary: 'resRfSaving' }
+  },
+  {
+    slug: 'debt-payoff-calculator',
+    // 5000 at 22% paying 150: 52 months, interest 2798.
+    defaults: { resCcTime: '4 years 4 months (52 months)', resCcInterest: 'USD 2,798', resCcTotal: 'USD 7,798', resCcFirstInterest: 'USD 92' },
+    // Paying 300: 21 months, interest 1022.
+    changed: { set: { ccPayment: '300' }, expect: { resCcTime: '1 years 9 months (21 months)', resCcInterest: 'USD 1,022' } },
+    // Payment 50 <= first interest 92: never pays off -> error.
+    invalid: { set: { ccPayment: '50' }, primary: 'resCcTime' }
+  },
+  {
+    slug: 'retirement-calculator',
+    // 20k + 500/mo 35y at 7%: 1,130,650; today at 3% inflation 401,814; contrib 230,000.
+    defaults: { resRetCorpus: 'USD 1,130,650', resRetToday: 'USD 401,814', resRetContrib: 'USD 230,000', resRetGrowth: 'USD 900,650' },
+    changed: { set: { retReturn: '0', retInflation: '0' }, expect: { resRetCorpus: 'USD 230,000', resRetGrowth: 'USD 0' } },
+    invalid: { set: { retRetireAge: '30' }, primary: 'resRetCorpus' }
+  },
+  {
+    slug: 'currency-converter',
+    // 100 x 0.92 = 92.00 EUR; inverse 1.0870.
+    defaults: { resFxConverted: 'EUR 92.00', resFxInverse: '1 EUR = 1.0870 USD', resFxRateUsed: '1 USD = 0.92 EUR' },
+    // 250 x 1.20 = 300, minus 2% fee = 294.
+    changed: { set: { fxAmount: '250', fxRate: '1.2', fxFee: '2' }, expect: { resFxConverted: 'EUR 294.00', resFxFee: 'EUR 6.00' } },
+    invalid: { set: { fxRate: '0' }, primary: 'resFxConverted' }
+  },
+  {
+    slug: 'income-tax-calculator',
+    // Taxable 70k: 0 + 10%*30k + 20%*30k = 9,000; effective 11.25%, marginal 20%.
+    defaults: { resTaxTax: 'USD 9,000', resTaxTaxable: 'USD 70,000', resTaxEffective: '11.25%', resTaxMarginal: '20%', resTaxTakeHome: 'USD 71,000' },
+    // Income 30k, no deductions: 10% of 20k slice = 2,000; effective 6.67%.
+    changed: { set: { taxIncome: '30000', taxDeductions: '0' }, expect: { resTaxTax: 'USD 2,000', resTaxEffective: '6.67%', resTaxMarginal: '10%' } },
+    invalid: { set: { taxBrackets: 'banana' }, primary: 'resTaxTax' }
+  },
+  {
+    slug: 'break-even-calculator',
+    // 50000 / (50-30) = 2500 units, revenue 125,000, margin ratio 40%.
+    defaults: { resBeUnits: '2,500 units', resBeRevenue: 'USD 125,000', resBeMargin: 'USD 20', resBeRatio: '40.00%' },
+    changed: { set: { beFixed: '10000', bePrice: '25', beVar: '15' }, expect: { resBeUnits: '1,000 units', resBeRevenue: 'USD 25,000' } },
+    invalid: { set: { bePrice: '20' }, primary: 'resBeUnits' }
+  },
+  {
+    slug: 'heart-rate-zones-calculator',
+    // Tanaka age 40: max 180; resting 60, reserve 120; Z2 132-144, Z5 168-180.
+    defaults: { resHrMax: '180 bpm', resHrZ1: '120\u2013132 bpm', resHrZ2: '132\u2013144 bpm', resHrZ5: '168\u2013180 bpm' },
+    // Age 30 no resting: max 187; Z5 90-100% = 168-187.
+    changed: { set: { hrAge: '30', hrResting: '0' }, expect: { resHrMax: '187 bpm', resHrZ5: '168\u2013187 bpm' } },
+    invalid: { set: { hrAge: '5' }, primary: 'resHrMax' }
+  }
 
 ];
 

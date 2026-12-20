@@ -8,9 +8,9 @@
       "badge": "",
       "description": "Loans, EMI, Zakat, savings, sales tax and investments — with formulas shown.",
       "seoTitle": "Finance Calculators — EMI, Loans, Zakat & Savings — SitPanda",
-      "meta": "{count} free finance calculators: EMI and loan payments, mortgage, auto loan, Zakat, GST/VAT, compound interest, savings goals and inflation. Instant answers, formulas shown.",
+      "meta": "{count} free finance calculators: EMI, mortgage payoff and refinance, credit card payoff, retirement, income tax, currency conversion, Zakat, GST/VAT and savings. Instant answers, formulas shown.",
       "intro": "SitPanda's {count} finance calculators cover the money questions people ask most: what a loan or car payment really costs each month, how much Zakat is due on cash and gold, how sales tax changes a price, and how savings grow over time. Every tool is free, works instantly in your browser in your own currency, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
-      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — just enter your local gold and silver rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, the prefilled figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
+      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — just enter your local gold and silver rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Paying off debt, refinancing and planning ahead</h2>\n<p>Already have a mortgage? The <a href=\"/finance/mortgage-payoff-calculator/\">Mortgage Payoff Calculator</a> shows how extra monthly or lump-sum payments cut years and interest, while the <a href=\"/finance/refinance-calculator/\">Refinance Calculator</a> finds the closing-cost break-even point of switching rates. For expensive revolving debt, the <a href=\"/finance/debt-payoff-calculator/\">Credit Card Payoff Calculator</a> gives a debt-free date and total interest — and warns when a payment does not even cover monthly interest. Longer term, the <a href=\"/finance/retirement-calculator/\">Retirement Corpus Calculator</a> projects savings in both nominal and today’s money, the <a href=\"/finance/income-tax-calculator/\">Income Tax Estimator</a> applies editable progressive brackets for any country, the <a href=\"/finance/currency-converter/\">Currency Converter</a> converts at the exact rate you enter (never a stale stored rate), and the <a href=\"/finance/break-even-calculator/\">Break-Even Calculator</a> finds the units a business must sell to cover fixed costs.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, the prefilled figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
       "faqs": [
         {
           "q": "Are these finance calculators free to use?",
@@ -377,8 +377,8 @@
       "answerSummary": "Monthly loan payment depends on principal, annual interest rate and term; extra monthly payments cut total interest and shorten the payoff period.",
       "dataDependencies": [],
       "related": [
+        "debt-payoff-calculator",
         "emi-calculator",
-        "auto-loan-calculator",
         "mortgage-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -400,8 +400,8 @@
       "answerSummary": "$10,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about $25,937 before any monthly contributions.",
       "dataDependencies": [],
       "related": [
+        "retirement-calculator",
         "savings-goal-calculator",
-        "investment-return-calculator",
         "inflation-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -446,8 +446,8 @@
       "answerSummary": "Buying at $800 and selling at $1,000 gives $200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
       "dataDependencies": [],
       "related": [
+        "break-even-calculator",
         "gst-vat-calculator",
-        "discount-calculator",
         "percentage-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -469,55 +469,55 @@
       "answerSummary": "A USD 15,000,000 home with 20% down at 14.5% over 15 years means a USD 12,000,000 loan and a monthly principal-and-interest payment of USD 163,860, with about USD 17,494,812 total interest.",
       "dataDependencies": [],
       "related": [
-        "emi-calculator",
-        "loan-calculator",
-        "savings-goal-calculator"
+        "mortgage-payoff-calculator",
+        "refinance-calculator",
+        "emi-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
     {
       "slug": "mortgage-payoff-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔑",
-      "title": "Mortgage Payoff Calculator",
+      "title": "Mortgage Payoff Calculator — Extra Payments & Interest Saved",
       "shortTitle": "Mortgage Payoff",
-      "metaDescription": "See how much interest and time you save by making extra monthly or lump-sum payments on your mortgage.",
+      "metaDescription": "Free mortgage payoff calculator: see how extra monthly or lump-sum payments cut interest and years off a $300,000 mortgage at 6%.",
       "keywords": [
         "early mortgage payoff",
         "extra mortgage payment"
       ],
-      "answerSummary": "Calculate years shaved off your mortgage and total interest saved by adding extra principal payments.",
+      "answerSummary": "Adding $200 a month to a $300,000 mortgage at 6% with 25 years left clears it 4 years 8 months early and saves about $60,313 in interest.",
       "dataDependencies": [],
       "related": [
         "mortgage-calculator",
-        "debt-payoff-calculator",
+        "refinance-calculator",
         "loan-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "refinance-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔄",
-      "title": "Mortgage Refinance Calculator",
+      "title": "Mortgage Refinance Calculator — Break-Even Point",
       "shortTitle": "Refinance Calculator",
-      "metaDescription": "Compare your current mortgage with a new interest rate and calculate your break-even point.",
+      "metaDescription": "Free refinance calculator: monthly saving, closing-cost break-even months and total interest saved when switching mortgage rates.",
       "keywords": [
         "refinance mortgage",
         "refinance break even"
       ],
-      "answerSummary": "Compare monthly payments, lifetime interest savings, and closing cost break-even months when refinancing.",
+      "answerSummary": "Refinancing $300,000 from 6.5% to 5.5% saves about $183 a month; with $6,000 closing costs the break-even is about 33 months.",
       "dataDependencies": [],
       "related": [
         "mortgage-calculator",
-        "loan-calculator",
+        "mortgage-payoff-calculator",
         "emi-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "auto-loan-calculator",
@@ -615,24 +615,24 @@
     {
       "slug": "income-tax-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🧾",
-      "title": "Income Tax Estimator",
+      "title": "Income Tax Estimator — Editable Tax Brackets",
       "shortTitle": "Income Tax",
-      "metaDescription": "Estimate effective tax rate, marginal tax bracket, and net after-tax income.",
+      "metaDescription": "Free income tax estimator with editable progressive brackets: tax, effective and marginal rates and take-home pay for any country.",
       "keywords": [
         "income tax calculator",
         "effective tax rate"
       ],
-      "answerSummary": "Estimate your total income tax, marginal tax rate, and after-tax income across progressive brackets.",
+      "answerSummary": "$80,000 income with $10,000 deductions under the illustrative brackets owes $9,000 tax — 11.25% effective, 20% marginal, $71,000 take-home. Enter your own brackets.",
       "dataDependencies": [],
       "related": [
-        "salary-tax-pakistan",
         "salary-calculator",
-        "zakat-calculator"
+        "zakat-calculator",
+        "retirement-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "inflation-calculator",
@@ -660,69 +660,69 @@
     {
       "slug": "retirement-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🌴",
-      "title": "Retirement Corpus Calculator",
+      "title": "Retirement Corpus Calculator — Projected Savings",
       "shortTitle": "Retirement",
-      "metaDescription": "Estimate how much retirement savings you will accumulate by your target retirement age.",
+      "metaDescription": "Free retirement calculator: project your corpus from age, savings, monthly contributions and return, in nominal and today’s money.",
       "keywords": [
         "retirement calculator",
         "pension planning"
       ],
-      "answerSummary": "Project your total retirement fund based on current age, retirement age, monthly savings, and expected return.",
+      "answerSummary": "$500 a month from age 30 to 65 at 7%, with $20,000 saved, projects to about $1,130,650 — roughly $401,814 in today’s money at 3% inflation.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "debt-payoff-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💳",
-      "title": "Credit Card & Debt Payoff Calculator",
+      "title": "Credit Card Payoff Calculator — Debt-Free Date",
       "shortTitle": "Debt Payoff",
-      "metaDescription": "Find out how many months it will take to clear credit card or personal debt.",
+      "metaDescription": "Free credit card payoff calculator: months to debt-free and total interest for a $5,000 balance at 22% APR paid at $150 a month.",
       "keywords": [
         "debt payoff",
         "credit card interest"
       ],
-      "answerSummary": "Calculate your debt-free date and total interest paid based on current balance, APR, and monthly payment.",
+      "answerSummary": "$5,000 at 22% APR paid at $150 a month takes 52 months and about $2,798 in interest; $300 a month clears it in about 21 months.",
       "dataDependencies": [],
       "related": [
         "loan-calculator",
         "emi-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "currency-converter",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💱",
-      "title": "Currency Exchange Calculator",
+      "title": "Currency Converter — Manual Exchange Rate",
       "shortTitle": "Currency Converter",
-      "metaDescription": "Convert between PKR, USD, EUR, GBP, SAR, AED, and INR with custom exchange rate support.",
+      "metaDescription": "Free currency converter using the exact exchange rate you enter: converted amount, inverse rate and optional fee. Example rate labelled, never stale.",
       "keywords": [
-        "usd to pkr",
-        "sar to pkr",
-        "currency converter"
+        "currency converter",
+        "exchange rate calculator",
+        "convert currency"
       ],
-      "answerSummary": "Convert amounts across major global and Gulf currencies using live reference or custom exchange rates.",
+      "answerSummary": "100 USD at an entered rate of 0.92 converts to EUR 92.00. Enter the current live rate from your bank — this tool never claims stale rates.",
       "dataDependencies": [],
       "related": [
-        "tola-gold-converter",
-        "zakat-calculator",
-        "profit-margin-calculator"
+        "gst-vat-calculator",
+        "profit-margin-calculator",
+        "zakat-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "gst-vat-calculator",
@@ -790,7 +790,7 @@
       "answerSummary": "Daily maintenance calories (TDEE) equal BMR from the Mifflin-St Jeor equation multiplied by an activity factor; a 500 kcal daily deficit loses ~0.5 kg/week.",
       "dataDependencies": [],
       "related": [
-        "macro-calculator",
+        "heart-rate-zones-calculator",
         "bmr-calculator",
         "water-intake-calculator"
       ],
@@ -932,25 +932,25 @@
     {
       "slug": "heart-rate-zones-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "❤️‍🔥",
-      "title": "Target Heart Rate Zones Calculator",
+      "title": "Heart Rate Zones Calculator — Tanaka & Karvonen",
       "shortTitle": "Heart Rate Zones",
-      "metaDescription": "Calculate your maximum heart rate and 5 cardio training zones from warm-up to peak effort.",
+      "metaDescription": "Free heart rate zones calculator: estimated max heart rate (Tanaka or 220-age) and five Karvonen training zones in bpm.",
       "keywords": [
         "heart rate zones",
         "fat burn heart rate",
         "max heart rate"
       ],
-      "answerSummary": "Find your estimated maximum heart rate and beats-per-minute ranges for fat burn, aerobic, and anaerobic zones.",
+      "answerSummary": "At 40 with resting heart rate 60, Tanaka max is 180 bpm and Zone 2 (60–70%) is 132–144 bpm; Zone 5 is 168–180 bpm.",
       "dataDependencies": [],
       "related": [
-        "running-pace-calculator",
         "calorie-calculator",
-        "bmi-calculator"
+        "bmr-calculator",
+        "water-intake-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "running-pace-calculator",
@@ -1559,25 +1559,25 @@
     },
     {
       "slug": "break-even-calculator",
-      "silo": "business",
-      "published": false,
+      "silo": "finance",
+      "published": true,
       "featured": false,
       "icon": "⚖️",
-      "title": "Break-Even Point Calculator",
+      "title": "Break-Even Calculator — Units & Revenue",
       "shortTitle": "Break-Even",
-      "metaDescription": "Find how many units you need to sell to cover fixed and variable business costs.",
+      "metaDescription": "Free break-even calculator: units and revenue needed to cover fixed costs from price and variable cost per unit, with contribution margin.",
       "keywords": [
         "break even calculator",
         "break even units"
       ],
-      "answerSummary": "Break-even units equal Fixed Costs divided by (Selling Price per Unit minus Variable Cost per Unit).",
+      "answerSummary": "$50,000 fixed costs with a $50 price and $30 variable cost break even at 2,500 units — $125,000 of revenue at a $20 contribution margin.",
       "dataDependencies": [],
       "related": [
         "profit-margin-calculator",
-        "roi-calculator",
-        "gst-vat-calculator"
+        "gst-vat-calculator",
+        "investment-return-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "concrete-calculator",
