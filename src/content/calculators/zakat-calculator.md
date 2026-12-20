@@ -147,6 +147,12 @@ faqs:
     a: "Most scholars recommend using the Silver Nisab (612.36g) when calculating Zakat on cash and mixed assets because its lower threshold ensures more eligible wealth is shared with those in need."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
     a: "No. Personal residences, everyday clothing, household appliances, and vehicles used for personal transport are exempt from Zakat unless held specifically for commercial resale."
+  - q: "Is Zakat due on rental income and property?"
+    a: "A property you live in is exempt. For a property held for rent, most guidance zakats the rental income you still hold on your Zakat date rather than the building itself; property bought for resale is treated as trade stock and zakated on its market value. Confirm your situation with a qualified scholar."
+  - q: "How is Zakat calculated on business inventory?"
+    a: "Trade goods held for sale are valued at their current market (selling) value on the Zakat date, added to cash and receivables, and debts currently due are deducted. If the net reaches the Nisab, 2.5% is due on the total."
+  - q: "Can I pay Zakat in instalments or in advance?"
+    a: "Many scholars permit paying Zakat in advance or in instalments during the year, provided the full amount due is paid by the end of the Hawl and the intention is made. Practices differ, so follow the guidance you trust."
 ---
 
 ## How Zakat Is Calculated
@@ -179,6 +185,51 @@ Using an **example silver rate of PKR 409 per gram** (replace it with your local
 *(Note: If your net wealth were PKR 100,000 at the same silver rate, it would fall below the PKR 250,455 Nisab threshold and **PKR 0** Zakat would be due.)*
 
 ---
+
+
+## Gold Nisab vs Silver Nisab at the Example Rates
+
+The Nisab can be measured against either metal, and the two thresholds are far apart at today's relative prices. Using this page's prefilled **example rates** — gold PKR 33,285 per gram and silver PKR 409 per gram, both of which you should replace with your local rate:
+
+| Standard | Nisab weight | Example rate | Nisab in PKR | Zakat due exactly at Nisab |
+| --- | ---: | ---: | ---: | ---: |
+| Silver | 612.36 g | PKR 409/g | PKR 250,455 | PKR 6,261 |
+| Gold | 87.48 g | PKR 33,285/g | PKR 2,911,772 | PKR 72,794 |
+
+The gold threshold is more than eleven times the silver one at these example rates, which is why the choice of standard changes the answer for many households: net wealth of PKR 1,000,000 is well above the silver Nisab (Zakat PKR 25,000) but below the gold Nisab. Most contemporary guidance applies the silver standard to cash and mixed assets, as the lower threshold means more wealth reaches eligible recipients; if you follow a scholar or school that uses the gold standard for cash, compare your net wealth against PKR 2,911,772 at these example rates instead. Either way, update the per-gram rates on the day you calculate — a stale rate moves the threshold and can flip the result near the boundary.
+
+## Worked Examples by Asset Mix
+
+Each row uses the silver Nisab of PKR 250,455 from the example silver rate above; only debts currently due are deducted:
+
+| Situation | Net zakatable wealth | Zakat due (2.5%) |
+| --- | ---: | ---: |
+| Cash savings PKR 450,000 only | PKR 450,000 | PKR 11,250 |
+| Cash 450,000 + gold 120,000 − due debt 20,000 | PKR 550,000 | PKR 13,750 |
+| Cash 300,000 + gold 150,000 + silver 50,000 + investments 400,000 − due debts 100,000 | PKR 800,000 | PKR 20,000 |
+| Cash 200,000 + trade stock 800,000 − due supplier bills 150,000 | PKR 850,000 | PKR 21,250 |
+| Cash savings PKR 100,000 only | PKR 100,000 | PKR 0 (below Nisab) |
+
+Notice the last row: below the Nisab, no Zakat is obligatory at all, however close the amount is — the 2.5% applies to the whole net wealth once the threshold is met, not only to the portion above it. At exactly PKR 250,455 of net wealth, Zakat of PKR 6,261 is due. For a step-by-step walkthrough of each asset type, see our guide [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/).
+
+## Valuing Gold and Silver You Own
+
+Enter the current market value of metal you hold, not what you paid for it. At the example rates, common holdings are worth:
+
+| Holding | Value at example rate | Zakat on that holding alone |
+| --- | ---: | ---: |
+| 10 g gold | PKR 332,850 | PKR 8,321 |
+| 20 g gold | PKR 665,700 | PKR 16,642 |
+| 50 g gold | PKR 1,664,250 | PKR 41,606 |
+| 100 g gold | PKR 3,328,500 | PKR 83,212 |
+| 500 g silver | PKR 204,500 | PKR 5,112 |
+| 1,000 g silver | PKR 409,000 | PKR 10,225 |
+
+Jewellery rules differ between schools of jurisprudence — some exempt personal-use gold jewellery, others zakat it like bullion — so include it according to the guidance you follow. Purity matters too: 22-karat gold contains 22/24 pure gold, so value it at the 22K rate or convert to pure-gold weight first. The [GST / VAT Calculator](/finance/gst-vat-calculator/) can strip tax out of a jeweller's invoice if you need the metal value alone.
+
+## Hawl: The One-Lunar-Year Rule
+
+Zakat is assessed once per Hawl — one complete Islamic lunar year of about 354 days — on wealth that has remained at or above the Nisab. Many people fix a personal Zakat date, often in Ramadan, and value everything they own on that same date each year; income received during the year is then simply included in the balance on that date rather than tracked coin by coin. If wealth dips below the Nisab mid-year, schools differ on whether the Hawl restarts, so treat the calculator's snapshot as the amount due on your chosen date and confirm edge cases with a qualified scholar. Planning the payment alongside other annual obligations is easier with the [Savings Goal Calculator](/finance/savings-goal-calculator/), and if you hold wealth in several currencies, convert each balance at the day's rate before totalling — the [Currency Converter](/finance/currency-converter/) handles the arithmetic with a rate you enter.
 
 ## Important Limitations & Guidance
 
