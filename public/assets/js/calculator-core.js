@@ -175,7 +175,7 @@ window.SitPandaCalc = {
       btn.type = 'button';
       btn.className = 'btn-share';
       btn.textContent = '🔗 Share';
-      btn.setAttribute('aria-label', 'Copy a link to this calculation');
+      btn.setAttribute('aria-label', 'Share — copy a link to this calculation');
       btn.addEventListener('click', async () => {
         const url = buildShareUrl();
         const orig = btn.textContent;
