@@ -109,3 +109,10 @@ The result is then classified using ACE ranges: for men, Essential Fat below 6%,
 - Accuracy depends entirely on careful measuring. A tape pulled too tight, held at an angle, or placed at a different point each time will produce inconsistent results. Measure two or three times and use the average.
 - The formula assumes typical adult body proportions. It may be unreliable during pregnancy, for teenagers, or for people whose fat distribution differs markedly from the population the method was developed on.
 - Body fat percentage is only one health marker. Compare your weight with your height using our [BMI Calculator](/health/bmi-calculator/), check a healthy weight range with the [Ideal Weight Calculator](/health/ideal-weight-calculator/), and estimate resting calorie burn with the [BMR Calculator](/health/bmr-calculator/).
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Hodgdon & Beckett US Navy circumference method (PubMed search)](https://pubmed.ncbi.nlm.nih.gov/?term=Hodgdon+Beckett+body+fat) — the original Navy tape-measure body-fat equations used here.
+- [U.S. Centers for Disease Control and Prevention (CDC) — About BMI](https://www.cdc.gov/bmi/) — CDC guidance on BMI categories and their limits.

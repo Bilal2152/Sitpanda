@@ -82,3 +82,10 @@ SitPanda has both tools because they answer different questions. The [EMI Calcul
 6. **Run the numbers yourself** — a quoted EMI that does not match the [EMI Calculator](/finance/emi-calculator/) for the stated rate and tenure is a quote worth questioning.
 
 Interest method is not a technicality; on the loan in this guide it was worth more than a fifth of the amount borrowed. Once you compare totals instead of percentages, flat-rate quotes lose their disguise — and if you are also planning the savings side of a big purchase, our [Zakat guide](/guides/zakat-calculation-complete-guide/) and the [Savings Goal Calculator](/finance/savings-goal-calculator/) cover the money you keep rather than the money you borrow.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
+- [U.S. Federal Trade Commission (FTC)](https://www.ftc.gov/) — consumer-protection guidance on financing offers and total cost.

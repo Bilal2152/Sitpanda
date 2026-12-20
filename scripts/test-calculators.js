@@ -400,9 +400,9 @@ const CASES = [
   {
     slug: 'emi-calculator',
     // 500,000 at 16%/yr, 36 mo: r=0.013333; EMI = P·r(1+r)^n/((1+r)^n−1) = 17,579.47 → 17,579.
-    defaults: { resEmiMonthly: 'PKR 17,579' },
+    defaults: { resEmiMonthly: 'USD 17,579' },
     // 0% interest: 500,000 / 36 = 13,888.89 → 13,889.
-    changed: { set: { emiRate: '0' }, expect: { resEmiMonthly: 'PKR 13,889' } },
+    changed: { set: { emiRate: '0' }, expect: { resEmiMonthly: 'USD 13,889' } },
     invalid: { set: { emiTenure: '0' }, primary: 'resEmiMonthly' }
   },
   {
@@ -418,7 +418,7 @@ const CASES = [
   },
   {
     slug: 'zakat-calculator',
-    // Silver nisab 612.36g × PKR 409 = 250,455.24 → 250,455; no assets entered yet → due blank.
+    // Silver nisab 612.36g × USD 409 = 250,455.24 → 250,455; no assets entered yet → due blank.
     defaults: { resZakatNisab: 'PKR 250,455', resZakatDue: '—' },
     // Cash 450,000 above nisab: 2.5% × 450,000 = 11,250.00.
     changed: {
@@ -442,11 +442,11 @@ const CASES = [
     slug: 'compound-interest-calculator',
     // Default 100,000 + 10,000/mo at 12% monthly-compounded 10y:
     // 100,000×1.01^120 + 10,000×((1.01^120−1)/0.01) = 330,039 + 2,300,387 = 2,630,426.
-    defaults: { resCiFutureValue: 'PKR 2,630,426' },
+    defaults: { resCiFutureValue: 'USD 2,630,426' },
     // 100,000 at 10% annual compounding, no contributions, 10y: 100,000×1.1^10 = 259,374.
     changed: {
       set: { ciMonthlyAdd: '0', ciRate: '10', ciCompoundFreq: '1' },
-      expect: { resCiFutureValue: 'PKR 259,374' }
+      expect: { resCiFutureValue: 'USD 259,374' }
     },
     invalid: { set: { ciYears: '0' }, primary: 'resCiFutureValue' }
   },
@@ -477,45 +477,45 @@ const CASES = [
   {
     slug: 'inflation-calculator',
     // 100,000 at 9.5% for 10y: 100,000×1.095^10 = 247,823.
-    defaults: { resInfFutureCost: 'PKR 247,823' },
+    defaults: { resInfFutureCost: 'USD 247,823' },
     // 50,000 at 5% for 5y: 50,000×1.05^5 = 63,814.
     changed: {
       set: { infAmount: '50000', infRate: '5', infYears: '5' },
-      expect: { resInfFutureCost: 'PKR 63,814' }
+      expect: { resInfFutureCost: 'USD 63,814' }
     },
     invalid: { set: { infYears: '0' }, primary: 'resInfFutureCost' }
   },
   {
     slug: 'loan-calculator',
     // 1,000,000 at 14%, 60 mo: payment = 23,268.25 → 23,268.
-    defaults: { resLoanMonthly: 'PKR 23,268' },
+    defaults: { resLoanMonthly: 'USD 23,268' },
     // +5,000/mo extra: pays 28,268/mo, debt-free in 46 months,
     // interest saved = 396,095 − 297,141 = 98,954.
     changed: {
       set: { loanExtraPayment: '5000' },
-      expect: { resLoanMonthly: 'PKR 28,268', resLoanSaved: 'PKR 98,954' }
+      expect: { resLoanMonthly: 'USD 28,268', resLoanSaved: 'USD 98,954' }
     },
     invalid: { set: { loanAmount: '0' }, primary: 'resLoanMonthly' }
   },
   {
     slug: 'mortgage-calculator',
     // 15,000,000 − 20% down = 12,000,000 loan at 14.5%, 180 mo: P&I = 163,860.10 → 163,860.
-    defaults: { resMortTotalMonthly: 'PKR 163,860', resMortLoanAmt: 'PKR 12,000,000' },
+    defaults: { resMortTotalMonthly: 'USD 163,860', resMortLoanAmt: 'USD 12,000,000' },
     // 10,000,000 − 50% = 5,000,000 at 0%, 120 mo = 41,666.67 + escrow 120,000/12=10,000 → 51,667.
     changed: {
       set: { homePrice: '10000000', downPaymentPercent: '50', mortRate: '0', mortTermYears: '10', annualTaxIns: '120000' },
-      expect: { resMortTotalMonthly: 'PKR 51,667' }
+      expect: { resMortTotalMonthly: 'USD 51,667' }
     },
     invalid: { set: { homePrice: '0' }, primary: 'resMortTotalMonthly' }
   },
   {
     slug: 'salary-calculator',
     // 100,000/mo = 1,200,000/yr; hourly = 1,200,000/(40×52) = 576.92.
-    defaults: { resSalYearly: 'PKR 1,200,000', resSalHourly: 'PKR 576.92' },
+    defaults: { resSalYearly: 'USD 1,200,000', resSalHourly: 'USD 576.92' },
     // 500/hr × 40h × 52 = 1,040,000/yr.
     changed: {
       set: { salFrequency: 'hourly', salAmount: '500' },
-      expect: { resSalYearly: 'PKR 1,040,000' }
+      expect: { resSalYearly: 'USD 1,040,000' }
     },
     invalid: { set: { salHoursPerWeek: '0' }, primary: 'resSalYearly' }
   },
@@ -535,34 +535,34 @@ const CASES = [
   {
     slug: 'savings-goal-calculator',
     // (1,000,000 - 200,000) / 24 = 33,333.33 -> 33,333; contributions 800,000; no return.
-    defaults: { resSaveMonthly: 'PKR 33,333', resSaveContrib: 'PKR 800,000', resSaveInterest: 'PKR 0' },
+    defaults: { resSaveMonthly: 'USD 33,333', resSaveContrib: 'USD 800,000', resSaveInterest: 'USD 0' },
     // 12%/yr = 1%/mo: saved grows 200,000x1.01^24=253,947; gap 746,053;
     // monthly = 746,053x0.01/(1.01^24-1) = 27,658.78 -> 27,659.
-    changed: { set: { saveReturn: '12' }, expect: { resSaveMonthly: 'PKR 27,659' } },
+    changed: { set: { saveReturn: '12' }, expect: { resSaveMonthly: 'USD 27,659' } },
     invalid: { set: { saveMonths: '0' }, primary: 'resSaveMonthly' }
   },
   {
     slug: 'profit-margin-calculator',
     // 1,000-800=200; margin 200/1,000=20%; markup 200/800=25%.
-    defaults: { resPmProfit: 'PKR 200', resPmMargin: '20.00%', resPmMarkup: '25.00%', resPmStatus: 'Profit' },
+    defaults: { resPmProfit: 'USD 200', resPmMargin: '20.00%', resPmMarkup: '25.00%', resPmStatus: 'Profit' },
     // Loss: 800-1,000=-200; margin -200/800=-25%; markup -200/1,000=-20%.
-    changed: { set: { pmCost: '1000', pmSelling: '800' }, expect: { resPmProfit: '-PKR 200', resPmMargin: '-25.00%', resPmMarkup: '-20.00%', resPmStatus: 'Loss' } },
+    changed: { set: { pmCost: '1000', pmSelling: '800' }, expect: { resPmProfit: '-USD 200', resPmMargin: '-25.00%', resPmMarkup: '-20.00%', resPmStatus: 'Loss' } },
     invalid: { set: { pmCost: '0' }, primary: 'resPmProfit' }
   },
   {
     slug: 'discount-calculator',
     // 20% of 5,000 = 1,000 saved; sale 4,000.
-    defaults: { resDiscSale: 'PKR 4,000', resDiscSave: 'PKR 1,000' },
+    defaults: { resDiscSale: 'USD 4,000', resDiscSave: 'USD 1,000' },
     // 15% of 2,500 = 375 saved; sale 2,125.
-    changed: { set: { discPrice: '2500', discPercent: '15' }, expect: { resDiscSale: 'PKR 2,125', resDiscSave: 'PKR 375' } },
+    changed: { set: { discPrice: '2500', discPercent: '15' }, expect: { resDiscSale: 'USD 2,125', resDiscSave: 'USD 375' } },
     invalid: { set: { discPercent: '101' }, primary: 'resDiscSale' }
   },
   {
     slug: 'simple-interest-calculator',
     // I = 100,000 x 10% x 3 = 30,000; total 130,000; monthly equiv 30,000/36=833.
-    defaults: { resSiTotal: 'PKR 130,000', resSiInterest: 'PKR 30,000', resSiMonthly: 'PKR 833' },
+    defaults: { resSiTotal: 'USD 130,000', resSiInterest: 'USD 30,000', resSiMonthly: 'USD 833' },
     // 50,000 x 12.5% x 2 = 12,500; total 62,500.
-    changed: { set: { siPrincipal: '50000', siRate: '12.5', siYears: '2' }, expect: { resSiTotal: 'PKR 62,500', resSiInterest: 'PKR 12,500' } },
+    changed: { set: { siPrincipal: '50000', siRate: '12.5', siYears: '2' }, expect: { resSiTotal: 'USD 62,500', resSiInterest: 'USD 12,500' } },
     invalid: { set: { siYears: '0' }, primary: 'resSiTotal' }
   },
   {
@@ -593,18 +593,18 @@ const CASES = [
   {
     slug: 'gst-vat-calculator',
     // Add 18% to 10,000: tax 1,800, total 11,800.
-    defaults: { resGstPrimary: 'PKR 11,800', resGstTax: 'PKR 1,800', resGstNet: 'PKR 10,000' },
+    defaults: { resGstPrimary: 'USD 11,800', resGstTax: 'USD 1,800', resGstNet: 'USD 10,000' },
     // Extract from 11,800: 11,800/1.18 = 10,000 net, tax 1,800.
-    changed: { set: { gstAmount: '11800', gstMode: 'extract' }, expect: { resGstPrimary: 'PKR 10,000', resGstTax: 'PKR 1,800' } },
+    changed: { set: { gstAmount: '11800', gstMode: 'extract' }, expect: { resGstPrimary: 'USD 10,000', resGstTax: 'USD 1,800' } },
     invalid: { set: { gstRate: '101' }, primary: 'resGstPrimary' }
   },
   {
     slug: 'auto-loan-calculator',
     // 4,000,000 car, 20% down = 800,000; loan 3,200,000 at 1.5%/mo x60:
     // EMI = 3,200,000*0.015/(1-1.015^-60) = 81,258.97 -> 81,259; interest 1,675,538.
-    defaults: { resAutoMonthly: 'PKR 81,259', resAutoLoan: 'PKR 3,200,000', resAutoInterest: 'PKR 1,675,538', resAutoTotalCost: 'PKR 5,675,538' },
+    defaults: { resAutoMonthly: 'USD 81,259', resAutoLoan: 'USD 3,200,000', resAutoInterest: 'USD 1,675,538', resAutoTotalCost: 'USD 5,675,538' },
     // 2,000,000, 25% down, 0% x36: loan 1,500,000/36 = 41,666.67 -> 41,667, interest 0.
-    changed: { set: { autoPrice: '2000000', autoDownPct: '25', autoRate: '0', autoTerm: '36' }, expect: { resAutoMonthly: 'PKR 41,667', resAutoInterest: 'PKR 0' } },
+    changed: { set: { autoPrice: '2000000', autoDownPct: '25', autoRate: '0', autoTerm: '36' }, expect: { resAutoMonthly: 'USD 41,667', resAutoInterest: 'USD 0' } },
     invalid: { set: { autoDownPct: '95' }, primary: 'resAutoMonthly' }
   },
   {
@@ -879,8 +879,8 @@ async function main() {
       '?emiPrincipal=1000000&emiRate=12&emiTenure=12&emiCurrency=HACKED&bogus=1'
     );
     check('share', 'param emiPrincipal applied', env.document.getElementById('emiPrincipal').value, '1000000');
-    check('share', 'invalid select value ignored', env.document.getElementById('emiCurrency').value, 'PKR');
-    check('share', 'recalculated resEmiMonthly', env.text('resEmiMonthly'), 'PKR 88,849');
+    check('share', 'invalid select value ignored', env.document.getElementById('emiCurrency').value, 'USD');
+    check('share', 'recalculated resEmiMonthly', env.text('resEmiMonthly'), 'USD 88,849');
     const shareBtn = env.app.querySelector('.btn-share');
     check('share', 'share button injected', shareBtn ? shareBtn.textContent : '(none)', '🔗 Share');
   }
@@ -911,6 +911,15 @@ async function main() {
     // (rejection limit would be 0 -> infinite loop).
     env.drive({ rngMin: '0', rngMax: '9999999999999', rngCount: '5' });
     check('random-number-generator', 'huge range errors instead of freezing', env.text('resRngNumbers'), '\u2014');
+  }
+
+  // F-02 overflow guard: non-finite results format as em dash, never 0.
+  {
+    const env = await runCalculator('emi-calculator');
+    const U = env.sandbox.SitPandaUtils || env.sandbox.window.SitPandaUtils;
+    check('utils', 'formatNumber(Infinity)', U.formatNumber(Infinity), '\u2014');
+    check('utils', 'formatCurrency(NaN)', U.formatCurrency(NaN, 'USD'), '\u2014');
+    check('utils', 'isFiniteResult guard', String(U.isFiniteResult(1, Infinity)), 'false');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

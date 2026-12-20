@@ -7,6 +7,11 @@
   ];
 
   function calculate() {
+    const currency = document.getElementById('gstCurrency').value || 'USD';
+    ['pfxGstAmount'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const mode = document.getElementById('gstMode').value;
     const v = U.validateFields({
       amount: ['gstAmount', { label: 'the amount', min: 0, minExclusive: true }],
@@ -33,9 +38,9 @@
 
     document.getElementById('resGstPrimaryLabel').textContent =
       mode === 'extract' ? 'Price excl. Tax' : 'Total incl. Tax';
-    document.getElementById('resGstPrimary').textContent = U.formatCurrency(primary, 'PKR', 0);
-    document.getElementById('resGstTax').textContent = U.formatCurrency(tax, 'PKR', 0);
-    document.getElementById('resGstNet').textContent = U.formatCurrency(net, 'PKR', 0);
+    document.getElementById('resGstPrimary').textContent = U.formatCurrency(primary, currency, 0);
+    document.getElementById('resGstTax').textContent = U.formatCurrency(tax, currency, 0);
+    document.getElementById('resGstNet').textContent = U.formatCurrency(net, currency, 0);
     document.getElementById('resGstRate').textContent = `${U.formatNumber(rate, 2)}%`;
   }
 
@@ -52,7 +57,7 @@
 
   C.bindReset(
     'resetGstForm',
-    { gstMode: 'add', gstAmount: 10000, gstRate: 18 },
+    { gstCurrency: 'USD', gstMode: 'add', gstAmount: 10000, gstRate: 18 },
     calculate
   );
 

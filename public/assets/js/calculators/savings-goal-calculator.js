@@ -8,6 +8,11 @@
   ];
 
   function calculate() {
+    const currency = document.getElementById('saveCurrency').value || 'USD';
+    ['pfxSaveTarget', 'pfxSaveSaved'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const noteEl = document.getElementById('saveOnTrackNote');
     const v = U.validateFields({
       target: ['saveTarget', { label: 'the savings goal amount', min: 0, minExclusive: true }],
@@ -37,10 +42,10 @@
       futureSaved + (r === 0 ? contributions : monthly * ((growth - 1) / r));
     const interest = Math.max(0, projected - saved - contributions);
 
-    document.getElementById('resSaveMonthly').textContent = U.formatCurrency(monthly, 'PKR', 0);
-    document.getElementById('resSaveContrib').textContent = U.formatCurrency(contributions, 'PKR', 0);
-    document.getElementById('resSaveInterest').textContent = U.formatCurrency(interest, 'PKR', 0);
-    document.getElementById('resSaveProjected').textContent = U.formatCurrency(projected, 'PKR', 0);
+    document.getElementById('resSaveMonthly').textContent = U.formatCurrency(monthly, currency, 0);
+    document.getElementById('resSaveContrib').textContent = U.formatCurrency(contributions, currency, 0);
+    document.getElementById('resSaveInterest').textContent = U.formatCurrency(interest, currency, 0);
+    document.getElementById('resSaveProjected').textContent = U.formatCurrency(projected, currency, 0);
     if (noteEl) noteEl.style.display = gap <= 0 ? 'block' : 'none';
   }
 
@@ -56,7 +61,7 @@
 
   C.bindReset(
     'resetSaveForm',
-    { saveTarget: 1000000, saveSaved: 200000, saveMonths: 24, saveReturn: 0 },
+    { saveCurrency: 'USD', saveTarget: 1000000, saveSaved: 200000, saveMonths: 24, saveReturn: 0 },
     calculate
   );
 

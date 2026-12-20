@@ -3,6 +3,11 @@
   const C = window.SitPandaCalc;
 
   function calculate() {
+    const currency = document.getElementById('siCurrency').value || 'USD';
+    ['pfxSiPrincipal'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const RESULT_IDS = ['resSiTotal', 'resSiInterest', 'resSiMonthly'];
 
     const v = U.validateFields({
@@ -20,9 +25,9 @@
     const total = principal + interest;
     const monthly = interest / (years * 12);
 
-    document.getElementById('resSiTotal').textContent = U.formatCurrency(total, 'PKR', 0);
-    document.getElementById('resSiInterest').textContent = U.formatCurrency(interest, 'PKR', 0);
-    document.getElementById('resSiMonthly').textContent = U.formatCurrency(monthly, 'PKR', 0);
+    document.getElementById('resSiTotal').textContent = U.formatCurrency(total, currency, 0);
+    document.getElementById('resSiInterest').textContent = U.formatCurrency(interest, currency, 0);
+    document.getElementById('resSiMonthly').textContent = U.formatCurrency(monthly, currency, 0);
   }
 
   C.onAnyChange(calculate);
@@ -36,7 +41,7 @@
 
   C.bindReset(
     'resetSiForm',
-    { siPrincipal: 100000, siRate: 10, siYears: 3 },
+    { siCurrency: 'USD', siPrincipal: 100000, siRate: 10, siYears: 3 },
     calculate
   );
 

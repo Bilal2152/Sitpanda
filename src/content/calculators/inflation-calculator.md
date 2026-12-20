@@ -6,8 +6,8 @@ ui: |
         <label for="infCurrency">Currency</label>
         <div class="input-row">
           <select id="infCurrency">
-            <option value="PKR" selected>PKR</option>
-            <option value="USD">USD (US Dollar)</option>
+            <option value="PKR">PKR</option>
+            <option value="USD" selected>USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
             <option value="AED">AED (UAE Dirham)</option>
@@ -19,13 +19,13 @@ ui: |
       <div class="form-group">
         <label for="infAmount">
           <span>Current Amount (Today's Value)</span>
-          <span id="infAmountLabel">PKR 100,000</span>
+          <span id="infAmountLabel">USD 100,000</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxInfAmount">PKR</span>
+          <span class="input-prefix" id="pfxInfAmount">USD</span>
           <input type="number" id="infAmount" value="100000" min="1" step="1000">
         </div>
-        <input type="range" id="infAmountSlider" min="1000" max="10000000" step="10000" value="100000">
+        <input type="range" id="infAmountSlider" aria-label="Current Amount (Today's Value) slider" min="1000" max="10000000" step="10000" value="100000">
       </div>
 
       <div class="form-group">
@@ -37,7 +37,7 @@ ui: |
           <input type="number" id="infRate" value="9.5" min="0" max="100" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="infRateSlider" min="1" max="35" step="0.5" value="9.5">
+        <input type="range" id="infRateSlider" aria-label="Annual Inflation Rate (CPI %) slider" min="1" max="35" step="0.5" value="9.5">
       </div>
 
       <div class="form-group">
@@ -49,7 +49,7 @@ ui: |
           <input type="number" id="infYears" value="10" min="1" max="50" step="1">
           <span class="input-suffix">Years</span>
         </div>
-        <input type="range" id="infYearsSlider" min="1" max="40" step="1" value="10">
+        <input type="range" id="infYearsSlider" aria-label="Time Period (Years) slider" min="1" max="40" step="1" value="10">
       </div>
 
       <p class="data-source-note">Models annual compounding of Consumer Price Index (CPI) inflation on prices and cash purchasing power.</p>
@@ -57,16 +57,16 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Future Equivalent Cost (To Match Today's Value)</div>
-      <div class="result-primary-value" id="resInfFutureCost">PKR 247,823</div>
+      <div class="result-primary-value" id="resInfFutureCost">USD 247,823</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Today's Amount</span>
-          <strong id="resInfToday">PKR 100,000</strong>
+          <strong id="resInfToday">USD 100,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Future Purchasing Power of Today's Cash</span>
-          <strong id="resInfPurchasingPower">PKR 40,351</strong>
+          <strong id="resInfPurchasingPower">USD 40,351</strong>
         </div>
         <div class="breakdown-row">
           <span>Cumulative Price Increase</span>
@@ -95,7 +95,7 @@ faqs:
 
 ## How to Use the Inflation Calculator
 
-1. **Select Currency:** Choose **PKR**, **USD**, **GBP**, **EUR**, **AED**, or **INR**.
+1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **INR**, or **PKR**.
 2. **Enter Current Amount:** Input today's expense, salary, savings target, or product price.
 3. **Set Annual Inflation Rate (%):** Enter the expected average annual Consumer Price Index (CPI) inflation rate (for example, `2.5%`–`3.5%` for USD/EUR long-term averages, or `8%`–`12%` in high-inflation emerging economies).
 4. **Choose Time Period (Years):** Enter the number of years to see both the **Future Equivalent Cost** and the **Future Purchasing Power** of uninvested cash.
@@ -113,10 +113,10 @@ Where:
 
 ### Worked Example
 
-Suppose your household monthly expenses today are **PKR 100,000**, and average annual inflation is **9.5%** over the next **10 years**:
+Suppose your household monthly expenses today are **USD 100,000**, and average annual inflation is **9.5%** over the next **10 years**:
 
-1. **Future Equivalent Cost:** PKR 100,000 × (1 + 0.095)<sup>10</sup> = **PKR 247,823** (you will need nearly 2.5× as much income just to maintain the exact same lifestyle).
-2. **Purchasing Power of Idle Cash:** PKR 100,000 ÷ (1.095)<sup>10</sup> = **PKR 40,351** (an uninvested PKR 100,000 note loses nearly **60%** of its real buying power).
+1. **Future Equivalent Cost:** USD 100,000 × (1 + 0.095)<sup>10</sup> = **USD 247,823** (you will need nearly 2.5× as much income just to maintain the exact same lifestyle).
+2. **Purchasing Power of Idle Cash:** USD 100,000 ÷ (1.095)<sup>10</sup> = **USD 40,351** (an uninvested USD 100,000 note loses nearly **60%** of its real buying power).
 
 ## Assumptions & Limitations
 
@@ -124,3 +124,9 @@ Suppose your household monthly expenses today are **PKR 100,000**, and average a
 - Personal inflation rates may differ from national headline CPI depending on your spending mix (healthcare, education, rent, and imported goods often inflate faster than core goods).
 - Want to plan investments that outpace inflation? Model your savings growth with our [Compound Interest Calculator](/finance/compound-interest-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [U.S. Bureau of Labor Statistics — Consumer Price Index (CPI)](https://www.bls.gov/cpi/) — the official US inflation measure this calculator models.
+- [U.S. Federal Reserve](https://www.federalreserve.gov/) — central-bank publications on consumer credit and interest rates.

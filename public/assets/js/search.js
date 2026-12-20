@@ -94,22 +94,86 @@
     renderResults(filtered, query);
   }
 
-  async function openModal(prefill = '') {
+  // Focus management: trap Tab inside the modal, make the background
+  // inert while it is open, and return focus to the trigger on close.
+  let returnFocusTo = null;
+  let inerted = []; // [{el, ariaHidden}] background elements we made inert
+  let suppress404Focus = false;
+
+  function isModalOpen() {
+    return !!(modal && modal.classList.contains('open'));
+  }
+
+  function setBackgroundInert(on) {
+    if (on) {
+      inerted = [];
+      [...document.body.children].forEach((el) => {
+        if (el === modal || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+        inerted.push({ el, ariaHidden: el.getAttribute('aria-hidden') });
+        el.inert = true;
+        el.setAttribute('aria-hidden', 'true');
+      });
+    } else {
+      inerted.forEach(({ el, ariaHidden }) => {
+        el.inert = false;
+        if (ariaHidden === null) el.removeAttribute('aria-hidden');
+        else el.setAttribute('aria-hidden', ariaHidden);
+      });
+      inerted = [];
+    }
+  }
+
+  function focusableInModal() {
+    if (!modal) return [];
+    const sel =
+      'a[href], button:not([disabled]), input:not([disabled]), ' +
+      'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return [...modal.querySelectorAll(sel)].filter(
+      (el) => el.getClientRects().length > 0
+    );
+  }
+
+  async function openModal(prefill = '', trigger = null) {
     if (!modal || !modalInput) return;
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
+    if (!isModalOpen()) {
+      const active = document.activeElement;
+      returnFocusTo =
+        trigger ||
+        (active && active !== document.body && !modal.contains(active)
+          ? active
+          : headerTrigger);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
     modalInput.value = prefill;
     modalInput.focus();
+    if (!inerted.length) setBackgroundInert(true);
     await filterAndRender(prefill);
   }
 
   function closeModal() {
-    if (!modal) return;
+    if (!modal || !isModalOpen()) return;
+    // Un-inert first so the trigger can receive focus again, move focus
+    // out of the dialog, then hide it.
+    setBackgroundInert(false);
+    const target =
+      returnFocusTo && document.contains(returnFocusTo)
+        ? returnFocusTo
+        : headerTrigger;
+    returnFocusTo = null;
+    if (target) {
+      // Returning focus to the 404 input would re-open the modal via its
+      // focus handler; suppress that one synthetic re-entry.
+      if (target === input404) suppress404Focus = true;
+      target.focus();
+      suppress404Focus = false;
+    }
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
   }
 
-  if (headerTrigger) headerTrigger.addEventListener('click', () => openModal(''));
+  if (headerTrigger)
+    headerTrigger.addEventListener('click', () => openModal('', headerTrigger));
   if (backdrop) backdrop.addEventListener('click', closeModal);
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
@@ -118,20 +182,42 @@
   }
 
   if (input404) {
-    input404.addEventListener('focus', () => openModal(input404.value));
-    input404.addEventListener('input', (e) => openModal(e.target.value));
+    input404.addEventListener('focus', () => {
+      if (suppress404Focus) return;
+      openModal(input404.value, input404);
+    });
+    input404.addEventListener('input', (e) => openModal(e.target.value, input404));
   }
 
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (homeInput && document.activeElement !== homeInput) {
+      if (isModalOpen()) {
+        if (modalInput) modalInput.focus();
+      } else if (homeInput && document.activeElement !== homeInput) {
         homeInput.focus();
       } else {
         openModal('');
       }
-    } else if (e.key === 'Escape') {
+    } else if (e.key === 'Escape' && isModalOpen()) {
+      e.preventDefault();
       closeModal();
+    } else if (e.key === 'Tab' && isModalOpen()) {
+      const focusable = focusableInModal();
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !modal.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !modal.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 })();

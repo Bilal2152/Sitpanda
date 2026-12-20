@@ -460,13 +460,13 @@
       "icon": "🏠",
       "title": "Mortgage Calculator — Monthly Payment & Amortization",
       "shortTitle": "Mortgage Calculator",
-      "metaDescription": "Free mortgage calculator: 12,000,000 at 14.5% over 15 years is 163,860/month. See amortization, rate, term and down-payment effects instantly.",
+      "metaDescription": "Free mortgage calculator: USD 12,000,000 at 14.5% over 15 years is USD 163,860/month. See amortization, rate, term and down-payment effects instantly.",
       "keywords": [
         "mortgage calculator",
         "home loan",
         "amortization"
       ],
-      "answerSummary": "A 15,000,000 home with 20% down at 14.5% over 15 years means a 12,000,000 loan and a monthly principal-and-interest payment of 163,860, with about 17,494,812 total interest.",
+      "answerSummary": "A USD 15,000,000 home with 20% down at 14.5% over 15 years means a USD 12,000,000 loan and a monthly principal-and-interest payment of USD 163,860, with about USD 17,494,812 total interest.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
@@ -732,7 +732,7 @@
       "icon": "🧮",
       "title": "GST / VAT Calculator — Add or Remove Sales Tax",
       "shortTitle": "GST / VAT",
-      "metaDescription": "Free GST/VAT calculator: add sales tax to a price or extract tax from a tax-inclusive total at any editable rate — for example, 18% on 10,000 gives 11,800.",
+      "metaDescription": "Free GST/VAT calculator: add sales tax to a price or extract tax from a tax-inclusive total at any editable rate — for example, 18% on $10,000 gives $11,800.",
       "keywords": [
         "gst calculator",
         "vat calculator",
@@ -741,7 +741,7 @@
         "remove vat",
         "tax inclusive exclusive"
       ],
-      "answerSummary": "Adding 18% GST/VAT to 10,000 gives 1,800 tax and an 11,800 total. To extract tax from 11,800, divide by 1.18 to get 10,000 before tax. Edit the rate to match your country, state or province.",
+      "answerSummary": "Adding 18% GST/VAT to $10,000 gives $1,800 tax and an $11,800 total. To extract tax from $11,800, divide by 1.18 to get $10,000 before tax. Edit the rate to match your country, state or province.",
       "dataDependencies": [],
       "related": [
         "profit-margin-calculator",

@@ -124,3 +124,10 @@ This calculator uses the **Mifflin-St Jeor** equation, the formula most widely r
 - The ±500 kcal/day targets assume roughly 3,500 kcal per 0.45 kg of body fat, giving about 0.5 kg of change per week. Avoid eating below your BMR, or below about 1,200 kcal/day for women and 1,500 kcal/day for men, without medical supervision.
 - This calculator is intended for adults; children, teenagers, and people who are pregnant or breastfeeding have different energy needs and should seek professional advice.
 - Check how your weight compares with your height using our [BMI Calculator](/health/bmi-calculator/), and plan full daily calorie targets for different goals with our [Calorie Calculator](/health/calorie-calculator/).
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Mifflin et al., “A new predictive equation for resting energy expenditure in healthy individuals” (PubMed)](https://pubmed.ncbi.nlm.nih.gov/2305711/) — the original Mifflin-St Jeor equation used for BMR/TDEE here.
+- [National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)](https://www.niddk.nih.gov/) — NIH institute guidance on weight, nutrition and energy needs.

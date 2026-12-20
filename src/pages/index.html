@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   {{head}}
-  <link rel="stylesheet" href="/assets/css/dashboard.css?v=30">
+  <link rel="stylesheet" href="/assets/css/dashboard.css?v=31">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {{header}}
 
-  <main class="dash-main">
+  <main class="dash-main" id="main-content" tabindex="-1">
     <!-- ===== CRISP COBALT & SLATE COMMAND BAR ===== -->
     <section class="dash-top-bar">
       <div class="container">
@@ -19,7 +20,7 @@
 
           <div class="dash-search-box">
             <span class="s-icon">🔍</span>
-            <input type="text" id="homeSearchInput" placeholder="Search calculators (e.g. EMI, BMI, Zakat)... (Ctrl+K)" autocomplete="off">
+            <input type="text" id="homeSearchInput" aria-label="Search calculators" placeholder="Search calculators (e.g. EMI, BMI, Zakat)... (Ctrl+K)" autocomplete="off">
             <kbd>K</kbd>
           </div>
         </div>
@@ -114,15 +115,15 @@
     <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
       <div class="search-modal-input-wrap">
         <span>🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Type to search all calculators..." autocomplete="off">
+        <input type="text" id="globalSearchInput" aria-label="Search calculators" placeholder="Type to search all calculators..." autocomplete="off">
         <button id="closeSearchModal" aria-label="Close search">ESC</button>
       </div>
       <div class="search-modal-results" id="globalSearchResults"></div>
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=30"></script>
-  <script src="/assets/js/search.js?v=30"></script>
-  <script src="/assets/js/dashboard.js?v=30"></script>
+  <script src="/assets/js/main.js?v=31"></script>
+  <script src="/assets/js/search.js?v=31"></script>
+  <script src="/assets/js/dashboard.js?v=31"></script>
 </body>
 </html>

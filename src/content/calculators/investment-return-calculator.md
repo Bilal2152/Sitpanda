@@ -88,3 +88,10 @@ CAGR is the right yardstick when periods differ, but it hides volatility: two fu
 - CAGR assumes smooth, constant growth. Real investments zigzag, and the path matters if you might need the money mid-way.
 - With additional contributions, CAGR here treats all money as invested from the start, which understates the true rate if contributions came late. For precise figures with dated cash flows, an XIRR calculation is the right tool.
 - Results are nominal: they ignore inflation, taxes and fees unless you adjust the final value. Project future growth with the [Compound Interest Calculator](/finance/compound-interest-calculator/) and set targets with the [Savings Goal Calculator](/finance/savings-goal-calculator/). Past performance does not guarantee future returns.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Investor.gov (U.S. Securities and Exchange Commission)](https://www.investor.gov/) — SEC investor-education site; compound growth, saving and investment-return basics.
+- [U.S. Securities and Exchange Commission (SEC)](https://www.sec.gov/) — regulator publications on investment performance and returns.

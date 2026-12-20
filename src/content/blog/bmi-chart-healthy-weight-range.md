@@ -72,3 +72,8 @@ If your BMI is outside the healthy band, or inside it but you suspect the number
 ## Sources, limits, and your own number
 
 Categories and cut-offs in this guide are the WHO adult classifications used by SitPanda's BMI calculator; every weight in the chart is computed directly from BMI 18.5, 24.9, 25.0, and 30.0 at the stated height, rounded to one decimal. This guide is general information, not medical advice: BMI does not diagnose any condition, and decisions about weight, diet, or treatment belong with a qualified clinician who knows your history. For your own figure in seconds, open the [BMI Calculator](/health/bmi-calculator/), then cross-check with the [Ideal Weight Calculator](/health/ideal-weight-calculator/) and [Body Fat Calculator](/health/body-fat-calculator/) — and for another everyday number worth checking before you commit, our [EMI vs flat interest rate guide](/guides/emi-vs-flat-interest-rate/) explains why two loans both quoted at 16% can cost very different amounts.
+
+**Linked sources:**
+
+- [World Health Organization — Obesity and overweight fact sheet](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) — WHO adult BMI classifications and healthy-weight ranges.
+- [U.S. Centers for Disease Control and Prevention (CDC) — About BMI](https://www.cdc.gov/bmi/) — CDC guidance on BMI categories and their limits.

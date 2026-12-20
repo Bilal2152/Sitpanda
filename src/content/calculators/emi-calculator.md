@@ -6,9 +6,9 @@ ui: |
         <label for="emiCurrency">Currency</label>
         <div class="input-row">
           <select id="emiCurrency">
-            <option value="PKR" selected>PKR</option>
+            <option value="PKR">PKR</option>
             <option value="INR">INR (Indian Rupee)</option>
-            <option value="USD">USD (US Dollar)</option>
+            <option value="USD" selected>USD (US Dollar)</option>
             <option value="AED">AED (UAE Dirham)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="SAR">SAR (Saudi Riyal)</option>
@@ -19,13 +19,13 @@ ui: |
       <div class="form-group">
         <label for="emiPrincipal">
           <span>Financed Amount (Principal)</span>
-          <span id="emiPrincipalLabel">PKR 500,000</span>
+          <span id="emiPrincipalLabel">USD 500,000</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxEmiPrincipal">PKR</span>
+          <span class="input-prefix" id="pfxEmiPrincipal">USD</span>
           <input type="number" id="emiPrincipal" value="500000" min="1000" step="1000">
         </div>
-        <input type="range" id="emiPrincipalSlider" min="10000" max="10000000" step="10000" value="500000">
+        <input type="range" id="emiPrincipalSlider" aria-label="Financed Amount (Principal) slider" min="10000" max="10000000" step="10000" value="500000">
       </div>
 
       <div class="form-group">
@@ -37,7 +37,7 @@ ui: |
           <input type="number" id="emiRate" value="16" min="0" max="60" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="emiRateSlider" min="0" max="36" step="0.25" value="16">
+        <input type="range" id="emiRateSlider" aria-label="Annual Interest / Markup Rate slider" min="0" max="36" step="0.25" value="16">
       </div>
 
       <div class="form-group">
@@ -59,7 +59,7 @@ ui: |
           <input type="number" id="emiTenure" value="36" min="1" max="360" step="1">
           <span class="input-suffix" id="emiTenureSuffix">Months</span>
         </div>
-        <input type="range" id="emiTenureSlider" min="3" max="84" step="1" value="36">
+        <input type="range" id="emiTenureSlider" aria-label="Loan Tenure slider" min="3" max="84" step="1" value="36">
       </div>
 
       <p class="data-source-note">Computes Equated Monthly Installment (EMI) on a reducing-balance basis.</p>
@@ -67,20 +67,20 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Monthly EMI</div>
-      <div class="result-primary-value" id="resEmiMonthly">PKR 17,579</div>
+      <div class="result-primary-value" id="resEmiMonthly">USD 17,579</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Principal Amount</span>
-          <strong id="resEmiPrincipal">PKR 500,000</strong>
+          <strong id="resEmiPrincipal">USD 500,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest Payable</span>
-          <strong id="resEmiInterest">PKR 132,828</strong>
+          <strong id="resEmiInterest">USD 132,828</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Amount Payable</span>
-          <strong id="resEmiTotal">PKR 632,828</strong>
+          <strong id="resEmiTotal">USD 632,828</strong>
         </div>
         <div class="breakdown-row">
           <span>Interest Share of Total</span>
@@ -109,7 +109,7 @@ faqs:
 
 ## How to Use the EMI Calculator
 
-1. **Select Currency:** Choose **PKR**, **INR**, **USD**, **AED**, **GBP**, or **SAR**.
+1. **Select Currency:** Choose **USD** (the default), **INR**, **AED**, **GBP**, **SAR**, or **PKR**.
 2. **Enter Financed Amount (Principal):** Input the net amount being financed after subtracting any upfront down payment or trade-in value.
 3. **Enter Annual Interest Rate:** Input the bank or financing company's annual markup/interest rate (`%`). Set to `0%` for zero-markup installment plans.
 4. **Choose Tenure in Months or Years:** Enter `12`, `24`, `36`, `48`, or `60` months (or switch to years) to view your exact **Monthly EMI**.
@@ -125,12 +125,12 @@ Where:
 
 ### Worked Example
 
-Suppose you finance a vehicle or appliance worth **PKR 500,000** at **16% annual markup** for **36 months (3 years)**:
+Suppose you finance a vehicle or appliance worth **USD 500,000** at **16% annual markup** for **36 months (3 years)**:
 
 1. **Monthly Interest Rate (r):** 16% ÷ 12 = 1.3333% (0.013333)
-2. **Monthly EMI:** **PKR 17,579**
-3. **Total Amount Payable:** PKR 17,578.56 × 36 = **PKR 632,828**
-4. **Total Interest Cost:** PKR 632,828 - PKR 500,000 = **PKR 132,828**
+2. **Monthly EMI:** **USD 17,579**
+3. **Total Amount Payable:** USD 17,578.56 × 36 = **USD 632,828**
+4. **Total Interest Cost:** USD 632,828 - USD 500,000 = **USD 132,828**
 
 ## Assumptions & Limitations
 
@@ -138,3 +138,9 @@ Suppose you finance a vehicle or appliance worth **PKR 500,000** at **16% annual
 - Processing fees, FED (Federal Excise Duty), comprehensive vehicle/device insurance, and late payment charges are excluded.
 - Want to simulate paying extra each month to close your debt early? Try our [Loan Calculator](/finance/loan-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
+- [U.S. Federal Reserve](https://www.federalreserve.gov/) — central-bank publications on consumer credit and interest rates.

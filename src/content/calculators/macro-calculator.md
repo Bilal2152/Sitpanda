@@ -98,3 +98,10 @@ Each preset first slices your calorie target by percentage, then converts those 
 - Fibre, sugar alcohols, and alcohol (7 kcal/g) are not modelled separately; label calories already fold these into the totals approximately.
 - This calculator is **general nutrition information, not medical advice**. If you have diabetes, kidney disease, are pregnant, or take medication affected by diet, set your calorie and macro targets with a doctor or registered dietitian.
 - Pair this with our [BMR Calculator](/health/bmr-calculator/) for maintenance calories and the [Calorie Calculator](/health/calorie-calculator/) for loss or gain targets before splitting the result into macros.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Dietary Guidelines for Americans](https://www.dietaryguidelines.gov/) — US federal dietary guidance behind the macro splits.
+- [NIH Office of Dietary Supplements](https://ods.od.nih.gov/) — NIH reference intakes for protein and other nutrients.

@@ -6,8 +6,8 @@ ui: |
         <label for="mortCurrency">Currency</label>
         <div class="input-row">
           <select id="mortCurrency">
-            <option value="PKR" selected>PKR</option>
-            <option value="USD">USD (US Dollar)</option>
+            <option value="PKR">PKR</option>
+            <option value="USD" selected>USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
             <option value="AED">AED (UAE Dirham)</option>
@@ -19,25 +19,25 @@ ui: |
       <div class="form-group">
         <label for="homePrice">
           <span>Home / Property Price</span>
-          <span id="homePriceLabel">PKR 15,000,000</span>
+          <span id="homePriceLabel">USD 15,000,000</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxHomePrice">PKR</span>
+          <span class="input-prefix" id="pfxHomePrice">USD</span>
           <input type="number" id="homePrice" value="15000000" min="100000" step="100000">
         </div>
-        <input type="range" id="homePriceSlider" min="1000000" max="100000000" step="500000" value="15000000">
+        <input type="range" id="homePriceSlider" aria-label="Home / Property Price slider" min="1000000" max="100000000" step="500000" value="15000000">
       </div>
 
       <div class="form-group">
         <label for="downPaymentPercent">
           <span>Down Payment (%)</span>
-          <span id="downPaymentLabel">20% (PKR 3,000,000)</span>
+          <span id="downPaymentLabel">20% (USD 3,000,000)</span>
         </label>
         <div class="input-row">
           <input type="number" id="downPaymentPercent" value="20" min="0" max="90" step="1">
           <span class="input-suffix">%</span>
         </div>
-        <input type="range" id="downPaymentSlider" min="0" max="80" step="1" value="20">
+        <input type="range" id="downPaymentSlider" aria-label="Down Payment (%) slider" min="0" max="80" step="1" value="20">
       </div>
 
       <div class="form-group">
@@ -49,7 +49,7 @@ ui: |
           <input type="number" id="mortRate" value="14.5" min="0" max="40" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="mortRateSlider" min="1" max="30" step="0.25" value="14.5">
+        <input type="range" id="mortRateSlider" aria-label="Annual Mortgage Interest Rate slider" min="1" max="30" step="0.25" value="14.5">
       </div>
 
       <div class="form-group">
@@ -61,13 +61,13 @@ ui: |
           <input type="number" id="mortTermYears" value="15" min="1" max="35" step="1">
           <span class="input-suffix">Years</span>
         </div>
-        <input type="range" id="mortTermSlider" min="3" max="30" step="1" value="15">
+        <input type="range" id="mortTermSlider" aria-label="Mortgage Term (Years) slider" min="3" max="30" step="1" value="15">
       </div>
 
       <div class="form-group">
         <label for="annualTaxIns">Optional Annual Property Tax & Home Insurance</label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxTaxIns">PKR</span>
+          <span class="input-prefix" id="pfxTaxIns">USD</span>
           <input type="number" id="annualTaxIns" value="0" min="0" step="5000">
           <span class="input-suffix">/ yr</span>
         </div>
@@ -78,28 +78,28 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Total Monthly Mortgage Payment</div>
-      <div class="result-primary-value" id="resMortTotalMonthly">PKR 163,860</div>
+      <div class="result-primary-value" id="resMortTotalMonthly">USD 163,860</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Principal & Interest (P&I)</span>
-          <strong id="resMortPI">PKR 163,860</strong>
+          <strong id="resMortPI">USD 163,860</strong>
         </div>
         <div class="breakdown-row">
           <span>Monthly Tax & Insurance</span>
-          <strong id="resMortEscrow">PKR 0</strong>
+          <strong id="resMortEscrow">USD 0</strong>
         </div>
         <div class="breakdown-row">
           <span>Mortgage Loan Amount</span>
-          <strong id="resMortLoanAmt">PKR 12,000,000</strong>
+          <strong id="resMortLoanAmt">USD 12,000,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Down Payment Amount</span>
-          <strong id="resMortDownAmt">PKR 3,000,000</strong>
+          <strong id="resMortDownAmt">USD 3,000,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest Paid</span>
-          <strong id="resMortTotalInterest">PKR 17,494,812</strong>
+          <strong id="resMortTotalInterest">USD 17,494,812</strong>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ faqs:
 
 ## How to Use the Mortgage Calculator
 
-1. **Select Currency:** Choose **PKR**, **USD**, **GBP**, **EUR**, **AED**, or **INR**. The maths is identical in every currency.
+1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **INR**, or **PKR**. The maths is identical in every currency.
 2. **Enter Home / Property Price:** Input the total purchase price of the house or apartment.
 3. **Set Down Payment (%):** Adjust the percentage paid upfront. The calculator subtracts it to find your **Mortgage Loan Amount**.
 4. **Enter Interest Rate & Term:** Input the annual interest rate and tenure in years.
@@ -148,12 +148,12 @@ Here **r** is the monthly interest rate (annual rate ÷ 12) and **n** is the tot
 
 ### Worked Example (the calculator defaults)
 
-Buy a home for **PKR 15,000,000** with a **20% down payment (PKR 3,000,000)** at **14.5% annual interest** over **15 years (180 months)**:
+Buy a home for **USD 15,000,000** with a **20% down payment (USD 3,000,000)** at **14.5% annual interest** over **15 years (180 months)**:
 
-1. **Mortgage Loan Amount (P):** 15,000,000 − 3,000,000 = **PKR 12,000,000**
+1. **Mortgage Loan Amount (P):** 15,000,000 − 3,000,000 = **USD 12,000,000**
 2. **Monthly Interest Rate (r):** 14.5% ÷ 12 = 1.2083%
-3. **Monthly P&I Payment:** **PKR 163,860**
-4. **Total Interest Over 15 Years:** about **PKR 17,494,812** — more than the amount borrowed, which is normal at double-digit rates over long terms and exactly why the levers below matter.
+3. **Monthly P&I Payment:** **USD 163,860**
+4. **Total Interest Over 15 Years:** about **USD 17,494,812** — more than the amount borrowed, which is normal at double-digit rates over long terms and exactly why the levers below matter.
 
 ## How Each Payment Splits: Amortization
 
@@ -241,3 +241,10 @@ This calculator covers principal, interest, and optional annual property tax plu
 - Models a **fixed-rate** reducing-balance mortgage. With adjustable-rate mortgages or floating-rate finance linked to a benchmark plus a lender spread, payments reset when benchmark rates change.
 - Interest is calculated monthly on the outstanding balance; lenders using daily interest may differ by a small amount.
 - Figures are planning estimates, not a loan offer. Always confirm the rate, fees and prepayment terms in the lender's own disclosure before signing.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
+- [U.S. Department of Housing and Urban Development (HUD)](https://www.hud.gov/) — home-buying and mortgage guidance, including taxes and insurance in monthly payments.

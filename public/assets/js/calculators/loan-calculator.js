@@ -103,7 +103,7 @@
   C.bindReset(
     'resetLoanForm',
     {
-      loanCurrency: 'PKR',
+      loanCurrency: 'USD',
       loanAmount: 1000000,
       loanAmountSlider: 1000000,
       loanRate: 14,

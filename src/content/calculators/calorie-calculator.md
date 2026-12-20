@@ -21,7 +21,7 @@ ui: |
           <input type="number" id="calAge" value="30" min="15" max="90" step="1">
           <span class="input-suffix">years</span>
         </div>
-        <input type="range" id="calAgeSlider" min="15" max="80" step="1" value="30">
+        <input type="range" id="calAgeSlider" aria-label="Age (Years) slider" min="15" max="80" step="1" value="30">
       </div>
 
       <div class="form-group">
@@ -33,7 +33,7 @@ ui: |
           <input type="number" id="calWeight" value="75" min="30" max="250" step="0.5">
           <span class="input-suffix">kg</span>
         </div>
-        <input type="range" id="calWeightSlider" min="35" max="160" step="0.5" value="75">
+        <input type="range" id="calWeightSlider" aria-label="Weight (kg) slider" min="35" max="160" step="0.5" value="75">
       </div>
 
       <div class="form-group">
@@ -45,7 +45,7 @@ ui: |
           <input type="number" id="calHeight" value="173" min="110" max="240" step="0.5">
           <span class="input-suffix">cm</span>
         </div>
-        <input type="range" id="calHeightSlider" min="130" max="215" step="0.5" value="173">
+        <input type="range" id="calHeightSlider" aria-label="Height (cm) slider" min="130" max="215" step="0.5" value="173">
       </div>
 
       <div class="form-group">
@@ -132,3 +132,9 @@ For a **30-year-old man** weighing **75 kg**, **173 cm** tall, who is **Lightly 
 - For safety, the weight-loss target floors recommended intake at `1,200 kcal/day` for women and `1,500 kcal/day` for men unless supervised by a doctor.
 - Check where your current weight stands relative to height using our [BMI Calculator](/health/bmi-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Mifflin et al., “A new predictive equation for resting energy expenditure in healthy individuals” (PubMed)](https://pubmed.ncbi.nlm.nih.gov/2305711/) — the original Mifflin-St Jeor equation used for BMR/TDEE here.
+- [National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)](https://www.niddk.nih.gov/) — NIH institute guidance on weight, nutrition and energy needs.

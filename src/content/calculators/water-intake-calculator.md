@@ -84,3 +84,10 @@ Total volume matters less than steady intake. Drinking a litre at once mostly pr
 - This is a general estimate, not medical advice. Pregnancy, breastfeeding, fever, vomiting, diarrhoea, kidney or heart conditions, and some medications all change fluid needs — follow professional guidance in those cases.
 - The formula does not separate water from food. If you eat plenty of fruit, vegetables and soups, your drinking target can be somewhat lower.
 - Pale-yellow urine and drinking to thirst are practical checks for most healthy adults. Pair this with the [Calorie Calculator](/health/calorie-calculator/) and [BMI Calculator](/health/bmi-calculator/) for a fuller daily-health picture.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [National Academies of Sciences, Engineering, and Medicine](https://www.nationalacademies.org/) — Dietary Reference Intakes for water, the basis of daily-intake estimates.
+- [U.S. Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/) — public-health guidance on hydration.

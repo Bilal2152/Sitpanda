@@ -1,7 +1,15 @@
 window.SitPandaUtils = {
-  // Format number with commas and fixed decimals
+  // True only when every value is a finite number. Calculators can use
+  // this to blank/error on overflow instead of displaying a result.
+  isFiniteResult(...values) {
+    return values.every((value) => Number.isFinite(value));
+  },
+
+  // Format number with commas and fixed decimals.
+  // Non-finite results (overflow, NaN) render as an em dash, never as a
+  // confident-looking 0.
   formatNumber(num, decimals = 2) {
-    if (!Number.isFinite(num)) return '0';
+    if (!Number.isFinite(num)) return '—';
     return num.toLocaleString('en-US', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals
@@ -9,8 +17,8 @@ window.SitPandaUtils = {
   },
 
   // Format currency (PKR, USD, INR, etc.)
-  formatCurrency(amount, currency = 'PKR', decimals = 0) {
-    if (!Number.isFinite(amount)) return `${currency} 0`;
+  formatCurrency(amount, currency = 'USD', decimals = 0) {
+    if (!Number.isFinite(amount)) return '—';
     const formatted = Math.abs(amount).toLocaleString('en-US', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals

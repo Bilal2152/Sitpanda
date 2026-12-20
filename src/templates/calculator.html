@@ -4,9 +4,10 @@
   {{head}}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {{header}}
 
-  <main class="container page-main">
+  <main class="container page-main" id="main-content" tabindex="-1">
     {{breadcrumb}}
 
     <article class="tool-wrapper">
@@ -40,18 +41,18 @@
     <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
       <div class="search-modal-input-wrap">
         <span>🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Type to search calculators (e.g. EMI, BMI, Zakat)..." autocomplete="off">
+        <input type="text" id="globalSearchInput" aria-label="Search calculators" placeholder="Type to search calculators (e.g. EMI, BMI, Zakat)..." autocomplete="off">
         <button id="closeSearchModal" aria-label="Close search">ESC</button>
       </div>
       <div class="search-modal-results" id="globalSearchResults"></div>
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=30"></script>
-  <script src="/assets/js/search.js?v=30"></script>
-  <script src="/assets/js/dashboard.js?v=30"></script>
-  <script src="/assets/js/utils.js?v=30"></script>
-  <script src="/assets/js/calculator-core.js?v=30"></script>
-  <script src="/assets/js/calculators/{{slug}}.js?v=30"></script>
+  <script src="/assets/js/main.js?v=31"></script>
+  <script src="/assets/js/search.js?v=31"></script>
+  <script src="/assets/js/dashboard.js?v=31"></script>
+  <script src="/assets/js/utils.js?v=31"></script>
+  <script src="/assets/js/calculator-core.js?v=31"></script>
+  <script src="/assets/js/calculators/{{slug}}.js?v=31"></script>
 </body>
 </html>

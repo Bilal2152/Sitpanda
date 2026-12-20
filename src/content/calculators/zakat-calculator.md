@@ -56,7 +56,7 @@ ui: |
           <input type="date" id="zakatRateDate" value="2026-12-19">
         </div>
 
-        <p class="data-source-note">Example rates prefilled: gold PKR 33,285/g, silver PKR 409/g (silver Nisab ≈ PKR 250,455). Replace them with your local per-gram rate before paying Zakat.</p>
+        <p class="data-source-note">Example rates prefilled in PKR — the default currency is PKR to match these examples: gold PKR 33,285/g, silver PKR 409/g (silver Nisab ≈ PKR 250,455). If you switch currency, replace both rates with your local per-gram rate in that currency before paying Zakat.</p>
 
         <div class="input-group">
           <label for="zakatCash">Cash in Hand &amp; Bank Balances</label>
@@ -151,7 +151,7 @@ faqs:
 
 ## How Zakat Is Calculated
 
-Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that remains at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). Because gold and silver prices fluctuate daily, entering your local bullion market's current per-gram price ensures your Nisab threshold matches the exact date of your calculation.
+Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that remains at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). Because gold and silver prices fluctuate daily, entering your local bullion market's current per-gram price ensures your Nisab threshold matches the exact date of your calculation. The calculator defaults to PKR only because its prefilled example gold and silver rates are in PKR; switch the currency selector and enter your local per-gram rates to calculate in any other currency.
 
 ### Standard Zakat Formula
 
@@ -185,3 +185,10 @@ Using an **example silver rate of PKR 409 per gram** (replace it with your local
 * **Hawl (One Lunar Year):** Wealth must stay above Nisab across one full Hijri year. Temporary dips below Nisab during the year may reset the lunar cycle depending on your school of jurisprudence (*fiqh*).
 * **Long-Term Loans vs. Immediate Bills:** Only debts and installments currently due or payable within the current cycle are deducted—do not subtract the entire multi-year principal of a long-term mortgage.
 * **Scholar Consultation:** For complex business inventory, agricultural produce (*Ushr*), or retirement/provident fund rules, consult a qualified Islamic scholar.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions)](https://aaoifi.com/) — Shari'ah standards body whose Zakat standard covers Nisab and zakatable assets.
+- [Zakat Foundation of America](https://www.zakat.org/) — Zakat guidance on the 2.5% rate, Nisab thresholds and Hawl.
