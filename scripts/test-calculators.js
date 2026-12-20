@@ -487,13 +487,13 @@ const CASES = [
   },
   {
     slug: 'loan-calculator',
-    // 1,000,000 at 14%, 60 mo: payment = 23,268.25 → 23,268.
-    defaults: { resLoanMonthly: 'USD 23,268' },
-    // +5,000/mo extra: pays 28,268/mo, debt-free in 46 months,
-    // interest saved = 396,095 − 297,141 = 98,954.
+    // 25,000 at 11%, 60 mo: payment = 543.56 → 544; interest 7,614.
+    defaults: { resLoanMonthly: 'USD 544', resLoanInterest: 'USD 7,614', resLoanTotalPaid: 'USD 32,614' },
+    // +100/mo extra: pays 643.56 → 644/mo, debt-free in 49 months,
+    // interest saved = 7,614 − 6,047 = 1,567.
     changed: {
-      set: { loanExtraPayment: '5000' },
-      expect: { resLoanMonthly: 'USD 28,268', resLoanSaved: 'USD 98,954' }
+      set: { loanExtraPayment: '100' },
+      expect: { resLoanMonthly: 'USD 644', resLoanSaved: 'USD 1,567' }
     },
     invalid: { set: { loanAmount: '0' }, primary: 'resLoanMonthly' }
   },
@@ -1088,11 +1088,11 @@ async function main() {
     check('cooking', 'F-05 below absolute zero blanks', env.text('resCookPrimary'), '\u2014');
   }
   {
-    // F-06: extra 1e9 on 1,000,000 loan — monthly capped at first-month due
-    // 1,000,000 + 1,000,000x14%/12 = 1,011,667; payoff 1 month.
+    // F-06: extra 1e9 on 25,000 loan — monthly capped at first-month due
+    // 25,000 + 25,000x11%/12 = 25,229; payoff 1 month.
     const env = await runCalculator('loan-calculator');
     env.drive({ loanExtraPayment: '1000000000' });
-    check('loan', 'F-06 monthly capped', env.text('resLoanMonthly'), 'USD 1,011,667');
+    check('loan', 'F-06 monthly capped', env.text('resLoanMonthly'), 'USD 25,229');
     check('loan', 'F-06 payoff 1 month', env.text('resLoanPayoffTime'), '1 Month (0.1 yrs)');
   }
   {

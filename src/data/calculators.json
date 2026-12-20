@@ -366,16 +366,16 @@
       "published": true,
       "featured": true,
       "icon": "🏦",
-      "title": "Loan Calculator — Monthly Payment & Total Interest",
-      "seoTitle": "Loan Calculator — Payment & Total Interest",
+      "title": "Loan Payment Calculator — Monthly Payment & Interest",
+      "seoTitle": "Loan Payment Calculator — Monthly Payment",
       "shortTitle": "Loan Calculator",
-      "metaDescription": "Free loan calculator with extra-payment savings: see monthly payment, total interest and payoff date for personal, car and business loans instantly.",
+      "metaDescription": "Free loan payment calculator: $25,000 at 11% over 5 years is $543.56/month. See total interest, extra-payment savings and payoff time instantly.",
       "keywords": [
-        "loan calculator",
-        "personal loan payment",
-        "interest calculator"
+        "loan payment calculator",
+        "personal loan calculator",
+        "loan calculator"
       ],
-      "answerSummary": "Monthly loan payment depends on principal, annual interest rate and term; extra monthly payments cut total interest and shorten the payoff period.",
+      "answerSummary": "A USD 25,000 personal loan at 11% over 5 years costs USD 543.56 a month and USD 7,614 in total interest; extra monthly payments cut interest and shorten the payoff period.",
       "dataDependencies": [],
       "related": [
         "debt-payoff-calculator",
