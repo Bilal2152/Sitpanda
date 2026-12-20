@@ -1642,6 +1642,98 @@ async function main() {
     check('income-tax', 'duplicate threshold errors', String(env.errorText().includes('entered twice')), 'true');
   }
 
+
+  // Batch 4 audit fixes (2026-12-20): significant-figure display for
+  // small results (cooking/aspect/ohms/concrete), Gas Mark range and
+  // fractional anchors, discount cent reconciliation.
+  console.log('\nbatch4-audit-regressions');
+  {
+    // Cooking small values keep significant figures, never 0.00:
+    // 1 ml = 1/236.5882365 = 0.0042267528 cup; 1 g = 0.0022046226 lb;
+    // 1 tsp = 1/48 = 0.020833333 cup (was 0.02, a 4% display error).
+    const env = await runCalculator('cooking-converter');
+    env.drive({ cookCategory: 'volume', cookValue: '1', cookFrom: 'ml', cookTo: 'cup' });
+    check('cooking', 'B4 1ml in cups', env.text('resCookPrimary'), '0.0042267528 cup');
+    env.drive({ cookCategory: 'weight', cookValue: '1', cookFrom: 'g', cookTo: 'lb' });
+    check('cooking', 'B4 1g in lb', env.text('resCookPrimary'), '0.0022046226 lb');
+    env.drive({ cookCategory: 'volume', cookValue: '1', cookFrom: 'tsp', cookTo: 'cup' });
+    check('cooking', 'B4 1tsp in cups', env.text('resCookPrimary'), '0.020833333 cup');
+    // Gas Mark: 0 degC is below the lowest mark, never "-8.72".
+    env.drive({ cookCategory: 'temperature', cookValue: '0', cookFrom: 'celsius', cookTo: 'gasmark' });
+    check('cooking', 'B4 0C below Gas Mark', env.text('resCookPrimary'), 'Below Gas Mark \u00bc');
+    // Fractional anchors are conventional, not on the +25F line:
+    // GM 1/2 = 250F (was 262.50), GM 1/4 = 225F, and back again.
+    env.drive({ cookValue: '0.5', cookFrom: 'gasmark', cookTo: 'fahrenheit' });
+    check('cooking', 'B4 GM half in F', env.text('resCookPrimary'), '250.00 \u00b0F');
+    env.drive({ cookValue: '0.25', cookFrom: 'gasmark', cookTo: 'fahrenheit' });
+    check('cooking', 'B4 GM quarter in F', env.text('resCookPrimary'), '225.00 \u00b0F');
+    env.drive({ cookValue: '225', cookFrom: 'fahrenheit', cookTo: 'gasmark' });
+    check('cooking', 'B4 225F in GM', env.text('resCookPrimary'), '0.25 Gas Mark');
+    // Above GM 1 the linear scale is unchanged: 180C = 356F = GM 4.24.
+    env.drive({ cookValue: '180', cookFrom: 'celsius', cookTo: 'gasmark' });
+    check('cooking', 'B4 180C in GM', env.text('resCookPrimary'), '4.24 Gas Mark');
+    // Impossible marks are rejected with an error, not converted.
+    env.drive({ cookValue: '-5', cookFrom: 'gasmark', cookTo: 'celsius' });
+    check('cooking', 'B4 negative GM blanks', env.text('resCookPrimary'), '\u2014');
+    check('cooking', 'B4 negative GM errors', String(env.errorText().includes('Gas Mark starts at')), 'true');
+  }
+  {
+    // Discount cents reconcile: sale + saving = price exactly.
+    const env = await runCalculator('discount-calculator');
+    env.drive({ discPrice: '0.50', discPercent: '50' });
+    check('discount', 'B4 50c at 50% sale', env.text('resDiscSale'), 'USD 0.25');
+    check('discount', 'B4 50c at 50% save', env.text('resDiscSave'), 'USD 0.25');
+    env.drive({ discPrice: '9.99', discPercent: '10' });
+    check('discount', 'B4 9.99 at 10% sale', env.text('resDiscSale'), 'USD 8.99');
+    check('discount', 'B4 9.99 at 10% save', env.text('resDiscSave'), 'USD 1.00');
+    // Largest remainder: exact saving 32.9967 / sale 66.9933, the odd
+    // cent goes to the saving: 66.99 + 33.00 = 99.99 (was 67 + 33).
+    env.drive({ discPrice: '99.99', discPercent: '33' });
+    check('discount', 'B4 99.99 at 33% sale', env.text('resDiscSale'), 'USD 66.99');
+    check('discount', 'B4 99.99 at 33% save', env.text('resDiscSave'), 'USD 33.00');
+    // Multiplier keeps significant figures at the extremes.
+    env.drive({ discPrice: '100', discPercent: '0.1' });
+    check('discount', 'B4 0.1% multiplier', env.text('resDiscMultiplier'), '0.999\u00d7');
+    check('discount', 'B4 0.1% sale', env.text('resDiscSale'), 'USD 99.90');
+    env.drive({ discPrice: '100', discPercent: '99.9' });
+    check('discount', 'B4 99.9% multiplier', env.text('resDiscMultiplier'), '0.001\u00d7');
+    check('discount', 'B4 99.9% sale', env.text('resDiscSale'), 'USD 0.10');
+    // Whole-unit results stay clean (no forced .00).
+    env.drive({ discPrice: '5000', discPercent: '20' });
+    check('discount', 'B4 whole units no cents', env.text('resDiscSale'), 'USD 4,000');
+  }
+  {
+    // Aspect ratio tiny sizes/ratios keep significant figures.
+    const env = await runCalculator('aspect-ratio-calculator');
+    env.drive({ arWidth: '1920', arHeight: '1080', arTarget: '0.001' });
+    check('aspect', 'B4 tiny target scaled', env.text('resArScaled'), '0.001 \u00d7 0.0005625');
+    env.drive({ arWidth: '1', arHeight: '100000', arTarget: '1280' });
+    check('aspect', 'B4 tiny decimal ratio', env.text('resArDecimal'), '0.00001');
+  }
+  {
+    // Ohm's law small values: V=0.001, I=1 -> R=0.001 ohm, P=0.001 W.
+    const env = await runCalculator('ohms-law-calculator');
+    env.drive({ ohmV: '0.001', ohmI: '1', ohmR: '', ohmP: '' });
+    check('ohms', 'B4 tiny resistance', env.text('resOhmPrimary'), '0.001 \u03a9');
+    check('ohms', 'B4 tiny voltage', env.text('resOhmV'), '0.001 V');
+    check('ohms', 'B4 tiny power', env.text('resOhmP'), '0.001 W');
+  }
+  {
+    // Concrete small slab: 0.1 x 0.1 m, 1 cm, no waste = 0.0001 m3,
+    // 0.003531 ft3, 0.01 m2, and exactly 1 bag (singular).
+    const env = await runCalculator('concrete-calculator');
+    env.drive({ ccLength: '0.1', ccWidth: '0.1', ccThickness: '1', ccWaste: '0' });
+    check('concrete', 'B4 tiny volume', env.text('resCcVolume'), '0.0001 m\u00b3');
+    check('concrete', 'B4 tiny net', env.text('resCcNet'), '0.0001 m\u00b3');
+    check('concrete', 'B4 tiny feet', env.text('resCcFeet'), '0.003531 ft\u00b3');
+    check('concrete', 'B4 tiny area', env.text('resCcArea'), '0.01 m\u00b2');
+    check('concrete', 'B4 one bag singular', env.text('resCcBags'), '1 bag');
+    // Bag counts carry thousands separators: 100x100x1m = 10,000 m3,
+    // ceil(10000/0.017) = 588,236 bags.
+    env.drive({ ccLength: '100', ccWidth: '100', ccThickness: '100', ccWaste: '0' });
+    check('concrete', 'B4 bag separators', env.text('resCcBags'), '588,236 bags');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

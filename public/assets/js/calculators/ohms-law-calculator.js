@@ -24,7 +24,11 @@
     else { I = Math.sqrt(P / R); V = I * R; }
     if (!U.isFiniteResult(V, I, R, P)) return C.showError('Those values produce a result too large to represent.', IDS);
     C.clearError();
-    const fmt = x => U.formatNumber(x, Number.isInteger(x) ? 0 : 2);
+    // Significant figures below 0.1 so small real values are not
+    // shown as 0.00 (0.001 V at 1 A is 0.001 ohm, 0.001 W).
+    const fmt = x => (x !== 0 && Math.abs(x) < 0.1)
+      ? parseFloat(x.toPrecision(8)).toLocaleString('en-US', { maximumFractionDigits: 12 })
+      : U.formatNumber(x, Number.isInteger(x) ? 0 : 2);
     document.getElementById('resOhmPrimary').textContent = fmt(R) + ' Ω';
     document.getElementById('resOhmV').textContent = fmt(V) + ' V';
     document.getElementById('resOhmI').textContent = fmt(I) + ' A';

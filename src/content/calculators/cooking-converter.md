@@ -72,7 +72,7 @@ faqs:
   - q: "Can I convert cups of flour to grams here?"
     a: "Not directly, deliberately: a cup of flour weighs about 120 g spooned and levelled but can exceed 150 g scooped and packed, so any single number would be misleading. Weigh dry ingredients for baking accuracy, and use this converter for volume-to-volume and weight-to-weight conversions."
   - q: "What is Gas Mark 4 in Celsius and Fahrenheit?"
-    a: "Gas Mark 4 is 350 °F, which is about 177 °C — most recipes round it to 180 °C. Each gas mark is 25 °F, starting from Gas Mark 1 = 275 °F (about 140 °C)."
+    a: "Gas Mark 4 is 350 °F, which is about 177 °C — most recipes round it to 180 °C. From Gas Mark 1 = 275 °F (about 140 °C) each mark adds 25 °F; below that, the conventional fractional marks are Gas Mark ½ = 250 °F and Gas Mark ¼ = 225 °F, the lowest mark."
 ---
 
 ## How to Use the Cooking Converter
@@ -102,5 +102,5 @@ Volume-to-weight conversion depends on density, and density depends on the ingre
 ## Assumptions & Limitations
 
 - Cups, pints and fluid ounces are US measures. Imperial (UK) pints and fluid ounces differ — an imperial pint is 568 ml versus 473 ml for a US pint.
-- Gas Mark conversion is approximate by convention: Gas Mark 1 = 275 °F and each mark adds 25 °F. Oven thermostats are imprecise anyway; an oven thermometer beats any chart.
+- Gas Mark conversion is approximate by convention: Gas Mark ¼ = 225 °F, ½ = 250 °F, 1 = 275 °F, and each mark above 1 adds 25 °F. There is no Gas Mark below ¼, so cooler temperatures are shown as below Gas Mark ¼ rather than as a negative mark. Oven thermostats are imprecise anyway; an oven thermometer beats any chart.
 - Spoon measures assume level spoons. Heaped tablespoons of flour or cocoa can hold nearly double.
