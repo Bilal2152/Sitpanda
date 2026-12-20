@@ -4,6 +4,7 @@
   {{head}}
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   {{header}}
 
@@ -30,6 +31,12 @@
           <span>•</span>
           <span>{{readTime}}</span>
         </div>
+
+        <div class="guide-share" aria-label="Share this guide">
+          <button type="button" class="guide-share-btn" id="guideCopyLink">🔗 Copy link</button>
+          <button type="button" class="guide-share-btn" id="guideNativeShare" hidden>↗ Share</button>
+          <span class="guide-share-status" id="guideShareStatus" role="status" aria-live="polite"></span>
+        </div>
         {{quickAnswer}}
       </header>
 
@@ -44,9 +51,10 @@
       {{relatedGuides}}
 
       <aside class="author-box" aria-label="About the author">
-        <div class="author-avatar" aria-hidden="true">🐼</div>
+        <div class="author-avatar author-avatar--initial" aria-hidden="true">B</div>
         <div>
           <p class="author-name">Bilal</p>
+          <p class="author-role">Founder, SitPanda</p>
           <p class="author-bio">Owner and founder of SitPanda. Bilal builds and reviews SitPanda's calculators and guides so every number can be checked against its formula and source. <a href="/about/">More about SitPanda</a></p>
         </div>
       </aside>
