@@ -499,8 +499,8 @@ const CASES = [
   },
   {
     slug: 'mortgage-calculator',
-    // 15,000,000 − 20% down = 12,000,000 loan at 14.5%, 180 mo: P&I = 163,860.10 → 163,860.
-    defaults: { resMortTotalMonthly: 'USD 163,860', resMortLoanAmt: 'USD 12,000,000' },
+    // 375,000 − 20% down = 300,000 loan at 6.5%, 360 mo: P&I = 1,896.20 → 1,896.
+    defaults: { resMortTotalMonthly: 'USD 1,896', resMortLoanAmt: 'USD 300,000', resMortTotalInterest: 'USD 382,633' },
     // 10,000,000 − 50% = 5,000,000 at 0%, 120 mo = 41,666.67 + escrow 120,000/12=10,000 → 51,667.
     changed: {
       set: { homePrice: '10000000', downPaymentPercent: '50', mortRate: '0', mortTermYears: '10', annualTaxIns: '120000' },
