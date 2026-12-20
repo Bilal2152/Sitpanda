@@ -15,13 +15,16 @@
     if (!Number.isInteger(v.values.people)) {
       return C.showError('The number of people must be a whole number.', IDS);
     }
-    C.clearError();
     const { bill, tipPct, people, taxPct } = v.values;
     const tip = bill * (tipPct / 100);
     const tax = bill * (taxPct / 100);
     const total = bill + tip + tax;
     let perPerson = total / people;
     if (document.getElementById('tipRound').value === 'up') perPerson = Math.ceil(perPerson);
+    if (!U.isFiniteResult(tip, tax, total, perPerson)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resTipPerPerson').textContent = money(perPerson);
     document.getElementById('resTipAmount').textContent = money(tip);
     document.getElementById('resTipTax').textContent = money(tax);

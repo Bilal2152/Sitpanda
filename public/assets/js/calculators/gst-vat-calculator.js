@@ -21,7 +21,6 @@
     if (!v.ok) {
       return C.showError(v.error, RESULT_IDS);
     }
-    C.clearError();
     const { amount, rate } = v.values;
 
     let net;
@@ -37,6 +36,10 @@
       primary = amount + tax;
     }
 
+    if (!U.isFiniteResult(net, tax, primary)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
     document.getElementById('resGstPrimaryLabel').textContent =
       mode === 'extract' ? 'Price excl. Tax' : 'Total incl. Tax';
     document.getElementById('resGstPrimary').textContent = U.formatCurrency(primary, currency, 0);

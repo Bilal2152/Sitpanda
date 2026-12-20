@@ -21,12 +21,17 @@
     if (!v.ok) return C.showError(v.error, IDS);
     const { balance, rate, years, extra, lump } = v.values;
     if (lump >= balance) return C.showError('The lump sum covers the whole balance — you would be mortgage-free immediately.', IDS);
-    C.clearError();
-    const n = Math.round(years * 12);
+    const term = U.termMonths(years, 'the remaining term');
+    if (term.error) return C.showError(term.error, IDS);
+    const n = term.months;
     const pay = pmt(balance, rate, n);
     const base = sim(balance, rate, pay, 0);
     const fast = sim(balance - lump, rate, pay, extra);
     const savedMonths = base.months - fast.months;
+    if (!U.isFiniteResult(pay, base.interest, fast.interest, base.interest - fast.interest)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     const d = new Date(); d.setMonth(d.getMonth() + fast.months);
     document.getElementById('resMpSaved').textContent = U.formatCurrency(base.interest - fast.interest, cur, 0);
     document.getElementById('resMpPayment').textContent = U.formatCurrency(pay, cur, 0);

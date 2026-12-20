@@ -16,7 +16,6 @@
       years: ['siYears', { label: 'the time period in years', min: 0, minExclusive: true, max: 50 }]
     });
     if (!v.ok) return C.showError(v.error, RESULT_IDS);
-    C.clearError();
 
     const { principal, rate, years } = v.values;
 
@@ -24,6 +23,10 @@
     const interest = (principal * rate * years) / 100;
     const total = principal + interest;
     const monthly = interest / (years * 12);
+    if (!U.isFiniteResult(interest, total, monthly)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
 
     document.getElementById('resSiTotal').textContent = U.formatCurrency(total, currency, 0);
     document.getElementById('resSiInterest').textContent = U.formatCurrency(interest, currency, 0);

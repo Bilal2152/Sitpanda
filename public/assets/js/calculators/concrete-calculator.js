@@ -10,13 +10,17 @@
       yieldPerBag: ['ccYield', { label: 'yield per bag', min: 0, minExclusive: true, max: 10 }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
-    C.clearError();
     const net = v.values.length * v.values.width * (v.values.thickness / 100);
     const gross = net * (1 + v.values.waste / 100);
+    const bags = Math.ceil(gross / v.values.yieldPerBag);
+    if (!U.isFiniteResult(net, gross, gross * 35.3146667, bags, v.values.length * v.values.width)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resCcVolume').textContent = U.formatNumber(gross, 2) + ' m³';
     document.getElementById('resCcNet').textContent = U.formatNumber(net, 2) + ' m³';
     document.getElementById('resCcFeet').textContent = U.formatNumber(gross * 35.3146667, 1) + ' ft³';
-    document.getElementById('resCcBags').textContent = Math.ceil(gross / v.values.yieldPerBag) + ' bags';
+    document.getElementById('resCcBags').textContent = U.formatNumber(bags, 0) + ' bags';
     document.getElementById('resCcArea').textContent = U.formatNumber(v.values.length * v.values.width, 1) + ' m²';
   }
   C.onAnyChange(calculate);

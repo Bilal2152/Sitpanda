@@ -221,8 +221,6 @@
         RESULT_IDS
       );
     }
-    C.clearError();
-
     const result = convert(value, category, fromUnit, toUnit);
     // Reverse rate: for affine temperature, 1 unit as an absolute value is
     // meaningless (1 °F = −17.22 °C); show the step size instead.
@@ -230,6 +228,10 @@
       category === 'temperature'
         ? convert(1, category, toUnit, fromUnit) - convert(0, category, toUnit, fromUnit)
         : convert(1, category, toUnit, fromUnit);
+    if (!U.isFiniteResult(result, reverse)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
     const primaryText = `${formatPrimary(result)} ${toUnit.short}`;
 
     const labelEl = document.getElementById('resUnitLabel');

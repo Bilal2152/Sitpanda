@@ -22,12 +22,17 @@
         'resMortLoanAmt', 'resMortDownAmt', 'resMortTotalInterest'
       ]);
     }
-    C.clearError();
     const { homePrice, downPct, annualRate, years, annualTaxIns } = v.values;
-
+    const term = U.termMonths(years, 'the mortgage term');
+    if (term.error) {
+      return C.showError(term.error, [
+        'resMortTotalMonthly', 'resMortPI', 'resMortEscrow',
+        'resMortLoanAmt', 'resMortDownAmt', 'resMortTotalInterest'
+      ]);
+    }
     const downPaymentAmt = homePrice * (downPct / 100);
     const loanAmount = Math.max(0, homePrice - downPaymentAmt);
-    const totalMonths = Math.round(years * 12);
+    const totalMonths = term.months;
     const monthlyRate = annualRate / 100 / 12;
 
     const priceLabel = document.getElementById('homePriceLabel');
@@ -40,7 +45,7 @@
     if (rateLabel) rateLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const termLabel = document.getElementById('mortTermLabel');
-    if (termLabel) termLabel.textContent = `${U.formatNumber(years, 0)} ${years === 1 ? 'Year' : 'Years'}`;
+    if (termLabel) termLabel.textContent = `${Number(years.toFixed(2))} ${years === 1 ? 'Year' : 'Years'}`;
 
     let monthlyPI = 0;
     if (loanAmount > 0 && totalMonths > 0) {
@@ -54,6 +59,13 @@
     const monthlyEscrow = annualTaxIns / 12;
     const totalMonthly = monthlyPI + monthlyEscrow;
     const totalInterest = Math.max(0, monthlyPI * totalMonths - loanAmount);
+    if (!U.isFiniteResult(downPaymentAmt, loanAmount, monthlyPI, monthlyEscrow, totalMonthly, totalInterest)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resMortTotalMonthly', 'resMortPI', 'resMortEscrow',
+        'resMortLoanAmt', 'resMortDownAmt', 'resMortTotalInterest'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resMortTotalMonthly').textContent = U.formatCurrency(totalMonthly, currency, 0);
     document.getElementById('resMortPI').textContent = U.formatCurrency(monthlyPI, currency, 0);

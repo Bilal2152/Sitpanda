@@ -52,14 +52,17 @@
       weightKg = v.values.weightLbs * 0.45359237;
       heightM = totalInches * 0.0254;
     }
-    C.clearError();
-
     const bmi = heightM > 0 ? weightKg / (heightM * heightM) : 0;
     const bmiPrime = bmi / 25;
 
     const minHealthyKg = 18.5 * heightM * heightM;
     const maxHealthyKg = 24.9 * heightM * heightM;
 
+    if (!U.isFiniteResult(bmi, bmiPrime, minHealthyKg, maxHealthyKg,
+        minHealthyKg / 0.45359237, maxHealthyKg / 0.45359237)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
     const healthyRangeText =
       system === 'metric'
         ? `${U.formatNumber(minHealthyKg, 1)} – ${U.formatNumber(maxHealthyKg, 1)} kg`

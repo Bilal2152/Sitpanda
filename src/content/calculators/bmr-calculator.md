@@ -62,7 +62,7 @@ ui: |
           <strong id="resBmrTdee">2,567 kcal/day</strong>
         </div>
         <div class="breakdown-row">
-          <span>Weight Loss Target (TDEE − 500)</span>
+          <span>Weight Loss Target (TDEE − 500, minimum-floored)</span>
           <strong id="resBmrLoss">2,067 kcal/day</strong>
         </div>
         <div class="breakdown-row">
@@ -70,6 +70,7 @@ ui: |
           <strong id="resBmrGain">3,067 kcal/day</strong>
         </div>
       </div>
+      <p class="data-source-note" id="bmrLossNote" hidden></p>
 
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copyBmrResult">📋 Copy Result</button>
@@ -85,7 +86,7 @@ faqs:
   - q: "What is the difference between BMR and TDEE?"
     a: "BMR counts only resting calorie burn, while TDEE (Total Daily Energy Expenditure) multiplies BMR by an activity factor from 1.2 (sedentary) to 1.9 (athlete) to estimate your full daily maintenance calories, including movement and exercise."
   - q: "Should I eat fewer calories than my BMR to lose weight?"
-    a: "Generally no — consistently eating below your BMR without medical supervision can cause fatigue, muscle loss, and nutrient deficiencies. A steadier approach is eating about 500 kcal below your maintenance TDEE, which produces roughly 0.5 kg of weight loss per week."
+    a: "Generally no — consistently eating below your BMR without medical supervision can cause fatigue, muscle loss, and nutrient deficiencies. A steadier approach is eating about 500 kcal below your maintenance TDEE, which produces roughly 0.5 kg of weight loss per week. This calculator floors the weight-loss target at the higher of your BMR and 1,500 kcal/day for men or 1,200 kcal/day for women, so for smaller or sedentary people the shown deficit is smaller than 500 kcal/day."
 ---
 
 ## How to Use the BMR Calculator
@@ -121,7 +122,7 @@ This calculator uses the **Mifflin-St Jeor** equation, the formula most widely r
 ## Assumptions & Limitations
 
 - **BMR and TDEE are estimates, not measurements.** The Mifflin-St Jeor equation predicts resting metabolism from age, sex, weight, and height, but individual metabolism varies with lean muscle mass, thyroid and hormonal health, sleep, medications, and non-exercise movement (NEAT). Treat the result as a starting point and adjust based on how your weight actually responds over two to three weeks.
-- The ±500 kcal/day targets assume roughly 3,500 kcal per 0.45 kg of body fat, giving about 0.5 kg of change per week. Avoid eating below your BMR, or below about 1,200 kcal/day for women and 1,500 kcal/day for men, without medical supervision.
+- The ±500 kcal/day targets assume roughly 3,500 kcal per 0.45 kg of body fat, giving about 0.5 kg of change per week. The weight-loss target is floored at the minimum recommended intake — the higher of your BMR and about 1,200 kcal/day for women or 1,500 kcal/day for men — and a note appears when that floor makes the deficit smaller than 500 kcal/day. Avoid eating below that floor without medical supervision.
 - This calculator is intended for adults; children, teenagers, and people who are pregnant or breastfeeding have different energy needs and should seek professional advice.
 - Check how your weight compares with your height using our [BMI Calculator](/health/bmi-calculator/), and plan full daily calorie targets for different goals with our [Calorie Calculator](/health/calorie-calculator/).
 

@@ -17,13 +17,18 @@
         'resPmProfit', 'resPmMargin', 'resPmMarkup', 'resPmStatus'
       ]);
     }
-    C.clearError();
     const { cost, selling } = v.values;
 
     const profit = selling - cost;
     const margin = (profit / selling) * 100;
     const markup = (profit / cost) * 100;
     const status = profit > 0 ? 'Profit' : profit < 0 ? 'Loss' : 'Break-even';
+    if (!U.isFiniteResult(profit, margin, markup)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resPmProfit', 'resPmMargin', 'resPmMarkup', 'resPmStatus'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resPmProfit').textContent = U.formatCurrency(profit, currency, 0);
     document.getElementById('resPmMargin').textContent = `${U.formatNumber(margin, 2)}%`;

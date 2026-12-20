@@ -20,14 +20,23 @@
         IDS);
     }
     const s = (a + b + c) / 2;
-    const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-    const angles = [angleDeg(a, b, c), angleDeg(b, a, c), angleDeg(c, a, b)];
+    // Scale by the longest side first: squaring 1e200 (or 1e-200)
+    // over/underflows the law of cosines and Heron product directly.
+    const scale = Math.max(a, b, c);
+    const sa = a / scale, sb = b / scale, sc = c / scale;
+    const ss = (sa + sb + sc) / 2;
+    const area = Math.sqrt(ss * (ss - sa) * (ss - sb) * (ss - sc)) * scale * scale;
+    const angles = [angleDeg(sa, sb, sc), angleDeg(sb, sa, sc), angleDeg(sc, sa, sb)];
+    const perimeter = a + b + c;
+    if (!U.isFiniteResult(area, perimeter, s, ...angles) || area === 0) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
     const largest = Math.max(...angles);
     const angleType = Math.abs(largest - 90) < 1e-9 ? 'Right' : largest > 90 ? 'Obtuse' : 'Acute';
     const sideType = a === b && b === c ? 'equilateral' : (a === b || b === c || a === c) ? 'isosceles' : 'scalene';
     C.clearError();
     document.getElementById('resTriArea').textContent = U.formatNumber(area, 2);
-    document.getElementById('resTriPerimeter').textContent = U.formatNumber(a + b + c, 2);
+    document.getElementById('resTriPerimeter').textContent = U.formatNumber(perimeter, 2);
     document.getElementById('resTriAngles').textContent =
       angles.map((x) => `${U.formatNumber(x, 2)}°`).join(' / ');
     document.getElementById('resTriType').textContent = `${angleType} ${sideType}`;

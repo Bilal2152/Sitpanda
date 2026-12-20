@@ -56,10 +56,15 @@
         'resLoanTotalPaid', 'resLoanPayoffTime', 'resLoanSaved'
       ]);
     }
-    C.clearError();
     const { principal, annualRate, years, extraPayment } = v.values;
-
-    const totalMonths = Math.max(1, Math.round(years * 12));
+    const term = U.termMonths(years, 'the loan term');
+    if (term.error) {
+      return C.showError(term.error, [
+        'resLoanMonthly', 'resLoanPrincipal', 'resLoanInterest',
+        'resLoanTotalPaid', 'resLoanPayoffTime', 'resLoanSaved'
+      ]);
+    }
+    const totalMonths = term.months;
     const monthlyRate = annualRate / 100 / 12;
 
     const amtLabel = document.getElementById('loanAmountLabel');
@@ -69,7 +74,7 @@
     if (rateLabel) rateLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const termLabel = document.getElementById('loanTermLabel');
-    if (termLabel) termLabel.textContent = `${U.formatNumber(years, 1)} Years (${totalMonths} mos)`;
+    if (termLabel) termLabel.textContent = `${Number(years.toFixed(2))} Years (${totalMonths} mos)`;
 
     const baseline = computeSchedule(principal, monthlyRate, totalMonths, 0);
     const actual =
@@ -86,6 +91,16 @@
       actual.basePayment + (extraPayment > 0 ? extraPayment : 0),
       firstMonthDue
     );
+    // An overflowing base payment (Infinity) used to cap to the
+    // first-month due and silently report a 1-month payoff.
+    if (!U.isFiniteResult(baseline.basePayment, baseline.totalPaid, baseline.totalInterest,
+        actual.basePayment, actual.totalPaid, actual.totalInterest, interestSaved, effectiveMonthly)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resLoanMonthly', 'resLoanPrincipal', 'resLoanInterest',
+        'resLoanTotalPaid', 'resLoanPayoffTime', 'resLoanSaved'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resLoanMonthly').textContent = U.formatCurrency(effectiveMonthly, currency, 0);
     document.getElementById('resLoanPrincipal').textContent = U.formatCurrency(principal, currency, 0);

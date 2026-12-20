@@ -38,7 +38,6 @@
         'resSolYearlySave', 'resSolTotalCost', 'resSolPayback'
       ]);
     }
-    C.clearError();
     const { monthlyUnits, tariff, sunHours, offsetPct, costPerKw } = v.values;
 
     const dailyTargetKwh = (monthlyUnits / 30) * (offsetPct / 100);
@@ -50,6 +49,14 @@
     const yearlySavings = monthlySavings * 12;
     const totalCost = systemKw * costPerKw;
     const paybackYears = yearlySavings > 0 ? totalCost / yearlySavings : 0;
+    if (!U.isFiniteResult(dailyTargetKwh, systemKw, monthlySavings, yearlySavings, totalCost, paybackYears) ||
+        yearlySavings <= 0 || paybackYears <= 0) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resSolSize', 'resSolDailyKwh', 'resSolMonthlySave',
+        'resSolYearlySave', 'resSolTotalCost', 'resSolPayback'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resSolSize').textContent = `${U.formatNumber(systemKw, 2)} kW`;
     document.getElementById('resSolDailyKwh').textContent = `${U.formatNumber(dailyTargetKwh, 1)} kWh / day`;

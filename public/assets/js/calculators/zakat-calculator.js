@@ -85,6 +85,9 @@
     const totalAssets = cash + gold + silver + investments;
     const netWealth = Math.max(0, totalAssets - liabilities);
     const anyAssetInput = hasAnyAssetOrDebt();
+    if (!U.isFiniteResult(totalAssets, netWealth)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
 
     // Update breakdown fields only when assets are entered
     document.getElementById('resZakatAssets').textContent = anyAssetInput
@@ -110,6 +113,9 @@
     }
 
     const nisab = nisabGrams * ratePerGram;
+    if (!Number.isFinite(nisab)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
     document.getElementById('resZakatNisab').textContent = `${curr} ${U.formatNumber(nisab, 0)}`;
 
     if (!anyAssetInput) {
@@ -124,6 +130,9 @@
     const nisabCents = Math.round(nisab * 100);
     const eligible = netCents >= nisabCents;
     const zakatDue = eligible ? netWealth * 0.025 : 0;
+    if (!Number.isFinite(zakatDue)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
 
     document.getElementById('resZakatDue').textContent = `${curr} ${U.formatNumber(zakatDue, 2)}`;
     document.getElementById('resZakatStatus').textContent = eligible

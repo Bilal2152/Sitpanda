@@ -16,7 +16,6 @@
       target: ['arTarget', { label: 'the target size', min: 0, minExclusive: true }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
-    C.clearError();
     const { width, height, target } = v.values;
     const solveFor = document.getElementById('arSolveFor').value;
     let ratioText;
@@ -29,6 +28,10 @@
     let scaledW, scaledH;
     if (solveFor === 'width') { scaledH = target; scaledW = (target * width) / height; }
     else { scaledW = target; scaledH = (target * height) / width; }
+    if (!U.isFiniteResult(width / height, scaledW, scaledH)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resArRatio').textContent = ratioText;
     document.getElementById('resArDecimal').textContent = U.formatNumber(width / height, 4);
     document.getElementById('resArScaled').textContent = `${trim(scaledW)} × ${trim(scaledH)}`;

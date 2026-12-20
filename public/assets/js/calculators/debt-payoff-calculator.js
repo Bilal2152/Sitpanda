@@ -12,10 +12,14 @@
     if (!v.ok) return C.showError(v.error, IDS);
     const { balance, apr, payment } = v.values;
     const firstInterest = balance * apr / 1200;
+    if (!Number.isFinite(firstInterest)) return C.showError(U.OVERFLOW_ERROR, IDS);
     if (payment <= firstInterest) return C.showError(`That payment does not cover the first month's interest (${U.formatCurrency(firstInterest, cur, 0)}), so the balance would never fall. Increase the monthly payment.`, IDS);
-    C.clearError();
     let bal = balance, months = 0, interest = 0;
     while (bal > 0.005 && months < 1200) { const i = bal * apr / 1200; interest += i; bal -= Math.min(bal, payment - i); months++; }
+    if (!U.isFiniteResult(interest, balance + interest)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     const d = new Date(); d.setMonth(d.getMonth() + months);
     document.getElementById('resCcTime').textContent = `${Math.floor(months / 12)} years ${months % 12} months (${months} months)`;
     document.getElementById('resCcInterest').textContent = U.formatCurrency(interest, cur, 0);

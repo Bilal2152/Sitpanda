@@ -17,11 +17,15 @@
     if (!v.ok) return C.showError(v.error, IDS);
     const total = v.values.hours * 3600 + v.values.minutes * 60 + v.values.seconds;
     if (total <= 0) return C.showError('Please enter a time greater than zero.', IDS);
-    C.clearError();
     const paceKm = total / v.values.distance;
+    const speed = v.values.distance / (total / 3600);
+    if (!U.isFiniteResult(paceKm, paceKm * 1.609344, speed, paceKm * 42.195)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resRpPaceKm').textContent = fmt(paceKm) + ' /km';
     document.getElementById('resRpPaceMile').textContent = fmt(paceKm * 1.609344) + ' /mile';
-    document.getElementById('resRpSpeed').textContent = U.formatNumber(v.values.distance / (total / 3600), 1) + ' km/h';
+    document.getElementById('resRpSpeed').textContent = U.formatNumber(speed, 1) + ' km/h';
     document.getElementById('resRp5k').textContent = fmt(paceKm * 5);
     document.getElementById('resRpHalf').textContent = fmt(paceKm * 21.0975);
     document.getElementById('resRpMarathon').textContent = fmt(paceKm * 42.195);

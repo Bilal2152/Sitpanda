@@ -66,26 +66,27 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Daily Maintenance Calories (TDEE)</div>
-      <div class="result-primary-value" id="resCalMaintain">2,320 kcal/day</div>
+      <div class="result-primary-value" id="resCalMaintain">2,319 kcal/day</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Basal Metabolic Rate (BMR)</span>
-          <strong id="resCalBmr">1,687 kcal/day</strong>
+          <strong id="resCalBmr">1,686 kcal/day</strong>
         </div>
         <div class="breakdown-row">
           <span>Mild Weight Loss (-0.25 kg/wk)</span>
-          <strong id="resCalMildLoss">2,070 kcal/day</strong>
+          <strong id="resCalMildLoss">2,069 kcal/day</strong>
         </div>
         <div class="breakdown-row">
           <span>Steady Weight Loss (-0.5 kg/wk)</span>
-          <strong id="resCalLoss">1,820 kcal/day</strong>
+          <strong id="resCalLoss">1,819 kcal/day</strong>
         </div>
         <div class="breakdown-row">
           <span>Lean Weight Gain (+0.5 kg/wk)</span>
-          <strong id="resCalGain">2,820 kcal/day</strong>
+          <strong id="resCalGain">2,819 kcal/day</strong>
         </div>
       </div>
+      <p class="data-source-note" id="calLossNote" hidden></p>
 
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copyCalResult">📋 Copy Result</button>
@@ -129,7 +130,7 @@ For a **30-year-old man** weighing **75 kg**, **173 cm** tall, who is **Lightly 
 ## Assumptions & Limitations
 
 - Equations provide statistical estimates; individual metabolism varies slightly based on lean muscle mass, thyroid/hormonal health, sleep quality, and non-exercise movement (NEAT).
-- For safety, the weight-loss target floors recommended intake at `1,200 kcal/day` for women and `1,500 kcal/day` for men unless supervised by a doctor.
+- For safety, the weight-loss targets are floored at the minimum recommended intake — the higher of your BMR and `1,200 kcal/day` for women or `1,500 kcal/day` for men — unless supervised by a doctor. When that floor binds, a note under the results says the deficit is smaller than the labelled rate, or that no deficit is shown.
 - Check where your current weight stands relative to height using our [BMI Calculator](/health/bmi-calculator/).
 
 ## Sources

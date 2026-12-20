@@ -4,6 +4,7 @@ window.SitPandaCalc = {
     const input = document.getElementById(inputId);
     const slider = document.getElementById(sliderId);
     if (!input || !slider) return;
+    onUpdate = onUpdate ? this.guarded(onUpdate) : onUpdate;
 
     input.addEventListener('input', () => {
       // Keep the slider thumb within its own range even when the typed
@@ -25,6 +26,66 @@ window.SitPandaCalc = {
       input.value = slider.value;
       if (onUpdate) onUpdate();
     });
+  },
+
+  // Result value elements follow the res* id convention (reset buttons
+  // excluded). Used by the overflow safety net below.
+  _resultElements() {
+    const app = document.getElementById('calculatorApp');
+    if (!app) return [];
+    return Array.from(
+      app.querySelectorAll('strong, div, span, p, output')
+    ).filter(
+      (el) => el.id && /^res/.test(el.id) && !/^reset/i.test(el.id)
+    );
+  },
+
+  // Safety net wrapping every calculator callback bound through
+  // onAnyChange/bindSlider/bindReset: an uncaught exception (e.g. a
+  // RangeError on a huge paste), a leaked NaN/Infinity/undefined, or an
+  // overflow "—" in a result becomes a visible error with every result
+  // blanked — never stale results, never a partial dash with no error.
+  // A bare "—" is legitimate for a few fields (zakat before assets are
+  // entered, solar payback with no savings, a proper fraction's mixed
+  // form); those calculators guard their own overflow explicitly.
+  guarded(callback) {
+    const LEGIT_DASH_IDS = new Set([
+      'resZakatDue', 'resZakatAssets', 'resZakatDebt', 'resZakatNet',
+      'resSolPayback', 'resFracMixed'
+    ]);
+    const LEAK = /(^|[^A-Za-z])(NaN|Infinity|undefined)([^A-Za-z]|$)/;
+    // Overflow dash: alone, at either end, or glued to $/%/°/× — but not
+    // an em dash used as punctuation between words ("Never — no saving").
+    const OVERFLOW_DASH = /^—($|[\s%°\/:])|[\s($×:]—$|—[%°]|\$—/;
+    const self = this;
+    return function guardedCallback(...args) {
+      let result;
+      try {
+        result = callback.apply(this, args);
+      } catch (_) {
+        const ids = self._resultElements().map((el) => el.id);
+        return self.showError(
+          'Those values produce a result too large to represent. Please use smaller values.',
+          ids
+        );
+      }
+      if (!self._hasError) {
+        const bad = self._resultElements().some((el) => {
+          const text = String(el.textContent == null ? '' : el.textContent);
+          if (LEAK.test(text)) return true;
+          if (text === '—' && LEGIT_DASH_IDS.has(el.id)) return false;
+          return OVERFLOW_DASH.test(text);
+        });
+        if (bad) {
+          const ids = self._resultElements().map((el) => el.id);
+          return self.showError(
+            'Those values produce a result too large to represent. Please use smaller values.',
+            ids
+          );
+        }
+      }
+      return result;
+    };
   },
 
   // Show an inline validation error and blank the result fields so a
@@ -75,9 +136,10 @@ window.SitPandaCalc = {
   onAnyChange(callback) {
     const app = document.getElementById('calculatorApp');
     if (!app) return;
+    const guarded = this.guarded(callback);
     app.querySelectorAll('input, select, textarea').forEach((el) => {
-      el.addEventListener('input', callback);
-      el.addEventListener('change', callback);
+      el.addEventListener('input', guarded);
+      el.addEventListener('change', guarded);
     });
   },
 
@@ -242,7 +304,7 @@ window.SitPandaCalc = {
         const el = document.getElementById(id);
         if (el) el.value = val;
       });
-      if (onReset) onReset();
+      if (onReset) this.guarded(onReset)();
     });
   }
 };

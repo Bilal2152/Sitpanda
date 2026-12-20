@@ -18,7 +18,6 @@
         'resInfCumulativePct', 'resInfValueLost'
       ]);
     }
-    C.clearError();
     const { amount, ratePct, years } = v.values;
 
     const amtLabel = document.getElementById('infAmountLabel');
@@ -35,6 +34,13 @@
     const purchasingPower = factor > 0 ? amount / factor : amount;
     const cumulativeIncreasePct = (factor - 1) * 100;
     const valueLostPct = amount > 0 ? ((amount - purchasingPower) / amount) * 100 : 0;
+    if (!U.isFiniteResult(factor, futureCost, purchasingPower, cumulativeIncreasePct, valueLostPct)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resInfFutureCost', 'resInfToday', 'resInfPurchasingPower',
+        'resInfCumulativePct', 'resInfValueLost'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resInfFutureCost').textContent = U.formatCurrency(futureCost, currency, 0);
     document.getElementById('resInfToday').textContent = U.formatCurrency(amount, currency, 0);
