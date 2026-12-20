@@ -7,7 +7,7 @@
       "published": false,
       "featured": false,
       "title": "Pakistan Salary Tax Slabs & Income Tax Guide (2026-27)",
-      "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples \u2014 see exactly how much tax is deducted from a PKR 150,000 salary.",
+      "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples — see exactly how much tax is deducted from a PKR 150,000 salary.",
       "category": "Pakistan",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
@@ -25,7 +25,7 @@
       "slug": "marla-to-square-feet-pakistan-guide",
       "published": false,
       "title": "Marla to Square Feet in Pakistan: 225 vs 250 vs 272.25 Explained",
-      "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town \u2014 with conversion tables for Marla, Kanal, Gaj and square feet.",
+      "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town — with conversion tables for Marla, Kanal, Gaj and square feet.",
       "category": "Property",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
@@ -37,13 +37,14 @@
       ],
       "ctaTool": "marla-kanal-converter",
       "ctaTitle": "Convert Marla, Kanal and square feet",
-      "ctaText": "Pick your regional standard \u2014 225, 250 or 272.25 sq ft \u2014 and convert instantly.",
+      "ctaText": "Pick your regional standard — 225, 250 or 272.25 sq ft — and convert instantly.",
       "featured": false
     },
     {
       "slug": "zakat-calculation-complete-guide",
       "published": true,
       "title": "How to Calculate Zakat on Cash, Gold, Silver & Investments",
+      "seoTitle": "How to Calculate Zakat on Cash, Gold & Silver",
       "metaDescription": "Step-by-step 2.5% Zakat calculation: gold vs silver Nisab, example thresholds, worked examples, and which debts you may deduct.",
       "category": "Finance",
       "date": "2026-12-20",
@@ -56,7 +57,7 @@
       ],
       "ctaTool": "zakat-calculator",
       "ctaTitle": "Calculate your Zakat in seconds",
-      "ctaText": "Example rates prefilled \u2014 replace them with your local gold and silver rates to get your exact amount.",
+      "ctaText": "Example rates prefilled — replace them with your local gold and silver rates to get your exact amount.",
       "featured": false
     },
     {
@@ -75,7 +76,7 @@
       ],
       "ctaTool": "electricity-bill-pakistan",
       "ctaTitle": "Estimate your electricity bill",
-      "ctaText": "Enter your units, category and sanctioned load \u2014 2026 NEPRA slabs, FPA and taxes included.",
+      "ctaText": "Enter your units, category and sanctioned load — 2026 NEPRA slabs, FPA and taxes included.",
       "featured": false
     },
     {
@@ -94,7 +95,7 @@
       ],
       "ctaTool": "emi-calculator",
       "ctaTitle": "Calculate your exact EMI",
-      "ctaText": "Reducing-balance instalment for any amount, rate and tenure \u2014 check a quoted EMI in seconds.",
+      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
       "featured": false
     },
     {
@@ -120,6 +121,7 @@
       "slug": "compound-interest-explained",
       "published": true,
       "title": "Compound Interest Explained: Rule of 72 & Starting Early",
+      "seoTitle": "Compound Interest Explained — Rule of 72",
       "metaDescription": "Compound interest explained with worked tables: $10,000 at 8% becomes $100,627 in 30 years, $200 a month becomes $298,072. Rule of 72, frequency and inflation.",
       "category": "Finance",
       "date": "2026-12-20",
@@ -132,7 +134,7 @@
       ],
       "ctaTool": "compound-interest-calculator",
       "ctaTitle": "Calculate your compound growth",
-      "ctaText": "Lump sum or monthly contributions, any rate and compounding frequency \u2014 see growth versus what you paid in.",
+      "ctaText": "Lump sum or monthly contributions, any rate and compounding frequency — see growth versus what you paid in.",
       "featured": true
     },
     {
@@ -170,7 +172,7 @@
       ],
       "ctaTool": "password-generator",
       "ctaTitle": "Generate a 103-bit password",
-      "ctaText": "Cryptographically random, generated locally in your browser \u2014 never sent anywhere or put in the URL.",
+      "ctaText": "Cryptographically random, generated locally in your browser — never sent anywhere or put in the URL.",
       "featured": false
     },
     {
@@ -189,7 +191,7 @@
       ],
       "ctaTool": "debt-payoff-calculator",
       "ctaTitle": "Find your debt-free date",
-      "ctaText": "Enter your balance, APR and monthly payment for months to clear and total interest \u2014 minimum trap included.",
+      "ctaText": "Enter your balance, APR and monthly payment for months to clear and total interest — minimum trap included.",
       "featured": false
     },
     {
@@ -208,13 +210,14 @@
       ],
       "ctaTool": "retirement-calculator",
       "ctaTitle": "Project your retirement corpus",
-      "ctaText": "Ages, savings and monthly contributions projected in nominal and today's money \u2014 assumptions stated openly.",
+      "ctaText": "Ages, savings and monthly contributions projected in nominal and today's money — assumptions stated openly.",
       "featured": false
     },
     {
       "slug": "how-to-calculate-gpa",
       "published": true,
       "title": "How to Calculate GPA: 4.0 Scale, Weighted & Cumulative",
+      "seoTitle": "How to Calculate GPA — 4.0 & Weighted Scale",
       "metaDescription": "Calculate GPA step by step: grade points times credits, worked example 3.35, weighted vs unweighted, cumulative maths and what raising GPA requires.",
       "category": "Math",
       "date": "2026-12-20",
@@ -227,7 +230,7 @@
       ],
       "ctaTool": "gpa-calculator",
       "ctaTitle": "Calculate your GPA",
-      "ctaText": "Paste each course grade and credits \u2014 term GPA, total points and credits in one view.",
+      "ctaText": "Paste each course grade and credits — term GPA, total points and credits in one view.",
       "featured": false
     }
   ]

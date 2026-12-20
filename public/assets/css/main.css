@@ -302,7 +302,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   display: grid; place-items: center; font-size: 1.25rem;
   background: var(--brand-glow); margin-bottom: 6px;
 }
-.calc-card h3 { font-size: 0.93rem; font-weight: 700; line-height: 1.25; }
+.calc-card h2, .calc-card h3 { font-size: 0.93rem; font-weight: 700; line-height: 1.25; }
 .calc-card p {
   font-size: 0.79rem; line-height: 1.38; color: var(--muted); flex-grow: 1; margin: 0 0 9px;
   display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;

@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '44';
+const ASSET_VERSION = '45';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -85,12 +85,12 @@ function renderFaqs(faqs) {
   return `<h2>Frequently Asked Questions</h2>\n${items}\n`;
 }
 
-function renderCard(calc, siloShortTitle) {
+function renderCard(calc, siloShortTitle, headingLevel = 3) {
   const featuredClass = calc.featured ? ' featured' : '';
   const keywords = [calc.slug, ...(calc.keywords || [])].join(' ');
   return `<div class="calc-card-wrap"><a href="/${calc.silo}/${calc.slug}/" class="calc-card cat-${calc.silo}${featuredClass}" data-category="${calc.silo}" data-name="${keywords}">
   <div class="calc-icon">${calc.icon || '🧮'}</div>
-  <h3>${calc.shortTitle}</h3>
+  <h${headingLevel}>${calc.shortTitle}</h${headingLevel}>
   <p>${calc.metaDescription}</p>
   <span class="calc-tag">${siloShortTitle}</span>
 </a></div>`;
@@ -480,7 +480,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
     const outHtml = renderVars(raw, {
       head: buildHead({
         title,
-        metaDescription: site.description,
+        metaDescription: 'SitPanda — free calculators for finance, health, math, date and everyday life. No sign-up, instant answers with formulas shown.',
         canonical: '',
         robots: 'noindex, nofollow',
         ads: false
@@ -555,7 +555,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       siloIntro: fillCount(siloInfo.intro),
       siloContent: siloInfo.content || '',
       siloFaqs: renderFaqs(hubFaqs),
-      siloCards: tools.map((c) => renderCard(c, siloInfo.shortTitle)).join('\n')
+      siloCards: tools.map((c) => renderCard(c, siloInfo.shortTitle, 2)).join('\n')
     });
     fs.writeFileSync(path.join(siloDir, 'index.html'), hubHtml, 'utf8');
   });
@@ -629,7 +629,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
 
     const outHtml = renderVars(calcTpl, {
       head: buildHead({
-        title: `${calc.title} — ${site.name}`,
+        title: `${calc.seoTitle || calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
         extraCss: `<link rel="stylesheet" href="/assets/css/calculator.css?v=${ASSET_VERSION}">\n<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
@@ -799,7 +799,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
 
       const outHtml = renderVars(blogTpl, {
         head: buildHead({
-          title: `${post.title} — ${site.name}`,
+          title: `${post.seoTitle || post.title} — ${site.name}`,
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
@@ -831,8 +831,8 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
     const gridPosts = publishedPosts.filter((p) => p !== featuredPost);
     const guidesHubHtml = renderVars(guidesHubTpl, {
       head: buildHead({
-        title: `Guides — Compound Interest, Mortgages, Zakat & BMI — ${site.name}`,
-        metaDescription: 'Clear guides behind SitPanda calculators: compound interest and the Rule of 72, extra mortgage payments, password entropy, Zakat and Nisab, EMI versus flat rates, and BMI charts.',
+        title: `Guides — Mortgages, Zakat, BMI & Interest — ${site.name}`,
+        metaDescription: 'Clear guides behind SitPanda calculators: compound interest, mortgage payments, password entropy, Zakat, EMI versus flat rates, and BMI charts.',
         canonical: `${baseUrl}/guides/`,
         extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
         schemas: [
