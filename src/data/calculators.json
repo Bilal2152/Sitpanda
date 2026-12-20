@@ -458,15 +458,15 @@
       "published": true,
       "featured": true,
       "icon": "🏠",
-      "title": "Mortgage Calculator with Amortization Schedule",
+      "title": "Mortgage Calculator — Monthly Payment & Amortization",
       "shortTitle": "Mortgage Calculator",
-      "metaDescription": "Free mortgage calculator: estimate monthly payment, down-payment impact, total interest and a full amortization schedule for your home loan instantly.",
+      "metaDescription": "Free mortgage calculator: 12,000,000 at 14.5% over 15 years is 163,860/month. See amortization, rate, term and down-payment effects instantly.",
       "keywords": [
         "mortgage calculator",
         "home loan",
         "amortization"
       ],
-      "answerSummary": "A mortgage payment combines principal and interest over the loan term; a larger down payment lowers both the monthly payment and total interest.",
+      "answerSummary": "A 15,000,000 home with 20% down at 14.5% over 15 years means a 12,000,000 loan and a monthly principal-and-interest payment of 163,860, with about 17,494,812 total interest.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
@@ -756,15 +756,15 @@
       "published": true,
       "featured": true,
       "icon": "⚖️",
-      "title": "BMI Calculator — Body Mass Index (kg/cm & lb/ft)",
+      "title": "BMI Calculator — Body Mass Index in kg/cm & lb/ft",
       "shortTitle": "BMI Calculator",
-      "metaDescription": "Free BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm gives BMI 24.1, in the healthy range. Check your WHO weight category instantly, no signup.",
+      "metaDescription": "Free BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm gives BMI 24.1, healthy range 18.5–24.9. Check your WHO category and healthy weight instantly.",
       "keywords": [
         "bmi calculator",
         "body mass index",
         "healthy weight"
       ],
-      "answerSummary": "BMI is calculated as weight in kilograms divided by height in meters squared (kg/m²), categorizing adults from underweight to obese.",
+      "answerSummary": "BMI = weight (kg) ÷ height (m)². At 72 kg and 173 cm, BMI is 24.1 (Normal Weight); the healthy range is 18.5–24.9, or 55.4–74.5 kg at that height.",
       "dataDependencies": [],
       "related": [
         "ideal-weight-calculator",
