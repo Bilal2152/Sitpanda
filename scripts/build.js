@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '36';
+const ASSET_VERSION = '37';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -750,7 +750,7 @@ function buildSite() {
     });
 
     // Guides Hub Index
-    const guideCategories = ['All', 'Finance', 'Health', 'Everyday'];
+    const guideCategories = ['All', 'Finance', 'Health', 'Math', 'Everyday'];
     const featuredPost = publishedPosts.find((p) => p.featured) || publishedPosts[0];
     const gridPosts = publishedPosts.filter((p) => p !== featuredPost);
     const guidesHubHtml = renderVars(guidesHubTpl, {
