@@ -189,3 +189,83 @@ body.dark .article-body th { color: #0B1120; }
 .guide-link-card a { color: var(--brand); font-weight: 700; margin-left: auto; white-space: nowrap; }
 .guide-link-card a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .guide-link-card a { margin-left: 0; } }
+
+/* ===== GUIDES POLISH: covers, progress, sticky TOC, tables, share ===== */
+.guide-cover {
+  display: flex; align-items: center; justify-content: center;
+  align-self: stretch; height: 76px; margin: -16px -16px 8px;
+  border-radius: 11px 11px 0 0; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #1D4ED8, #2563EB);
+}
+.guide-cover::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.22) 1.5px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+.guide-cover-icon { font-size: 2.1rem; line-height: 1; position: relative; z-index: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+.guide-cover--finance { background: linear-gradient(135deg, #1E40AF, #2563EB); }
+.guide-cover--health { background: linear-gradient(135deg, #065F46, #059669); }
+.guide-cover--math { background: linear-gradient(135deg, #5B21B6, #7C3AED); }
+.guide-cover--everyday { background: linear-gradient(135deg, #92400E, #D97706); }
+.guide-cover--date { background: linear-gradient(135deg, #9D174D, #DB2777); }
+.guide-card { overflow: hidden; }
+.guide-featured { overflow: hidden; }
+.guide-cover--featured { height: 110px; margin: -22px -24px 16px; border-radius: var(--radius) var(--radius) 0 0; }
+.guide-cover--featured .guide-cover-icon { font-size: 3rem; }
+
+.reading-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  z-index: 300; background: transparent; pointer-events: none;
+}
+.reading-progress span {
+  display: block; height: 100%; background: #F59E0B;
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+.guide-share { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.guide-share-btn {
+  font-size: 0.82rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--ink);
+  cursor: pointer; transition: all var(--transition);
+}
+.guide-share-btn:hover { border-color: #F59E0B; color: var(--brand); }
+.guide-share-status { font-size: 0.82rem; color: var(--muted); }
+
+.author-avatar--initial {
+  border-radius: 50%; background: linear-gradient(135deg, #1D4ED8, #2563EB);
+  color: #FFFFFF; font-weight: 800; font-size: 1.35rem;
+}
+.author-role { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+/* Article tables: scroll on small screens, sticky header, zebra rows */
+.table-scroll { overflow: auto; max-height: 75vh; margin: 20px 0; border-radius: var(--radius-sm); }
+.table-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.article-body .table-scroll table { margin: 0; min-width: 480px; font-variant-numeric: tabular-nums; }
+.article-body .table-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.article-body tbody tr:nth-child(even) { background: var(--bg); }
+
+/* Desktop article layout: sticky TOC sidebar, text measure unchanged */
+@media (min-width: 1024px) {
+  .blog-wrapper {
+    display: grid; column-gap: 28px; align-items: start;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .blog-wrapper > .blog-header,
+  .blog-wrapper > .guide-cta,
+  .blog-wrapper > .related-guides,
+  .blog-wrapper > .author-box,
+  .blog-wrapper > .related-section { grid-column: 1 / -1; }
+  .blog-wrapper > .guide-toc {
+    grid-column: 1; position: sticky; top: 90px;
+    max-height: calc(100vh - 110px); overflow-y: auto; margin-bottom: 0;
+  }
+  .blog-wrapper > .article-body { grid-column: 2; min-width: 0; }
+}
+.guide-toc a { border-left: 3px solid transparent; padding-left: 8px; margin-left: -11px; display: inline-block; }
+.guide-toc a.toc-active { color: var(--brand); font-weight: 700; border-left-color: #F59E0B; }
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card:hover, .guide-featured:hover { transform: none; }
+  .reading-progress span { transition: none; }
+}

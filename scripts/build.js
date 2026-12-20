@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '39';
+const ASSET_VERSION = '40';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -128,8 +128,15 @@ function addHeadingIdsAndToc(html) {
   return { html: withIds, tocHtml };
 }
 
+const GUIDE_CATEGORY_ICONS = { Finance: '💰', Health: '❤️', Math: '🧮', Everyday: '🧰', Date: '📅' };
+function guideCoverHtml(post, extraClass = '') {
+  const key = String(post.category || '').toLowerCase().replace(/[^a-z]/g, '') || 'default';
+  const icon = GUIDE_CATEGORY_ICONS[post.category] || '📖';
+  return `<span class="guide-cover guide-cover--${key}${extraClass}" aria-hidden="true"><span class="guide-cover-icon">${icon}</span></span>`;
+}
 function renderGuideCard(post) {
   return `<a href="/guides/${post.slug}/" class="guide-card" data-guide-category="${escapeHtml(post.category)}">
+  ${guideCoverHtml(post)}
   <span class="guide-badge">${escapeHtml(post.category)}</span>
   <h3>${escapeHtml(post.title)}</h3>
   <p>${escapeHtml(post.metaDescription)}</p>
@@ -648,7 +655,9 @@ function buildSite() {
       if (!fs.existsSync(mdPath)) return;
       const parsed = matter(fs.readFileSync(mdPath, 'utf8'));
       const faqs = Array.isArray(parsed.data.faqs) ? parsed.data.faqs : [];
-      const { html: bodyHtml, tocHtml } = addHeadingIdsAndToc(marked.parse(parsed.content));
+      const { html: rawBodyHtml, tocHtml } = addHeadingIdsAndToc(marked.parse(parsed.content));
+      const bodyHtml = rawBodyHtml.replace(/<table>[\s\S]*?<\/table>/g,
+        (t) => `<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table">${t}</div>`);
 
       const relatedItems = (post.relatedTools || []).map((s) => calcMap[s]).filter(Boolean);
       const relatedHtml = relatedItems.length
@@ -804,6 +813,7 @@ function buildSite() {
         )
         .join('\n      '),
       featuredGuide: `<a href="/guides/${featuredPost.slug}/" class="guide-featured" data-guide-category="${escapeHtml(featuredPost.category)}">
+      ${guideCoverHtml(featuredPost, ' guide-cover--featured')}
       <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
       <h2>${escapeHtml(featuredPost.title)}</h2>
       <p>${escapeHtml(featuredPost.metaDescription)}</p>

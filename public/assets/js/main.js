@@ -129,3 +129,60 @@ if ('serviceWorker' in navigator) {
     });
   });
 })();
+
+// 6. Guide article polish: reading progress, TOC highlight, share row
+(function initGuideArticle() {
+  var bar = document.getElementById('readingProgressBar');
+  var article = document.querySelector('.guide-body');
+  if (bar && article) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var rect = article.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      var done = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      bar.style.transform = 'scaleX(' + (total > 0 ? done / total : 0) + ')';
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+  var tocLinks = document.querySelectorAll('.guide-toc a[href^="#"]');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && byId[entry.target.id]) {
+          tocLinks.forEach(function (a) { a.classList.remove('toc-active'); });
+          byId[entry.target.id].classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+  var copyBtn = document.getElementById('guideCopyLink');
+  var shareBtn = document.getElementById('guideNativeShare');
+  var status = document.getElementById('guideShareStatus');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = window.location.href;
+      var done = function () { if (status) status.textContent = 'Link copied.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () {
+          if (status) status.textContent = url;
+        });
+      } else if (status) { status.textContent = url; }
+    });
+  }
+  if (shareBtn && navigator.share) {
+    shareBtn.hidden = false;
+    shareBtn.addEventListener('click', function () {
+      navigator.share({ title: document.title, url: window.location.href }).catch(function () {});
+    });
+  }
+})();
