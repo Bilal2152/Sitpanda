@@ -1,6 +1,15 @@
 (function initDebtPayoff() {
   const U = window.SitPandaUtils, C = window.SitPandaCalc;
   const IDS = ['resCcTime','resCcInterest','resCcTotal','resCcFirstInterest','resCcDate'];
+  // Add months with the day clamped to the target month's length:
+  // Jan 31 + 1 month is Feb 28, not Mar 3 (setMonth overflow), so the
+  // payoff month never skips February.
+  function addMonthsClamped(from, months) {
+    const idx = from.getFullYear() * 12 + from.getMonth() + months;
+    const year = Math.floor(idx / 12), month = idx % 12;
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(from.getDate(), lastDay));
+  }
   function calculate() {
     const cur = document.getElementById('ccCurrency').value || 'USD';
     ['pfxCcBalance','pfxCcPayment'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = cur; });
@@ -24,7 +33,7 @@
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
-    const d = new Date(); d.setMonth(d.getMonth() + months);
+    const d = addMonthsClamped(new Date(), months);
     document.getElementById('resCcTime').textContent = `${Math.floor(months / 12)} years ${months % 12} months (${months} months)`;
     document.getElementById('resCcInterest').textContent = U.formatCurrency(interest, cur, 0);
     document.getElementById('resCcTotal').textContent = U.formatCurrency(balance + interest, cur, 0);

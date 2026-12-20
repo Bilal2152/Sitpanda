@@ -38,12 +38,25 @@
     const sex = document.getElementById('kbSex').value;
     const totalMonths = v.values.years * 12 + v.values.months;
     const bmi = v.values.weight / Math.pow(v.values.height / 100, 2);
+    // Cross-check the combination, not just each field: 220 cm/5 kg
+    // (BMI 1.0) and 60 cm/300 kg (BMI 833) are inside the per-field
+    // ranges but are data-entry errors, not percentiles.
+    if (!(bmi >= 7 && bmi <= 90)) {
+      return C.showError('That height and weight combination gives an implausible BMI (' + U.formatNumber(bmi, 1) + ') — please check the units (cm and kg) and values.', IDS);
+    }
     const [L, M, S] = lmsAt(sex, totalMonths);
     const z = (Math.pow(bmi / M, L) - 1) / (L * S);
     const pct = phi(z) * 100;
     C.clearError();
-    const cat = pct < 5 ? 'Underweight' : pct < 85 ? 'Healthy weight' : pct < 95 ? 'Overweight' : 'Obesity';
-    document.getElementById('resKbPct').textContent = U.formatNumber(pct, 1) + 'th percentile';
+    // Category from the percentile as displayed (1 decimal), so a
+    // shown 85.0th is never labelled Healthy weight.
+    const pctShown = Math.round(pct * 10) / 10;
+    const cat = pctShown < 5 ? 'Underweight' : pctShown < 85 ? 'Healthy weight' : pctShown < 95 ? 'Overweight' : 'Obesity';
+    // Cap the display at the chart's resolution instead of printing an
+    // exact-looking 0.0th/100.0th for extreme (but plausible) values.
+    document.getElementById('resKbPct').textContent =
+      pct < 0.05 ? '<0.1th percentile' : pct > 99.95 ? '>99.9th percentile'
+        : U.formatNumber(pct, 1) + 'th percentile';
     document.getElementById('resKbBmi').textContent = U.formatNumber(bmi, 1);
     document.getElementById('resKbCat').textContent = cat;
     document.getElementById('resKbRange').textContent =

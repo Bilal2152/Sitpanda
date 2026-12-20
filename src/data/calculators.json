@@ -278,7 +278,7 @@
         "solar payback period",
         "kw system size calculator"
       ],
-      "answerSummary": "A 1 kW solar system typically generates about 3.6–4.8 kWh per day, depending on peak sun hours where you live. System size in kW equals daily kWh use divided by (peak sun hours × 0.80) — enter your local sun hours, electricity tariff and system cost for your own estimate.",
+      "answerSummary": "A 1 kW solar system typically generates about 3.5–5.0 kWh per day, depending on peak sun hours where you live. System size in kW equals daily kWh use divided by (peak sun hours × 0.80) — enter your local sun hours, electricity tariff and system cost for your own estimate.",
       "dataDependencies": [],
       "related": [
         "ohms-law-calculator",
@@ -1487,7 +1487,7 @@
       "title": "Trip Fuel Cost Calculator — Cost per Trip & Person",
       "seoTitle": "Fuel Cost Calculator — Trip & Per Person",
       "shortTitle": "Fuel Cost",
-      "metaDescription": "Free trip fuel cost calculator: enter distance, km/L or mpg and fuel price to get litres needed, total cost and cost per person instantly. No signup needed.",
+      "metaDescription": "Free trip fuel cost calculator: enter distance, km/L, L/100km or mpg and fuel price to get litres needed, total cost and cost per person instantly. No signup needed.",
       "keywords": [
         "fuel cost calculator",
         "gas mileage trip cost"

@@ -21,6 +21,7 @@ ui: |
           <div class="input-row">
             <select id="fuelEffUnit">
               <option value="kml" selected>km per litre</option>
+              <option value="l100km">litres per 100 km (L/100km)</option>
               <option value="mpg">miles per US gallon (mpg)</option>
             </select>
           </div>
@@ -81,17 +82,17 @@ faqs:
 ## How to Use the Trip Fuel Cost Calculator
 
 1. **Enter the one-way distance** in kilometres, and choose **Round Trip** if you are coming back the same way.
-2. **Enter your fuel efficiency** in km per litre, or switch the unit to miles per US gallon (mpg) if that is how your car reports it.
+2. **Enter your fuel efficiency** in km per litre, litres per 100 km (L/100km — the EU consumption unit; lower is better), or miles per US gallon (mpg), matching how your car reports it. Do not enter an L/100km figure as km/L: 6.7 L/100km is about 15 km/L, and confusing them more than doubles the fuel estimate.
 3. **Enter the fuel price per litre** where you will actually fill up — prices vary a lot between motorway services and city stations.
 4. **Add the number of people splitting** to get a fair per-person share for carpooling or a road trip with friends.
 
 ## Fuel Cost Formula
 
-<p class="formula-block">Fuel Needed (L) = Distance (km) ÷ Efficiency (km/L)</p>
+<p class="formula-block">Fuel Needed (L) = Distance (km) ÷ Efficiency (km/L) = Distance (km) × Consumption (L/100km) ÷ 100</p>
 
 <p class="formula-block">Total Cost = Fuel Needed × Price per Litre</p>
 
-For mpg, the calculator first converts distance to miles (1 mile = 1.609344 km exactly) and gallons to litres (1 US gallon = 3.785411784 L exactly), so both modes give the same answer for the same car.
+For mpg, the calculator first converts distance to miles (1 mile = 1.609344 km exactly) and gallons to litres (1 US gallon = 3.785411784 L exactly), so all modes give the same answer for the same car. L/100km and km/L are exact reciprocals: L/100km = 100 ÷ (km/L), so 15 km/L = 6.67 L/100km. Cost per km is shown to enough decimals to reconcile with the total (for example $0.125/km over 1,000 km is the $125.00 total, not $130).
 
 ### Worked Examples
 

@@ -15,6 +15,8 @@
     if (!Number.isInteger(v.values.people)) {
       return C.showError('The number of people must be a whole number.', IDS);
     }
+    const noteEl = document.getElementById('tipSplitNote');
+    if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
     const { bill, tipPct, people, taxPct } = v.values;
     const tip = bill * (tipPct / 100);
     const tax = bill * (taxPct / 100);
@@ -26,6 +28,19 @@
     }
     C.clearError();
     document.getElementById('resTipPerPerson').textContent = money(perPerson);
+    // Cent-exact split: when the total does not divide evenly, the
+    // rounded per-person figure times the headcount misses the total
+    // by a few cents ($33.33 x 3 = $99.99, not $100.00). Allocate the
+    // remainder cents largest-remainder style and say who pays what.
+    if (noteEl && document.getElementById('tipRound').value !== 'up' && people > 1) {
+      const totalCents = Math.round(total * 100);
+      const baseCents = Math.floor(totalCents / people);
+      const extraPeople = totalCents - baseCents * people;
+      if (extraPeople > 0) {
+        noteEl.textContent = `Cent-exact split: ${extraPeople} ${extraPeople === 1 ? 'person pays' : 'people pay'} ${money((baseCents + 1) / 100)} and ${people - extraPeople} ${people - extraPeople === 1 ? 'pays' : 'pay'} ${money(baseCents / 100)}, so the shares sum to ${money(totalCents / 100)} exactly.`;
+        noteEl.hidden = false;
+      }
+    }
     document.getElementById('resTipAmount').textContent = money(tip);
     document.getElementById('resTipTax').textContent = money(tax);
     document.getElementById('resTipTotal').textContent = money(total);

@@ -20,7 +20,11 @@
     const roundTrip = document.getElementById('fuelRoundTrip').value === 'yes';
     const totalDistance = distance * (roundTrip ? 2 : 1);
     let liters;
-    if (unit === 'mpg') {
+    if (unit === 'l100km') {
+      // Litres per 100 km (EU consumption unit): exact by definition,
+      // and the reciprocal of km/L (L/100km = 100 / (km/L)).
+      liters = totalDistance * efficiency / 100;
+    } else if (unit === 'mpg') {
       // US mpg: miles = km / 1.609344 (exact); US gallon = 3.785411784 L (exact).
       liters = (totalDistance / 1.609344 / efficiency) * 3.785411784;
     } else {
@@ -34,7 +38,14 @@
     document.getElementById('resFuelCost').textContent = money(cost);
     document.getElementById('resFuelLiters').textContent = `${U.formatNumber(liters, 2)} L`;
     document.getElementById('resFuelPerPerson').textContent = money(cost / passengers);
-    document.getElementById('resFuelPerKm').textContent = money(cost / totalDistance);
+    // Cost per km to enough decimals to reconcile with the total
+    // (1000 km at $0.125/km is $125, not the $130 that $0.13 implies):
+    // up to 4 decimals, trailing zeros trimmed, at least cents.
+    const perKm = cost / totalDistance;
+    let perKmText = U.formatNumber(perKm, 4);
+    if (perKmText.includes('.')) perKmText = perKmText.replace(/0+$/, '').replace(/\.$/, '.00');
+    if (/\.\d$/.test(perKmText)) perKmText += '0';
+    document.getElementById('resFuelPerKm').textContent = `$${perKmText}`;
     document.getElementById('resFuelDistance').textContent = `${U.formatNumber(totalDistance, 1)} km${roundTrip ? ' (round trip)' : ''}`;
   }
 

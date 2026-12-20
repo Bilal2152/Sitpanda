@@ -18,10 +18,10 @@ ui: |
           <span id="calAgeLabel">30 yrs</span>
         </label>
         <div class="input-row">
-          <input type="number" id="calAge" value="30" min="15" max="90" step="1">
+          <input type="number" id="calAge" value="30" min="18" max="100" step="1">
           <span class="input-suffix">years</span>
         </div>
-        <input type="range" id="calAgeSlider" aria-label="Age (Years) slider" min="15" max="80" step="1" value="30">
+        <input type="range" id="calAgeSlider" aria-label="Age (Years) slider" min="18" max="80" step="1" value="30">
       </div>
 
       <div class="form-group">
@@ -61,7 +61,7 @@ ui: |
         </div>
       </div>
 
-      <p class="data-source-note">Calculated using the clinically validated Mifflin-St Jeor BMR & TDEE equation.</p>
+      <p class="data-source-note">Adults aged 18 and over only. Estimated with the Mifflin-St Jeor BMR equation and a generic activity multiplier — an estimate, not medical advice.</p>
     </div>
 
     <div class="result-panel" aria-live="polite">
@@ -111,7 +111,7 @@ faqs:
 
 ## Mifflin-St Jeor Equation
 
-Clinical dietitians widely rely on the **Mifflin-St Jeor** formula to estimate resting Basal Metabolic Rate (BMR):
+Dietitians widely use the **Mifflin-St Jeor** formula to estimate resting Basal Metabolic Rate (BMR) in adults:
 
 <p class="formula-block">BMR (Men) = (10 × Weight in kg) + (6.25 × Height in cm) − (5 × Age) + 5</p>
 
@@ -129,7 +129,8 @@ For a **30-year-old man** weighing **75 kg**, **173 cm** tall, who is **Lightly 
 
 ## Assumptions & Limitations
 
-- Equations provide statistical estimates; individual metabolism varies slightly based on lean muscle mass, thyroid/hormonal health, sleep quality, and non-exercise movement (NEAT).
+- **Adults only (18+):** Mifflin-St Jeor is an adult equation, so ages under 18 are rejected. Children and teenagers, and people who are pregnant or breastfeeding, have different energy needs and should seek professional advice. This page is general information, not medical advice.
+- Equations provide statistical estimates; individual metabolism varies based on lean muscle mass, thyroid/hormonal health, sleep quality, and non-exercise movement (NEAT). Activity multipliers (1.2–1.9) are generic categories, not measurements.
 - For safety, the weight-loss targets are floored at the minimum recommended intake — the higher of your BMR and `1,200 kcal/day` for women or `1,500 kcal/day` for men — unless supervised by a doctor. When that floor binds, a note under the results says the deficit is smaller than the labelled rate, or that no deficit is shown.
 - Check where your current weight stands relative to height using our [BMI Calculator](/health/bmi-calculator/).
 

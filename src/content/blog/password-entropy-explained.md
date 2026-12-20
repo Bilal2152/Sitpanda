@@ -1,8 +1,8 @@
 ---
-quickAnswer: "Password strength is measured in bits of entropy: each bit doubles the number of guesses an attacker needs. A random 8-character lowercase password has about 37.6 bits and can fall in seconds to a fast offline attack. A random 12-character alphanumeric password has about 71.5 bits, and SitPanda's default 16 characters from an 88-character set has 103.4 bits — far beyond brute force. Length beats complexity, uniqueness beats both: never reuse a password, use a password manager, and turn on two-factor authentication."
+quickAnswer: "Password strength is measured in bits of entropy: each bit doubles the number of guesses an attacker needs. A random 8-character lowercase password has about 37.6 bits and can fall in seconds to a fast offline attack. A random 12-character alphanumeric password has about 71.5 bits, and SitPanda's default 16 characters from an 88-character set has 103.1 bits (with at least one of each character type guaranteed) — far beyond brute force. Length beats complexity, uniqueness beats both: never reuse a password, use a password manager, and turn on two-factor authentication."
 faqs:
   - q: "How many bits of entropy does a password need?"
-    a: "Around 70 bits puts a random password beyond practical offline brute force for the foreseeable future, and 80+ bits is comfortable. SitPanda's default — 16 characters drawn from 88 possible characters — gives 103.4 bits. Below about 50 bits, a determined attacker with leaked password hashes and fast hardware can succeed in hours to days, so short passwords should be treated as already cracked."
+    a: "Around 70 bits puts a random password beyond practical offline brute force for the foreseeable future, and 80+ bits is comfortable. SitPanda's default — 16 characters drawn from 88 possible characters, with at least one of each type guaranteed — gives 103.1 bits. Below about 50 bits, a determined attacker with leaked password hashes and fast hardware can succeed in hours to days, so short passwords should be treated as already cracked."
   - q: "Is a passphrase better than a random password?"
     a: "For something you must memorise, yes. Five words chosen truly at random from a 7,776-word list give about 64.6 bits; six words give about 77.5 bits, comparable to a strong random password and far easier to type. The catch is 'truly at random' — a famous quote or song lyric is not random and appears in attacker dictionaries."
   - q: "Why is reusing passwords so dangerous?"
@@ -11,7 +11,7 @@ faqs:
     a: "A little, but length helps more. Adding symbols expands the character set from 62 to 88, worth about 0.5 extra bits per character; adding four more characters at 62 characters is worth about 23.8 bits. Modern NIST guidance favours long passwords and screening against known-breached lists over forced complexity rules and periodic expiry, which mostly push people toward predictable patterns."
 ---
 
-"Use a strong password" is advice everyone has heard and few can quantify. How strong is strong? Security engineers answer with **entropy**, measured in bits: a password with 40 bits of entropy is one of about 2⁴⁰ equally likely possibilities, and every additional bit doubles the work an attacker must do. This guide explains how entropy is calculated, what the numbers mean in crack time, and why length, randomness and uniqueness matter more than clever substitutions like `P@ssw0rd`. It uses the same maths as SitPanda's [Password Generator](/everyday/password-generator/), whose default settings produce **103.4 bits**.
+"Use a strong password" is advice everyone has heard and few can quantify. How strong is strong? Security engineers answer with **entropy**, measured in bits: a password with 40 bits of entropy is one of about 2⁴⁰ equally likely possibilities, and every additional bit doubles the work an attacker must do. This guide explains how entropy is calculated, what the numbers mean in crack time, and why length, randomness and uniqueness matter more than clever substitutions like `P@ssw0rd`. It uses the same maths as SitPanda's [Password Generator](/everyday/password-generator/), whose default settings produce **103.1 bits**.
 
 ## The entropy formula
 
@@ -56,7 +56,7 @@ Entropy defends against guessing. It does nothing against the three ways account
 ## A practical setup
 
 1. **Install a password manager** and protect it with a long passphrase (six random words) plus two-factor authentication.
-2. **Generate every other password** — 16 characters from the full set, like the [Password Generator](/everyday/password-generator/) default, gives 103.4 bits and costs you nothing to remember because the manager does.
+2. **Generate every other password** — 16 characters from the full set, like the [Password Generator](/everyday/password-generator/) default, gives 103.1 bits and costs you nothing to remember because the manager does.
 3. **Never reuse**, especially email, banking and the manager itself; change any password that appears in a breach notification.
 4. **Turn on two-factor authentication** everywhere it is offered, preferring authenticator apps or hardware keys over SMS.
 5. **Ignore complexity theatre** — if a site forces symbols or a short maximum length, comply minimally there and compensate with uniqueness and 2FA.

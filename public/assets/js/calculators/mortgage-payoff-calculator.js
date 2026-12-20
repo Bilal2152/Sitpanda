@@ -4,8 +4,19 @@
   const pmt = (P, annual, n) => { const r = annual / 1200; return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n)); };
   function sim(P, annual, pay, extra) {
     const r = annual / 1200; let bal = P, months = 0, interest = 0;
-    while (bal > 0.005 && months < 1200) { const i = bal * r; interest += i; bal -= Math.min(bal, pay + extra - i); months++; }
-    return { months, interest };
+    // 12,000-month (1,000-year) bound, same as debt-payoff: hitting it
+    // is an explicit error below, never a silently truncated payoff.
+    while (bal > 0.005 && months < 12000) { const i = bal * r; interest += i; bal -= Math.min(bal, pay + extra - i); months++; }
+    return { months, interest, remaining: bal };
+  }
+  // Add months with the day clamped to the target month's length:
+  // Jan 31 + 1 month is Feb 28, not Mar 3 (setMonth overflow), so the
+  // payoff month never skips February.
+  function addMonthsClamped(from, months) {
+    const idx = from.getFullYear() * 12 + from.getMonth() + months;
+    const year = Math.floor(idx / 12), month = idx % 12;
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(from.getDate(), lastDay));
   }
   const fmtTime = (m) => `${Math.floor(m / 12)} years ${m % 12} months (${m} months)`;
   function calculate() {
@@ -27,12 +38,15 @@
     const pay = pmt(balance, rate, n);
     const base = sim(balance, rate, pay, 0);
     const fast = sim(balance - lump, rate, pay, extra);
+    if (base.remaining > 0.005 || fast.remaining > 0.005) {
+      return C.showError('At those payments the balance would take over 1,000 years (12,000 months) to clear, so no payoff date is shown.', IDS);
+    }
     const savedMonths = base.months - fast.months;
     if (!U.isFiniteResult(pay, base.interest, fast.interest, base.interest - fast.interest)) {
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
-    const d = new Date(); d.setMonth(d.getMonth() + fast.months);
+    const d = addMonthsClamped(new Date(), fast.months);
     document.getElementById('resMpSaved').textContent = U.formatCurrency(base.interest - fast.interest, cur, 0);
     document.getElementById('resMpPayment').textContent = U.formatCurrency(pay, cur, 0);
     document.getElementById('resMpTime').textContent = fmtTime(fast.months);

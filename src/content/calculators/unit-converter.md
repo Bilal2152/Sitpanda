@@ -116,5 +116,5 @@ Every unit except temperature is defined by an exact factor relative to a base u
 ## Assumptions & Limitations
 
 - Exact international definitions are used: 1 inch = 2.54 cm, 1 foot = 0.3048 m, 1 mile = 1.609344 km, 1 pound = 0.45359237 kg, 1 acre = 4,046.8564224 m², 1 US gallon = 3.785411784 litres, and 1 knot = 1.852 km/h. A tonne is the metric tonne of 1,000 kg, not a US ton (907.18474 kg) or imperial ton (1,016.0469088 kg).
-- Only temperature may be negative; a negative length, weight, area, volume, or speed is rejected with an error and the results are blanked rather than showing a meaningless answer. Temperatures below absolute zero (−273.15°C) are converted mathematically but do not occur physically.
+- Only temperature may be negative; a negative length, weight, area, volume, or speed is rejected with an error and the results are blanked rather than showing a meaningless answer. Temperatures below absolute zero (−273.15 °C / −459.67 °F / 0 K) do not occur physically and are rejected with an error, with the results blanked.
 - The headline result is rounded to four decimal places, while the reverse rate and multiplier keep up to eight significant figures. For very small results that would round to 0.0000, extra significant figures are shown instead so a real value is never displayed as zero.

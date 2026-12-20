@@ -17,7 +17,11 @@
     if (!lmp) return C.showError('Please enter a valid last period date.', IDS);
     const v = U.validateFields({ cycle: ['pdCycle', { label: 'cycle length', min: 20, max: 45, integer: true }] });
     if (!v.ok) return C.showError(v.error, IDS);
-    const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+    // Local calendar today (not UTC): east of UTC in the early morning
+    // the UTC date is still yesterday, which rejected LMP = local today
+    // as "in the future" and shifted the week count by a day.
+    const now = new Date();
+    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
     if (lmp > today) return C.showError('Last period date cannot be in the future.', IDS);
     // Gestational age uses the same cycle-adjusted dating as the due
     // date: a longer cycle means later ovulation, so fewer days of
@@ -37,8 +41,24 @@
     const left = Math.round((due - today) / DAY);
     document.getElementById('resPdDays').textContent = left >= 0 ? left + ' days' : Math.abs(left) + ' days past due date';
   }
+  // Relative default: LMP 110 days before the page is opened, so the
+  // example is always ~15w5d and never ages into the >44-week error.
+  // A shared-link pdLmp parameter, applied by calculator-core after
+  // this script, still overrides it.
+  function defaultLmpValue() {
+    const now = new Date();
+    const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - 110 * DAY);
+    return d.toISOString().slice(0, 10);
+  }
+  const lmpInput = document.getElementById('pdLmp');
+  if (lmpInput && !lmpInput.value) lmpInput.value = defaultLmpValue();
   C.onAnyChange(calculate);
   C.bindCopy('copyPdResult', () => `SitPanda Due Date\nEstimated due date: ${document.getElementById('resPdDue').textContent}\nhttps://sitpanda.com/health/pregnancy-due-date-calculator/`);
-  C.bindReset('resetPdForm', { pdLmp: '2026-09-01', pdCycle: 28 }, calculate);
+  const resetBtn = document.getElementById('resetPdForm');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    document.getElementById('pdLmp').value = defaultLmpValue();
+    document.getElementById('pdCycle').value = 28;
+    calculate();
+  });
   calculate();
 })();

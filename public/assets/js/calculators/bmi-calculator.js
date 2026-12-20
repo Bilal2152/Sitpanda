@@ -27,8 +27,11 @@
 
     if (system === 'metric') {
       const v = U.validateFields({
-        weightKg: ['bmiWeightKg', { label: 'your weight in kg', min: 0, minExclusive: true }],
-        heightCm: ['bmiHeightCm', { label: 'your height in cm', min: 0, minExclusive: true }]
+        // Plausibility bounds matching the HTML min/max, enforced in
+        // JS because typed/shared-URL values bypass HTML attributes
+        // (10,000 kg at 10 cm previously gave BMI 1,000,000.0).
+        weightKg: ['bmiWeightKg', { label: 'your weight in kg', min: 20, max: 300 }],
+        heightCm: ['bmiHeightCm', { label: 'your height in cm', min: 90, max: 250 }]
       });
       if (!v.ok) return C.showError(v.error, RESULT_IDS);
       weightKg = v.values.weightKg;
@@ -41,9 +44,9 @@
       if (hLabel) hLabel.textContent = `${U.formatNumber(v.values.heightCm, 1)} cm`;
     } else {
       const v = U.validateFields({
-        weightLbs: ['bmiWeightLbs', { label: 'your weight in lbs', min: 0, minExclusive: true }],
-        ft: ['bmiHeightFt', { label: 'your height in feet', min: 0 }],
-        inches: ['bmiHeightIn', { label: 'your height in inches', min: 0 }]
+        weightLbs: ['bmiWeightLbs', { label: 'your weight in lbs', min: 45, max: 660 }],
+        ft: ['bmiHeightFt', { label: 'your height in feet', min: 3, max: 8, integer: true }],
+        inches: ['bmiHeightIn', { label: 'your height in inches (under 12 — carry whole feet into the feet field)', min: 0, max: 11.5 }]
       });
       if (!v.ok) return C.showError(v.error, RESULT_IDS);
       const totalInches = v.values.ft * 12 + v.values.inches;
@@ -69,7 +72,9 @@
         : `${U.formatNumber(minHealthyKg / 0.45359237, 0)} – ${U.formatNumber(maxHealthyKg / 0.45359237, 0)} lbs`;
 
     document.getElementById('resBmiValue').textContent = U.formatNumber(bmi, 1);
-    document.getElementById('resBmiCategory').textContent = getCategory(bmi);
+    // Category from the BMI as displayed (1 decimal), so a shown 25.0
+    // is never labelled Normal Weight or a shown 18.5 Underweight.
+    document.getElementById('resBmiCategory').textContent = getCategory(Math.round(bmi * 10) / 10);
     document.getElementById('resBmiHealthyRange').textContent = healthyRangeText;
     document.getElementById('resBmiPrime').textContent = U.formatNumber(bmiPrime, 2);
   }

@@ -16,7 +16,15 @@
   function calculate() {
     const raw = document.getElementById('tzDateTime').value;
     const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(raw || '');
+    const noteEl = document.getElementById('tzDstNote');
+    if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
     if (!m) return C.showError('Please enter a valid date and time.', IDS);
+    // Reject rollover dates (2026-02-30, 24:00) instead of silently
+    // converting a different day than the one entered.
+    const daysInMonth = new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
+    if (+m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > daysInMonth || +m[4] > 23 || +m[5] > 59) {
+      return C.showError('Please enter a valid date and time.', IDS);
+    }
     const from = document.getElementById('tzFrom').value;
     const to = document.getElementById('tzTo').value;
     // Wall time in `from` -> instant: guess UTC, correct by the offset,
@@ -24,6 +32,25 @@
     let guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
     let instant = new Date(guess - zoneOffsetMs(from, new Date(guess)));
     instant = new Date(guess - zoneOffsetMs(from, instant));
+    // Detect spring-forward gaps and fall-back overlaps: a candidate
+    // instant is a real occurrence of the entered wall time only if
+    // formatting it back in `from` reproduces that wall time. Zero
+    // occurrences = the wall time never happened; two = it happened
+    // twice. Say so in the UI instead of silently picking one.
+    if (noteEl) {
+      const offsets = new Set([-172800000, 0, 172800000].map((d) => zoneOffsetMs(from, new Date(guess + d))));
+      const occurrences = [...offsets]
+        .map((off) => guess - off)
+        .filter((t, i, arr) => arr.indexOf(t) === i)
+        .filter((t) => t + zoneOffsetMs(from, new Date(t)) === guess);
+      if (occurrences.length === 0) {
+        noteEl.textContent = `Note: that wall time does not exist in ${from} — clocks jump forward over it (daylight-saving gap). Check the UTC instant shown below is the moment you meant.`;
+        noteEl.hidden = false;
+      } else if (occurrences.length > 1) {
+        noteEl.textContent = `Note: that wall time occurs twice in ${from} (daylight-saving fall-back). The first occurrence is shown; quote the UTC instant to be unambiguous.`;
+        noteEl.hidden = false;
+      }
+    }
     C.clearError();
     document.getElementById('resTzTime').textContent =
       new Intl.DateTimeFormat('en-GB', { timeZone: to, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(instant);
