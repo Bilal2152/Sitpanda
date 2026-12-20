@@ -76,11 +76,11 @@ ui: |
         </div>
         <div class="breakdown-row">
           <span>Total Interest Payable</span>
-          <strong id="resEmiInterest">USD 132,828</strong>
+          <strong id="resEmiInterest">USD 132,827</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Amount Payable</span>
-          <strong id="resEmiTotal">USD 632,828</strong>
+          <strong id="resEmiTotal">USD 632,827</strong>
         </div>
         <div class="breakdown-row">
           <span>Interest Share of Total</span>
@@ -105,6 +105,14 @@ faqs:
     a: "No. Stretching an EMI plan over more months lowers your monthly installment, making it easier on monthly cash flow, but increases the total cumulative interest you pay over the full tenure."
   - q: "What is the difference between reducing-balance EMI and flat-rate EMI?"
     a: "In a reducing-balance EMI, interest is charged only on the remaining unpaid principal each month. In a flat-rate installment plan, interest is calculated on the entire initial principal for every year, resulting in a much higher effective annual percentage rate (APR)."
+  - q: "How much EMI can I afford on my salary?"
+    a: "A common budgeting guideline is to keep all loan EMIs together below roughly 35–40% of monthly take-home pay, leaving room for essentials and savings. On take-home pay of USD 5,000, that is about USD 1,750–2,000 a month across every loan. Lenders apply their own limits based on income, existing debts and credit history."
+  - q: "What happens if I miss an EMI payment?"
+    a: "Lenders typically charge a late fee and interest on the overdue amount, and missed payments can damage your credit record, making future borrowing more expensive. The exact charges are in your loan agreement; if you expect difficulty, contact the lender before the due date rather than after."
+  - q: "Can I reduce my EMI by making a larger down payment?"
+    a: "Yes. The EMI is calculated on the financed amount, so every extra unit paid upfront reduces the principal, the monthly EMI and total interest. On the default loan, financing USD 450,000 instead of USD 500,000 at 16% over 36 months cuts the EMI from USD 17,579 to about USD 15,821."
+  - q: "Is a zero-percent EMI really free?"
+    a: "Not always. Zero-percent installment plans sometimes carry processing fees, a higher product price than the cash price, or interest that applies retroactively if a payment is missed. Compare the total payable under the plan with the cash price before signing."
 ---
 
 ## How to Use the EMI Calculator
@@ -120,7 +128,7 @@ faqs:
 
 Where:
 - **P** = Financed principal amount
-- **r** = Monthly interest rate ((Annual Rate ÷ 12 × 100))
+- **r** = Monthly interest rate (Annual Rate ÷ 100 ÷ 12)
 - **n** = Total number of monthly installments
 
 ### Worked Example
@@ -129,8 +137,69 @@ Suppose you finance a vehicle or appliance worth **USD 500,000** at **16% annual
 
 1. **Monthly Interest Rate (r):** 16% ÷ 12 = 1.3333% (0.013333)
 2. **Monthly EMI:** **USD 17,579**
-3. **Total Amount Payable:** USD 17,578.56 × 36 = **USD 632,828**
-4. **Total Interest Cost:** USD 632,828 - USD 500,000 = **USD 132,828**
+3. **Total Amount Payable:** USD 17,578.52 × 36 = **USD 632,827**
+4. **Total Interest Cost:** USD 632,827 - USD 500,000 = **USD 132,827**
+
+
+## How Each EMI Splits Between Interest and Principal
+
+The EMI itself never changes, but what it pays for does. Interest is charged each month on the balance still owed, so early installments are interest-heavy and later ones mostly repay principal. For the default USD 500,000 loan at 16% over 36 months (EMI USD 17,579):
+
+| Installment | Interest part | Principal part | Balance after payment |
+| --- | ---: | ---: | ---: |
+| Month 1 | USD 6,667 | USD 10,912 | USD 489,088 |
+| Month 12 | USD 4,955 | USD 12,623 | USD 359,016 |
+| Month 18 | USD 3,911 | USD 13,667 | USD 279,661 |
+| Month 36 | USD 231 | USD 17,347 | USD 0 |
+
+This front-loaded interest is why settling a loan very early saves less than many borrowers expect: by month 12 you have already paid a large share of the total interest, even though roughly 72% of the principal is still outstanding. It is also why extra payments made early are worth more than the same extra payments made near the end.
+
+## Choosing a Tenure: Monthly Comfort vs Total Cost
+
+Stretching the same USD 500,000 at 16% over a longer tenure cuts the monthly EMI sharply, but total interest climbs just as sharply:
+
+| Tenure | Monthly EMI | Total interest | Total payable |
+| --- | ---: | ---: | ---: |
+| 12 months | USD 45,365 | USD 44,385 | USD 544,385 |
+| 24 months | USD 24,482 | USD 87,557 | USD 587,557 |
+| 36 months | USD 17,579 | USD 132,827 | USD 632,827 |
+| 48 months | USD 14,170 | USD 180,167 | USD 680,167 |
+| 60 months | USD 12,159 | USD 229,542 | USD 729,542 |
+| 84 months | USD 9,931 | USD 334,207 | USD 834,207 |
+
+Moving from 36 to 60 months lowers the EMI by USD 5,420 a month, yet adds USD 96,715 in interest — the loan costs about 46% of the amount borrowed in interest alone. A practical approach is to pick the shortest tenure whose EMI still leaves room in your monthly budget for essentials and an emergency buffer, rather than the longest tenure a lender will approve. Our [Auto Loan Calculator](/finance/auto-loan-calculator/) applies the same trade-off with a down payment included.
+
+## How Sensitive Is the EMI to the Interest Rate?
+
+Small rate differences compound over the tenure. On USD 500,000 over 36 months:
+
+| Annual rate | Monthly EMI | Total interest |
+| --- | ---: | ---: |
+| 8% | USD 15,668 | USD 64,055 |
+| 12% | USD 16,607 | USD 97,858 |
+| 16% | USD 17,579 | USD 132,827 |
+| 20% | USD 18,582 | USD 168,945 |
+| 24% | USD 19,616 | USD 206,191 |
+
+Each extra percentage point of rate adds roughly USD 240–260 to the monthly EMI on this loan, and close to USD 9,000 in total interest. That is why comparing offers by total interest — not just the headline rate or the monthly figure — matters, and why improving a credit profile before borrowing can be worth real money.
+
+## Paying Extra Each Month
+
+If your lender allows penalty-free extra payments applied to principal, even a modest top-up shortens the loan and cuts interest. On the default loan:
+
+| Extra per month | Loan cleared in | Total interest | Interest saved |
+| --- | ---: | ---: | ---: |
+| USD 0 | 36 months | USD 132,827 | — |
+| USD 1,000 | 34 months | USD 123,473 | USD 9,354 |
+| USD 2,500 | 31 months | USD 111,719 | USD 21,108 |
+| USD 5,000 | 27 months | USD 96,554 | USD 36,273 |
+| USD 10,000 | 21 months | USD 76,192 | USD 56,635 |
+
+Always confirm that extra payments reduce principal immediately and check for early-settlement charges first. The [Loan Calculator](/finance/loan-calculator/) models extra payments directly, and for home loans the [Mortgage Payoff Calculator](/finance/mortgage-payoff-calculator/) does the same job.
+
+## Reducing Balance vs Flat Rate: Compare Total Interest
+
+A flat rate charges interest on the original principal for the whole term. The same USD 500,000 over 36 months at a 16% flat rate costs USD 240,000 in interest (USD 20,556 a month), versus USD 132,827 on a reducing balance — a difference of USD 107,173 for the same quoted percentage. Our guide [EMI vs Flat Interest Rate: Which Loan Is Cheaper?](/guides/emi-vs-flat-interest-rate/) works through the break-even flat rate and how to spot which method a quote is using.
 
 ## Assumptions & Limitations
 
