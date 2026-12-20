@@ -17,7 +17,7 @@
     const v = U.validateFields({
       target: ['saveTarget', { label: 'the savings goal amount', min: 0, minExclusive: true }],
       saved: ['saveSaved', { label: 'the amount already saved (0 is allowed)', min: 0 }],
-      months: ['saveMonths', { label: 'the number of months', min: 1, max: 600 }],
+      months: ['saveMonths', { label: 'the number of months', min: 1, max: 600, integer: true }],
       annualReturn: ['saveReturn', { label: 'the expected annual return (0% is allowed)', min: 0, max: 50 }]
     });
     if (!v.ok) {

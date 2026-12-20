@@ -9,7 +9,7 @@
       retireAge: ['retRetireAge', { label: 'the retirement age', min: 0, max: 110 }],
       savings: ['retSavings', { label: 'current savings (0 is allowed)', min: 0 }],
       monthly: ['retMonthly', { label: 'the monthly contribution (0 is allowed)', min: 0 }],
-      ret: ['retReturn', { label: 'the expected annual return', min: 0, max: 30 }],
+      ret: ['retReturn', { label: 'the expected annual return', min: 0, max: 50 }],
       inflation: ['retInflation', { label: 'inflation (0% is allowed)', min: 0, max: 20 }]
     });
     if (!v.ok) return C.showError(v.error, IDS);

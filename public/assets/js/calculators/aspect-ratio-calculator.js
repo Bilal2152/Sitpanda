@@ -1,7 +1,7 @@
 (function initAspectRatioCalculator() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
-  const IDS = ['resArRatio', 'resArDecimal', 'resArScaled', 'resArOrientation'];
+  const IDS = ['resArRatio', 'resArDecimal', 'resArScaled', 'resArOrientation', 'resArTargetLabel'];
 
   function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
   const trim = (n) => {

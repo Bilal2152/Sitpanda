@@ -44,17 +44,22 @@
 
     const f = FORMULAS[sex];
     const estimate = ([base, perInch]) => base + perInch * inchesOverFiveFeet;
+    // Devine/Robinson/Miller/Hamwi are defined from a 5 ft (152.4 cm)
+    // baseline; extrapolating far below it yields zero/negative weights.
+    // Suppress those rows under 152 cm — the BMI range above still applies.
+    const fmtEstimate = (pair) => {
+      const kg = estimate(pair);
+      return height < 152 || kg <= 0
+        ? 'Not valid under 152 cm'
+        : `${U.formatNumber(kg, 1)} kg`;
+    };
 
     document.getElementById('resIwRange').textContent =
       `${U.formatNumber(rangeLow, 1)} – ${U.formatNumber(rangeHigh, 1)} kg`;
-    document.getElementById('resIwDevine').textContent =
-      `${U.formatNumber(estimate(f.devine), 1)} kg`;
-    document.getElementById('resIwRobinson').textContent =
-      `${U.formatNumber(estimate(f.robinson), 1)} kg`;
-    document.getElementById('resIwMiller').textContent =
-      `${U.formatNumber(estimate(f.miller), 1)} kg`;
-    document.getElementById('resIwHamwi').textContent =
-      `${U.formatNumber(estimate(f.hamwi), 1)} kg`;
+    document.getElementById('resIwDevine').textContent = fmtEstimate(f.devine);
+    document.getElementById('resIwRobinson').textContent = fmtEstimate(f.robinson);
+    document.getElementById('resIwMiller').textContent = fmtEstimate(f.miller);
+    document.getElementById('resIwHamwi').textContent = fmtEstimate(f.hamwi);
   }
 
   C.onAnyChange(calculate);

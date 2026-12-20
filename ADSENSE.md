@@ -3,7 +3,9 @@
 Status today: **ads are OFF.** No publisher ID exists yet, no Google ad
 script is loaded anywhere, and every reserved slot renders collapsed
 (`.ad-slot--off`, `display:none`) — the site looks and behaves exactly as
-before. Going live is a config change, not a redesign.
+before. Going live is mostly a config change, not a redesign — but two audit
+blockers must be cleared first: a certified CMP for EEA/UK (M-01) and
+the CSP extension below (M-02). Neither is done yet; ads stay OFF.
 
 ## Slot inventory (already placed, reserved heights, zero CLS by design)
 
@@ -58,14 +60,27 @@ Placement rules baked in — keep them:
    and replace `pub-XXXXXXXXXXXXXXXX` with the real publisher ID:
    `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
    Verify `https://sitpanda.com/ads.txt` serves it after deploy.
-6. **Update the Privacy Policy first** (`src/content/legal/privacy.md`):
+6. **Enable a Google-certified CMP for EEA/UK (required, M-01).**
+   In AdSense → Privacy & messaging, create a GDPR message (Google's
+   certified CMP, IAB TCF) for EEA/UK visitors and publish it BEFORE
+   enabling ads. The site's current bottom banner is only a storage
+   notice ("Got it") — it collects no consent and must not be treated
+   as a CMP. Checklist: CMP message live on a test visit from an
+   EEA/UK IP/VPN, consent choices respected (no ad cookies before
+   consent), "Manage options" re-open link reachable, privacy policy
+   names the CMP and purposes.
+7. **Apply the CSP extension (required, M-02)** — see section below —
+   deploy it, and confirm in the browser console that no CSP
+   violations block the loader, ad iframes, or beacons.
+8. **Update the Privacy Policy first** (`src/content/legal/privacy.md`):
    the Advertising section currently states no ads run. Before flipping
    `enabled`, rewrite it to describe live AdSense cookies + opt-out links
    (Google Ads Settings / aboutads.info) and bump `lastUpdated`. Also
    revisit the cookie-banner wording in `public/assets/js/main.js`.
-7. **Bump asset versions** (`?v=` in templates/`scripts/build.js` and the
-   service-worker cache in `public/sw.js`) as with every CSS/JS change.
-8. **Build, validate, test, deploy**, then verify live:
+9. **Bump the asset version** — one place only: `ASSET_VERSION` in
+   `scripts/build.js` (templates and the service worker are injected
+   from it at build time).
+10. **Build, validate, test, deploy**, then verify live:
    - Ads appear only in the reserved slots, label visible above each.
    - No layout shift when ads load (reserved heights hold; check CLS in
      PageSpeed Insights / Lighthouse on home + one calculator + one guide).
@@ -90,3 +105,21 @@ Placement rules baked in — keep them:
 Set `"enabled": false` in `src/data/site.json` and redeploy. All slots
 collapse, the loader script disappears, and the site returns to exactly
 its current state. (Leave ads.txt in place while the account exists.)
+
+## CSP change required at go-live (M-02)
+
+The live CSP in `public/_headers` intentionally keeps the no-ads
+posture: `connect-src 'self'` and no `frame-src`, so AdSense iframes
+and beacons would be blocked even with the loader allowed. Before
+flipping `ads.enabled`, replace the `Content-Security-Policy` line
+with the extended policy below (adds Google ad frame/connect/img
+origins; everything else unchanged), deploy, and verify with ads in
+test mode that the console shows no CSP violations:
+
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagservices.com https://tpc.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; frame-ancestors 'none'
+```
+
+Do not apply this early "just in case": while ads are off, the
+stricter current policy is the safer posture. Rollback = restore the
+current line together with `enabled: false`.

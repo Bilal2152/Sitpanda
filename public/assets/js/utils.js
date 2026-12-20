@@ -10,10 +10,12 @@ window.SitPandaUtils = {
   // confident-looking 0.
   formatNumber(num, decimals = 2) {
     if (!Number.isFinite(num)) return '—';
-    return num.toLocaleString('en-US', {
+    const out = num.toLocaleString('en-US', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals
     });
+    // Normalize "-0" / "-0.0" (tiny negatives rounding to zero) to "0".
+    return /^-0(\.0+)?$/.test(out) ? out.slice(1) : out;
   },
 
   // Format currency (PKR, USD, INR, etc.)
@@ -23,7 +25,7 @@ window.SitPandaUtils = {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals
     });
-    const sign = amount < 0 ? '-' : '';
+    const sign = amount < 0 && Number(formatted.replace(/,/g, '')) !== 0 ? '-' : '';
     return `${sign}${currency} ${formatted}`;
   },
 
@@ -47,7 +49,7 @@ window.SitPandaUtils = {
 
   // Read a numeric field without silently substituting a default.
   // Returns { value, error } — error is a user-facing message or null.
-  // opts: { label, min, max, minExclusive, maxExclusive }
+  // opts: { label, min, max, minExclusive, maxExclusive, integer }
   field(id, opts = {}) {
     const el = document.getElementById(id);
     const label = opts.label || id;
@@ -55,6 +57,8 @@ window.SitPandaUtils = {
     if (raw === '') return { value: NaN, error: `Please enter ${label}.` };
     const value = Number(raw);
     if (!Number.isFinite(value)) return { value: NaN, error: `${label} must be a number.` };
+    if (opts.integer && !Number.isInteger(value))
+      return { value, error: `${label} must be a whole number.` };
     if (opts.min !== undefined) {
       if (opts.minExclusive && value <= opts.min)
         return { value, error: `${label} must be greater than ${opts.min}.` };

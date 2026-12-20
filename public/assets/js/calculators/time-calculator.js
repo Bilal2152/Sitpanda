@@ -1,7 +1,7 @@
 (function initTimeCalculator() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
-  const IDS = ['resTimePrimary', 'resTimeMinutes', 'resTimeDecimal', 'resTimeNote'];
+  const IDS = ['resTimePrimary', 'resTimeMinutes', 'resTimeDecimal', 'resTimeNote', 'resTimeLabel'];
 
   function parseTime(id) {
     const raw = String(document.getElementById(id).value || '').trim();

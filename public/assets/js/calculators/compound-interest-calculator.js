@@ -12,8 +12,8 @@
     const v = U.validateFields({
       principal: ['ciPrincipal', { label: 'the initial deposit', min: 0 }],
       monthlyAdd: ['ciMonthlyAdd', { label: 'the monthly contribution', min: 0 }],
-      annualRate: ['ciRate', { label: 'the annual return rate', min: 0 }],
-      years: ['ciYears', { label: 'the investment period in years', min: 0, minExclusive: true }]
+      annualRate: ['ciRate', { label: 'the annual return rate', min: 0, max: 50 }],
+      years: ['ciYears', { label: 'the investment period in years', min: 0, minExclusive: true, max: 50 }]
     });
     if (!v.ok) {
       return C.showError(v.error, [

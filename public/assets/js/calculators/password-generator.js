@@ -44,7 +44,7 @@
 
   function generate() {
     const v = U.validateFields({
-      length: ['pwLength', { label: 'the password length', min: 8, max: 64 }]
+      length: ['pwLength', { label: 'the password length', min: 8, max: 64, integer: true }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
     if (!Number.isInteger(v.values.length)) {

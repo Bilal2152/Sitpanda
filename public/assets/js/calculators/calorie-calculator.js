@@ -5,9 +5,9 @@
   function calculate() {
     const gender = document.getElementById('calGender').value;
     const v = U.validateFields({
-      age: ['calAge', { label: 'your age', min: 0, minExclusive: true, max: 120 }],
-      weight: ['calWeight', { label: 'your weight in kg', min: 0, minExclusive: true }],
-      height: ['calHeight', { label: 'your height in cm', min: 0, minExclusive: true }]
+      age: ['calAge', { label: 'your age', min: 10, max: 100 }],
+      weight: ['calWeight', { label: 'your weight in kg', min: 20, max: 400 }],
+      height: ['calHeight', { label: 'your height in cm', min: 100, max: 250 }]
     });
     if (!v.ok) {
       return C.showError(v.error, [
@@ -31,9 +31,12 @@
     const bmr = 10 * weight + 6.25 * height - 5 * age + sOffset;
     const tdee = bmr * activity;
 
+    // Loss targets never drop below the safe floor, and never exceed
+    // maintenance (a floor above TDEE would otherwise prescribe eating
+    // MORE to lose weight than to maintain).
     const safeFloor = gender === 'male' ? 1500 : 1200;
-    const mildLoss = Math.max(safeFloor, tdee - 250);
-    const steadyLoss = Math.max(safeFloor, tdee - 500);
+    const mildLoss = Math.min(tdee, Math.max(safeFloor, tdee - 250));
+    const steadyLoss = Math.min(tdee, Math.max(safeFloor, tdee - 500));
     const leanGain = tdee + 500;
 
     document.getElementById('resCalMaintain').textContent = `${U.formatNumber(tdee, 0)} kcal/day`;

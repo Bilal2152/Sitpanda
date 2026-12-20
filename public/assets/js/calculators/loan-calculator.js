@@ -19,7 +19,7 @@
     let months = 0;
     const maxGuard = totalMonths * 2 + 120;
 
-    while (balance > 0.01 && months < maxGuard) {
+    while (balance > Math.max(0.01, principal * 1e-10) && months < maxGuard) {
       months++;
       const interestForMonth = balance * monthlyRate;
       let payment = basePayment + extraMonthly;
@@ -46,8 +46,8 @@
 
     const v = U.validateFields({
       principal: ['loanAmount', { label: 'the loan amount', min: 0, minExclusive: true }],
-      annualRate: ['loanRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
-      years: ['loanTermYears', { label: 'the loan term in years', min: 0, minExclusive: true }],
+      annualRate: ['loanRate', { label: 'the interest rate (0% is allowed)', min: 0, max: 50 }],
+      years: ['loanTermYears', { label: 'the loan term in years', min: 0, minExclusive: true, max: 50 }],
       extraPayment: ['loanExtraPayment', { label: 'the extra monthly payment', min: 0 }]
     });
     if (!v.ok) {
@@ -78,7 +78,14 @@
         : baseline;
 
     const interestSaved = Math.max(0, baseline.totalInterest - actual.totalInterest);
-    const effectiveMonthly = actual.basePayment + (extraPayment > 0 ? extraPayment : 0);
+    // Displayed monthly is what is actually paid in a normal month, capped
+    // at the amount that clears the loan (huge extra payments otherwise
+    // show a monthly figure larger than the whole debt).
+    const firstMonthDue = principal + principal * monthlyRate;
+    const effectiveMonthly = Math.min(
+      actual.basePayment + (extraPayment > 0 ? extraPayment : 0),
+      firstMonthDue
+    );
 
     document.getElementById('resLoanMonthly').textContent = U.formatCurrency(effectiveMonthly, currency, 0);
     document.getElementById('resLoanPrincipal').textContent = U.formatCurrency(principal, currency, 0);

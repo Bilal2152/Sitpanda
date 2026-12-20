@@ -118,12 +118,18 @@
       return;
     }
 
-    const eligible = netWealth >= nisab;
+    // Compare rounded to the cent: 612.36 × 409 = 250455.24000000002 in
+    // float, which wrongly put exact-nisab wealth "below" nisab.
+    const netCents = Math.round(netWealth * 100);
+    const nisabCents = Math.round(nisab * 100);
+    const eligible = netCents >= nisabCents;
     const zakatDue = eligible ? netWealth * 0.025 : 0;
 
     document.getElementById('resZakatDue').textContent = `${curr} ${U.formatNumber(zakatDue, 2)}`;
     document.getElementById('resZakatStatus').textContent = eligible
-      ? 'Above Nisab — Zakat Obligatory (2.5%)'
+      ? netCents === nisabCents
+        ? 'At Nisab — Zakat Obligatory (2.5%)'
+        : 'Above Nisab — Zakat Obligatory (2.5%)'
       : `Below Nisab — Not Due (${curr} 0)`;
   }
 

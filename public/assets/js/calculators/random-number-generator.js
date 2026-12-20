@@ -31,7 +31,7 @@
     const v = U.validateFields({
       min: ['rngMin', { label: 'the minimum' }],
       max: ['rngMax', { label: 'the maximum' }],
-      count: ['rngCount', { label: 'how many numbers', min: 1, max: 1000 }]
+      count: ['rngCount', { label: 'how many numbers', min: 1, max: 1000, integer: true }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
     const { min, max, count } = v.values;

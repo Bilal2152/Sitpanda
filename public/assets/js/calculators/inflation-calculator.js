@@ -9,8 +9,8 @@
 
     const v = U.validateFields({
       amount: ['infAmount', { label: "today's amount", min: 0 }],
-      ratePct: ['infRate', { label: 'the annual inflation rate', min: 0 }],
-      years: ['infYears', { label: 'the time period in years', min: 0, minExclusive: true }]
+      ratePct: ['infRate', { label: 'the annual inflation rate', min: 0, max: 50 }],
+      years: ['infYears', { label: 'the time period in years', min: 0, minExclusive: true, max: 50 }]
     });
     if (!v.ok) {
       return C.showError(v.error, [
@@ -39,8 +39,12 @@
     document.getElementById('resInfFutureCost').textContent = U.formatCurrency(futureCost, currency, 0);
     document.getElementById('resInfToday').textContent = U.formatCurrency(amount, currency, 0);
     document.getElementById('resInfPurchasingPower').textContent = U.formatCurrency(purchasingPower, currency, 0);
-    document.getElementById('resInfCumulativePct').textContent = `+${U.formatNumber(cumulativeIncreasePct, 1)}%`;
-    document.getElementById('resInfValueLost').textContent = `-${U.formatNumber(valueLostPct, 1)}%`;
+    const cumTxt = U.formatNumber(cumulativeIncreasePct, 1);
+    const lostTxt = U.formatNumber(valueLostPct, 1);
+    document.getElementById('resInfCumulativePct').textContent =
+      cumTxt === '0.0' ? '0.0%' : `+${cumTxt}%`;
+    document.getElementById('resInfValueLost').textContent =
+      lostTxt === '0.0' ? '0.0%' : `-${lostTxt}%`;
   }
 
   C.bindSlider('infAmount', 'infAmountSlider', calculate);

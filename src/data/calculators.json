@@ -425,7 +425,7 @@
       "related": [
         "compound-interest-calculator",
         "simple-interest-calculator",
-        "salary-calculator"
+        "solar-savings-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1419,7 +1419,7 @@
       "related": [
         "cooking-converter",
         "aspect-ratio-calculator",
-        "percentage-calculator"
+        "solar-savings-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1464,7 +1464,7 @@
       "related": [
         "unit-converter",
         "auto-loan-calculator",
-        "tip-calculator"
+        "solar-savings-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },

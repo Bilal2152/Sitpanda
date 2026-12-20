@@ -13,7 +13,7 @@
     ['pfxMpBalance','pfxMpExtra','pfxMpLump'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = cur; });
     const v = U.validateFields({
       balance: ['mpBalance', { label: 'the remaining balance', min: 0, minExclusive: true }],
-      rate: ['mpRate', { label: 'the interest rate (0% is allowed)', min: 0, max: 30 }],
+      rate: ['mpRate', { label: 'the interest rate (0% is allowed)', min: 0, max: 50 }],
       years: ['mpYears', { label: 'the remaining term in years', min: 0, minExclusive: true, max: 50 }],
       extra: ['mpExtra', { label: 'the extra monthly payment (0 is allowed)', min: 0 }],
       lump: ['mpLump', { label: 'the lump sum (0 is allowed)', min: 0 }]

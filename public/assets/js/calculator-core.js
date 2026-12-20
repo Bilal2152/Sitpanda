@@ -30,6 +30,7 @@ window.SitPandaCalc = {
   // Show an inline validation error and blank the result fields so a
   // confident-looking wrong answer is never presented for invalid input.
   showError(message, resultIds = []) {
+    this._hasError = true;
     const app = document.getElementById('calculatorApp');
     if (app) {
       let box = app.querySelector('.calc-error');
@@ -57,6 +58,7 @@ window.SitPandaCalc = {
   },
 
   clearError() {
+    this._hasError = false;
     (this._blankedIds || []).forEach((id) => {
       const el = document.getElementById(id);
       if (el && el.classList) el.classList.remove('is-blank');
@@ -84,6 +86,13 @@ window.SitPandaCalc = {
     const btn = document.getElementById(buttonId);
     if (!btn) return;
     btn.addEventListener('click', async () => {
+      // Never copy a blanked/invalid summary as if it were a result.
+      if (this._hasError) {
+        const orig = btn.textContent;
+        btn.textContent = 'Fix the inputs first';
+        setTimeout(() => (btn.textContent = orig), 1800);
+        return;
+      }
       const text = getSummaryText();
       try {
         await navigator.clipboard.writeText(text);
