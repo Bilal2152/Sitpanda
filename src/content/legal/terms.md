@@ -1,7 +1,7 @@
 ---
 title: "Terms and Conditions"
 metaDescription: "Read the Terms and Conditions governing the use of SitPanda online calculators, financial estimators, and educational tools."
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-20"
 ---
 
 ## 1. Acceptance of Terms
@@ -10,10 +10,10 @@ By accessing and using **SitPanda** (`https://sitpanda.com`), you accept and agr
 
 ## 2. Informational & Educational Purpose Only
 
-All calculators, converters, tax estimators, and articles provided on SitPanda are designed strictly for **general informational and educational purposes**.
+All calculators, converters, and articles provided on SitPanda are designed strictly for **general informational and educational purposes**.
 
 - **No Professional Advice:** SitPanda does not provide licensed financial, tax, legal, religious (Zakat/Fiqh), or medical advice.
-- **No Guarantee of Official Accuracy:** While we regularly review tax slabs, utility tariffs, and mathematical formulas, official government rates (such as FBR tax slabs, NEPRA electricity tariffs, and market gold/Nisab rates) change periodically. Always verify final figures with a qualified professional or official authority before making financial, legal, or health decisions.
+- **No Guarantee of Official Accuracy:** While we regularly review our formulas and reference figures, official rates (such as GST/VAT percentages in your country or state, and market gold and silver prices behind Nisab) change periodically, and prefilled values are examples for you to replace with your local rate. Always verify final figures with a qualified professional or official authority before making financial, legal, or health decisions.
 
 ## 3. Intellectual Property Rights
 

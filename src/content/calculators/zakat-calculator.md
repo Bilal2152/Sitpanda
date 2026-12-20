@@ -1,10 +1,10 @@
 ---
 slug: zakat-calculator
 silo: finance
-title: "Zakat Calculator Pakistan 2026 — Nisab, Gold & Cash"
+title: "Zakat Calculator — Nisab, Gold, Silver & Cash"
 shortTitle: "Zakat Calculator"
-h1: "Zakat Calculator Pakistan 2026 — Nisab, Gold & Cash"
-metaDescription: "Calculate 2.5% annual Zakat on cash, gold, silver, and investments using live per-gram Gold (87.48g) or Silver (612.36g) Nisab thresholds."
+h1: "Zakat Calculator — Nisab, Gold, Silver & Cash"
+metaDescription: "Calculate 2.5% annual Zakat on cash, gold, silver, and investments using your local per-gram gold (87.48g) or silver (612.36g) Nisab thresholds."
 answerBox: "Zakat is 2.5% (1/40th) of net zakatable wealth held for one full lunar year (Hawl) once it meets or exceeds the Nisab threshold—87.48 grams of pure gold or 612.36 grams of pure silver."
 lastReviewed: "2026-12-20"
 keywords: ["zakat calculator", "zakat nisab calculator", "gold silver nisab", "2.5 percent zakat", "zakat on cash and gold"]
@@ -16,7 +16,7 @@ ui: |
           <div class="input-group">
             <label for="zakatCurrency">Currency</label>
             <select id="zakatCurrency">
-              <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+              <option value="PKR" selected>PKR</option>
               <option value="USD">USD ($)</option>
               <option value="GBP">GBP (£)</option>
               <option value="EUR">EUR (€)</option>
@@ -56,7 +56,7 @@ ui: |
           <input type="date" id="zakatRateDate" value="2026-12-19">
         </div>
 
-        <p class="data-source-note">Reference rates prefilled: APGJSA announced 19 December 2026 — gold PKR 33,285/g, silver PKR 409/g (silver Nisab ≈ PKR 250,455). Replace with today&rsquo;s rate before paying Zakat.</p>
+        <p class="data-source-note">Example rates prefilled: gold PKR 33,285/g, silver PKR 409/g (silver Nisab ≈ PKR 250,455). Replace them with your local per-gram rate before paying Zakat.</p>
 
         <div class="input-group">
           <label for="zakatCash">Cash in Hand &amp; Bank Balances</label>
@@ -110,7 +110,7 @@ ui: |
         <div class="result-primary">
           <span class="result-primary-label">Annual Zakat Payable (2.5%)</span>
           <div class="result-primary-value" id="resZakatDue">—</div>
-          <span class="result-sub" id="resZakatStatus">Enter your assets to calculate — reference rates prefilled (19 Dec 2026)</span>
+          <span class="result-sub" id="resZakatStatus">Enter your assets to calculate — example rates prefilled; replace with your local rate</span>
         </div>
 
         <div class="result-breakdown">
@@ -140,9 +140,9 @@ ui: |
   </form>
 faqs:
   - q: "What is the exact Nisab weight for Gold and Silver?"
-    a: "According to classical Islamic jurisprudence (AAOIFI & State Bank of Pakistan Zakat standards), the Gold Nisab is 87.48 grams (7.5 tolas) of pure 24K gold, and the Silver Nisab is 612.36 grams (52.5 tolas) of pure silver. Multiply these gram weights by today's local per-gram market rate to get the exact cash Nisab."
+    a: "The Gold Nisab is 87.48 grams of pure 24K gold, and the Silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by your local per-gram market rate to get the cash Nisab in your currency."
   - q: "What happens if my savings are below the Nisab threshold?"
-    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, if silver is PKR 409/gram, the Silver Nisab is PKR 250,455—someone with PKR 100,000 in savings owes zero Zakat."
+    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, at an example silver rate of PKR 409/gram, the Silver Nisab is PKR 250,455—someone with PKR 100,000 in savings owes zero Zakat."
   - q: "Should I use the Silver Nisab or Gold Nisab for cash savings?"
     a: "Most scholars recommend using the Silver Nisab (612.36g) when calculating Zakat on cash and mixed assets because its lower threshold ensures more eligible wealth is shared with those in need."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
@@ -165,7 +165,7 @@ Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that 
 
 ## Illustrative Worked Example (PKR)
 
-Using the **APGJSA reference rate announced 19 December 2026** — silver at **PKR 409 per gram** under the **Silver Nisab (612.36g)** standard:
+Using an **example silver rate of PKR 409 per gram** (replace it with your local rate) under the **Silver Nisab (612.36g)** standard:
 
 1. **Calculate Silver Nisab:** 612.36 g × PKR 409 = PKR 250,455.24
 2. **Sum Zakatable Assets:**

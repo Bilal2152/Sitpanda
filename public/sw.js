@@ -1,13 +1,13 @@
-const CACHE_VERSION = 'sitpanda-v25';
+const CACHE_VERSION = 'sitpanda-v26';
 const CORE_ASSETS = [
   '/',
   '/offline/',
-  '/assets/css/main.css?v=25',
-  '/assets/css/calculator.css?v=25',
-  '/assets/js/main.js?v=25',
-  '/assets/js/search.js?v=25',
-  '/assets/js/utils.js?v=25',
-  '/assets/js/calculator-core.js?v=25',
+  '/assets/css/main.css?v=26',
+  '/assets/css/calculator.css?v=26',
+  '/assets/js/main.js?v=26',
+  '/assets/js/search.js?v=26',
+  '/assets/js/utils.js?v=26',
+  '/assets/js/calculator-core.js?v=26',
   '/assets/img/favicon.svg',
   '/manifest.json'
 ];
@@ -43,10 +43,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== location.origin) return;
 
   const isHtml = request.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('/');
-  const isData = url.pathname.startsWith('/data/') || url.pathname === '/search-index.json';
+  const isData = url.pathname === '/search-index.json';
 
   if (isHtml || isData) {
-    // Network-First so tax slabs and content stay fresh
+    // Network-First so content and the search index stay fresh
     event.respondWith(
       fetch(request)
         .then((response) => {

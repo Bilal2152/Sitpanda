@@ -6,7 +6,7 @@ ui: |
         <label for="emiCurrency">Currency</label>
         <div class="input-row">
           <select id="emiCurrency">
-            <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+            <option value="PKR" selected>PKR</option>
             <option value="INR">INR (Indian Rupee)</option>
             <option value="USD">USD (US Dollar)</option>
             <option value="AED">AED (UAE Dirham)</option>

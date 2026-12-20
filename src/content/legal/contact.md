@@ -1,10 +1,10 @@
 ---
 title: "Contact Us"
 metaDescription: "Get in touch with the SitPanda Editorial Team to report a formula issue, suggest a new calculator, or inquire about partnerships."
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-20"
 ---
 
-Have a suggestion for a new calculator, noticed a tax slab or tariff update we should review, or want to report a bug? Send us a message below or email us directly at **support@sitpanda.com**.
+Have a suggestion for a new calculator, noticed a rate or formula update we should review, or want to report a bug? Send us a message below or email us directly at **support@sitpanda.com**.
 
 <form id="spContactForm" novalidate style="max-width:600px;margin:1.5rem 0;display:grid;gap:14px;">
   <!-- Anti-Spam Honeypot (Hidden from humans, traps automated bots) -->
@@ -29,7 +29,7 @@ Have a suggestion for a new calculator, noticed a tax slab or tariff update we s
     <label for="spTopic" style="display:block;font-weight:600;margin-bottom:4px;">Topic *</label>
     <select id="spTopic" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;">
       <option value="Calculator Request">Request a New Calculator</option>
-      <option value="Rate / Formula Correction">Report a Tax Slab / Rate Update</option>
+      <option value="Rate / Formula Correction">Report a Rate / Formula Correction</option>
       <option value="Bug Report">Report a Technical Bug</option>
       <option value="General Inquiry">General / Advertising Inquiry</option>
     </select>
@@ -106,4 +106,4 @@ Have a suggestion for a new calculator, noticed a tax slab or tariff update we s
 
 ## Response Time
 
-We review all calculator requests and rate-update reports within **24 to 48 business hours**.
+We review all calculator requests and rate-correction reports within **24 to 48 business hours**.

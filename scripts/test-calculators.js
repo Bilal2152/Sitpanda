@@ -381,17 +381,6 @@ async function runCalculator(slug, setup, search) {
 
 const CASES = [
   {
-    slug: 'salary-tax-pakistan',
-    // 150,000/mo = 1,800,000/yr; slab 1.2M–2.2M: 6,000 + 11%×600,000 = 72,000/yr = 6,000/mo; net 144,000.
-    defaults: { resMonthlyTax: 'PKR 6,000', resMonthlyNet: 'PKR 144,000', resAnnualTax: 'PKR 72,000' },
-    // 300,000/mo = 3,600,000/yr; slab 3.2M–4.1M: 316,000 + 25%×400,000 = 416,000/yr = 34,667/mo; net 265,333.
-    changed: {
-      set: { salaryInput: '300000' },
-      expect: { resMonthlyTax: 'PKR 34,667', resMonthlyNet: 'PKR 265,333' }
-    },
-    invalid: { set: { salaryInput: '-1' }, primary: 'resMonthlyNet' }
-  },
-  {
     slug: 'emi-calculator',
     // 500,000 at 16%/yr, 36 mo: r=0.013333; EMI = P·r(1+r)^n/((1+r)^n−1) = 17,579.47 → 17,579.
     defaults: { resEmiMonthly: 'PKR 17,579' },
@@ -420,25 +409,6 @@ const CASES = [
       expect: { resZakatDue: 'PKR 11,250.00', resZakatNet: 'PKR 450,000' }
     },
     invalid: { set: { zakatCash: '-1000' }, primary: 'resZakatDue' }
-  },
-  {
-    slug: 'marla-kanal-converter',
-    // 5 Marla × 272.25 = 1,361.25 sq ft; 0.25 Kanal.
-    defaults: { resSqFt: '1,361.25 sq ft', resKanal: '0.2500' },
-    // 10 Marla × 272.25 = 2,722.50 sq ft.
-    changed: { set: { areaValue: '10' }, expect: { resSqFt: '2,722.50 sq ft' } },
-    invalid: { set: { areaValue: '-5' }, primary: 'resSqFt' }
-  },
-  {
-    slug: 'tola-gold-converter',
-    // 1 Tola = 11.6638 g = 12 Masha = 96 Ratti.
-    defaults: { resGoldGrams: '11.6638 g', resGoldMasha: '12.00', resGoldRatti: '96.00' },
-    // 23.3276 g = 2 Tola; at PKR 388,236/Tola → PKR 776,472.
-    changed: {
-      set: { goldUnit: 'gram', goldWeight: '23.3276', goldRatePerTola: '388236' },
-      expect: { resGoldTola: '2.0000', resGoldValue: 'PKR 776,472' }
-    },
-    invalid: { set: { goldWeight: '-1' }, primary: 'resGoldGrams' }
   },
   {
     slug: 'percentage-calculator',
@@ -488,19 +458,6 @@ const CASES = [
     invalid: { set: { calAge: '0' }, primary: 'resCalMaintain' }
   },
   {
-    slug: 'electricity-bill-pakistan',
-    // 350 units unprotected: energy 350×36.46=12,761; fixed 2kW×400=800; FPA 350×1.19=416.50;
-    // duty 1.5%×13,177.50=197.66; GST 18%×14,175.16=2,551.53; PTV 35 → total 16,761.69 → 16,762.
-    defaults: { resElecTotal: 'PKR 16,762', resElecEnergy: 'PKR 12,761' },
-    // Protected 150 units, 1 kW, FPA 0: energy 100×10.54+50×13.01=1,704.50; fixed 300;
-    // duty 25.57; GST 365.41; PTV 35 → 2,430.48 → 2,430.
-    changed: {
-      set: { elecConsumerCategory: 'protected', elecUnits: '150', elecSanctionedLoad: '1', elecFpaRate: '0' },
-      expect: { resElecTotal: 'PKR 2,430' }
-    },
-    invalid: { set: { elecUnits: '-10' }, primary: 'resElecTotal' }
-  },
-  {
     slug: 'inflation-calculator',
     // 100,000 at 9.5% for 10y: 100,000×1.095^10 = 247,823.
     defaults: { resInfFutureCost: 'PKR 247,823' },
@@ -546,7 +503,7 @@ const CASES = [
     invalid: { set: { salHoursPerWeek: '0' }, primary: 'resSalYearly' }
   },
   {
-    slug: 'solar-savings-pakistan',
+    slug: 'solar-savings-calculator',
     // 900 kWh/mo, 4.5 sun hrs ×0.80: size = 30/3.6 = 8.33 kW;
     // savings 900×$0.16 = $144/mo; payback 8.33×1,800/(144×12) = 8.7 yrs.
     defaults: { resSolSize: '8.33 kW', resSolMonthlySave: 'USD 144', resSolPayback: '8.7 Years' },
@@ -558,14 +515,6 @@ const CASES = [
     },
     invalid: { set: { solSunHours: '0' }, primary: 'resSolSize' }
   }  ,
-  {
-    slug: 'petrol-cost-pakistan',
-    // 100 km / 14 km/L = 7.142857 L x PKR 301 = PKR 2,150; per km 21.50; x22 trips = 47,300.
-    defaults: { resPetrolCost: 'PKR 2,150', resPetrolLitres: '7.14 L', resPetrolPerKm: 'PKR 21.50', resPetrolMonthly: 'PKR 47,300' },
-    // 50 km / 50 km/L = 1 L x 301 = 301; x30 trips = 9,030.
-    changed: { set: { petrolDistance: '50', petrolMileage: '50', petrolTrips: '30' }, expect: { resPetrolCost: 'PKR 301', resPetrolMonthly: 'PKR 9,030' } },
-    invalid: { set: { petrolMileage: '0' }, primary: 'resPetrolCost' }
-  },
   {
     slug: 'savings-goal-calculator',
     // (1,000,000 - 200,000) / 24 = 33,333.33 -> 33,333; contributions 800,000; no return.
@@ -699,10 +648,12 @@ const CASES = [
 
 async function main() {
   // Guard: every published calculator file must have a case, and vice versa.
-  const published = fs
-    .readdirSync(CALC_JS_DIR)
-    .filter((f) => f.endsWith('.js'))
-    .map((f) => f.replace(/\.js$/, ''))
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8')
+  );
+  const published = registry.calculators
+    .filter((c) => c.published)
+    .map((c) => c.slug)
     .sort();
   const covered = CASES.map((c) => c.slug).sort();
   const missing = published.filter((s) => !covered.includes(s));

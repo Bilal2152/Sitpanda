@@ -70,7 +70,7 @@ faqs:
   - q: "How is a car loan monthly payment calculated?"
     a: "The down payment is subtracted from the car price to give the loan amount, which is repaid in equal monthly instalments using the EMI formula. For a PKR 4,000,000 car with 20% down, the loan is PKR 3,200,000; at 18% annual interest over 60 months the monthly payment is PKR 81,259."
   - q: "How much down payment should I make on a car loan?"
-    a: "A larger down payment means a smaller loan, lower monthly payments, and much less total interest, but it ties up more cash upfront. Many banks in Pakistan finance up to a set share of the car's value and require the rest as down payment, so check your lender's limit. Try 20%, 30%, and 50% here to compare the monthly payment against the cash needed on day one."
+    a: "A larger down payment means a smaller loan, lower monthly payments, and much less total interest, but it ties up more cash upfront. Many lenders finance up to a set share of the car's value and require the rest as down payment, so check your lender's limit. Try 20%, 30%, and 50% here to compare the monthly payment against the cash needed on day one."
   - q: "Does a longer loan term make a car cheaper?"
     a: "No — it makes each monthly payment smaller but increases the total interest paid, because the balance is outstanding for longer. Stretching the term is a cash-flow decision, not a saving. Compare the Total Interest and Total Cost figures here at, say, 36, 60, and 84 months before choosing."
   - q: "What costs does this auto loan calculator leave out?"
@@ -83,7 +83,7 @@ faqs:
 2. **Set the Down Payment:** Enter it as a percentage of the price — **20%** in the example, which is PKR 800,000 upfront. Raising the down payment shrinks the loan and every figure that follows from it.
 3. **Enter the Interest Rate:** The annual rate your bank or leasing company quoted, **18%** in the example. Rates vary widely by lender, car age, and borrower profile, so use your actual quote rather than the default.
 4. **Set the Loan Term:** How many months you will repay over — **60 months** (five years) in the example. A longer term lowers the monthly payment but raises the total interest.
-5. **Read the Result:** The headline figure is your fixed monthly payment. The breakdown shows the loan amount, the down payment in rupees, the total interest over the full term, and the true total cost of the car including financing.
+5. **Read the Result:** The headline figure is your fixed monthly payment. The breakdown shows the loan amount, the down payment amount, the total interest over the full term, and the true total cost of the car including financing.
 
 ## Auto Loan Formula
 
@@ -105,7 +105,7 @@ If the rate is 0% — an interest-free family loan, for example — the payment 
 
 ## Assumptions & Limitations
 
-- The rate is treated as a fixed annual rate converted to a monthly rate (annual ÷ 12), with equal end-of-month payments. Floating-rate loans, where the rate resets with a benchmark such as KIBOR, will see payments change over time; re-run the calculator at the new rate to estimate the effect.
+- The rate is treated as a fixed annual rate converted to a monthly rate (annual ÷ 12), with equal end-of-month payments. Floating-rate loans, where the rate resets with a market benchmark rate, will see payments change over time; re-run the calculator at the new rate to estimate the effect.
 - **Insurance, registration, transfer, processing, and documentation fees are not included**, and financed cars usually require comprehensive insurance. Budget for those separately, on top of the down payment.
 - Bank rates, maximum financing share, and maximum term vary by lender, vehicle, and borrower, and Islamic auto financing structures rentals differently from conventional interest. Confirm the exact figures and early-settlement charges with your bank before committing.
-- Inputs are validated (price above zero, down payment 0–90%, rate 0–50%, term 1–120 whole months) and amounts are rounded to the nearest rupee for display, so multiplying the rounded monthly payment by the term may differ from the totals by a few rupees.
+- Inputs are validated (price above zero, down payment 0–90%, rate 0–50%, term 1–120 whole months) and amounts are rounded to the nearest whole currency unit for display, so multiplying the rounded monthly payment by the term may differ from the totals by a few units.

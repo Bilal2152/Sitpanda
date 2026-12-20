@@ -6,27 +6,27 @@
       "title": "Finance Calculators",
       "shortTitle": "Finance",
       "badge": "",
-      "description": "Plan loans, Zakat, savings, retirement, and investments with precision.",
-      "seoTitle": "Finance Calculators Pakistan — Tax, Zakat, EMI & Loans — SitPanda",
-      "meta": "{count} free finance calculators for Pakistan: FBR salary tax, Zakat, EMI, loans, GST, compound interest and savings goals. Instant answers with formulas shown.",
-      "intro": "SitPanda's {count} finance calculators cover the money questions Pakistanis ask most: how much salary tax the FBR will deduct, how much Zakat is due on cash and gold, what a loan or car instalment really costs, and how savings grow over time. Every tool is free, works instantly in your browser, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
-      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are checking a payslip, the <a href=\"/finance/salary-tax-pakistan/\">PK Salary Tax Calculator</a> applies the current FBR slabs to your monthly salary, while the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, monthly and yearly figures. For religious obligations, the <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out nisab and the 2.5% due on cash, gold, silver and investments. Borrowing decisions split three ways: the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> for a fixed monthly instalment, the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> for total interest and payoff, and the <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> when a down payment is involved. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view.</p>\n<p>For growing money, <a href=\"/finance/compound-interest-calculator/\">Compound Interest</a> shows long-term growth, <a href=\"/finance/simple-interest-calculator/\">Simple Interest</a> covers the basic formula taught in schools and used in informal lending, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to save monthly. Business users get the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> (margin versus markup, explained properly) and the <a href=\"/finance/gst-vat-calculator/\">GST Calculator</a> for adding or extracting sales tax. Finally, the <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> shows what rising prices do to the purchasing power of a fixed amount.</p>\n<h2>Pakistan-specific notes</h2>\n<p>Salary tax slabs, Zakat nisab rates and GST percentages change with budgets and market prices, so the relevant tools date their reference data and let you replace it with today's figure. That matters: a Zakat calculation is only as good as the gold and silver rate behind it, and a tax estimate should always state which tax year it uses. Our <a href=\"/guides/pakistan-salary-tax-slabs-guide/\">salary tax slabs guide</a> and <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explain the rules behind the numbers in plain language.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Related everyday costs live in <a href=\"/everyday/\">Everyday Tools</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
+      "description": "Loans, EMI, Zakat, savings, sales tax and investments — with formulas shown.",
+      "seoTitle": "Finance Calculators — EMI, Loans, Zakat & Savings — SitPanda",
+      "meta": "{count} free finance calculators: EMI and loan payments, mortgage, auto loan, Zakat, GST/VAT, compound interest, savings goals and inflation. Instant answers, formulas shown.",
+      "intro": "SitPanda's {count} finance calculators cover the money questions people ask most: what a loan or car payment really costs each month, how much Zakat is due on cash and gold, how sales tax changes a price, and how savings grow over time. Every tool is free, works instantly in your browser in your own currency, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
+      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — just enter your local gold and silver rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, the prefilled figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
       "faqs": [
         {
           "q": "Are these finance calculators free to use?",
           "a": "Yes. All SitPanda finance calculators are completely free, need no signup, and run instantly in your browser. You can copy a summary or share a link that restores your exact inputs and result."
         },
         {
-          "q": "Which calculator should I use for a bank loan in Pakistan?",
-          "a": "Use the EMI Calculator for the fixed monthly instalment on a personal or home loan, the Auto Loan Calculator if you are paying a down payment on a car, and the Loan Calculator to see total interest and how extra payments shorten the term."
+          "q": "Which calculator should I use for a bank loan?",
+          "a": "Use the EMI Calculator for the fixed monthly instalment on a personal or home loan, the Auto Loan Calculator if you are paying a down payment on a car, the Mortgage Calculator for a home loan with an amortisation schedule, and the Loan Calculator to see total interest and how extra payments shorten the term."
         },
         {
-          "q": "How current are the tax and Zakat figures?",
-          "a": "The salary tax tool states its FBR tax year, and the Zakat calculator shows the date of its gold and silver reference rates. Rates move, so replace the prefilled values with today's figures before relying on a result for payment."
+          "q": "Do the calculators work in my currency?",
+          "a": "Yes. The money tools accept any currency and the maths is identical whatever unit you enter. Where a rate matters — such as the gold and silver prices behind the Zakat Nisab, or your local GST/VAT percentage — enter your local figure, since prefilled values are labelled examples."
         },
         {
           "q": "Can I trust the results for financial decisions?",
-          "a": "Each tool shows its formula, validates inputs, and is tested against known answers. They are excellent for estimates and comparisons, but confirm final figures with your bank, employer or tax adviser before signing or paying."
+          "a": "Each tool shows its formula, validates inputs, and is tested against known answers. They are excellent for estimates and comparisons, but confirm final figures with your bank, employer, tax adviser or scholar before signing or paying."
         }
       ]
     },
@@ -115,30 +115,30 @@
       ]
     },
     "everyday": {
-      "title": "Everyday Tools",
+      "title": "Everyday Calculators",
       "shortTitle": "Everyday",
       "badge": "",
-      "description": "Handy utilities for unit conversions, shopping discounts, and daily life.",
-      "seoTitle": "Everyday Calculators Pakistan — Marla, Tola & Bills — SitPanda",
-      "meta": "{count} free everyday calculators for Pakistan: Marla and Kanal, tola gold, electricity bills, petrol cost, solar savings, discounts and unit conversions.",
-      "intro": "These {count} everyday tools solve the practical calculations of Pakistani daily life: converting a plot from Marla to square feet, weighing gold in tola, estimating an electricity bill before it arrives, and working out what a trip costs in petrol. Each one is free, instant, and built around local units and prices rather than generic conversions that ignore how things are actually measured here.",
-      "content": "<h2>Property, gold and household bills</h2>\n<p>Land in Pakistan is quoted in Marla and Kanal, but the Marla itself varies by region, which is why the <a href=\"/everyday/marla-kanal-converter/\">Marla / Kanal Converter</a> lets you pick the standard and converts to square feet, square yards (gaj), square metres and acres. Our <a href=\"/guides/marla-to-square-feet-pakistan-guide/\">Marla guide</a> explains the 225, 250 and 272.25 square-feet standards and where each is used. Gold is traded by the tola, so the <a href=\"/everyday/tola-gold-converter/\">Tola Gold Converter</a> translates between tola, masha, ratti, grams and ounces, with an optional rate for value. For monthly costs, the <a href=\"/everyday/electricity-bill-pakistan/\">Electricity Bill Calculator</a> estimates a bill from units consumed, and the <a href=\"/everyday/solar-savings-pakistan/\">Solar Savings Calculator</a> compares panel size and payback against that bill.</p>\n<h2>Travel, shopping and conversions</h2>\n<p>Before a road trip, the <a href=\"/everyday/petrol-cost-pakistan/\">Petrol Cost Calculator</a> combines distance, your vehicle's mileage and the pump price into trip cost, cost per kilometre and monthly fuel spend; its reference price is dated, so update it with today's rate. Shoppers can check a sale with the <a href=\"/everyday/discount-calculator/\">Discount Calculator</a>, including why stacked discounts do not simply add up. The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants, which makes it the right tool for recipes, luggage limits and imported product specifications.</p>\n<h2>Built for local reality</h2>\n<p>Generic converter sites assume one Marla size, one currency and no load-shedding economics. SitPanda's everyday tools start from Pakistani practice: regional land standards, tola-based gold weights, slab-based electricity billing and petrol priced per litre. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and share links restore your exact figures — useful when sending a plot size to a dealer or a bill estimate to family. Money questions continue in <a href=\"/finance/\">Finance Calculators</a>, and health metrics in <a href=\"/health/\">Health Calculators</a>.</p><p>Because these tools are used at markets, workshops and housing-society offices, they are designed for quick phone use: large inputs, instant results, and a copyable summary. Pin the ones you use weekly and they stay one tap away on the homepage.</p>",
+      "description": "Solar savings, unit conversions and shopping discounts for daily life.",
+      "seoTitle": "Everyday Calculators — Solar, Units & Discounts — SitPanda",
+      "meta": "{count} free everyday calculators: solar panel size and payback, unit conversions for length, weight and temperature, and discount sale prices. Instant, no signup.",
+      "intro": "These {count} everyday tools solve the practical calculations of daily life: sizing a rooftop solar system against your electricity usage, converting between metric and imperial units, and checking what a sale price really saves you. Each one is free, instant, and works wherever you live — enter your local electricity tariff, currency and units rather than relying on someone else’s defaults.",
+      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>",
       "faqs": [
         {
-          "q": "How many square feet are in one Marla?",
-          "a": "It depends on the standard: 272.25 square feet is common in Punjab housing schemes, while 225 and 250 square feet are used in some other regions and older records. The Marla converter lets you select the standard before converting."
+          "q": "How big a solar system do I need?",
+          "a": "Divide your daily electricity use in kWh by your local peak sun hours, then allow for system losses (the calculator uses a 0.80 factor). For example, 20 kWh a day with 5 peak sun hours needs about 20 ÷ (5 × 0.80) = 5 kW of panels. The Solar Savings Calculator does this from your monthly bill and adds generation, savings and payback."
         },
         {
-          "q": "How many grams are in one tola of gold?",
-          "a": "One tola equals 11.6638 grams, and contains 12 masha or 96 ratti. The Tola Gold Converter converts between all of these units and can value the weight at a rate you enter."
+          "q": "How long does rooftop solar take to pay for itself?",
+          "a": "Payback is the installed cost divided by the yearly bill saving. It depends on your electricity tariff, how much of the generation you use yourself, and what exported power earns under net metering or a feed-in tariff. Enter your local tariff and quote in the Solar Savings Calculator for an estimate for your home."
         },
         {
-          "q": "Can I estimate my electricity bill before it arrives?",
-          "a": "Yes. Enter the units (kWh) from your meter reading into the Electricity Bill Calculator for an estimated bill including slab charges and taxes. Treat it as an estimate, since tariffs and adjustments change."
+          "q": "How accurate are the unit conversions?",
+          "a": "They use exact defined constants — for example 1 mile = 1.609344 km and 1 inch = 25.4 mm — and convert in both directions, showing the formula used. Temperature conversions apply the correct offset, so 0 °C is 32 °F, not zero."
         },
         {
-          "q": "Are the petrol prices kept up to date?",
-          "a": "The petrol tool shows a dated reference price and lets you edit it. Pump prices change frequently in Pakistan, so replace the prefilled rate with today's price for an accurate trip cost."
+          "q": "Do stacked discounts simply add up?",
+          "a": "No. An extra 10% off a price already reduced by 20% gives 0.80 × 0.90 = 0.72 of the original, a 28% total discount rather than 30%. The Discount Calculator shows the final price and saving so you can check any offer."
         }
       ]
     },
@@ -153,7 +153,7 @@
     {
       "slug": "salary-tax-pakistan",
       "silo": "finance",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "🇵🇰",
       "title": "Pakistan Salary Tax Calculator 2026-27 (FBR Slabs)",
@@ -180,7 +180,7 @@
     {
       "slug": "marla-kanal-converter",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": true,
       "icon": "📐",
       "title": "Marla to Kanal & Square Feet Converter Pakistan",
@@ -205,7 +205,7 @@
     {
       "slug": "tola-gold-converter",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": true,
       "icon": "🪙",
       "title": "Tola to Gram Gold Converter (Masha, Ratti, Ounce)",
@@ -229,7 +229,7 @@
     {
       "slug": "electricity-bill-pakistan",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "⚡",
       "title": "Pakistan Electricity Bill Calculator 2026 (kWh Units)",
@@ -247,33 +247,33 @@
       ],
       "related": [
         "petrol-cost-pakistan",
-        "solar-savings-pakistan",
+        "solar-savings-calculator",
         "salary-tax-pakistan"
       ],
       "lastReviewed": "2026-12-20",
       "sourceNote": "Source: NEPRA / K-Electric uniform tariff dataset (S.R.O. 279(I)/2026), reviewed 8 December 2026."
     },
     {
-      "slug": "solar-savings-pakistan",
+      "slug": "solar-savings-calculator",
       "silo": "everyday",
       "published": true,
       "featured": false,
       "icon": "☀️",
-      "title": "Solar Panel Size & Savings Calculator Pakistan",
+      "title": "Solar Panel Size & Savings Calculator",
       "shortTitle": "Solar Savings",
-      "metaDescription": "Free solar calculator for Pakistan: find the kW system size for your monthly units, estimated generation, bill savings and payback period instantly.",
+      "metaDescription": "Free solar calculator: find the kW system size for your monthly kWh usage, estimated generation, electricity bill savings and payback period instantly.",
       "keywords": [
         "solar calculator",
+        "solar panel calculator",
         "solar panel sizing",
+        "solar savings calculator",
         "solar payback period",
         "kw system size calculator"
       ],
-      "answerSummary": "In Pakistan, a 1 kW solar system typically generates about 3.6–4.8 kWh per day; system size equals daily units divided by peak sun hours × 0.80.",
-      "dataDependencies": [
-        "electricity-pk.json"
-      ],
+      "answerSummary": "A 1 kW solar system typically generates about 3.6–4.8 kWh per day, depending on peak sun hours where you live. System size in kW equals daily kWh use divided by (peak sun hours × 0.80) — enter your local sun hours, electricity tariff and system cost for your own estimate.",
+      "dataDependencies": [],
       "related": [
-        "electricity-bill-pakistan",
+        "unit-converter",
         "compound-interest-calculator",
         "loan-calculator"
       ],
@@ -282,7 +282,7 @@
     {
       "slug": "petrol-cost-pakistan",
       "silo": "everyday",
-      "published": true,
+      "published": false,
       "featured": false,
       "icon": "⛽",
       "title": "Petrol Cost Calculator Pakistan — Trip & Monthly Fuel",
@@ -297,7 +297,7 @@
       "dataDependencies": [],
       "related": [
         "electricity-bill-pakistan",
-        "solar-savings-pakistan",
+        "solar-savings-calculator",
         "discount-calculator"
       ],
       "lastReviewed": "2026-12-20",
@@ -309,26 +309,25 @@
       "published": true,
       "featured": true,
       "icon": "🕌",
-      "title": "Zakat Calculator Pakistan 2026 — Nisab, Gold & Cash",
+      "title": "Zakat Calculator — Nisab, Gold, Silver & Cash",
       "shortTitle": "Zakat Calculator",
-      "metaDescription": "Free Zakat calculator Pakistan 2026: check 2.5% Zakat on cash, gold, silver and investments against the silver Nisab (612.36g) or gold Nisab (87.48g).",
+      "metaDescription": "Free Zakat calculator: check 2.5% Zakat on cash, gold, silver and investments against the silver Nisab (612.36g) or gold Nisab (87.48g), in your currency.",
       "keywords": [
         "zakat calculator",
-        "nisab rate",
-        "gold zakat calculation",
+        "nisab calculator",
+        "zakat on gold",
+        "zakat on cash",
         "2.5 percent zakat"
       ],
-      "answerSummary": "Zakat is 2.5% of net eligible wealth above Nisab — at the 19 Dec 2026 silver reference rate of PKR 409/g, the silver Nisab is about PKR 250,455.",
-      "dataDependencies": [
-        "zakat-nisab.json"
-      ],
+      "answerSummary": "Zakat is 2.5% of net eligible wealth above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver — multiply by your local gold or silver rate per gram to get the threshold in your currency.",
+      "dataDependencies": [],
       "related": [
-        "tola-gold-converter",
-        "salary-tax-pakistan",
-        "compound-interest-calculator"
+        "compound-interest-calculator",
+        "savings-goal-calculator",
+        "inflation-calculator"
       ],
       "lastReviewed": "2026-12-20",
-      "sourceNote": "Reference rates: APGJSA announced 19 December 2026 (gold PKR 33,285/g, silver PKR 409/g) — replace with today’s rate before paying."
+      "sourceNote": "Example gold and silver reference rates are prefilled in the calculator and labelled as examples — replace them with your local rate per gram before paying."
     },
     {
       "slug": "emi-calculator",
@@ -338,13 +337,13 @@
       "icon": "📊",
       "title": "EMI Calculator (Home, Car & Personal Loan)",
       "shortTitle": "EMI Calculator",
-      "metaDescription": "Free EMI calculator: PKR 500,000 at 16% over 36 months costs PKR 17,579/month. See total interest and principal split for home, car and personal loans.",
+      "metaDescription": "Free EMI calculator: a $10,000 loan at 8% over 36 months costs about $313/month. See total interest and the principal split for home, car and personal loans.",
       "keywords": [
         "emi calculator",
         "monthly installment",
         "loan emi"
       ],
-      "answerSummary": "A PKR 500,000 loan at 16% annual interest over 36 months has an EMI of PKR 17,579 per month; at 0% interest it is PKR 13,889 per month.",
+      "answerSummary": "A $10,000 loan at 8% annual interest over 36 months has an EMI of about $313 per month; at 0% interest it is $278 per month.",
       "dataDependencies": [],
       "related": [
         "loan-calculator",
@@ -384,13 +383,13 @@
       "icon": "📈",
       "title": "Compound Interest Calculator — Savings Growth & APY",
       "shortTitle": "Compound Interest",
-      "metaDescription": "Free compound interest calculator: PKR 100,000 at 10% for 10 years grows to PKR 259,374. Add monthly contributions and compare compounding frequency.",
+      "metaDescription": "Free compound interest calculator: $10,000 at 10% for 10 years grows to $25,937. Add monthly contributions and compare compounding frequency.",
       "keywords": [
         "compound interest",
         "investment growth",
         "compounding calculator"
       ],
-      "answerSummary": "PKR 100,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about PKR 259,374 before any monthly contributions.",
+      "answerSummary": "$10,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about $25,937 before any monthly contributions.",
       "dataDependencies": [],
       "related": [
         "savings-goal-calculator",
@@ -407,13 +406,13 @@
       "icon": "🎯",
       "title": "Savings Goal Calculator — Monthly Saving Needed",
       "shortTitle": "Savings Goal",
-      "metaDescription": "Free savings goal calculator: to reach PKR 1,000,000 in 24 months with PKR 200,000 saved, set aside PKR 33,333 a month. Optional return included.",
+      "metaDescription": "Free savings goal calculator: to reach $50,000 in 24 months with $10,000 already saved, set aside about $1,667 a month. Optional return included.",
       "keywords": [
         "savings calculator",
         "monthly savings target",
         "financial goal"
       ],
-      "answerSummary": "To reach PKR 1,000,000 in 24 months starting with PKR 200,000 saved, you need to save PKR 33,333 per month with no return. Add an expected annual return and the required monthly saving falls.",
+      "answerSummary": "To reach $50,000 in 24 months starting with $10,000 saved, you need to save about $1,667 per month with no return. Add an expected annual return and the required monthly saving falls.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
@@ -430,13 +429,13 @@
       "icon": "💼",
       "title": "Profit Margin & Markup Calculator — Margin vs Markup",
       "shortTitle": "Profit Margin",
-      "metaDescription": "Free profit margin calculator: buy at PKR 800, sell at PKR 1,000 and profit is PKR 200 — a 20% margin but 25% markup. See both figures instantly, free.",
+      "metaDescription": "Free profit margin calculator: buy at $800, sell at $1,000 and profit is $200 — a 20% margin but 25% markup. See both figures instantly, free.",
       "keywords": [
         "profit margin calculator",
         "markup vs margin",
         "ecommerce pricing"
       ],
-      "answerSummary": "Buying at PKR 800 and selling at PKR 1,000 gives PKR 200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
+      "answerSummary": "Buying at $800 and selling at $1,000 gives $200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
       "dataDependencies": [],
       "related": [
         "gst-vat-calculator",
@@ -464,7 +463,7 @@
       "related": [
         "emi-calculator",
         "loan-calculator",
-        "marla-kanal-converter"
+        "savings-goal-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -518,19 +517,21 @@
       "published": true,
       "featured": false,
       "icon": "🚗",
-      "title": "Auto Loan Calculator Pakistan — Car EMI & Down Payment",
+      "title": "Auto Loan Calculator — Car Payment & Down Payment",
       "shortTitle": "Auto Loan",
-      "metaDescription": "Free car loan calculator: a PKR 4,000,000 car with 20% down at 18% over 60 months costs PKR 81,259 a month. See loan, interest and total cost.",
+      "metaDescription": "Free car loan calculator: a $40,000 car with 20% down at 8% over 60 months costs about $649 a month. See loan amount, total interest and total cost.",
       "keywords": [
         "car loan calculator",
+        "auto loan calculator",
+        "car payment calculator",
         "auto finance"
       ],
-      "answerSummary": "A PKR 4,000,000 car with 20% down (PKR 800,000) leaves a PKR 3,200,000 loan. At 18% over 60 months the monthly payment is PKR 81,259 and total interest PKR 1,675,538.",
+      "answerSummary": "A $40,000 car with 20% down ($8,000) leaves a $32,000 loan. At 8% over 60 months the monthly payment is about $649 and total interest about $6,931.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
         "loan-calculator",
-        "petrol-cost-pakistan"
+        "mortgage-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -542,12 +543,12 @@
       "icon": "➕",
       "title": "Simple Interest Calculator — I = P × R × T",
       "shortTitle": "Simple Interest",
-      "metaDescription": "Free simple interest calculator: PKR 100,000 at 10% for 3 years earns PKR 30,000 interest, PKR 130,000 total. Uses I = P × R × T with no compounding.",
+      "metaDescription": "Free simple interest calculator: $10,000 at 10% for 3 years earns $3,000 interest, $13,000 total. Uses I = P × R × T with no compounding.",
       "keywords": [
         "simple interest",
         "interest formula"
       ],
-      "answerSummary": "PKR 100,000 at 10% simple interest for 3 years earns PKR 30,000, for a total of PKR 130,000. Simple interest is principal × rate × time, with no interest on interest.",
+      "answerSummary": "$10,000 at 10% simple interest for 3 years earns $3,000, for a total of $13,000. Simple interest is principal × rate × time, with no interest on interest.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
@@ -587,17 +588,17 @@
       "icon": "💵",
       "title": "Salary Converter — Hourly, Monthly & Yearly Pay",
       "shortTitle": "Salary Converter",
-      "metaDescription": "Free salary converter: turn hourly wages into daily, weekly, monthly and yearly pay (and back) in PKR, USD, GBP, EUR, AED and SAR instantly.",
+      "metaDescription": "Free salary converter: turn hourly wages into daily, weekly, monthly and yearly pay (and back) in USD, EUR, GBP, AED, SAR and more, instantly.",
       "keywords": [
         "wage calculator",
         "hourly wage calculator",
         "daily salary calculator",
         "yearly salary calculator"
       ],
-      "answerSummary": "A PKR 150,000 monthly salary equals PKR 1,800,000 per year; hourly, daily and weekly equivalents depend on your working hours and days per week.",
+      "answerSummary": "A $5,000 monthly salary equals $60,000 per year; hourly, daily and weekly equivalents depend on your working hours and days per week.",
       "dataDependencies": [],
       "related": [
-        "salary-tax-pakistan",
+        "savings-goal-calculator",
         "percentage-calculator",
         "inflation-calculator"
       ],
@@ -631,19 +632,20 @@
       "published": true,
       "featured": true,
       "icon": "📉",
-      "title": "Inflation Calculator Pakistan — Purchasing Power",
+      "title": "Inflation Calculator — Purchasing Power Over Time",
       "shortTitle": "Inflation Calculator",
-      "metaDescription": "Free inflation calculator: PKR 100,000 at 8% inflation costs PKR 215,892 in 10 years. See future prices and lost purchasing power instantly.",
+      "metaDescription": "Free inflation calculator: $10,000 at 8% inflation becomes $21,589 in 10 years. See future prices and how much purchasing power cash loses.",
       "keywords": [
         "inflation calculator",
-        "purchasing power"
+        "purchasing power calculator",
+        "future price calculator"
       ],
-      "answerSummary": "At 8% annual inflation, something costing PKR 100,000 today will cost about PKR 215,892 in 10 years, halving purchasing power roughly every 9 years.",
+      "answerSummary": "At 8% annual inflation, something costing $10,000 today will cost about $21,589 in 10 years, and the purchasing power of a fixed amount roughly halves every 9 years.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
         "salary-calculator",
-        "salary-tax-pakistan"
+        "savings-goal-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -720,15 +722,18 @@
       "published": true,
       "featured": false,
       "icon": "🧮",
-      "title": "GST Calculator Pakistan — Add or Remove 18% Sales Tax",
-      "shortTitle": "GST / Sales Tax",
-      "metaDescription": "Free GST calculator for Pakistan: add 18% sales tax to PKR 10,000 for PKR 11,800, or extract tax from a tax-inclusive price. Any rate, instant result.",
+      "title": "GST / VAT Calculator — Add or Remove Sales Tax",
+      "shortTitle": "GST / VAT",
+      "metaDescription": "Free GST/VAT calculator: add sales tax to a price or extract tax from a tax-inclusive total at any editable rate — for example, 18% on 10,000 gives 11,800.",
       "keywords": [
         "gst calculator",
-        "vat inclusive exclusive",
-        "sales tax"
+        "vat calculator",
+        "sales tax calculator",
+        "add gst",
+        "remove vat",
+        "tax inclusive exclusive"
       ],
-      "answerSummary": "Adding Pakistan’s standard 18% GST to PKR 10,000 gives PKR 1,800 tax and a PKR 11,800 total. To extract tax from PKR 11,800, divide by 1.18 to get PKR 10,000 before tax.",
+      "answerSummary": "Adding 18% GST/VAT to 10,000 gives 1,800 tax and an 11,800 total. To extract tax from 11,800, divide by 1.18 to get 10,000 before tax. Edit the rate to match your country, state or province.",
       "dataDependencies": [],
       "related": [
         "profit-margin-calculator",
@@ -1404,9 +1409,9 @@
       "answerSummary": "100 kilometres equals 62.1371 miles, and 1 mile equals exactly 1.609344 km. Convert length, weight, temperature, area, volume and speed with exact constants.",
       "dataDependencies": [],
       "related": [
-        "marla-kanal-converter",
-        "tola-gold-converter",
-        "discount-calculator"
+        "discount-calculator",
+        "solar-savings-calculator",
+        "percentage-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1418,18 +1423,18 @@
       "icon": "🏷️",
       "title": "Discount Calculator — Sale Price & Money Saved",
       "shortTitle": "Discount Calc",
-      "metaDescription": "Free discount calculator: 20% off PKR 5,000 is PKR 4,000, saving PKR 1,000. Enter any price and percent off for sale price and savings instantly.",
+      "metaDescription": "Free discount calculator: 20% off $5,000 is $4,000, saving $1,000. Enter any price and percent off for the sale price and savings instantly.",
       "keywords": [
         "discount calculator",
         "percent off calculator",
         "sale price"
       ],
-      "answerSummary": "20% off PKR 5,000 gives a sale price of PKR 4,000 and saves PKR 1,000. Enter the original price and discount percentage to see the final price and exactly how much you save.",
+      "answerSummary": "20% off $5,000 gives a sale price of $4,000 and saves $1,000. Enter the original price and discount percentage to see the final price and exactly how much you save.",
       "dataDependencies": [],
       "related": [
         "percentage-calculator",
         "profit-margin-calculator",
-        "petrol-cost-pakistan"
+        "gst-vat-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1604,7 +1609,7 @@
       "answerSummary": "Enter any two electrical values—voltage, current, resistance, or watts—to compute the remaining two.",
       "dataDependencies": [],
       "related": [
-        "solar-savings-pakistan",
+        "solar-savings-calculator",
         "electricity-bill-pakistan",
         "scientific-calculator"
       ],

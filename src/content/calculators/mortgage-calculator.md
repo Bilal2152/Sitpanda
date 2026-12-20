@@ -6,7 +6,7 @@ ui: |
         <label for="mortCurrency">Currency</label>
         <div class="input-row">
           <select id="mortCurrency">
-            <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+            <option value="PKR" selected>PKR</option>
             <option value="USD">USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
@@ -147,8 +147,7 @@ Suppose you purchase a home for **PKR 15,000,000** with a **20% down payment (PK
 
 ## Assumptions & Limitations
 
-- Models a **fixed-rate** reducing-balance mortgage. In markets like Pakistan (where home finance is often linked to 1-Year KIBOR + bank spread) or adjustable-rate mortgages (ARMs), monthly payments reset periodically when benchmark rates change.
+- Models a **fixed-rate** reducing-balance mortgage. With adjustable-rate mortgages (ARMs) or other floating-rate home finance linked to a benchmark rate plus a lender spread, monthly payments reset periodically when benchmark rates change.
 - Upfront closing costs—such as stamp duty, property registration fees, bank legal/valuation charges, and Takaful/life insurance—are separate from the loan principal.
-- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](- Checking plot dimensions before buying? Convert between Marla, Kanal, and Square Yards with our [Marla & Kanal Converter](/everyday/marla-kanal-converter/).
-).
+- Checking property dimensions before buying? Convert area, length, and other measurements with our [Unit Converter](/everyday/unit-converter/).
 

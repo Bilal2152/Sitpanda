@@ -90,8 +90,8 @@ faqs:
     a: "Working a standard 40-hour week for 52 weeks (2,080 hours/year), 30/hour equals62,400 per year (5,200/month), and33.03/hour equals 68,702.40 per year (5,725.20/month) before taxes."
   - q: "How do I convert annual salary to bi-weekly pay?"
     a: "Divide your annual gross salary by 26 (since there are 52 weeks in a year and bi-weekly pay occurs every 2 weeks). For example, 112,000 per year divided by 26 equals 4,307.69 per bi-weekly paycheck."
-  - q: "How do I calculate Pakistani income tax on my monthly or annual salary?"
-    a: "Once you convert your pay into monthly or annual gross PKR here, enter that figure into our Pakistan Salary Tax Calculator to see exact FBR tax slabs and net take-home pay."
+  - q: "Does this calculator work out income tax or take-home pay?"
+    a: "No — it converts gross pay between hourly, daily, weekly, bi-weekly, monthly, and yearly figures. Income tax, pension, and insurance deductions vary by country and employer, so apply your local rules to the monthly or annual gross figure you get here. To plan what your monthly pay can cover, try our EMI Calculator or Savings Goal Calculator."
 ---
 
 ## How to Use the Salary & Wage Converter
@@ -117,13 +117,12 @@ From **Annual Salary**, every other period is derived consistently:
 
 ### Worked Examples
 
-- **Example 1 (Pakistan Monthly to Per-Day Salary):** A monthly salary of **PKR 100,000** equals **PKR 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **PKR 4,615.38/day** and hourly rate is **PKR 576.92/hour**.
+- **Example 1 (Monthly to Per-Day Salary):** A monthly salary of **PKR 100,000** equals **PKR 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **PKR 4,615.38/day** and hourly rate is **PKR 576.92/hour**.
 - **Example 2 (Hourly to Yearly Wage):** Earning **33.03/hour** at `40` hours/week equals 33.03 × 2,080 = **68,702.40/year** (**5,725.20/month**).
 - **Example 3 (Annual to Bi-Weekly Pay):** An annual salary of **112,000/year** divided by `26` pay periods equals **4,307.69 bi-weekly**.
 
 ## Assumptions & Related Tools
 
-- Figures represent **gross pay** before income tax, EOBI/provident fund, or health insurance deductions.
-- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](- Need net take-home pay in Pakistan after FBR slabs? Use our [Pakistan Salary Tax Calculator](/finance/salary-tax-pakistan/).
-).
+- Figures represent **gross pay** before income tax, pension/provident fund, or health insurance deductions.
+- Planning around your monthly pay? Estimate a fixed monthly instalment with our [EMI Calculator](/finance/emi-calculator/), or work out a monthly deposit with our [Savings Goal Calculator](/finance/savings-goal-calculator/).
 

@@ -2,14 +2,12 @@
   "currency": "PKR",
   "zakatRatePercent": 2.5,
   "goldNisabGrams": 87.48,
-  "goldNisabTola": 7.5,
   "silverNisabGrams": 612.36,
-  "silverNisabTola": 52.5,
   "defaultReferenceRatesPKR": {
     "goldPerGram": 33285,
     "silverPerGram": 409
   },
-  "source": "APGJSA (All Pakistan Gems & Jewellers Sarafa Association) announced rates, 19 December 2026; Nisab benchmarks 7.5 tola gold / 52.5 tola silver",
+  "source": "Example reference rates prefilled in the calculator; Nisab benchmarks are 87.48g gold / 612.36g silver",
   "lastReviewed": "2026-12-20",
-  "notes": "Reference rates announced 19 December 2026. Replace with today’s local market gold/silver rate per gram inside the calculator before paying Zakat."
+  "notes": "Example rates only. Replace with today's local market gold/silver rate per gram inside the calculator before paying Zakat."
 }
