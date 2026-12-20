@@ -343,21 +343,48 @@ function buildSite() {
     const siloDir = path.join(DIST, siloKey);
     ensureDir(siloDir);
 
+    const fillCount = (t) => (t || '').replaceAll('{count}', String(tools.length));
+    const hubFaqs = siloInfo.faqs || [];
+    const hubSchemas = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: fillCount(siloInfo.seoTitle) || siloInfo.title,
+        description: fillCount(siloInfo.meta) || siloInfo.description,
+        url: `${baseUrl}/${siloKey}/`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: tools.length,
+          itemListElement: tools.map((c, i) => ({
+            '@type': 'ListItem', position: i + 1, name: c.shortTitle,
+            url: `${baseUrl}/${c.silo}/${c.slug}/`
+          }))
+        }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: siloInfo.shortTitle, item: `${baseUrl}/${siloKey}/` }
+        ]
+      }
+    ];
+    if (hubFaqs.length) hubSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: hubFaqs.map((f) => ({
+        '@type': 'Question', name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    });
     const hubHtml = renderVars(hubTpl, {
       head: buildHead({
-        title: `${siloInfo.title} — ${site.name}`,
-        metaDescription: siloInfo.description,
+        title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
+        metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        schemas: [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-              { '@type': 'ListItem', position: 2, name: siloInfo.shortTitle, item: `${baseUrl}/${siloKey}/` }
-            ]
-          }
-        ]
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+        schemas: hubSchemas
       }),
       header: headerHtml,
       footer: footerHtml,
@@ -367,6 +394,9 @@ function buildSite() {
       siloTitle: siloInfo.title,
       siloBadgeHtml: siloInfo.badge ? `<span class="badge">${siloInfo.badge}</span>` : '',
       siloDescription: siloInfo.description,
+      siloIntro: fillCount(siloInfo.intro),
+      siloContent: siloInfo.content || '',
+      siloFaqs: renderFaqs(hubFaqs),
       siloCards: tools.map((c) => renderCard(c, siloInfo.shortTitle)).join('\n')
     });
     fs.writeFileSync(path.join(siloDir, 'index.html'), hubHtml, 'utf8');
@@ -443,7 +473,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=23">\n<link rel="stylesheet" href="/assets/css/blog.css?v=23">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=24">\n<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
         schemas
       }),
       header: headerHtml,
@@ -501,7 +531,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=23">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
           ads: false
         }),
         header: headerHtml,
@@ -610,7 +640,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=23">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
           schemas
         }),
         header: headerHtml,
@@ -641,7 +671,7 @@ function buildSite() {
         title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
         metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=23">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
         schemas: [
           {
             '@context': 'https://schema.org',

@@ -6,31 +6,141 @@
       "title": "Finance Calculators",
       "shortTitle": "Finance",
       "badge": "",
-      "description": "Plan loans, Zakat, savings, retirement, and investments with precision."
+      "description": "Plan loans, Zakat, savings, retirement, and investments with precision.",
+      "seoTitle": "Finance Calculators Pakistan — Tax, Zakat, EMI & Loans — SitPanda",
+      "meta": "{count} free finance calculators for Pakistan: FBR salary tax, Zakat, EMI, loans, GST, compound interest and savings goals. Instant answers with formulas shown.",
+      "intro": "SitPanda's {count} finance calculators cover the money questions Pakistanis ask most: how much salary tax the FBR will deduct, how much Zakat is due on cash and gold, what a loan or car instalment really costs, and how savings grow over time. Every tool is free, works instantly in your browser, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
+      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are checking a payslip, the <a href=\"/finance/salary-tax-pakistan/\">PK Salary Tax Calculator</a> applies the current FBR slabs to your monthly salary, while the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, monthly and yearly figures. For religious obligations, the <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out nisab and the 2.5% due on cash, gold, silver and investments. Borrowing decisions split three ways: the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> for a fixed monthly instalment, the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> for total interest and payoff, and the <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> when a down payment is involved. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view.</p>\n<p>For growing money, <a href=\"/finance/compound-interest-calculator/\">Compound Interest</a> shows long-term growth, <a href=\"/finance/simple-interest-calculator/\">Simple Interest</a> covers the basic formula taught in schools and used in informal lending, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to save monthly. Business users get the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> (margin versus markup, explained properly) and the <a href=\"/finance/gst-vat-calculator/\">GST Calculator</a> for adding or extracting sales tax. Finally, the <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> shows what rising prices do to the purchasing power of a fixed amount.</p>\n<h2>Pakistan-specific notes</h2>\n<p>Salary tax slabs, Zakat nisab rates and GST percentages change with budgets and market prices, so the relevant tools date their reference data and let you replace it with today's figure. That matters: a Zakat calculation is only as good as the gold and silver rate behind it, and a tax estimate should always state which tax year it uses. Our <a href=\"/guides/pakistan-salary-tax-slabs-guide/\">salary tax slabs guide</a> and <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explain the rules behind the numbers in plain language.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Related everyday costs live in <a href=\"/everyday/\">Everyday Tools</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
+      "faqs": [
+        {
+          "q": "Are these finance calculators free to use?",
+          "a": "Yes. All SitPanda finance calculators are completely free, need no signup, and run instantly in your browser. You can copy a summary or share a link that restores your exact inputs and result."
+        },
+        {
+          "q": "Which calculator should I use for a bank loan in Pakistan?",
+          "a": "Use the EMI Calculator for the fixed monthly instalment on a personal or home loan, the Auto Loan Calculator if you are paying a down payment on a car, and the Loan Calculator to see total interest and how extra payments shorten the term."
+        },
+        {
+          "q": "How current are the tax and Zakat figures?",
+          "a": "The salary tax tool states its FBR tax year, and the Zakat calculator shows the date of its gold and silver reference rates. Rates move, so replace the prefilled values with today's figures before relying on a result for payment."
+        },
+        {
+          "q": "Can I trust the results for financial decisions?",
+          "a": "Each tool shows its formula, validates inputs, and is tested against known answers. They are excellent for estimates and comparisons, but confirm final figures with your bank, employer or tax adviser before signing or paying."
+        }
+      ]
     },
     "health": {
       "title": "Health & Fitness",
       "shortTitle": "Health",
       "badge": "",
-      "description": "Track your body mass, calories, hydration, and wellness metrics."
+      "description": "Track your body mass, calories, hydration, and wellness metrics.",
+      "seoTitle": "Health Calculators — BMI, BMR, Calories & Body Fat — SitPanda",
+      "meta": "{count} free health calculators: BMI, BMR, daily calories, macros, body fat and ideal weight. Instant estimates with formulas and healthy ranges explained.",
+      "intro": "SitPanda's {count} health calculators turn a few body measurements into the numbers people actually plan around: body mass index, basal metabolic rate, daily calorie needs, macro targets, body fat percentage and a healthy weight range. They are free, private — everything runs in your browser — and each result comes with the formula and context needed to interpret it sensibly.",
+      "content": "<h2>Start with BMI, then go deeper</h2>\n<p>The <a href=\"/health/bmi-calculator/\">BMI Calculator</a> is the quick screening number: weight relative to height, with the standard healthy range. It cannot tell muscle from fat, so pair it with the <a href=\"/health/body-fat-calculator/\">Body Fat Calculator</a>, which uses the US Navy tape method (waist, neck and, for women, hip measurements) to estimate body fat percentage and category. The <a href=\"/health/ideal-weight-calculator/\">Ideal Weight Calculator</a> shows several established formulas side by side plus the healthy BMI weight range for your height, which is more honest than any single target number.</p>\n<h2>Calories and macros for eating plans</h2>\n<p>Energy planning starts with the <a href=\"/health/bmr-calculator/\">BMR Calculator</a>: the calories your body burns at rest, using the Mifflin-St Jeor equation. Multiply by activity and you get maintenance calories, which the <a href=\"/health/calorie-calculator/\">Calorie Calculator</a> adjusts for weight loss or gain goals. Once a calorie target is set, the <a href=\"/health/macro-calculator/\">Macro Calculator</a> splits it into protein, carbohydrate and fat grams for balanced, high-protein or low-carb approaches. Used together, these three tools take you from body measurements to a daily eating target in about a minute.</p>\n<h2>Estimates, not medical advice</h2>\n<p>Every health result here is an estimate from population formulas, not a measurement of your body and not medical advice. Tape measurements, activity guesses and formula choice can each shift results, so treat the numbers as planning guides and trends rather than verdicts. If you are pregnant, managing a medical condition, or making significant diet changes, talk to a doctor or registered dietitian. Inputs are validated, formulas are displayed, and nothing you enter leaves your device. For the money side of a fitness plan, see <a href=\"/finance/\">Finance Calculators</a>; for everyday conversions, <a href=\"/everyday/\">Everyday Tools</a>.</p><p>Track results over weeks rather than reacting to single readings: weigh and measure at the same time of day, keep the same tape positions, and let the trend — not daily fluctuation — guide adjustments to food and training.</p>",
+      "faqs": [
+        {
+          "q": "What is a healthy BMI range?",
+          "a": "For adults, a BMI between 18.5 and 24.9 is generally classed as healthy, 25 to 29.9 as overweight, and 30 or above as obese. BMI is a screening tool and does not distinguish muscle from fat."
+        },
+        {
+          "q": "What is the difference between BMR and daily calories?",
+          "a": "BMR is the energy your body uses at complete rest. Daily calorie needs (TDEE) multiply BMR by an activity factor, and that maintenance figure is what you adjust up or down for weight gain or loss."
+        },
+        {
+          "q": "How accurate is the body fat calculator?",
+          "a": "The US Navy tape method is a reasonable estimate when measurements are taken carefully, but it can be off by a few percentage points. Use it to track change over time rather than as an exact figure."
+        },
+        {
+          "q": "Is my health data stored or shared?",
+          "a": "No. Calculations run entirely in your browser, and SitPanda does not collect the measurements you enter. Share links only contain the values in the URL you choose to copy."
+        }
+      ]
     },
     "math": {
       "title": "Math & Science",
       "shortTitle": "Math",
       "badge": "",
-      "description": "Fast, accurate solutions for students, teachers, and professionals."
+      "description": "Fast, accurate solutions for students, teachers, and professionals.",
+      "seoTitle": "Math Calculators — Percentage, Average & Fractions — SitPanda",
+      "meta": "{count} free math calculators with worked answers: percentage change, mean median and mode, and fraction arithmetic simplified. Instant results, formulas shown.",
+      "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages and fractions. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free — the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
+      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All three tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>",
+      "faqs": [
+        {
+          "q": "How do I calculate percentage increase?",
+          "a": "Subtract the original value from the new value, divide by the original value, and multiply by 100. For example, 100 rising to 150 is a 50% increase. The Percentage Calculator does this and labels the base value."
+        },
+        {
+          "q": "What is the difference between mean, median and mode?",
+          "a": "The mean is the total divided by the count, the median is the middle value when sorted, and the mode is the most frequent value. The Average Calculator reports all three plus range, sum and count."
+        },
+        {
+          "q": "How are fractions simplified?",
+          "a": "Both numerator and denominator are divided by their greatest common divisor. For example, 19/12 is already simplest and equals 1 7/12 or 1.5833 as a decimal, which the Fraction Calculator shows together."
+        },
+        {
+          "q": "Are these math calculators suitable for students?",
+          "a": "Yes. They show formulas and worked results, handle common edge cases like division by zero with clear errors, and need no signup, so they work well for checking homework and exam practice."
+        }
+      ]
     },
     "date": {
       "title": "Date & Time",
       "shortTitle": "Date",
       "badge": "",
-      "description": "Age, working days, countdowns, and sleep cycle calculators."
+      "description": "Age, working days, countdowns, and sleep cycle calculators.",
+      "seoTitle": "Date Calculators — Age, Days Between & Working Days — SitPanda",
+      "meta": "{count} free date calculators: exact age in years months and days, days between two dates, and working days excluding weekends. Instant and accurate, no signup.",
+      "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, and how many working days a period contains. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
+      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, CNIC and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>",
+      "faqs": [
+        {
+          "q": "How is exact age calculated?",
+          "a": "Age is counted in completed years, then completed months, then remaining days from the date of birth to the target date. The Age Calculator also shows total days and your birth weekday."
+        },
+        {
+          "q": "Does the date difference include both start and end dates?",
+          "a": "By default it counts the days between the dates, so consecutive days differ by one. Turn on the inclusive option to count both the first and last day, which adds one to the total."
+        },
+        {
+          "q": "How are working days counted?",
+          "a": "Saturdays and Sundays are excluded, and you can subtract a number of public holidays. The Working Days Calculator also shows total days and weekend days so the count is easy to verify."
+        },
+        {
+          "q": "Why do date results sometimes differ by one day?",
+          "a": "Usually because of inclusive versus exclusive counting, or time-zone conversion in other tools. SitPanda uses UTC calendar maths and labels its counting method to avoid the one-day shift."
+        }
+      ]
     },
     "everyday": {
       "title": "Everyday Tools",
       "shortTitle": "Everyday",
       "badge": "",
-      "description": "Handy utilities for unit conversions, shopping discounts, and daily life."
+      "description": "Handy utilities for unit conversions, shopping discounts, and daily life.",
+      "seoTitle": "Everyday Calculators Pakistan — Marla, Tola & Bills — SitPanda",
+      "meta": "{count} free everyday calculators for Pakistan: Marla and Kanal, tola gold, electricity bills, petrol cost, solar savings, discounts and unit conversions.",
+      "intro": "These {count} everyday tools solve the practical calculations of Pakistani daily life: converting a plot from Marla to square feet, weighing gold in tola, estimating an electricity bill before it arrives, and working out what a trip costs in petrol. Each one is free, instant, and built around local units and prices rather than generic conversions that ignore how things are actually measured here.",
+      "content": "<h2>Property, gold and household bills</h2>\n<p>Land in Pakistan is quoted in Marla and Kanal, but the Marla itself varies by region, which is why the <a href=\"/everyday/marla-kanal-converter/\">Marla / Kanal Converter</a> lets you pick the standard and converts to square feet, square yards (gaj), square metres and acres. Our <a href=\"/guides/marla-to-square-feet-pakistan-guide/\">Marla guide</a> explains the 225, 250 and 272.25 square-feet standards and where each is used. Gold is traded by the tola, so the <a href=\"/everyday/tola-gold-converter/\">Tola Gold Converter</a> translates between tola, masha, ratti, grams and ounces, with an optional rate for value. For monthly costs, the <a href=\"/everyday/electricity-bill-pakistan/\">Electricity Bill Calculator</a> estimates a bill from units consumed, and the <a href=\"/everyday/solar-savings-pakistan/\">Solar Savings Calculator</a> compares panel size and payback against that bill.</p>\n<h2>Travel, shopping and conversions</h2>\n<p>Before a road trip, the <a href=\"/everyday/petrol-cost-pakistan/\">Petrol Cost Calculator</a> combines distance, your vehicle's mileage and the pump price into trip cost, cost per kilometre and monthly fuel spend; its reference price is dated, so update it with today's rate. Shoppers can check a sale with the <a href=\"/everyday/discount-calculator/\">Discount Calculator</a>, including why stacked discounts do not simply add up. The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants, which makes it the right tool for recipes, luggage limits and imported product specifications.</p>\n<h2>Built for local reality</h2>\n<p>Generic converter sites assume one Marla size, one currency and no load-shedding economics. SitPanda's everyday tools start from Pakistani practice: regional land standards, tola-based gold weights, slab-based electricity billing and petrol priced per litre. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and share links restore your exact figures — useful when sending a plot size to a dealer or a bill estimate to family. Money questions continue in <a href=\"/finance/\">Finance Calculators</a>, and health metrics in <a href=\"/health/\">Health Calculators</a>.</p><p>Because these tools are used at markets, workshops and housing-society offices, they are designed for quick phone use: large inputs, instant results, and a copyable summary. Pin the ones you use weekly and they stay one tap away on the homepage.</p>",
+      "faqs": [
+        {
+          "q": "How many square feet are in one Marla?",
+          "a": "It depends on the standard: 272.25 square feet is common in Punjab housing schemes, while 225 and 250 square feet are used in some other regions and older records. The Marla converter lets you select the standard before converting."
+        },
+        {
+          "q": "How many grams are in one tola of gold?",
+          "a": "One tola equals 11.6638 grams, and contains 12 masha or 96 ratti. The Tola Gold Converter converts between all of these units and can value the weight at a rate you enter."
+        },
+        {
+          "q": "Can I estimate my electricity bill before it arrives?",
+          "a": "Yes. Enter the units (kWh) from your meter reading into the Electricity Bill Calculator for an estimated bill including slab charges and taxes. Treat it as an estimate, since tariffs and adjustments change."
+        },
+        {
+          "q": "Are the petrol prices kept up to date?",
+          "a": "The petrol tool shows a dated reference price and lets you edit it. Pump prices change frequently in Pakistan, so replace the prefilled rate with today's price for an accurate trip cost."
+        }
+      ]
     },
     "business": {
       "title": "Business & Tech",
