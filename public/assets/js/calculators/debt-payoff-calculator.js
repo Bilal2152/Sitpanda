@@ -1,0 +1,30 @@
+(function initDebtPayoff() {
+  const U = window.SitPandaUtils, C = window.SitPandaCalc;
+  const IDS = ['resCcTime','resCcInterest','resCcTotal','resCcFirstInterest','resCcDate'];
+  function calculate() {
+    const cur = document.getElementById('ccCurrency').value || 'USD';
+    ['pfxCcBalance','pfxCcPayment'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = cur; });
+    const v = U.validateFields({
+      balance: ['ccBalance', { label: 'the card balance', min: 0, minExclusive: true }],
+      apr: ['ccApr', { label: 'the APR (0% is allowed)', min: 0, max: 100 }],
+      payment: ['ccPayment', { label: 'the monthly payment', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) return C.showError(v.error, IDS);
+    const { balance, apr, payment } = v.values;
+    const firstInterest = balance * apr / 1200;
+    if (payment <= firstInterest) return C.showError(`That payment does not cover the first month's interest (${U.formatCurrency(firstInterest, cur, 0)}), so the balance would never fall. Increase the monthly payment.`, IDS);
+    C.clearError();
+    let bal = balance, months = 0, interest = 0;
+    while (bal > 0.005 && months < 1200) { const i = bal * apr / 1200; interest += i; bal -= Math.min(bal, payment - i); months++; }
+    const d = new Date(); d.setMonth(d.getMonth() + months);
+    document.getElementById('resCcTime').textContent = `${Math.floor(months / 12)} years ${months % 12} months (${months} months)`;
+    document.getElementById('resCcInterest').textContent = U.formatCurrency(interest, cur, 0);
+    document.getElementById('resCcTotal').textContent = U.formatCurrency(balance + interest, cur, 0);
+    document.getElementById('resCcFirstInterest').textContent = U.formatCurrency(firstInterest, cur, 0);
+    document.getElementById('resCcDate').textContent = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+  C.onAnyChange(calculate);
+  C.bindCopy('copyCcResult', () => `SitPanda Credit Card Payoff\nDebt-free in: ${document.getElementById('resCcTime').textContent}\nTotal interest: ${document.getElementById('resCcInterest').textContent}\nhttps://sitpanda.com/finance/debt-payoff-calculator/`);
+  C.bindReset('resetCcForm', { ccCurrency: 'USD', ccBalance: 5000, ccApr: 22, ccPayment: 150 }, calculate);
+  calculate();
+})();
