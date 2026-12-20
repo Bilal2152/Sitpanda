@@ -397,7 +397,7 @@ function buildSite() {
         title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
         metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=27">',
         schemas: hubSchemas
       }),
       header: headerHtml,
@@ -487,7 +487,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=26">\n<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=27">\n<link rel="stylesheet" href="/assets/css/blog.css?v=27">',
         schemas
       }),
       header: headerHtml,
@@ -545,7 +545,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=27">',
           ads: false
         }),
         header: headerHtml,
@@ -654,7 +654,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=27">',
           schemas
         }),
         header: headerHtml,
@@ -685,7 +685,7 @@ function buildSite() {
         title: `Guides — Zakat, Loan Interest & BMI Explainers — ${site.name}`,
         metaDescription: 'Clear guides behind SitPanda calculators: how Zakat and Nisab work, EMI versus flat interest rates, and reading a BMI chart — explained in plain language.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=27">',
         schemas: [
           {
             '@context': 'https://schema.org',

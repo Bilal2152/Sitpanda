@@ -1,0 +1,48 @@
+(function initAspectRatioCalculator() {
+  const U = window.SitPandaUtils;
+  const C = window.SitPandaCalc;
+  const IDS = ['resArRatio', 'resArDecimal', 'resArScaled', 'resArOrientation'];
+
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+  const trim = (n) => {
+    const r = Math.round(n * 100) / 100;
+    return Number.isInteger(r) ? String(r) : U.formatNumber(r, 2);
+  };
+
+  function calculate() {
+    const v = U.validateFields({
+      width: ['arWidth', { label: 'the original width', min: 0, minExclusive: true }],
+      height: ['arHeight', { label: 'the original height', min: 0, minExclusive: true }],
+      target: ['arTarget', { label: 'the target size', min: 0, minExclusive: true }]
+    });
+    if (!v.ok) return C.showError(v.error, IDS);
+    C.clearError();
+    const { width, height, target } = v.values;
+    const solveFor = document.getElementById('arSolveFor').value;
+    let ratioText;
+    if (Number.isInteger(width) && Number.isInteger(height)) {
+      const g = gcd(width, height);
+      ratioText = `${width / g}:${height / g}`;
+    } else {
+      ratioText = `${trim(width / height)}:1`;
+    }
+    let scaledW, scaledH;
+    if (solveFor === 'width') { scaledH = target; scaledW = (target * width) / height; }
+    else { scaledW = target; scaledH = (target * height) / width; }
+    document.getElementById('resArRatio').textContent = ratioText;
+    document.getElementById('resArDecimal').textContent = U.formatNumber(width / height, 4);
+    document.getElementById('resArScaled').textContent = `${trim(scaledW)} × ${trim(scaledH)}`;
+    document.getElementById('resArOrientation').textContent =
+      width > height ? 'Landscape' : width < height ? 'Portrait' : 'Square';
+    const label = document.getElementById('resArTargetLabel');
+    if (label) label.textContent = solveFor === 'width' ? 'New Width (for target height)' : 'New Height (for target width)';
+  }
+
+  C.onAnyChange(calculate);
+  C.bindCopy('copyArResult', () => {
+    const t = (id) => document.getElementById(id).textContent;
+    return `SitPanda Aspect Ratio\nRatio: ${t('resArRatio')}\nScaled Size: ${t('resArScaled')}\nhttps://sitpanda.com/everyday/aspect-ratio-calculator/`;
+  });
+  C.bindReset('resetArForm', { arWidth: 1920, arHeight: 1080, arSolveFor: 'height', arTarget: 1280 }, calculate);
+  calculate();
+})();
