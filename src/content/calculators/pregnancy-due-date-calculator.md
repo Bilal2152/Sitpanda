@@ -5,11 +5,11 @@ faqs:
   - q: "How is the due date calculated from LMP?"
     a: "Add 280 days (40 weeks) to the first day of the last period, then adjust by cycle length minus 28. An LMP of 1 September 2026 with a 28-day cycle gives 8 June 2027."
   - q: "Why does cycle length change the due date?"
-    a: "Ovulation usually happens about 14 days before the next period, so a longer cycle means later conception and a later due date; a shorter cycle means the reverse."
+    a: "Ovulation usually happens about 14 days before the next period, so a longer cycle means later conception and a later due date; a shorter cycle means the reverse. The week count and trimester use the same cycle-adjusted dating, so how far along you are plus the days to go always adds up to 280 days."
   - q: "How accurate is an LMP due date?"
     a: "It is an estimate: only about 1 in 20 babies arrive on the exact date, and most are born within two weeks either side. A first-trimester ultrasound dates pregnancy more accurately."
   - q: "When do trimesters start and end?"
-    a: "By the common convention the first trimester is weeks 1-13, the second weeks 14-27, and the third runs from week 28 until birth."
+    a: "By the common convention the first trimester runs up to 13 weeks 6 days, the second from 14 weeks 0 days to 27 weeks 6 days, and the third from 28 weeks 0 days until birth — all on cycle-adjusted dating."
 ---
 
 ## How to Use the Pregnancy Due Date Calculator
@@ -22,11 +22,13 @@ faqs:
 
 <p class="formula-block">Due date = LMP + 280 days + (cycle length − 28) days</p>
 
-This is Naegele's rule adjusted for cycle length. Pregnancy is dated from the LMP, so at conception you are already counted as roughly two weeks pregnant, and a full-term pregnancy lasts 40 weeks (280 days) from the LMP. A longer cycle usually means later ovulation, so the due date shifts later by the extra days; a shorter cycle shifts it earlier. Estimated conception is shown as 14 days before the next expected period (LMP + cycle length − 14).
+<p class="formula-block">Gestational age today = (today − LMP) − (cycle length − 28) days</p>
+
+This is Naegele's rule adjusted for cycle length. Pregnancy is dated from the LMP, so at conception you are already counted as roughly two weeks pregnant, and a full-term pregnancy lasts 40 weeks (280 days) from the LMP. A longer cycle usually means later ovulation, so the due date shifts later by the extra days; a shorter cycle shifts it earlier. Estimated conception is shown as 14 days before the next expected period (LMP + cycle length − 14). The "how far along" week count and the trimester are adjusted by the same cycle-length difference, so they always agree with the due date: gestational age plus days to go equals 280 days for any cycle length.
 
 ### Worked Example
 
-With an LMP of **1 September 2026** and a 28-day cycle, the due date is 1 September + 280 days = **8 June 2027**, and estimated conception is about **15 September 2026**. With a 35-day cycle the same LMP gives a due date seven days later, **15 June 2027**. Trimesters here follow the common convention: first trimester weeks 1–13, second 14–27, third from week 28.
+With an LMP of **1 September 2026** and a 28-day cycle, the due date is 1 September + 280 days = **8 June 2027**, and estimated conception is about **15 September 2026**. With a 35-day cycle the same LMP gives a due date seven days later, **15 June 2027** — and on 20 December 2026 that pregnancy is **14 weeks, 5 days** along (103 days, with 177 days to go; 103 + 177 = 280), not the unadjusted 15 weeks 5 days. Trimesters here follow the common convention on this cycle-adjusted dating: first trimester up to 13 weeks 6 days, second 14 weeks 0 days to 27 weeks 6 days, third from 28 weeks 0 days.
 
 ## Assumptions & Limitations
 

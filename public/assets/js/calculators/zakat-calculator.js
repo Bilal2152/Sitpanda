@@ -116,7 +116,10 @@
     if (!Number.isFinite(nisab)) {
       return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
     }
-    document.getElementById('resZakatNisab').textContent = `${curr} ${U.formatNumber(nisab, 0)}`;
+    // Show nisab to the cent: at the example silver rate it is
+    // 250,455.24, and rounding to 250,455 hid that 250,455 of wealth
+    // is still below nisab while 250,455.24 is exactly at it (due).
+    document.getElementById('resZakatNisab').textContent = `${curr} ${U.formatNumber(nisab, 2)}`;
 
     if (!anyAssetInput) {
       document.getElementById('resZakatDue').textContent = '—';

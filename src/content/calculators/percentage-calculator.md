@@ -38,15 +38,15 @@ ui: |
 
       <div class="result-breakdown">
         <div class="breakdown-row">
-          <span>Value + Percentage (Y + Result)</span>
+          <span id="resPctAddedLabel">Value + Percentage (Y + Result)</span>
           <strong id="resPctAdded">2,875</strong>
         </div>
         <div class="breakdown-row">
-          <span>Value − Percentage (Y − Result)</span>
+          <span id="resPctSubtractedLabel">Value − Percentage (Y − Result)</span>
           <strong id="resPctSubtracted">2,125</strong>
         </div>
         <div class="breakdown-row">
-          <span>Decimal Multiplier</span>
+          <span id="resPctDecimalLabel">Decimal Multiplier</span>
           <strong id="resPctDecimal">0.15</strong>
         </div>
       </div>
@@ -63,7 +63,7 @@ faqs:
   - q: "How do I find what percentage one number is of another (such as exam marks)?"
     a: "Divide the obtained part by the total value and multiply by 100: Percentage = (Obtained ÷ Total) × 100. For example, 425 out of 500 is (425 ÷ 500) × 100 = 85%."
   - q: "How do you calculate percentage increase or decrease between two numbers?"
-    a: "Subtract the initial value from the final value, divide that difference by the initial value, and multiply by 100: % Change = [(New − Old) ÷ Old] × 100."
+    a: "Subtract the initial value from the final value, divide that difference by the absolute value of the initial value, and multiply by 100: % Change = [(New − Old) ÷ |Old|] × 100. Negative values work too: a rise from −100 to 50 is a +150% change."
   - q: "What percentage increase undoes a 20% decrease?"
     a: "A 25% increase. A value of 100 falls to 80 after a 20% decrease, and 80 increased by 25% returns to 100. In general, undoing a decrease of d% needs an increase of d divided by (100 minus d), times 100."
   - q: "How do I calculate a percentage discount quickly?"
@@ -102,6 +102,7 @@ faqs:
 - **Shopping Discount:** An item costs **2,500** with a **15% discount**: 0.15 × 2,500 = **375** off, leaving a final price of **2,125**.
 - **Exam Marks:** Scoring **425** out of **500** total marks: (425 ÷ 500) × 100 = **85%**.
 - **Price Hike:** A product rises from **200** to **250**: [(250 - 200) ÷ 200] × 100 = **+25% increase**.
+- **Negative Values:** Decimals and negatives are supported in every mode: **−50% of 200 = −100**, **−50 out of 200 = −25%**, and a move from **−100 to 50** is [(50 − (−100)) ÷ |−100|] × 100 = **+150%**. Only a zero divisor is rejected — a share of zero, or percentage change from zero.
 
 
 ## Common Percentages at a Glance
@@ -168,5 +169,5 @@ The share mode answers the questions that come up most often outside shopping. E
 ## Assumptions & Limitations
 
 - Calculations are exact up to standard floating-point precision and formatted cleanly for readability.
-- In **Percentage Change** mode, the starting value (X) cannot be zero because division by zero is undefined.
+- In **Percentage Change** mode, the starting value (X) cannot be zero because division by zero is undefined; likewise the total (Y) cannot be zero in share mode. Negative starting values use |X| as the base, so the sign of the change follows the direction of movement.
 

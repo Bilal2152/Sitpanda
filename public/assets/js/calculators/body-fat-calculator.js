@@ -3,19 +3,22 @@
   const C = window.SitPandaCalc;
 
   function categoryFor(sex, percent) {
-    // ACE ranges; values between the published integer bands fall into
-    // the next band up (e.g. 17.3% for a man is Average, above Fitness 14-17).
+    // ACE ranges exactly as printed on the page: a value stays in the
+    // lower band until the next band's stated start (men: Athlete 6-13,
+    // Fitness 14-17, Average 18-24, Obese 25+; women: Athlete 14-20,
+    // Fitness 21-24, Average 25-31, Obese 32+). So 24.3% for a man is
+    // Average, not Obese, and 17.3% is Fitness, not Average.
     if (sex === 'female') {
       if (percent < 14) return 'Essential Fat';
-      if (percent <= 20) return 'Athlete';
-      if (percent <= 24) return 'Fitness';
-      if (percent <= 31) return 'Average';
+      if (percent < 21) return 'Athlete';
+      if (percent < 25) return 'Fitness';
+      if (percent < 32) return 'Average';
       return 'Obese';
     }
     if (percent < 6) return 'Essential Fat';
-    if (percent <= 13) return 'Athlete';
-    if (percent <= 17) return 'Fitness';
-    if (percent <= 24) return 'Average';
+    if (percent < 14) return 'Athlete';
+    if (percent < 18) return 'Fitness';
+    if (percent < 25) return 'Average';
     return 'Obese';
   }
 

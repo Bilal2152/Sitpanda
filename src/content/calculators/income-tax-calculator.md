@@ -8,7 +8,7 @@ faqs:
   - q: "How is tax worked out on $80,000 with $10,000 of deductions in the example?"
     a: "Taxable income is $70,000. Using the illustrative brackets: the first $10,000 is taxed at 0%, the next $30,000 at 10% ($3,000), and the remaining $30,000 at 20% ($6,000) \u2014 total tax $9,000. That is an effective rate of 11.25% of gross income, a marginal rate of 20%, and take-home pay of $71,000."
   - q: "What is the difference between marginal and effective tax rate?"
-    a: "The marginal rate is the rate on your next unit of income \u2014 the top bracket you reach. The effective rate is total tax divided by total income, and is always lower in a progressive system because lower slices of income are taxed at lower rates. A pay rise into a higher bracket only taxes the slice above the threshold at the higher rate."
+    a: "The marginal rate is the rate on your next unit of income \u2014 the top bracket you reach. At taxable income exactly on a threshold, the next unit falls in the bracket starting there: taxable income of exactly $40,000 under the illustrative brackets has a marginal rate of 20%, not 10%. The effective rate is total tax divided by total income, and is always lower in a progressive system because lower slices of income are taxed at lower rates. A pay rise into a higher bracket only taxes the slice above the threshold at the higher rate."
   - q: "How do I enter my own country\u2019s brackets?"
     a: "One bracket per line: the income threshold where the rate starts, a space, then the rate percentage. For example, a 0% band up to 12,000, then 20%, then 40% above 50,000 would be entered as three lines: 0 0, 12000 20, 50000 40. Use your tax authority\u2019s current published thresholds."
   - q: "Does this include social security, payroll taxes or credits?"
@@ -29,7 +29,7 @@ Progressive systems tax income in slices: only the part of your income inside a 
 
 ### Worked Example
 
-With income of **$80,000** and deductions of **$10,000**, taxable income is **$70,000**. Under the illustrative brackets (0% to $10,000, 10% to $40,000, 20% to $100,000, 30% above): tax is $0 + 10% × $30,000 + 20% × $30,000 = **$9,000**. The **effective rate** is $9,000 ÷ $80,000 = **11.25%**, the **marginal rate** is **20%**, and take-home pay is **$71,000**. Compare that with a flat 20% on everything, which would be $14,000 — the slice system is worth $5,000 here.
+With income of **$80,000** and deductions of **$10,000**, taxable income is **$70,000**. Under the illustrative brackets (0% to $10,000, 10% to $40,000, 20% to $100,000, 30% above): tax is $0 + 10% × $30,000 + 20% × $30,000 = **$9,000**. The **effective rate** is $9,000 ÷ $80,000 = **11.25%**, the **marginal rate** is **20%**, and take-home pay is **$71,000**. Compare that with a flat 20% on everything, which would be $14,000 — the slice system is worth $5,000 here. At a threshold exactly — say taxable income of **$40,000** — tax is 10% × $30,000 = **$3,000** and the marginal rate is already **20%**, because the next unit of income is taxed in the bracket that starts at $40,000.
 
 ## Using Your Real Brackets
 

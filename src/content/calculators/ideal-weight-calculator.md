@@ -46,6 +46,8 @@ ui: |
         </div>
       </div>
 
+      <p class="data-source-note" id="iwExtrapolationNote" hidden></p>
+
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copyIwResult">📋 Copy Result</button>
         <button type="button" class="btn-reset" id="resetIwForm">↺ Reset</button>
@@ -56,7 +58,7 @@ faqs:
   - q: "What is the ideal weight for my height?"
     a: "There is no single ideal number, which is why this calculator leads with a range: the weights that give a healthy BMI of 18.5–24.9 for your height. For a height of 173 cm that range is 55.4–74.5 kg. Where you sit best inside the range depends on muscle mass, frame size, and overall health."
   - q: "What are the Devine, Robinson, Miller, and Hamwi formulas?"
-    a: "They are clinical formulas from the 1960s and 1970s that estimate an 'ideal' body weight from height and sex alone. Each starts from a base weight at 5 feet tall and adds a fixed amount per inch above that. They were created for drug dosing and nutrition calculations, not as personal weight targets."
+    a: "They are clinical formulas from the 1960s and 1970s that estimate an 'ideal' body weight from height and sex alone. Each starts from a base weight at 5 feet (152.4 cm) tall, adds a fixed amount per inch above that, and subtracts the same amount per inch below it — below 5 feet the result is an extrapolation and is flagged as such. They were created for drug dosing and nutrition calculations, not as personal weight targets."
   - q: "Why do the four formulas give different answers?"
     a: "Each was derived from different data and assumptions, with different base weights and per-inch increments. At 173 cm for a man they span 67.4–69.9 kg. That spread is exactly why a healthy range is more meaningful than any one formula's single figure."
   - q: "Does ideal weight account for muscle or body frame?"
@@ -92,13 +94,14 @@ The four named formulas all share one shape: a base weight for a height of exact
 
 - **Default Example (Man, 173 cm):** Height in metres is 1.73, so the healthy range is 18.5 × 1.73² to 24.9 × 1.73² = **55.4 – 74.5 kg**. He is about 8.1 inches over 5 feet, so Devine gives 50 + 2.3 × 8.1 ≈ **68.7 kg**, Robinson 52 + 1.9 × 8.1 ≈ **67.4 kg**, Miller 56.2 + 1.41 × 8.1 ≈ **67.6 kg**, and Hamwi 48 + 2.7 × 8.1 ≈ **69.9 kg** — all comfortably inside the healthy range.
 - **Woman, 165 cm:** Her healthy range is 18.5 × 1.65² to 24.9 × 1.65² = **50.4 – 67.8 kg**. At about 5.0 inches over 5 feet, Devine gives 45.5 + 2.3 × 5.0 ≈ **56.9 kg**, Robinson ≈ **57.4 kg**, Miller ≈ **59.8 kg**, and Hamwi ≈ **56.4 kg**.
-- **Below 5 Feet:** The same per-inch amount is subtracted. A man of 147 cm is about 2.1 inches under 5 feet, so Devine gives 50 − 2.3 × 2.1 ≈ **45.1 kg**, while his BMI healthy range is **40.0 – 53.8 kg**.
+- **Below 5 Feet:** The same per-inch amount is subtracted, and the calculator shows the extrapolated values with a note. A man of 147 cm is about 2.1 inches under 5 feet, so Devine gives 50 − 2.3 × 2.1 ≈ **45.1 kg** (Robinson ≈ 48.0 kg, Miller ≈ 53.2 kg, Hamwi ≈ 42.3 kg), while his BMI healthy range is **40.0 – 53.8 kg**.
 
 ## Assumptions & Limitations
 
 - **These are estimates, not medical advice or personal targets.** The named formulas were designed in the 1960s–1980s for medication dosing and clinical nutrition, not to tell an individual what they should weigh.
 - Height-only methods ignore muscle mass, frame size, fat distribution, age, and ethnicity. Athletes may sit above the BMI range with low body fat, while a weight inside it can still carry excess abdominal fat.
 - BMI is a population screening tool; pair it with waist and body fat measures, and discuss personal targets with a healthcare professional.
+- Below the formulas' 5 ft (152.4 cm) baseline the named estimates are extrapolations, flagged on the result; far below it they break down entirely (a formula that would give zero or a negative weight is marked "Below formula range"), so rely on the healthy BMI range there.
 - Check where your current weight falls with our [BMI Calculator](/health/bmi-calculator/), estimate body composition with the [Body Fat Calculator](/health/body-fat-calculator/), and find your resting calorie burn with the [BMR Calculator](/health/bmr-calculator/).
 
 ## Sources

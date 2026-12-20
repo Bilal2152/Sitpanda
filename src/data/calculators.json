@@ -327,7 +327,7 @@
         "zakat on cash",
         "2.5 percent zakat"
       ],
-      "answerSummary": "Zakat is 2.5% of net eligible wealth above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver — multiply by your local gold or silver rate per gram to get the threshold in your currency.",
+      "answerSummary": "Zakat is 2.5% of net eligible wealth at or above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver — multiply by your local gold or silver rate per gram to get the threshold in your currency.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
@@ -864,7 +864,7 @@
         "body fat calculator",
         "navy body fat formula"
       ],
-      "answerSummary": "By the US Navy method, a man who is 173 cm tall with an 85 cm waist and 38 cm neck has about 17.3% body fat, in the average range. It is an estimate, not a medical measurement.",
+      "answerSummary": "By the US Navy method, a man who is 173 cm tall with an 85 cm waist and 38 cm neck has about 17.3% body fat, in the ACE fitness range (14-17% for men, staying fitness until average starts at 18%). It is an estimate, not a medical measurement.",
       "dataDependencies": [],
       "related": [
         "bmi-calculator",
@@ -1027,7 +1027,7 @@
         "fertile window calculator",
         "when do i ovulate"
       ],
-      "answerSummary": "With a last period starting 1 December 2026 and a 28-day cycle, ovulation is estimated on 15 December with a fertile window of 10-16 December.",
+      "answerSummary": "With a last period starting 1 December 2026 and a 28-day cycle, ovulation is estimated on 15 December with a six-day fertile window of 10-15 December and most fertile days 13-15 December.",
       "dataDependencies": [],
       "related": [
         "pregnancy-due-date-calculator",
@@ -1367,12 +1367,12 @@
       "icon": "⏳",
       "title": "Countdown Calculator — Days, Hours & Seconds Left",
       "shortTitle": "Countdown",
-      "metaDescription": "Count down to any date and time — from 20 December 2026 to 1 January 2027 is 12 days. Live days, hours, minutes and seconds, shareable link.",
+      "metaDescription": "Count down to any date and time with live days, hours, minutes and seconds. The default target is 30 days from today, and the link is shareable.",
       "keywords": [
         "days until",
         "countdown timer"
       ],
-      "answerSummary": "From 20 December 2026, New Year 2027 is 12 days away. Pick any target moment for a live countdown in days, hours, minutes and seconds.",
+      "answerSummary": "The default target is 30 days from when you open the page, so it never expires. Pick any target moment for a live countdown in days, hours, minutes and seconds.",
       "dataDependencies": [],
       "related": [
         "date-difference-calculator",

@@ -22,13 +22,27 @@
     if (!brackets.length) return C.showError('Enter at least one tax bracket, for example "0 0".', IDS);
     brackets.sort((a, b) => a.threshold - b.threshold);
     if (brackets[0].threshold !== 0) return C.showError('The first bracket must start at threshold 0 so all income is covered.', IDS);
+    for (let i = 1; i < brackets.length; i++) {
+      if (brackets[i].threshold === brackets[i - 1].threshold) {
+        return C.showError(`Bracket threshold ${brackets[i].threshold} is entered twice — each threshold can start only one rate.`, IDS);
+      }
+    }
     const { income, deductions } = v.values;
     const taxable = Math.max(0, income - deductions);
-    let tax = 0, marginal = brackets[0].rate;
+    let tax = 0;
     for (let i = 0; i < brackets.length; i++) {
       const start = brackets[i].threshold;
       const end = i + 1 < brackets.length ? brackets[i + 1].threshold : Infinity;
-      if (taxable > start) { tax += (Math.min(taxable, end) - start) * brackets[i].rate / 100; marginal = brackets[i].rate; }
+      if (taxable > start) tax += (Math.min(taxable, end) - start) * brackets[i].rate / 100;
+    }
+    // Marginal rate = rate on the NEXT unit of income (page FAQ). At
+    // taxable income exactly on a threshold the next unit falls in the
+    // bracket starting there (taxable 40,000 -> 20%, not 10%). While
+    // deductions still exceed income, the next unit is fully deducted.
+    let marginal = 0;
+    if (income >= deductions) {
+      marginal = brackets[0].rate;
+      for (const b of brackets) if (taxable >= b.threshold) marginal = b.rate;
     }
     const effective = income > 0 ? tax / income * 100 : 0;
     if (!U.isFiniteResult(taxable, tax, effective, income - tax)) {

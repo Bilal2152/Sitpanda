@@ -56,7 +56,7 @@ ui: |
           <input type="date" id="zakatRateDate" value="2026-12-19">
         </div>
 
-        <p class="data-source-note">Example rates prefilled in PKR — the default currency is PKR to match these examples: gold PKR 33,285/g, silver PKR 409/g (silver Nisab ≈ PKR 250,455). If you switch currency, replace both rates with your local per-gram rate in that currency before paying Zakat.</p>
+        <p class="data-source-note">Example rates prefilled in PKR — the default currency is PKR to match these examples: gold PKR 33,285/g, silver PKR 409/g (silver Nisab = PKR 250,455.24). If you switch currency, replace both rates with your local per-gram rate in that currency before paying Zakat.</p>
 
         <div class="input-group">
           <label for="zakatCash">Cash in Hand &amp; Bank Balances</label>
@@ -128,7 +128,7 @@ ui: |
           </div>
           <div class="breakdown-row">
             <span>Applicable Nisab Threshold</span>
-            <strong id="resZakatNisab">PKR 250,455</strong>
+            <strong id="resZakatNisab">PKR 250,455.24</strong>
           </div>
           <div class="breakdown-row">
             <span>Rate Reference Date</span>
@@ -142,7 +142,7 @@ faqs:
   - q: "What is the exact Nisab weight for Gold and Silver?"
     a: "The Gold Nisab is 87.48 grams of pure 24K gold, and the Silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by your local per-gram market rate to get the cash Nisab in your currency."
   - q: "What happens if my savings are below the Nisab threshold?"
-    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, at an example silver rate of PKR 409/gram, the Silver Nisab is PKR 250,455—someone with PKR 100,000 in savings owes zero Zakat."
+    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, at an example silver rate of PKR 409/gram, the Silver Nisab is PKR 250,455.24 — someone with PKR 100,000 in savings owes zero Zakat, and even PKR 250,455 exactly is still just below Nisab; Zakat becomes due at PKR 250,455.24, where 2.5% is PKR 6,261.38."
   - q: "Should I use the Silver Nisab or Gold Nisab for cash savings?"
     a: "Most scholars recommend using the Silver Nisab (612.36g) when calculating Zakat on cash and mixed assets because its lower threshold ensures more eligible wealth is shared with those in need."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
@@ -179,10 +179,10 @@ Using an **example silver rate of PKR 409 per gram** (replace it with your local
    * Gold jewelry value: **PKR 120,000**
    * Short-term credit card / utility debt due: **PKR 20,000**
 3. **Net Zakatable Wealth:** PKR 450,000 + PKR 120,000 - PKR 20,000 = PKR 550,000
-4. **Compare Against Nisab:** Since PKR 550,000 ≥ PKR 250,455, Zakat is obligatory.
+4. **Compare Against Nisab:** Since PKR 550,000 ≥ PKR 250,455.24, Zakat is obligatory.
 5. **Annual Zakat Due (2.5%):** PKR 550,000 × 0.025 = **PKR 13,750**
 
-*(Note: If your net wealth were PKR 100,000 at the same silver rate, it would fall below the PKR 250,455 Nisab threshold and **PKR 0** Zakat would be due.)*
+*(Note: If your net wealth were PKR 100,000 at the same silver rate, it would fall below the PKR 250,455.24 Nisab threshold and **PKR 0** Zakat would be due.)*
 
 ---
 
@@ -193,14 +193,14 @@ The Nisab can be measured against either metal, and the two thresholds are far a
 
 | Standard | Nisab weight | Example rate | Nisab in PKR | Zakat due exactly at Nisab |
 | --- | ---: | ---: | ---: | ---: |
-| Silver | 612.36 g | PKR 409/g | PKR 250,455 | PKR 6,261 |
-| Gold | 87.48 g | PKR 33,285/g | PKR 2,911,772 | PKR 72,794 |
+| Silver | 612.36 g | PKR 409/g | PKR 250,455.24 | PKR 6,261.38 |
+| Gold | 87.48 g | PKR 33,285/g | PKR 2,911,771.80 | PKR 72,794.30 |
 
-The gold threshold is more than eleven times the silver one at these example rates, which is why the choice of standard changes the answer for many households: net wealth of PKR 1,000,000 is well above the silver Nisab (Zakat PKR 25,000) but below the gold Nisab. Most contemporary guidance applies the silver standard to cash and mixed assets, as the lower threshold means more wealth reaches eligible recipients; if you follow a scholar or school that uses the gold standard for cash, compare your net wealth against PKR 2,911,772 at these example rates instead. Either way, update the per-gram rates on the day you calculate — a stale rate moves the threshold and can flip the result near the boundary.
+The gold threshold is more than eleven times the silver one at these example rates, which is why the choice of standard changes the answer for many households: net wealth of PKR 1,000,000 is well above the silver Nisab (Zakat PKR 25,000) but below the gold Nisab. Most contemporary guidance applies the silver standard to cash and mixed assets, as the lower threshold means more wealth reaches eligible recipients; if you follow a scholar or school that uses the gold standard for cash, compare your net wealth against PKR 2,911,771.80 at these example rates instead. Either way, update the per-gram rates on the day you calculate — a stale rate moves the threshold and can flip the result near the boundary.
 
 ## Worked Examples by Asset Mix
 
-Each row uses the silver Nisab of PKR 250,455 from the example silver rate above; only debts currently due are deducted:
+Each row uses the silver Nisab of PKR 250,455.24 from the example silver rate above; only debts currently due are deducted:
 
 | Situation | Net zakatable wealth | Zakat due (2.5%) |
 | --- | ---: | ---: |
@@ -210,7 +210,7 @@ Each row uses the silver Nisab of PKR 250,455 from the example silver rate above
 | Cash 200,000 + trade stock 800,000 − due supplier bills 150,000 | PKR 850,000 | PKR 21,250 |
 | Cash savings PKR 100,000 only | PKR 100,000 | PKR 0 (below Nisab) |
 
-Notice the last row: below the Nisab, no Zakat is obligatory at all, however close the amount is — the 2.5% applies to the whole net wealth once the threshold is met, not only to the portion above it. At exactly PKR 250,455 of net wealth, Zakat of PKR 6,261 is due. For a step-by-step walkthrough of each asset type, see our guide [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/).
+Notice the last row: below the Nisab, no Zakat is obligatory at all, however close the amount is — the 2.5% applies to the whole net wealth once the threshold is met, not only to the portion above it. Zakat is due at or above Nisab: at exactly PKR 250,455.24 of net wealth, Zakat of PKR 6,261.38 is due — while PKR 250,455 exactly is 24 paisa below Nisab, so nothing is due. The calculator compares to the cent and shows Nisab to the cent for this reason. For a step-by-step walkthrough of each asset type, see our guide [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/).
 
 ## Valuing Gold and Silver You Own
 
@@ -222,10 +222,10 @@ Enter the current market value of metal you hold, not what you paid for it. At t
 | 20 g gold | PKR 665,700 | PKR 16,642 |
 | 50 g gold | PKR 1,664,250 | PKR 41,606 |
 | 100 g gold | PKR 3,328,500 | PKR 83,212 |
-| 500 g silver | PKR 204,500 | PKR 5,112 |
+| 500 g silver | PKR 204,500 | PKR 0 (below the PKR 250,455.24 silver Nisab on its own) |
 | 1,000 g silver | PKR 409,000 | PKR 10,225 |
 
-Jewellery rules differ between schools of jurisprudence — some exempt personal-use gold jewellery, others zakat it like bullion — so include it according to the guidance you follow. Purity matters too: 22-karat gold contains 22/24 pure gold, so value it at the 22K rate or convert to pure-gold weight first. The [GST / VAT Calculator](/finance/gst-vat-calculator/) can strip tax out of a jeweller's invoice if you need the metal value alone.
+The last column assumes the silver Nisab and no other zakatable wealth: 500 g of silver alone (PKR 204,500) is below Nisab, so no Zakat is due on it alone — it only counts once your total net wealth reaches Nisab, when 2.5% applies to the whole amount. Jewellery rules differ between schools of jurisprudence — some exempt personal-use gold jewellery, others zakat it like bullion — so include it according to the guidance you follow. Purity matters too: 22-karat gold contains 22/24 pure gold, so value it at the 22K rate or convert to pure-gold weight first. The [GST / VAT Calculator](/finance/gst-vat-calculator/) can strip tax out of a jeweller's invoice if you need the metal value alone.
 
 ## Hawl: The One-Lunar-Year Rule
 
@@ -233,7 +233,7 @@ Zakat is assessed once per Hawl — one complete Islamic lunar year of about 354
 
 ## Important Limitations & Guidance
 
-* **Hawl (One Lunar Year):** Wealth must stay above Nisab across one full Hijri year. Temporary dips below Nisab during the year may reset the lunar cycle depending on your school of jurisprudence (*fiqh*).
+* **Hawl (One Lunar Year):** Wealth must stay at or above Nisab across one full Hijri year. Temporary dips below Nisab during the year may reset the lunar cycle depending on your school of jurisprudence (*fiqh*).
 * **Long-Term Loans vs. Immediate Bills:** Only debts and installments currently due or payable within the current cycle are deducted—do not subtract the entire multi-year principal of a long-term mortgage.
 * **Scholar Consultation:** For complex business inventory, agricultural produce (*Ushr*), or retirement/provident fund rules, consult a qualified Islamic scholar.
 

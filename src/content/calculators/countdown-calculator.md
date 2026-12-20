@@ -2,11 +2,11 @@
 ui: |
   <div class="calc-split">
     <div class="calc-inputs">
-      <div class="form-group"><label for="cdTarget">Target Date &amp; Time</label><div class="input-row"><input type="datetime-local" id="cdTarget" value="2027-01-01T00:00"></div></div>
-      <p class="data-source-note">The countdown updates every second. Past dates show the time elapsed since the event.</p>
+      <div class="form-group"><label for="cdTarget">Target Date &amp; Time</label><div class="input-row"><input type="datetime-local" id="cdTarget"></div></div>
+      <p class="data-source-note">The countdown updates every second. The default target is 30 days from when you open the page; past dates show the time elapsed since the event.</p>
     </div>
     <div class="result-panel" aria-live="polite">
-      <div class="result-primary-label">Time Remaining</div>
+      <div class="result-primary-label" id="resCdLabel">Time Remaining</div>
       <div class="result-primary-value" id="resCdPrimary">—</div>
       <div class="result-breakdown">
         <div class="breakdown-row"><span>Status</span><strong id="resCdStatus">Remaining</strong></div>
@@ -21,23 +21,23 @@ ui: |
     </div>
   </div>
 faqs:
-  - q: "How many days are left until 1 January 2027?"
-    a: "Count from today to 1 January 2027: from 20 December 2026 that is 12 days. The calculator does this for any date and time, breaking the remainder into days, hours, minutes and seconds, and updating every second so the figure is always live."
+  - q: "What is the default countdown target?"
+    a: "Thirty days from the moment you open the page, so the default never expires. Pick any other date and time and the calculator breaks the remainder into whole days plus hours, minutes and seconds, updating every second so the figure is always live."
   - q: "What happens if I pick a date in the past?"
     a: "The calculator switches to elapsed mode and shows how long ago the moment was — for example, a target one day in the past reads as 1 day ago with the status Elapsed. That makes it useful for anniversaries and 'days since' questions too."
   - q: "Does the countdown handle leap years and month lengths?"
     a: "Yes. It subtracts exact timestamps rather than assuming 30-day months, so February in a leap year, months with 31 days, and daylight-saving shifts in your local time are all accounted for automatically."
   - q: "Can I share a countdown link?"
-    a: "Yes. The Share button copies a link containing your target date and time, so anyone opening it sees the same live countdown to the same moment, computed against their own clock."
+    a: "Yes. The Share button copies a link containing your target date and time as entered. Anyone opening it in the same time zone sees the identical countdown; in a different time zone the link counts to the same local wall-clock time you entered, so the absolute moment shifts by the time-zone difference."
 ---
 
 ## How to Use the Countdown Calculator
 
-1. **Pick the Moment:** Choose the target date and time — an exam, wedding, holiday, product launch, or New Year. The default counts down to 1 January 2027.
+1. **Pick the Moment:** Choose the target date and time — an exam, wedding, holiday, product launch, or New Year. The default target is 30 days from when you open the page, so it never expires.
 2. **Watch It Tick:** The headline shows whole days remaining, with the hours, minutes and seconds remainder, total hours, and a weeks-and-days view below. Everything updates every second.
-3. **Share the Link:** Copy a share link so friends, students or customers see the identical countdown to the identical moment.
+3. **Share the Link:** Copy a share link so friends, students or customers count down to the same date and time you entered — the same local wall-clock time in their own time zone.
 
-A live countdown turns an abstract deadline into something concrete: "12 days left" motivates revision, packing, and preparation far better than a date circled on a calendar. Past dates flip into elapsed mode, answering "how long since" with the same precision.
+A live countdown turns an abstract deadline into something concrete: "30 days left" motivates revision, packing, and preparation far better than a date circled on a calendar. Past dates flip into elapsed mode, answering "how long since" with the same precision.
 
 ## Countdown Formula
 
@@ -47,7 +47,7 @@ The calculator subtracts the current time from your target as exact timestamps, 
 
 ### Worked Examples
 
-- **New Year 2027 (the default):** From **20 December 2026** to **1 January 2027** is **12 days** — the classic end-of-year countdown, ticking down second by second.
+- **The default target:** Opening the page sets the target **30 days ahead**, so it reads **30 days left** (4 weeks, 2 days) whenever you visit — pick New Year, an exam or any other moment to count down to that instead.
 - **An exam in 45 days:** The weeks view shows **6 weeks, 3 days**, which is often the more useful planning unit: six full revision weeks plus a final long weekend.
 - **A past anniversary:** A target **365 days** ago reads as elapsed time, letting you verify exactly how long it has been since a launch, a move, or a milestone.
 
