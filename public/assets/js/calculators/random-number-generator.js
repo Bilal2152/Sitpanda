@@ -43,6 +43,11 @@
     }
     const unique = document.getElementById('rngUnique').checked;
     const range = max - min + 1;
+    // secureBelow draws from a 32-bit source: a wider range would make
+    // the rejection limit 0 and loop forever, freezing the tab.
+    if (!Number.isSafeInteger(range) || range > 4294967296) {
+      return C.showError('That range is too wide — the span from minimum to maximum can be at most 4,294,967,296 values.', IDS);
+    }
     if (unique && count > range) {
       return C.showError(
         `Cannot pick ${count} unique numbers from a range of only ${range}. Widen the range or reduce the count.`,

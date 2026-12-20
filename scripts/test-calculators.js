@@ -907,6 +907,10 @@ async function main() {
     const numbers = env.text('resRngNumbers');
     check('share', 'random min setting in URL', String(href.includes('rngMin=50')), 'true');
     check('share', 'generated numbers NOT in URL', String(numbers.length > 0 && !href.includes(encodeURIComponent(numbers)) && !href.includes(numbers)), 'true');
+    // Regression: range wider than 2^32 must error, not freeze the tab
+    // (rejection limit would be 0 -> infinite loop).
+    env.drive({ rngMin: '0', rngMax: '9999999999999', rngCount: '5' });
+    check('random-number-generator', 'huge range errors instead of freezing', env.text('resRngNumbers'), '\u2014');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
