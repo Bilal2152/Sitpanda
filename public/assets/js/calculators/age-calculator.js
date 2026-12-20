@@ -71,21 +71,10 @@
       bornDayEl.textContent = DAYS_OF_WEEK[dob.getDay()];
     }
 
-    let years = target.getFullYear() - dob.getFullYear();
-    let months = target.getMonth() - dob.getMonth();
-    let days = target.getDate() - dob.getDate();
-
-    if (days < 0) {
-      months -= 1;
-      const prevMonthIndex = (target.getMonth() - 1 + 12) % 12;
-      const prevMonthYear = prevMonthIndex === 11 ? target.getFullYear() - 1 : target.getFullYear();
-      days += daysInMonth(prevMonthYear, prevMonthIndex);
-    }
-
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
+    const { years, months, days } = U.calendarBreakdown(
+      { year: dob.getFullYear(), month: dob.getMonth() + 1, day: dob.getDate() },
+      { year: target.getFullYear(), month: target.getMonth() + 1, day: target.getDate() }
+    );
 
     const msPerDay = 24 * 60 * 60 * 1000;
     const totalDays = Math.round((target - dob) / msPerDay);

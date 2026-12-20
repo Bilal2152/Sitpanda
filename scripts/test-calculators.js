@@ -1147,6 +1147,83 @@ async function main() {
     check('scientific', 'factorial', env.text('resSciValue'), '120');
   }
 
+  // Batch 1 audit fixes (2026-12-20): calendar-borrow clamp, scientific
+  // unary-minus precedence, ratio magnitude scaling.
+  console.log('\nbatch1-audit-regressions');
+  {
+    // Born 31 Jan, checked 1 Mar: borrowing 28-day February used to leave
+    // "-2 Days". Clamped month anchor is 28 Feb, so 1 month + 1 day (29 total).
+    const env = await runCalculator('age-calculator');
+    env.drive({ ageDob: '2023-01-31', ageTargetDate: '2023-03-01' });
+    check('age', 'Jan31->Mar1 clamped', env.text('resAgePrimary'), '0 Years, 1 Months, 1 Days');
+    check('age', 'Jan31->Mar1 total months row', env.text('resAgeMonths'), '1 Months, 1 Days');
+    check('age', 'Jan31->Mar1 total days', env.text('resAgeDays'), '29 Days');
+    env.drive({ ageDob: '2023-01-30' });
+    check('age', 'Jan30->Mar1 clamped', env.text('resAgePrimary'), '0 Years, 1 Months, 1 Days');
+    env.drive({ ageDob: '2024-01-31', ageTargetDate: '2024-03-01' });
+    check('age', 'Jan31->Mar1 leap clamped', env.text('resAgePrimary'), '0 Years, 1 Months, 1 Days');
+    env.drive({ ageDob: '2023-01-31', ageTargetDate: '2023-03-02' });
+    check('age', 'Jan31->Mar2 clamped', env.text('resAgePrimary'), '0 Years, 1 Months, 2 Days');
+    // Leap-day convention preserved: 29 Feb birthday observed 1 Mar.
+    env.drive({ ageDob: '2000-02-29', ageTargetDate: '2023-02-28' });
+    check('age', 'leap-day eve', env.text('resAgePrimary'), '22 Years, 11 Months, 30 Days');
+    env.drive({ ageTargetDate: '2023-03-01' });
+    check('age', 'leap-day observed Mar1', env.text('resAgePrimary'), '23 Years, 0 Months, 0 Days');
+  }
+  {
+    const env = await runCalculator('date-difference-calculator');
+    env.drive({ ddStart: '2023-01-31', ddEnd: '2023-03-01', ddInclusive: 'no' });
+    check('date-difference', 'Jan31->Mar1 clamped', env.text('resDdBreakdown'), '0 years, 1 month, 1 day');
+    check('date-difference', 'Jan31->Mar1 days', env.text('resDdDays'), '29 days');
+    env.drive({ ddInclusive: 'yes' });
+    check('date-difference', 'Jan31->Mar1 inclusive clamped', env.text('resDdBreakdown'), '0 years, 1 month, 2 days');
+    env.drive({ ddStart: '2024-01-31', ddEnd: '2024-03-01', ddInclusive: 'no' });
+    check('date-difference', 'Jan31->Mar1 leap clamped', env.text('resDdBreakdown'), '0 years, 1 month, 1 day');
+  }
+  {
+    // Page copy: leading minus applies after powers; powers right-assoc.
+    const env = await runCalculator('scientific-calculator');
+    const cases = [
+      ['-2^2', '-4'], ['(-2)^2', '4'], ['-(2^2)', '-4'],
+      ['2^-2', '0.25'], ['-2^-2', '-0.25'], ['2^-2^2', '0.0625'],
+      ['-3!', '-6'], ['2^3!', '64'], ['-2^2*3', '-12'], ['2*-3^2', '-18']
+    ];
+    for (const [expr, expected] of cases) {
+      env.drive({ sciExpr: expr });
+      check('scientific', `precedence ${expr}`, env.text('resSciValue'), expected);
+    }
+  }
+  {
+    const env = await runCalculator('ratio-calculator');
+    // Tiny decimals used to leak "NaN : NaN" (exponent-form scaling).
+    env.drive({ ratioA: '0.0000001', ratioB: '0.0000002', ratioC: '1' });
+    check('ratio', 'tiny simplified', env.text('resRatioPrimary'), '1 : 2');
+    check('ratio', 'tiny x', env.text('resRatioX'), '2');
+    check('ratio', 'tiny unit', env.text('resRatioUnit'), '1 : 2');
+    check('ratio', 'tiny share', env.text('resRatioShare'), '33.33% : 66.67%');
+    env.drive({ ratioA: '0.0000005', ratioB: '1' });
+    check('ratio', 'tiny vs 1 simplified', env.text('resRatioPrimary'), '1 : 2000000');
+    check('ratio', 'tiny vs 1 unit', env.text('resRatioUnit'), '1 : 2000000');
+    env.drive({ ratioA: '1e20', ratioB: '2e20' });
+    check('ratio', 'huge simplified', env.text('resRatioPrimary'), '1 : 2');
+    // Non-zero results must not display as exact 0.
+    env.drive({ ratioA: '100000', ratioB: '1', ratioC: '1' });
+    check('ratio', 'small x not zero', env.text('resRatioX'), '0.00001');
+    check('ratio', 'small unit not zero', env.text('resRatioUnit'), '1 : 0.00001');
+    env.drive({ ratioA: '1', ratioB: '100000' });
+    check('ratio', 'small decimal not zero', env.text('resRatioDecimal'), '0.00001');
+    check('ratio', 'small share not zero', env.text('resRatioShare'), '0.001% : 100%');
+    env.drive({ ratioA: '2.5', ratioB: '7.5', ratioC: '20' });
+    check('ratio', 'decimal inputs', env.text('resRatioPrimary'), '1 : 3');
+    // Equal huge sides: share must stay 50:50, never NaN.
+    env.drive({ ratioA: '1e308', ratioB: '1e308', ratioC: '1' });
+    check('ratio', 'huge equal simplified', env.text('resRatioPrimary'), '1 : 1');
+    check('ratio', 'huge equal share', env.text('resRatioShare'), '50% : 50%');
+    // Zero side errors and blanks (page-documented behaviour).
+    env.drive({ ratioA: '0', ratioB: '2', ratioC: '1' });
+    check('ratio', 'zero side blanks', env.text('resRatioPrimary'), '—');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

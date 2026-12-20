@@ -3,8 +3,11 @@
   const IDS = ['resSciValue','resSciExpr','resSciAngle'];
   // Safe recursive-descent parser. Grammar:
   // expr := term (('+'|'-') term)* ; term := factor (('*'|'/'|implicit) factor)*
-  // factor := unary ('^' factor)? ; unary := ('-'|'+') unary | postfix
+  // factor := ('-'|'+') factor | power ; power := postfix ('^' factor)?
   // postfix := primary ('!'|'%')* ; primary := number | const | func '(' expr ')' | '(' expr ')'
+  // A leading minus applies after powers (-2^2 = -4, (-2)^2 = 4), powers
+  // associate to the right (2^3^2 = 512), and an exponent may itself be
+  // signed (2^-2 = 0.25, 2^-2^2 = 2^-4).
   function evaluate(src, degrees) {
     let pos = 0;
     const s = String(src).replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'pi');
@@ -33,14 +36,14 @@
       }
     }
     function parseFactor() {
-      const base = parseUnary();
+      if (peek() === '-') { pos++; return -parseFactor(); }
+      if (peek() === '+') { pos++; return parseFactor(); }
+      return parsePower();
+    }
+    function parsePower() {
+      const base = parsePostfix();
       if (peek() === '^') { pos++; return Math.pow(base, parseFactor()); }
       return base;
-    }
-    function parseUnary() {
-      if (peek() === '-') { pos++; return -parseUnary(); }
-      if (peek() === '+') { pos++; return parseUnary(); }
-      return parsePostfix();
     }
     function parsePostfix() {
       let v = parsePrimary();
