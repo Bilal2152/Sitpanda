@@ -312,6 +312,86 @@
       "ctaTitle": "Calculate your mortgage payment",
       "ctaText": "Principal, interest, tax and insurance for any home price, down payment, rate and term.",
       "featured": false
+    },
+    {
+      "slug": "bmi-and-healthy-weight-explained",
+      "published": true,
+      "title": "BMI and Healthy Weight Explained: Limits & Waist Size",
+      "seoTitle": "BMI and Healthy Weight Explained",
+      "metaDescription": "BMI and healthy weight explained: WHO categories, why muscle, age and ethnicity change the reading, waist circumference, and BMI for children and teens.",
+      "category": "Health",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "7 min read",
+      "relatedTools": [
+        "bmi-calculator",
+        "body-fat-calculator",
+        "bmi-kids-calculator"
+      ],
+      "ctaTool": "bmi-calculator",
+      "ctaTitle": "Check your BMI instantly",
+      "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height.",
+      "featured": false
+    },
+    {
+      "slug": "zakat-on-savings-gold-and-business-assets",
+      "published": true,
+      "title": "Zakat on Savings, Gold and Business Assets Explained",
+      "seoTitle": "Zakat on Savings, Gold & Business Assets",
+      "metaDescription": "Zakat on savings, gold and business assets: nisab, hawl, 2.5% worked examples for cash, inventory and receivables, debts, and scholarly differences.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "7 min read",
+      "relatedTools": [
+        "zakat-calculator",
+        "savings-goal-calculator",
+        "unit-converter"
+      ],
+      "ctaTool": "zakat-calculator",
+      "ctaTitle": "Calculate your Zakat in seconds",
+      "ctaText": "Example rates prefilled — replace them with your local gold and silver rates to get your exact amount.",
+      "featured": false
+    },
+    {
+      "slug": "emi-explained",
+      "published": true,
+      "title": "EMI Explained: Formula, Reducing Balance & Prepayment",
+      "seoTitle": "EMI Explained — Formula & Prepayment",
+      "metaDescription": "EMI explained with the reducing-balance formula: $25,000 at 11% over 5 years is $543.56 a month. Tenure vs rate trade-offs and prepayment savings.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "7 min read",
+      "relatedTools": [
+        "emi-calculator",
+        "loan-calculator",
+        "debt-payoff-calculator"
+      ],
+      "ctaTool": "emi-calculator",
+      "ctaTitle": "Calculate your exact EMI",
+      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
+      "featured": false
+    },
+    {
+      "slug": "discount-and-sale-maths-explained",
+      "published": true,
+      "title": "Discount and Sale Maths: Stacked Offers, Margin & Tax",
+      "seoTitle": "Discount Maths — Stacked Offers & Margin",
+      "metaDescription": "Discount maths explained: why 20% plus 10% off is 28% not 30%, finding the original price, markup vs margin, and tax after a discount, with examples.",
+      "category": "Math",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "7 min read",
+      "relatedTools": [
+        "discount-calculator",
+        "percentage-calculator",
+        "profit-margin-calculator"
+      ],
+      "ctaTool": "discount-calculator",
+      "ctaTitle": "Calculate any discount instantly",
+      "ctaText": "Sale price, amount saved and stacked offers — see the real percentage before you pay.",
+      "featured": false
     }
   ]
 }
