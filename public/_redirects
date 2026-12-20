@@ -144,8 +144,8 @@
 /ratio-calculator /math/ 301
 /standard-deviation-calculator.html /math/ 301
 /standard-deviation-calculator /math/ 301
-/triangle-calculator.html /math/ 301
-/triangle-calculator /math/ 301
+/triangle-calculator.html /math/triangle-calculator/ 301
+/triangle-calculator /math/triangle-calculator/ 301
 /gpa-calculator.html /math/ 301
 /gpa-calculator /math/ 301
 
@@ -212,6 +212,6 @@
 /calculators/tip-calculator/ /everyday/tip-calculator/ 301
 /calculators/tip-calculator.html /everyday/tip-calculator/ 301
 /tip-calculator/ /everyday/tip-calculator/ 301
-/calculators/triangle-calculator /math/ 301
-/calculators/triangle-calculator/ /math/ 301
-/calculators/triangle-calculator.html /math/ 301
+/calculators/triangle-calculator /math/triangle-calculator/ 301
+/calculators/triangle-calculator/ /math/triangle-calculator/ 301
+/calculators/triangle-calculator.html /math/triangle-calculator/ 301

@@ -62,11 +62,11 @@
       "title": "Math & Science",
       "shortTitle": "Math",
       "badge": "",
-      "description": "Fast, accurate solutions for students, teachers, and professionals.",
-      "seoTitle": "Math Calculators — Percentage, Average & Fractions — SitPanda",
-      "meta": "{count} free math calculators with worked answers: percentage change, mean median and mode, and fraction arithmetic simplified. Instant results, formulas shown.",
-      "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages and fractions. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free — the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
-      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All three tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>",
+      "description": "Percentages, averages, ratios, statistics, triangles and GPA — with formulas shown.",
+      "seoTitle": "Math Calculators — Percentage, Ratio, Statistics & GPA — SitPanda",
+      "meta": "{count} free math calculators: percentage, average, fractions, ratio, standard deviation, quadratic solver, triangle, GPA and random numbers. Formulas shown.",
+      "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages, fractions, ratios, statistics and geometry. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free — the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
+      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Statistics, algebra and geometry</h2>\n<p>The <a href=\"/math/ratio-calculator/\">Ratio Calculator</a> simplifies ratios such as 12 : 18 to 2 : 3 and solves proportions, while the <a href=\"/math/standard-deviation-calculator/\">Standard Deviation Calculator</a> measures spread for both population and sample data. Students can solve any quadratic — including complex roots — with the <a href=\"/math/quadratic-equation-solver/\">Quadratic Equation Solver</a>, find a triangle's area and angles from its three sides with the <a href=\"/math/triangle-calculator/\">Triangle Calculator</a>, and check a credit-weighted result with the <a href=\"/math/gpa-calculator/\">GPA Calculator</a>. For fair draws and classroom picks, the <a href=\"/math/random-number-generator/\">Random Number Generator</a> uses cryptographic randomness with an optional no-repeats mode.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All of these tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>",
       "faqs": [
         {
           "q": "How do I calculate percentage increase?",
@@ -90,11 +90,11 @@
       "title": "Date & Time",
       "shortTitle": "Date",
       "badge": "",
-      "description": "Age, working days, countdowns, and sleep cycle calculators.",
-      "seoTitle": "Date Calculators — Age, Days Between & Working Days — SitPanda",
-      "meta": "{count} free date calculators: exact age in years months and days, days between two dates, and working days excluding weekends. Instant and accurate, no signup.",
-      "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, and how many working days a period contains. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
-      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, CNIC and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>",
+      "description": "Age, days between dates, working days, countdowns and sleep cycles — exact calendar maths.",
+      "seoTitle": "Date Calculators — Age, Days Between, Countdown & Sleep — SitPanda",
+      "meta": "{count} free date calculators: exact age, days between dates, working days, time duration, event countdown and sleep cycles. Leap-year correct, instant answers.",
+      "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, how many working days a period contains, and how long is left until a big day. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
+      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>",
       "faqs": [
         {
           "q": "How is exact age calculated?",
@@ -1058,9 +1058,9 @@
       "answerSummary": "The numbers 10, 20, 30, 40 and 50 have a mean of 30, a median of 30, no mode, a sum of 150 and a range of 40. Paste any comma-separated list to get all six instantly.",
       "dataDependencies": [],
       "related": [
-        "fraction-calculator",
-        "percentage-calculator",
-        "date-difference-calculator"
+        "standard-deviation-calculator",
+        "gpa-calculator",
+        "fraction-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1102,144 +1102,144 @@
       "answerSummary": "3/4 + 5/6 = 19/12, which is 1 7/12 as a mixed number and 1.5833 as a decimal. Results are always simplified to lowest terms.",
       "dataDependencies": [],
       "related": [
+        "ratio-calculator",
         "average-calculator",
-        "percentage-calculator",
-        "discount-calculator"
+        "percentage-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ratio-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "⚖️",
-      "title": "Ratio & Proportion Calculator",
+      "title": "Ratio Calculator — Simplify Ratios & Solve Proportions",
       "shortTitle": "Ratio Calculator",
-      "metaDescription": "Simplify ratios and solve for X in equivalent proportions (A:B = C:X).",
+      "metaDescription": "Simplify 12 : 18 to 2 : 3 and solve proportions like 12 : 18 = 20 : 30. Free ratio calculator with unit ratio, decimal and percentage shares.",
       "keywords": [
         "ratio calculator",
         "proportion solver"
       ],
-      "answerSummary": "Simplify ratios to lowest terms or scale ratios up and down accurately.",
+      "answerSummary": "12 : 18 simplifies to 2 : 3 (divide both sides by 6), and 12 : 18 = 20 : x gives x = 30. Shares are 40% : 60%.",
       "dataDependencies": [],
       "related": [
         "fraction-calculator",
-        "aspect-ratio-calculator",
-        "percentage-calculator"
+        "percentage-calculator",
+        "aspect-ratio-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "standard-deviation-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "📊",
-      "title": "Standard Deviation & Variance Calculator",
-      "shortTitle": "Std Deviation",
-      "metaDescription": "Calculate sample and population standard deviation, variance, mean, and sum of squares.",
+      "title": "Standard Deviation Calculator — Population & Sample",
+      "shortTitle": "Standard Deviation",
+      "metaDescription": "Standard deviation of 2, 4, 4, 4, 5, 5, 7, 9 is σ = 2.00 (sample s = 2.14, mean 5). Free calculator with variance for population and sample data.",
       "keywords": [
         "standard deviation",
         "variance calculator"
       ],
-      "answerSummary": "Compute both sample (s) and population (σ) standard deviation and variance for any dataset.",
+      "answerSummary": "For 2, 4, 4, 4, 5, 5, 7, 9 the mean is 5, population standard deviation σ = 2.00 and sample standard deviation s = 2.14.",
       "dataDependencies": [],
       "related": [
         "average-calculator",
-        "percentage-calculator",
-        "gpa-calculator"
+        "gpa-calculator",
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "quadratic-equation-solver",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "𝑥²",
-      "title": "Quadratic Equation Solver (ax² + bx + c = 0)",
+      "title": "Quadratic Equation Solver — Roots, Discriminant & Vertex",
       "shortTitle": "Quadratic Solver",
-      "metaDescription": "Solve quadratic equations for real and complex roots using the quadratic formula with discriminant steps.",
+      "metaDescription": "Solve x² − 5x + 6 = 0: roots x = 3 or x = 2, discriminant 1, vertex (2.5, −0.25). Free quadratic solver including complex roots.",
       "keywords": [
         "quadratic formula calculator",
         "solve ax2+bx+c=0"
       ],
-      "answerSummary": "Enter coefficients a, b, and c to find real or complex roots and the discriminant (b² - 4ac).",
+      "answerSummary": "x² − 5x + 6 = 0 has discriminant 1 and roots x = 3 or x = 2, with vertex (2.5, −0.25).",
       "dataDependencies": [],
       "related": [
-        "scientific-calculator",
         "triangle-calculator",
-        "fraction-calculator"
+        "fraction-calculator",
+        "ratio-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "triangle-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔺",
-      "title": "Triangle Area & Side Calculator",
-      "shortTitle": "Triangle Calc",
-      "metaDescription": "Calculate triangle area, perimeter, height, and angles from sides using Heron's formula.",
+      "title": "Triangle Calculator — Area, Angles & Perimeter from Sides",
+      "shortTitle": "Triangle Calculator",
+      "metaDescription": "A 3-4-5 triangle has area 6, perimeter 12 and angles 36.87°, 53.13°, 90°. Free triangle calculator using Heron's formula and the law of cosines.",
       "keywords": [
         "triangle area calculator",
         "herons formula"
       ],
-      "answerSummary": "Calculate the area, perimeter, and type of any triangle from its three side lengths.",
+      "answerSummary": "A triangle with sides 3, 4 and 5 has area 6.00, perimeter 12.00 and angles 36.87° / 53.13° / 90.00° — a right scalene triangle.",
       "dataDependencies": [],
       "related": [
         "quadratic-equation-solver",
-        "scientific-calculator",
-        "unit-converter"
+        "unit-converter",
+        "aspect-ratio-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "gpa-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🎓",
-      "title": "College & University GPA Calculator (4.0 Scale)",
+      "title": "GPA Calculator — College GPA on a 4.0 Scale",
       "shortTitle": "GPA Calculator",
-      "metaDescription": "Calculate semester GPA and cumulative CGPA weighted by course credit hours on a 4.0 grading scale.",
+      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58 on the 4.0 scale. Free credit-weighted GPA calculator — enter one course per line.",
       "keywords": [
         "gpa calculator",
         "cgpa calculator",
         "semester gpa"
       ],
-      "answerSummary": "Enter course grades and credit hours to compute your exact weighted semester GPA or CGPA.",
+      "answerSummary": "A (3 credits), B (3) and A− (4) earn 35.80 grade points over 10 credits, a GPA of 3.58 on the 4.0 scale.",
       "dataDependencies": [],
       "related": [
         "average-calculator",
         "percentage-calculator",
-        "age-calculator"
+        "standard-deviation-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "random-number-generator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🎲",
-      "title": "Random Number Generator",
-      "shortTitle": "Random Number",
-      "metaDescription": "Generate one or multiple random integers within any custom minimum and maximum range.",
+      "title": "Random Number Generator — Fair, Cryptographic & Unique",
+      "shortTitle": "Random Number Generator",
+      "metaDescription": "Generate fair random numbers in any range, with a unique option for raffles and lottery draws. Cryptographic randomness, no repeats when you need none.",
       "keywords": [
         "random number generator",
         "rng"
       ],
-      "answerSummary": "Generate unbiased random numbers within your chosen min-max range with optional duplicate exclusion.",
+      "answerSummary": "Pick a range such as 1–100 and generate up to 1,000 cryptographically fair random numbers, optionally with no repeats.",
       "dataDependencies": [],
       "related": [
         "password-generator",
         "average-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "age-calculator",
@@ -1280,9 +1280,9 @@
       "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days — 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
       "dataDependencies": [],
       "related": [
+        "countdown-calculator",
         "working-days-calculator",
-        "age-calculator",
-        "average-calculator"
+        "age-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1303,9 +1303,9 @@
       "answerSummary": "09:00 to 17:30 is 8 hours 30 minutes — 510 minutes or 8.50 decimal hours. Calculate shift durations including overnight, or add and subtract time from any start.",
       "dataDependencies": [],
       "related": [
-        "working-days-calculator",
-        "date-difference-calculator",
-        "salary-calculator"
+        "sleep-cycle-calculator",
+        "countdown-calculator",
+        "working-days-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1334,24 +1334,24 @@
     {
       "slug": "countdown-calculator",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "⏳",
-      "title": "Event Countdown Timer & Days Left Calculator",
+      "title": "Countdown Calculator — Days, Hours & Seconds Left",
       "shortTitle": "Countdown",
-      "metaDescription": "Count down days, hours, minutes, and seconds left until any upcoming exam, wedding, or holiday.",
+      "metaDescription": "Count down to any date and time — from 20 December 2026 to 1 January 2027 is 12 days. Live days, hours, minutes and seconds, shareable link.",
       "keywords": [
         "days until",
         "countdown timer"
       ],
-      "answerSummary": "See exact days, hours, and minutes remaining until your target date or event.",
+      "answerSummary": "From 20 December 2026, New Year 2027 is 12 days away. Pick any target moment for a live countdown in days, hours, minutes and seconds.",
       "dataDependencies": [],
       "related": [
         "date-difference-calculator",
         "age-calculator",
         "working-days-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "time-zone-converter",
@@ -1379,25 +1379,25 @@
     {
       "slug": "sleep-cycle-calculator",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "😴",
-      "title": "Sleep Cycle & Bedtime Calculator",
-      "shortTitle": "Sleep Cycle",
-      "metaDescription": "Find the best bedtime or wake-up time based on 90-minute REM sleep cycles.",
+      "title": "Sleep Cycle Calculator — Best Bedtime & Wake-Up Times",
+      "shortTitle": "Sleep Cycle Calculator",
+      "metaDescription": "To wake at 07:00 after 5 sleep cycles, go to bed at 23:15. Free sleep cycle calculator using 90-minute cycles plus 15 minutes to fall asleep.",
       "keywords": [
         "sleep calculator",
         "best time to wake up",
         "90 minute sleep cycle"
       ],
-      "answerSummary": "Wake up refreshed between 90-minute sleep cycles by calculating ideal bedtimes for your target alarm.",
+      "answerSummary": "Waking at 07:00 after five 90-minute cycles means bed at 23:15; six cycles means 21:45 and four cycles 00:45.",
       "dataDependencies": [],
       "related": [
         "time-calculator",
-        "water-intake-calculator",
-        "calorie-calculator"
+        "countdown-calculator",
+        "water-intake-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "unit-converter",
@@ -1529,9 +1529,9 @@
       "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy — excellent strength. It is generated in your browser and never leaves your device.",
       "dataDependencies": [],
       "related": [
+        "random-number-generator",
         "unit-converter",
-        "aspect-ratio-calculator",
-        "cooking-converter"
+        "aspect-ratio-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1551,9 +1551,9 @@
       "answerSummary": "1920 × 1080 simplifies to a 16:9 aspect ratio. Scaled to a 1280 width, the matching height is 720 — enter any size to resize images and video without distortion.",
       "dataDependencies": [],
       "related": [
+        "ratio-calculator",
         "unit-converter",
-        "cooking-converter",
-        "percentage-calculator"
+        "cooking-converter"
       ],
       "lastReviewed": "2026-12-20"
     },

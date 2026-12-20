@@ -723,6 +723,73 @@ const CASES = [
     changed: { set: { timeMode: 'add' }, expect: { resTimePrimary: '11:30', resTimeNote: 'Same day' } },
     invalid: { set: { timeEnd: '08:00' }, primary: 'resTimePrimary' }
   }
+  ,{
+    slug: 'ratio-calculator',
+    // 12:18 / gcd 6 = 2:3; x = 18*20/12 = 30; shares 12/30=40%, 18/30=60%.
+    defaults: { resRatioPrimary: '2 : 3', resRatioX: '30', resRatioDecimal: '0.6667', resRatioUnit: '1 : 1.5', resRatioShare: '40% : 60%' },
+    // 6:9 = 2:3; x = 9*10/6 = 15.
+    changed: { set: { ratioA: '6', ratioB: '9', ratioC: '10' }, expect: { resRatioPrimary: '2 : 3', resRatioX: '15' } },
+    invalid: { set: { ratioB: '0' }, primary: 'resRatioPrimary' }
+  },
+  {
+    slug: 'standard-deviation-calculator',
+    // Classic set: mean 5, SS=32, varPop 4, sdPop 2; varSample 32/7=4.57, sdSample 2.14.
+    defaults: { resSdPop: '2.00', resSdSample: '2.14', resSdMean: '5.00', resSdVarPop: '4.00', resSdVarSample: '4.57', resSdCount: '8' },
+    // 1,2,3: mean 2, SS=2, sdPop sqrt(2/3)=0.82, sdSample sqrt(2/2)=1.00.
+    changed: { set: { sdInput: '1, 2, 3' }, expect: { resSdPop: '0.82', resSdSample: '1.00', resSdMean: '2.00' } },
+    invalid: { set: { sdInput: '5, abc, 7' }, primary: 'resSdPop' }
+  },
+  {
+    slug: 'quadratic-equation-solver',
+    // x^2-5x+6: disc 25-24=1, roots (5+-1)/2 = 3, 2; vertex (2.5,-0.25).
+    defaults: { resQuadRoots: 'x = 3 or x = 2', resQuadDisc: '1', resQuadType: 'Two real roots', resQuadVertex: '(2.5, -0.25)' },
+    // x^2+2x+5: disc 4-20=-16, roots -1+-2i.
+    changed: { set: { quadB: '2', quadC: '5' }, expect: { resQuadRoots: 'x = -1 + 2i or x = -1 \u2212 2i', resQuadDisc: '-16', resQuadType: 'Two complex roots' } },
+    invalid: { set: { quadA: '0' }, primary: 'resQuadRoots' }
+  },
+  {
+    slug: 'triangle-calculator',
+    // 3-4-5: s=6, area sqrt(6*3*2*1)=6; angles acos-based 36.87/53.13/90.
+    defaults: { resTriArea: '6.00', resTriPerimeter: '12.00', resTriAngles: '36.87\u00b0 / 53.13\u00b0 / 90.00\u00b0', resTriType: 'Right scalene' },
+    // 5-5-6: s=8, area sqrt(8*3*3*2)=12, acute isosceles.
+    changed: { set: { triA: '5', triB: '5', triC: '6' }, expect: { resTriArea: '12.00', resTriType: 'Acute isosceles', resTriPerimeter: '16.00' } },
+    invalid: { set: { triA: '1', triB: '2', triC: '10' }, primary: 'resTriArea' }
+  },
+  {
+    slug: 'gpa-calculator',
+    // A3 B3 A-4: 12+9+14.8=35.8 points / 10 credits = 3.58.
+    defaults: { resGpaPrimary: '3.58', resGpaCredits: '10', resGpaPoints: '35.80', resGpaCourses: '3' },
+    // A4 B+3: 16+9.9=25.9 / 7 = 3.70.
+    changed: { set: { gpaInput: 'A 4\nB+ 3' }, expect: { resGpaPrimary: '3.70', resGpaCredits: '7' } },
+    invalid: { set: { gpaInput: 'Z 3' }, primary: 'resGpaPrimary' }
+  },
+  {
+    slug: 'random-number-generator',
+    // Deterministic crypto stub bytes 0..4, range 100 -> 1,2,3,4,5.
+    defaults: { resRngNumbers: '1, 2, 3, 4, 5', resRngRange: '1 \u2013 100', resRngCount: '5', resRngUnique: 'No' },
+    // Fresh page consumes bytes 0..4; drive fires input+change, second
+    // generation uses bytes 8,9,10 -> 10 + (8,9,10 mod 11) = 18,19,20.
+    changed: { set: { rngMin: '10', rngMax: '20', rngCount: '3' }, expect: { resRngNumbers: '18, 19, 20', resRngRange: '10 \u2013 20' } },
+    invalid: { set: { rngMin: '1', rngMax: '5', rngCount: '10', rngUnique: true }, primary: 'resRngNumbers' }
+  },
+  {
+    slug: 'countdown-calculator',
+    // Setup pins target ~2 days 3 hours ahead of test runtime.
+    setup: { cdTarget: (() => { const d = new Date(Date.now() + 2 * 864e5 + 3 * 36e5); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; })() },
+    defaults: { resCdPrimary: '2 days left', resCdStatus: 'Remaining', resCdWeeks: '0 weeks, 2 days' },
+    // Target ~25 hours in the past -> elapsed 1 day.
+    changed: { set: { cdTarget: (() => { const d = new Date(Date.now() - 25 * 36e5); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; })() }, expect: { resCdPrimary: '1 day ago', resCdStatus: 'Elapsed' } },
+    invalid: { set: { cdTarget: '' }, primary: 'resCdPrimary' }
+  },
+  {
+    slug: 'sleep-cycle-calculator',
+    // Wake 07:00: 5 cycles 7:00-7:30-0:15=23:15; 6 cycles 21:45; 4 cycles 00:45.
+    defaults: { resSleepPrimary: '23:15', resSleep6: '21:45', resSleep4: '00:45', resSleepMode: 'Wake up at 07:00' },
+    // Bed 23:00 + 15m + 5 cycles = 06:45; 6 cycles 08:15; 4 cycles 05:15.
+    changed: { set: { sleepMode: 'bed', sleepTime: '23:00' }, expect: { resSleepPrimary: '06:45', resSleep6: '08:15', resSleep4: '05:15' } },
+    invalid: { set: { sleepTime: '' }, primary: 'resSleepPrimary' }
+  }
+
 ];
 
 /* ------------------------------------------------------------------ */
@@ -828,6 +895,18 @@ async function main() {
     const password = env.text('resPwPassword');
     check('share', 'password length setting in URL', String(href.includes('pwLength=20')), 'true');
     check('share', 'password itself NOT in URL', String(password.length === 20 && !href.includes(password)), 'true');
+  }
+
+
+  // Random generator: share URL carries settings only, never the numbers.
+  {
+    const env = await runCalculator('random-number-generator');
+    env.drive({ rngMin: '50' });
+    await new Promise((r) => setTimeout(r, 500));
+    const href = env.sandbox.location.href;
+    const numbers = env.text('resRngNumbers');
+    check('share', 'random min setting in URL', String(href.includes('rngMin=50')), 'true');
+    check('share', 'generated numbers NOT in URL', String(numbers.length > 0 && !href.includes(encodeURIComponent(numbers)) && !href.includes(numbers)), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
