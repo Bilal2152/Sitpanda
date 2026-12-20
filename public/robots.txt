@@ -17,4 +17,14 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# Google AdSense crawlers (explicitly allowed for ad review/serving)
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
 Sitemap: https://sitpanda.com/sitemap.xml
