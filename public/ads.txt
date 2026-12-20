@@ -1,8 +1,1 @@
-# SitPanda ads.txt — no advertising is running yet.
-# This file intentionally contains no active seller records, because
-# SitPanda has no Google AdSense publisher ID yet. Do not uncomment the
-# line below until AdSense approval: replace the placeholder with the real
-# publisher ID from the AdSense account, then remove the leading "# ".
-# See ADSENSE.md in the repository root for the full go-live checklist.
-#
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-3883301552007179, DIRECT, f08c47fec0942fa0

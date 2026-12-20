@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '37';
+const ASSET_VERSION = '38';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -248,9 +248,15 @@ function buildSite() {
   const adsLive = Boolean(adsConfig.enabled && adsConfig.publisherId);
   // Loader script is emitted only when ads are actually enabled with a real
   // publisher ID; with no ID (current state) nothing Google loads at all.
-  const adScriptHtml = adsLive
-    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(adsConfig.publisherId)}" crossorigin="anonymous"></script>`
+  // Ownership verification meta tag is emitted whenever a publisher ID is
+  // configured, even while ads are off (no Google script loads, no cookies).
+  // The loader script itself only appears when ads are enabled.
+  const adsenseMetaHtml = adsConfig.publisherId
+    ? `<meta name="google-adsense-account" content="${escapeHtml(adsConfig.publisherId)}">`
     : '';
+  const adScriptHtml = adsenseMetaHtml + (adsLive
+    ? `\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(adsConfig.publisherId)}" crossorigin="anonymous"></script>`
+    : '');
 
   function getAdHtml(slotName) {
     const format = AD_SLOT_FORMATS[slotName] || 'leaderboard';
