@@ -17,7 +17,7 @@ Your privacy matters to us. **SitPanda.com** is designed so that all calculator 
 
 ## Advertising
 
-**SitPanda currently shows no third-party advertisements.** No advertising scripts (including Google AdSense) are loaded on this site today, and no advertising cookies are set.
+**SitPanda currently shows no third-party advertisements.** We have applied to Google AdSense, so the site carries an AdSense ownership-verification tag and an `ads.txt` seller record, but no advertising scripts are loaded and no advertising cookies are set while the application is under review.
 
 To keep the tools free, we may enable **Google AdSense** in the future. If and when that happens:
 

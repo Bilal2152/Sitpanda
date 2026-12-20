@@ -1,7 +1,8 @@
 # SitPanda — Google AdSense go-live checklist
 
-Status today: **ads are OFF.** No publisher ID exists yet, no Google ad
-script is loaded anywhere, and every reserved slot renders collapsed
+Status today: **ads are OFF, application submitted 2026-12-20.** Publisher ID
+`ca-pub-3883301552007179` is configured for ownership verification only
+(meta tag + live ads.txt); no Google ad script is loaded anywhere, and every reserved slot renders collapsed
 (`.ad-slot--off`, `display:none`) — the site looks and behaves exactly as
 before. Going live is mostly a config change, not a redesign — but two audit
 blockers must be cleared first: a certified CMP for EEA/UK (M-01) and
