@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '42';
+const ASSET_VERSION = '43';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -373,11 +373,51 @@ function buildSite() {
   </div>
 </section>`
     : '';
+  // Homepage summary + FAQ: visible text and FAQPage schema are rendered
+  // from this single array so they always match exactly.
+  const homeFaqs = [
+    {
+      q: 'Is SitPanda free to use?',
+      a: 'Yes. All 59 calculators on SitPanda are completely free, with no paywalls, trials or hidden charges.'
+    },
+    {
+      q: 'Do I need an account or sign-up?',
+      a: 'No. Every calculator works instantly in your browser — just open a tool, enter your numbers and get the answer. No account, email or sign-up is required.'
+    },
+    {
+      q: 'How accurate are the results?',
+      a: 'Each calculator shows the formula it uses and a worked example, and every tool is checked against known-answer tests before publishing. Results are estimates for planning, not professional financial or medical advice.'
+    },
+    {
+      q: 'What categories of calculators does SitPanda offer?',
+      a: 'SitPanda covers five categories: Finance (EMI, loans, compound interest, Zakat, GST/VAT), Health (BMI, calories and more), Math, Date, and Everyday tools such as unit conversion and discounts.'
+    },
+    {
+      q: 'Can I share a result with someone?',
+      a: 'Yes. Most calculators put your inputs in the page URL, so you can copy the link and whoever opens it sees the same calculation with the same values.'
+    },
+    {
+      q: 'Is my data stored or sent anywhere?',
+      a: 'Calculations run entirely in your browser. SitPanda does not send your inputs to a server; only preferences like theme, pinned favorites and recently used tools are remembered on your own device.'
+    }
+  ];
+  const homeFaqHtml = `<section class="section home-faq" id="faq" aria-label="About SitPanda and frequently asked questions">
+  <div class="container">
+    <div class="section-header"><div>
+      <h2 class="section-title">About SitPanda</h2>
+      <p class="section-desc home-summary">SitPanda is a free collection of 59 online calculators for finance, health, math, date and everyday life — from EMI, loans, Zakat and compound interest to BMI, percentages and unit conversions. Every tool shows its formula and a worked example, runs instantly in your browser, and needs no sign-up.</p>
+    </div></div>
+    <h2 class="section-title home-faq-title">Frequently Asked Questions</h2>
+    <div class="home-faq-grid">
+${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('\n')}
+    </div>
+  </div>
+</section>`;
   const homePageRaw = readText('pages/index.html');
   const homeHtml = renderVars(homePageRaw, {
     head: buildHead({
-      title: `${site.name} — ${site.tagline}`,
-      metaDescription: site.description,
+      title: site.homeTitle,
+      metaDescription: site.homeDescription,
       canonical: `${baseUrl}/`,
       extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
       schemas: [
@@ -409,6 +449,16 @@ function buildSite() {
             target: { '@type': 'EntryPoint', urlTemplate: `${baseUrl}/?q={search_term_string}` },
             'query-input': 'required name=search_term_string'
           }
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          '@id': `${baseUrl}/#faq`,
+          mainEntity: homeFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
         }
       ]
     }),
@@ -418,7 +468,8 @@ function buildSite() {
     adHomeBottom: getAdHtml('home-bottom'),
     mostUsedCards: mostUsedCardsHtml,
     siloSections: siloSectionsHtml,
-    homeGuides: homeGuidesHtml
+    homeGuides: homeGuidesHtml,
+    homeFaq: homeFaqHtml
   });
   fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml, 'utf8');
 
