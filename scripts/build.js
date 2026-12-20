@@ -383,7 +383,7 @@ function buildSite() {
         title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
         metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
         schemas: hubSchemas
       }),
       header: headerHtml,
@@ -473,7 +473,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=24">\n<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=25">\n<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
         schemas
       }),
       header: headerHtml,
@@ -531,7 +531,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
           ads: false
         }),
         header: headerHtml,
@@ -640,7 +640,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
           schemas
         }),
         header: headerHtml,
@@ -671,7 +671,7 @@ function buildSite() {
         title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
         metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=24">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
         schemas: [
           {
             '@context': 'https://schema.org',
