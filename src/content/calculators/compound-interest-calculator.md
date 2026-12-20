@@ -19,49 +19,49 @@ ui: |
       <div class="form-group">
         <label for="ciPrincipal">
           <span>Initial Deposit (Principal)</span>
-          <span id="ciPrincipalLabel">USD 100,000</span>
+          <span id="ciPrincipalLabel">USD 10,000</span>
         </label>
         <div class="input-row">
           <span class="input-prefix" id="pfxCiPrincipal">USD</span>
-          <input type="number" id="ciPrincipal" value="100000" min="0" step="1000">
+          <input type="number" id="ciPrincipal" value="10000" min="0" step="1000">
         </div>
-        <input type="range" id="ciPrincipalSlider" aria-label="Initial Deposit (Principal) slider" min="0" max="10000000" step="10000" value="100000">
+        <input type="range" id="ciPrincipalSlider" aria-label="Initial Deposit (Principal) slider" min="0" max="100000" step="1000" value="10000">
       </div>
 
       <div class="form-group">
         <label for="ciMonthlyAdd">
           <span>Monthly Contribution</span>
-          <span id="ciMonthlyLabel">USD 10,000 / mo</span>
+          <span id="ciMonthlyLabel">USD 500 / mo</span>
         </label>
         <div class="input-row">
           <span class="input-prefix" id="pfxCiMonthly">USD</span>
-          <input type="number" id="ciMonthlyAdd" value="10000" min="0" step="500">
+          <input type="number" id="ciMonthlyAdd" value="500" min="0" step="50">
         </div>
-        <input type="range" id="ciMonthlySlider" aria-label="Monthly Contribution slider" min="0" max="500000" step="1000" value="10000">
+        <input type="range" id="ciMonthlySlider" aria-label="Monthly Contribution slider" min="0" max="5000" step="50" value="500">
       </div>
 
       <div class="form-group">
         <label for="ciRate">
           <span>Expected Annual Return / Interest Rate</span>
-          <span id="ciRateLabel">12.0%</span>
+          <span id="ciRateLabel">8.0%</span>
         </label>
         <div class="input-row">
-          <input type="number" id="ciRate" value="12" min="0" max="50" step="0.1">
+          <input type="number" id="ciRate" value="8" min="0" max="50" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="ciRateSlider" aria-label="Expected Annual Return / Interest Rate slider" min="1" max="30" step="0.25" value="12">
+        <input type="range" id="ciRateSlider" aria-label="Expected Annual Return / Interest Rate slider" min="0" max="30" step="0.25" value="8">
       </div>
 
       <div class="form-group">
         <label for="ciYears">
           <span>Investment Period (Years)</span>
-          <span id="ciYearsLabel">10 Years</span>
+          <span id="ciYearsLabel">20 Years</span>
         </label>
         <div class="input-row">
-          <input type="number" id="ciYears" value="10" min="1" max="50" step="1">
+          <input type="number" id="ciYears" value="20" min="1" max="50" step="1">
           <span class="input-suffix">Years</span>
         </div>
-        <input type="range" id="ciYearsSlider" aria-label="Investment Period (Years) slider" min="1" max="40" step="1" value="10">
+        <input type="range" id="ciYearsSlider" aria-label="Investment Period (Years) slider" min="1" max="40" step="1" value="20">
       </div>
 
       <div class="form-group">
@@ -81,28 +81,28 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Future Investment Value</div>
-      <div class="result-primary-value" id="resCiFutureValue">USD 2,630,426</div>
+      <div class="result-primary-value" id="resCiFutureValue">USD 343,778</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Initial Deposit</span>
-          <strong id="resCiInitial">USD 100,000</strong>
+          <strong id="resCiInitial">USD 10,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Monthly Contributions</span>
-          <strong id="resCiContributions">USD 1,200,000</strong>
+          <strong id="resCiContributions">USD 120,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Principal Invested</span>
-          <strong id="resCiTotalPrincipal">USD 1,300,000</strong>
+          <strong id="resCiTotalPrincipal">USD 130,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Compound Interest Earned</span>
-          <strong id="resCiInterestEarned">USD 1,330,426</strong>
+          <strong id="resCiInterestEarned">USD 213,778</strong>
         </div>
         <div class="breakdown-row">
           <span>Effective Annual Rate (APY)</span>
-          <strong id="resCiApy">12.68%</strong>
+          <strong id="resCiApy">8.30%</strong>
         </div>
       </div>
 
@@ -118,13 +118,13 @@ faqs:
   - q: "How does compounding frequency affect investment returns?"
     a: "More frequent compounding (monthly or quarterly versus annually) generates slightly higher returns because earned interest is added to your principal sooner and begins earning interest itself—reflected in a higher Effective Annual Rate (APY)."
   - q: "What is the Rule of 72 in compound investing?"
-    a: "The Rule of 72 is a quick mental shortcut to estimate how many years it takes to double a lump-sum investment: divide 72 by your annual interest rate. For example, at 12% annual return, your money doubles in roughly 72 ÷ 12 = 6 years."
+    a: "The Rule of 72 is a quick mental shortcut to estimate how many years it takes to double a lump-sum investment: divide 72 by your annual interest rate. For example, at 8% annual return, your money doubles in roughly 72 ÷ 8 = 9 years."
   - q: "How much will 10,000 grow to in 10 years?"
     a: "It depends entirely on the rate. At 10% compounded annually, USD 10,000 becomes about USD 25,937 in 10 years; at 12% compounded monthly it reaches about USD 33,004. Adding monthly contributions grows the balance far faster than the lump sum alone."
   - q: "What is the difference between nominal rate and APY?"
-    a: "The nominal rate is the headline annual rate before compounding is accounted for. APY (effective annual rate) includes compounding within the year: a nominal 12% compounded monthly has an APY of 12.68%. Compare savings products by APY, since it reflects what you actually earn over a year."
+    a: "The nominal rate is the headline annual rate before compounding is accounted for. APY (effective annual rate) includes compounding within the year: a nominal 8% compounded monthly has an APY of 8.30%. Compare savings products by APY, since it reflects what you actually earn over a year."
   - q: "Does compound interest beat inflation?"
-    a: "Only if the return exceeds inflation. At 12% nominal growth with 6% inflation, buying power grows at roughly 5.7% a year, so money doubles in real terms in about 12 years rather than 6. Always compare the rate you earn with the inflation rate where you live."
+    a: "Only if the return exceeds inflation. At 8% nominal growth with 3% inflation, buying power grows at roughly 4.9% a year, so money doubles in real terms in about 15 years rather than 9. Always compare the rate you earn with the inflation rate where you live."
   - q: "When should I start investing to benefit from compounding?"
     a: "As early as you can afford to, because time is the exponent in the formula. Money invested for 30 years at 8% grows about 10 times over, while the same money invested for 20 years grows about 4.7 times — the extra decade more than doubles the outcome."
 ---
@@ -151,56 +151,56 @@ For recurring monthly contributions (PMT), the effective monthly growth rate i =
 
 ### Worked Example
 
-Suppose you start with **USD 100,000** and invest **USD 10,000 every month** for **10 years** at **12% annual return** compounded monthly:
+Suppose you start with **USD 10,000** and invest **USD 500 every month** for **20 years** at **8% annual return** compounded monthly:
 
-1. **Total Principal Put In:** USD 100,000 + (USD 10,000 × 120 months) = **USD 1,300,000**
-2. **Total Compound Growth Earned:** **USD 1,330,426** (more than doubling your invested cash)
-3. **Final Portfolio Value:** **USD 2,630,426**
+1. **Total Principal Put In:** USD 10,000 + (USD 500 × 240 months) = **USD 130,000**
+2. **Total Compound Growth Earned:** **USD 213,778** (more than the cash you put in)
+3. **Final Portfolio Value:** **USD 343,778**
 
 
 ## How the Default Plan Grows Year by Year
 
-The calculator opens with USD 100,000 plus USD 10,000 a month at 12% compounded monthly. Growth is slow at first — most of the early balance is money you put in — then interest itself becomes the largest contributor:
+The calculator opens with USD 10,000 plus USD 500 a month at 8% compounded monthly. Growth is slow at first — most of the early balance is money you put in — then interest itself becomes the largest contributor:
 
 | After | Future value | Total put in | Interest earned |
 | --- | ---: | ---: | ---: |
-| 1 year | USD 239,508 | USD 220,000 | USD 19,508 |
-| 3 years | USD 573,846 | USD 460,000 | USD 113,846 |
-| 5 years | USD 998,366 | USD 700,000 | USD 298,366 |
-| 10 years | USD 2,630,426 | USD 1,300,000 | USD 1,330,426 |
-| 15 years | USD 5,595,382 | USD 1,900,000 | USD 3,695,382 |
-| 20 years | USD 10,981,809 | USD 2,500,000 | USD 8,481,809 |
-| 30 years | USD 38,544,605 | USD 3,700,000 | USD 34,844,605 |
+| 1 year | USD 17,055 | USD 16,000 | USD 1,055 |
+| 3 years | USD 32,970 | USD 28,000 | USD 4,970 |
+| 5 years | USD 51,637 | USD 40,000 | USD 11,637 |
+| 10 years | USD 113,669 | USD 70,000 | USD 43,669 |
+| 15 years | USD 206,088 | USD 100,000 | USD 106,088 |
+| 20 years | USD 343,778 | USD 130,000 | USD 213,778 |
+| 30 years | USD 854,537 | USD 190,000 | USD 664,537 |
 
-By year 10, interest earned (USD 1,330,426) has overtaken everything you deposited. That crossover is the essence of compounding, and it is why starting earlier usually beats contributing more later — our guide [Compound Interest Explained](/guides/compound-interest-explained/) compares starting at 25 versus 35 in detail. A steady 12% is an illustration, not a promise: real returns vary year to year, and the [Investment Return Calculator](/finance/investment-return-calculator/) can sanity-check what a past investment actually earned.
+By year 15, interest earned (USD 106,088) has overtaken everything you deposited. That crossover is the essence of compounding, and it is why starting earlier usually beats contributing more later — our guide [Compound Interest Explained](/guides/compound-interest-explained/) compares starting at 25 versus 35 in detail. A steady 8% is an illustration, not a promise: real returns vary year to year, and the [Investment Return Calculator](/finance/investment-return-calculator/) can sanity-check what a past investment actually earned.
 
 ## Monthly Contributions Do the Heavy Lifting
 
-Keeping the USD 100,000 start, 12% rate and 10-year horizon, only the monthly contribution changes:
+Keeping the USD 10,000 start, 8% rate and 20-year horizon, only the monthly contribution changes:
 
 | Monthly contribution | Future value | Total put in | Interest earned |
 | --- | ---: | ---: | ---: |
-| USD 0 | USD 330,039 | USD 100,000 | USD 230,039 |
-| USD 2,500 | USD 905,135 | USD 400,000 | USD 505,135 |
-| USD 5,000 | USD 1,480,232 | USD 700,000 | USD 780,232 |
-| USD 10,000 | USD 2,630,426 | USD 1,300,000 | USD 1,330,426 |
-| USD 20,000 | USD 4,930,812 | USD 2,500,000 | USD 2,430,812 |
+| USD 0 | USD 49,268 | USD 10,000 | USD 39,268 |
+| USD 250 | USD 196,523 | USD 70,000 | USD 126,523 |
+| USD 500 | USD 343,778 | USD 130,000 | USD 213,778 |
+| USD 750 | USD 491,033 | USD 190,000 | USD 301,033 |
+| USD 1,000 | USD 638,288 | USD 250,000 | USD 388,288 |
 
-Every extra USD 2,500 a month adds about USD 575,000 to the ending value over this decade — more than double the USD 300,000 actually deposited. If a goal feels out of reach, the [Savings Goal Calculator](/finance/savings-goal-calculator/) works backwards from a target to the monthly amount required, and the [Retirement Calculator](/finance/retirement-calculator/) extends the same maths across a working life with inflation included.
+Every extra USD 250 a month adds about USD 147,000 to the ending value over these two decades — more than double the USD 60,000 actually deposited. If a goal feels out of reach, the [Savings Goal Calculator](/finance/savings-goal-calculator/) works backwards from a target to the monthly amount required, and the [Retirement Calculator](/finance/retirement-calculator/) extends the same maths across a working life with inflation included.
 
 ## Compounding Frequency and APY
 
-Frequency matters less than rate or time, but it is not free money either. USD 100,000 at a nominal 12% for 10 years, with no contributions:
+Frequency matters less than rate or time, but it is not free money either. USD 10,000 at a nominal 8% for 20 years, with no contributions:
 
 | Compounding | Future value | Effective annual rate (APY) |
 | --- | ---: | ---: |
-| Annually | USD 310,585 | 12.00% |
-| Semi-annually | USD 320,714 | 12.36% |
-| Quarterly | USD 326,204 | 12.55% |
-| Monthly | USD 330,039 | 12.68% |
-| Daily | USD 331,946 | 12.75% |
+| Annually | USD 46,610 | 8.00% |
+| Semi-annually | USD 48,010 | 8.16% |
+| Quarterly | USD 48,754 | 8.24% |
+| Monthly | USD 49,268 | 8.30% |
+| Daily | USD 49,522 | 8.33% |
 
-Monthly compounding beats annual by USD 19,454 here, while daily adds only USD 1,907 over monthly. When comparing savings accounts, compare APY rather than the nominal rate, because APY already includes the frequency effect. The same logic works against you on debt: interest charged monthly on a loan balance is why the [EMI Calculator](/finance/emi-calculator/) total exceeds simple interest on the original amount.
+Monthly compounding beats annual by USD 2,658 here, while daily adds only USD 254 over monthly. When comparing savings accounts, compare APY rather than the nominal rate, because APY already includes the frequency effect. The same logic works against you on debt: interest charged monthly on a loan balance is why the [EMI Calculator](/finance/emi-calculator/) total exceeds simple interest on the original amount.
 
 ## The Rule of 72
 

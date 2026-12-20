@@ -59,7 +59,7 @@
 
   C.bindReset(
     'resetAutoForm',
-    { autoCurrency: 'USD', autoPrice: 4000000, autoDownPct: 20, autoRate: 18, autoTerm: 60 },
+    { autoCurrency: 'USD', autoPrice: 35000, autoDownPct: 20, autoRate: 7, autoTerm: 60 },
     calculate
   );
 

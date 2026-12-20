@@ -19,25 +19,25 @@ ui: |
       <div class="form-group">
         <label for="infAmount">
           <span>Current Amount (Today's Value)</span>
-          <span id="infAmountLabel">USD 100,000</span>
+          <span id="infAmountLabel">USD 3,000</span>
         </label>
         <div class="input-row">
           <span class="input-prefix" id="pfxInfAmount">USD</span>
-          <input type="number" id="infAmount" value="100000" min="1" step="1000">
+          <input type="number" id="infAmount" value="3000" min="1" step="100">
         </div>
-        <input type="range" id="infAmountSlider" aria-label="Current Amount (Today's Value) slider" min="1000" max="10000000" step="10000" value="100000">
+        <input type="range" id="infAmountSlider" aria-label="Current Amount (Today's Value) slider" min="100" max="100000" step="100" value="3000">
       </div>
 
       <div class="form-group">
         <label for="infRate">
           <span>Annual Inflation Rate (CPI %)</span>
-          <span id="infRateLabel">9.5%</span>
+          <span id="infRateLabel">3.0%</span>
         </label>
         <div class="input-row">
-          <input type="number" id="infRate" value="9.5" min="0" max="100" step="0.1">
+          <input type="number" id="infRate" value="3" min="0" max="100" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="infRateSlider" aria-label="Annual Inflation Rate (CPI %) slider" min="1" max="35" step="0.5" value="9.5">
+        <input type="range" id="infRateSlider" aria-label="Annual Inflation Rate (CPI %) slider" min="0" max="20" step="0.5" value="3">
       </div>
 
       <div class="form-group">
@@ -57,24 +57,24 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Future Equivalent Cost (To Match Today's Value)</div>
-      <div class="result-primary-value" id="resInfFutureCost">USD 247,823</div>
+      <div class="result-primary-value" id="resInfFutureCost">USD 4,032</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Today's Amount</span>
-          <strong id="resInfToday">USD 100,000</strong>
+          <strong id="resInfToday">USD 3,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Future Purchasing Power of Today's Cash</span>
-          <strong id="resInfPurchasingPower">USD 40,351</strong>
+          <strong id="resInfPurchasingPower">USD 2,232</strong>
         </div>
         <div class="breakdown-row">
           <span>Cumulative Price Increase</span>
-          <strong id="resInfCumulativePct">+147.8%</strong>
+          <strong id="resInfCumulativePct">+34.4%</strong>
         </div>
         <div class="breakdown-row">
           <span>Purchasing Power Lost</span>
-          <strong id="resInfValueLost">-59.6%</strong>
+          <strong id="resInfValueLost">-25.6%</strong>
         </div>
       </div>
 
@@ -113,10 +113,10 @@ Where:
 
 ### Worked Example
 
-Suppose your household monthly expenses today are **USD 100,000**, and average annual inflation is **9.5%** over the next **10 years**:
+Suppose your household monthly expenses today are **USD 3,000**, and average annual inflation is **3%** over the next **10 years**:
 
-1. **Future Equivalent Cost:** USD 100,000 × (1 + 0.095)<sup>10</sup> = **USD 247,823** (you will need nearly 2.5× as much income just to maintain the exact same lifestyle).
-2. **Purchasing Power of Idle Cash:** USD 100,000 ÷ (1.095)<sup>10</sup> = **USD 40,351** (an uninvested USD 100,000 note loses nearly **60%** of its real buying power).
+1. **Future Equivalent Cost:** USD 3,000 × (1 + 0.03)<sup>10</sup> = **USD 4,032** (you will need about 34% more income just to maintain the exact same lifestyle).
+2. **Purchasing Power of Idle Cash:** USD 3,000 ÷ (1.03)<sup>10</sup> = **USD 2,232** (uninvested cash of USD 3,000 loses about **26%** of its real buying power).
 
 ## Assumptions & Limitations
 

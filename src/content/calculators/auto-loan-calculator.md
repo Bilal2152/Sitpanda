@@ -21,7 +21,7 @@ ui: |
         <label for="autoPrice">Car Price</label>
         <div class="input-row">
           <span class="input-prefix" id="pfxAutoPrice">USD</span>
-          <input type="number" id="autoPrice" value="4000000" min="0" step="any">
+          <input type="number" id="autoPrice" value="35000" min="0" step="any">
         </div>
       </div>
 
@@ -36,7 +36,7 @@ ui: |
       <div class="form-group">
         <label for="autoRate">Annual Interest / Profit Rate</label>
         <div class="input-row">
-          <input type="number" id="autoRate" value="18" min="0" max="50" step="any">
+          <input type="number" id="autoRate" value="7" min="0" max="50" step="any">
           <span class="input-suffix">% / yr</span>
         </div>
       </div>
@@ -54,24 +54,24 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Monthly Payment</div>
-      <div class="result-primary-value" id="resAutoMonthly">USD 81,259</div>
+      <div class="result-primary-value" id="resAutoMonthly">USD 554</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Loan Amount</span>
-          <strong id="resAutoLoan">USD 3,200,000</strong>
+          <strong id="resAutoLoan">USD 28,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Down Payment</span>
-          <strong id="resAutoDown">USD 800,000</strong>
+          <strong id="resAutoDown">USD 7,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest</span>
-          <strong id="resAutoInterest">USD 1,675,538</strong>
+          <strong id="resAutoInterest">USD 5,266</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Cost of Car</span>
-          <strong id="resAutoTotalCost">USD 5,675,538</strong>
+          <strong id="resAutoTotalCost">USD 40,266</strong>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ ui: |
   </div>
 faqs:
   - q: "How is a car loan monthly payment calculated?"
-    a: "The down payment is subtracted from the car price to give the loan amount, which is repaid in equal monthly instalments using the EMI formula. For a USD 4,000,000 car with 20% down, the loan is USD 3,200,000; at 18% annual interest over 60 months the monthly payment is USD 81,259."
+    a: "The down payment is subtracted from the car price to give the loan amount, which is repaid in equal monthly instalments using the EMI formula. For a USD 35,000 car with 20% down, the loan is USD 28,000; at 7% annual interest over 60 months the monthly payment is USD 554."
   - q: "How much down payment should I make on a car loan?"
     a: "A larger down payment means a smaller loan, lower monthly payments, and much less total interest, but it ties up more cash upfront. Many lenders finance up to a set share of the car's value and require the rest as down payment, so check your lender's limit. Try 20%, 30%, and 50% here to compare the monthly payment against the cash needed on day one."
   - q: "Does a longer loan term make a car cheaper?"
@@ -95,9 +95,9 @@ faqs:
 ## How to Use the Auto Loan Calculator
 
 1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **SAR**, **INR**, or **PKR**. The maths is identical in every currency.
-2. **Enter the Car Price:** The full on-road price you have agreed with the seller, before financing. The default example uses **USD 4,000,000**.
-3. **Set the Down Payment:** Enter it as a percentage of the price — **20%** in the example, which is USD 800,000 upfront. Raising the down payment shrinks the loan and every figure that follows from it.
-4. **Enter the Interest Rate:** The annual rate your bank or leasing company quoted, **18%** in the example. Rates vary widely by lender, car age, and borrower profile, so use your actual quote rather than the default.
+2. **Enter the Car Price:** The full on-road price you have agreed with the seller, before financing. The default example uses **USD 35,000**.
+3. **Set the Down Payment:** Enter it as a percentage of the price — **20%** in the example, which is USD 7,000 upfront. Raising the down payment shrinks the loan and every figure that follows from it.
+4. **Enter the Interest Rate:** The annual rate your bank or leasing company quoted, **7%** in the example. Rates vary widely by lender, car age, and borrower profile, so use your actual quote rather than the default.
 5. **Set the Loan Term:** How many months you will repay over — **60 months** (five years) in the example. A longer term lowers the monthly payment but raises the total interest.
 6. **Read the Result:** The headline figure is your fixed monthly payment. The breakdown shows the loan amount, the down payment amount, the total interest over the full term, and the true total cost of the car including financing.
 
@@ -115,9 +115,9 @@ If the rate is 0% — an interest-free family loan, for example — the payment 
 
 ### Worked Examples
 
-- **Default example:** A **USD 4,000,000** car with **20% down** means **USD 800,000** upfront and a loan of **USD 3,200,000**. At **18%** over **60 months** (r = 1.5% per month), the payment is **USD 81,259 per month**. Total interest comes to **USD 1,675,538**, so the car ultimately costs **USD 5,675,538** — over 40% more than its sticker price.
-- **Smaller car, bigger deposit:** A **USD 2,500,000** car with **30% down** (USD 750,000) leaves a loan of USD 1,750,000. At **18%** over **36 months**, the payment is **USD 63,267 per month**, total interest is **USD 527,601**, and the total cost is **USD 3,027,601**.
-- **Interest-free loan:** The default car at **0%** over 60 months costs exactly 3,200,000 ÷ 60 ≈ **USD 53,333 per month** with **USD 0** interest and a total cost of **USD 4,000,000** — a useful baseline showing how much of the default payment is interest.
+- **Default example:** A **USD 35,000** car with **20% down** means **USD 7,000** upfront and a loan of **USD 28,000**. At **7%** over **60 months** (r ≈ 0.5833% per month), the payment is **USD 554 per month**. Total interest comes to **USD 5,266**, so the car ultimately costs **USD 40,266** — about 15% more than its sticker price.
+- **Smaller car, bigger deposit:** A **USD 25,000** car with **30% down** (USD 7,500) leaves a loan of USD 17,500. At **7%** over **36 months**, the payment is **USD 540 per month**, total interest is **USD 1,953**, and the total cost is **USD 26,953**.
+- **Interest-free loan:** The default car at **0%** over 60 months costs exactly 28,000 ÷ 60 ≈ **USD 467 per month** with **USD 0** interest and a total cost of **USD 35,000** — a useful baseline showing how much of the default payment is interest.
 
 ## Assumptions & Limitations
 

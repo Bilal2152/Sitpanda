@@ -399,10 +399,10 @@ async function runCalculator(slug, setup, search) {
 const CASES = [
   {
     slug: 'emi-calculator',
-    // 500,000 at 16%/yr, 36 mo: r=0.013333; EMI = P·r(1+r)^n/((1+r)^n−1) = 17,579.47 → 17,579.
-    defaults: { resEmiMonthly: 'USD 17,579' },
-    // 0% interest: 500,000 / 36 = 13,888.89 → 13,889.
-    changed: { set: { emiRate: '0' }, expect: { resEmiMonthly: 'USD 13,889' } },
+    // 25,000 at 11%/yr, 60 mo: EMI = 543.56 → 544; interest 7,614.
+    defaults: { resEmiMonthly: 'USD 544', resEmiInterest: 'USD 7,614', resEmiTotal: 'USD 32,614' },
+    // 0% interest: 25,000 / 60 = 416.67 → 417.
+    changed: { set: { emiRate: '0' }, expect: { resEmiMonthly: 'USD 417' } },
     invalid: { set: { emiTenure: '0' }, primary: 'resEmiMonthly' }
   },
   {
@@ -440,13 +440,13 @@ const CASES = [
   },
   {
     slug: 'compound-interest-calculator',
-    // Default 100,000 + 10,000/mo at 12% monthly-compounded 10y:
-    // 100,000×1.01^120 + 10,000×((1.01^120−1)/0.01) = 330,039 + 2,300,387 = 2,630,426.
-    defaults: { resCiFutureValue: 'USD 2,630,426' },
-    // 100,000 at 10% annual compounding, no contributions, 10y: 100,000×1.1^10 = 259,374.
+    // Default 10,000 + 500/mo at 8% monthly-compounded 20y = 343,778;
+    // put in 130,000, growth 213,778, APY (1+0.08/12)^12-1 = 8.30%.
+    defaults: { resCiFutureValue: 'USD 343,778', resCiTotalPrincipal: 'USD 130,000', resCiInterestEarned: 'USD 213,778', resCiApy: '8.30%' },
+    // 10,000 at 10% annual compounding, no contributions, 20y: 10,000×1.1^20 = 67,275.
     changed: {
       set: { ciMonthlyAdd: '0', ciRate: '10', ciCompoundFreq: '1' },
-      expect: { resCiFutureValue: 'USD 259,374' }
+      expect: { resCiFutureValue: 'USD 67,275' }
     },
     invalid: { set: { ciYears: '0' }, primary: 'resCiFutureValue' }
   },
@@ -476,12 +476,12 @@ const CASES = [
   },
   {
     slug: 'inflation-calculator',
-    // 100,000 at 9.5% for 10y: 100,000×1.095^10 = 247,823.
-    defaults: { resInfFutureCost: 'USD 247,823' },
-    // 50,000 at 5% for 5y: 50,000×1.05^5 = 63,814.
+    // 3,000 at 3% for 10y: 3,000×1.03^10 = 4,032; purchasing power 2,232.
+    defaults: { resInfFutureCost: 'USD 4,032', resInfPurchasingPower: 'USD 2,232' },
+    // 5,000 at 5% for 5y: 5,000×1.05^5 = 6,381.
     changed: {
-      set: { infAmount: '50000', infRate: '5', infYears: '5' },
-      expect: { resInfFutureCost: 'USD 63,814' }
+      set: { infAmount: '5000', infRate: '5', infYears: '5' },
+      expect: { resInfFutureCost: 'USD 6,381' }
     },
     invalid: { set: { infYears: '0' }, primary: 'resInfFutureCost' }
   },
@@ -510,12 +510,12 @@ const CASES = [
   },
   {
     slug: 'salary-calculator',
-    // 100,000/mo = 1,200,000/yr; hourly = 1,200,000/(40×52) = 576.92.
-    defaults: { resSalYearly: 'USD 1,200,000', resSalHourly: 'USD 576.92' },
-    // 500/hr × 40h × 52 = 1,040,000/yr.
+    // 5,000/mo = 60,000/yr; hourly = 60,000/(40×52) = 28.85.
+    defaults: { resSalYearly: 'USD 60,000', resSalMonthly: 'USD 5,000', resSalHourly: 'USD 28.85' },
+    // 25/hr × 40h × 52 = 52,000/yr.
     changed: {
-      set: { salFrequency: 'hourly', salAmount: '500' },
-      expect: { resSalYearly: 'USD 1,040,000' }
+      set: { salFrequency: 'hourly', salAmount: '25' },
+      expect: { resSalYearly: 'USD 52,000' }
     },
     invalid: { set: { salHoursPerWeek: '0' }, primary: 'resSalYearly' }
   },
@@ -534,11 +534,11 @@ const CASES = [
   }  ,
   {
     slug: 'savings-goal-calculator',
-    // (1,000,000 - 200,000) / 24 = 33,333.33 -> 33,333; contributions 800,000; no return.
-    defaults: { resSaveMonthly: 'USD 33,333', resSaveContrib: 'USD 800,000', resSaveInterest: 'USD 0' },
-    // 12%/yr = 1%/mo: saved grows 200,000x1.01^24=253,947; gap 746,053;
-    // monthly = 746,053x0.01/(1.01^24-1) = 27,658.78 -> 27,659.
-    changed: { set: { saveReturn: '12' }, expect: { resSaveMonthly: 'USD 27,659' } },
+    // (50,000 - 10,000) / 24 = 1,666.67 -> 1,667; contributions 40,000; no return.
+    defaults: { resSaveMonthly: 'USD 1,667', resSaveContrib: 'USD 40,000', resSaveInterest: 'USD 0' },
+    // 12%/yr = 1%/mo: saved grows 10,000x1.01^24=12,697; gap 37,303;
+    // monthly = 37,303x0.01/(1.01^24-1) = 1,382.94 -> 1,383.
+    changed: { set: { saveReturn: '12' }, expect: { resSaveMonthly: 'USD 1,383' } },
     invalid: { set: { saveMonths: '0' }, primary: 'resSaveMonthly' }
   },
   {
@@ -600,11 +600,11 @@ const CASES = [
   },
   {
     slug: 'auto-loan-calculator',
-    // 4,000,000 car, 20% down = 800,000; loan 3,200,000 at 1.5%/mo x60:
-    // EMI = 3,200,000*0.015/(1-1.015^-60) = 81,258.97 -> 81,259; interest 1,675,538.
-    defaults: { resAutoMonthly: 'USD 81,259', resAutoLoan: 'USD 3,200,000', resAutoInterest: 'USD 1,675,538', resAutoTotalCost: 'USD 5,675,538' },
-    // 2,000,000, 25% down, 0% x36: loan 1,500,000/36 = 41,666.67 -> 41,667, interest 0.
-    changed: { set: { autoPrice: '2000000', autoDownPct: '25', autoRate: '0', autoTerm: '36' }, expect: { resAutoMonthly: 'USD 41,667', resAutoInterest: 'USD 0' } },
+    // 35,000 car, 20% down = 7,000; loan 28,000 at 7%/yr x60:
+    // payment = 554.43 -> 554; interest 5,266; total cost 40,266.
+    defaults: { resAutoMonthly: 'USD 554', resAutoLoan: 'USD 28,000', resAutoDown: 'USD 7,000', resAutoInterest: 'USD 5,266', resAutoTotalCost: 'USD 40,266' },
+    // 30,000, 25% down, 0% x36: loan 22,500/36 = 625, interest 0.
+    changed: { set: { autoPrice: '30000', autoDownPct: '25', autoRate: '0', autoTerm: '36' }, expect: { resAutoMonthly: 'USD 625', resAutoInterest: 'USD 0' } },
     invalid: { set: { autoDownPct: '95' }, primary: 'resAutoMonthly' }
   },
   {
@@ -799,10 +799,12 @@ const CASES = [
   },
   {
     slug: 'refinance-calculator',
-    // 300k 6.5%->5.5% 25y: 2026->1842 saving 183, break-even ceil(6000/183.36)=33, interest saved 55008.
-    defaults: { resRfSaving: 'USD 183', resRfCurPay: 'USD 2,026', resRfNewPay: 'USD 1,842', resRfBreakEven: '33 months', resRfInterestSaved: 'USD 55,008' },
-    // New rate 7%: payment 2120, saving -95, never breaks even.
-    changed: { set: { rfNewRate: '7' }, expect: { resRfSaving: '-USD 95', resRfBreakEven: 'Never \u2014 no monthly saving' } },
+    // 300k 6.5%->5.5% 25y: 2026->1842 saving 183. True net break-even
+    // (cumulative interest saved covers 6,000 closing) is 25 months,
+    // not the 33-month closing/saving shortcut; interest saved 55008.
+    defaults: { resRfSaving: 'USD 183', resRfCurPay: 'USD 2,026', resRfNewPay: 'USD 1,842', resRfBreakEven: '25 months', resRfInterestSaved: 'USD 55,008', resRfNet: 'USD 49,008' },
+    // New rate 7%: payment 2120, saving -95, never breaks even in term.
+    changed: { set: { rfNewRate: '7' }, expect: { resRfSaving: '-USD 95', resRfBreakEven: 'Never within loan term' } },
     invalid: { set: { rfClosing: '-1' }, primary: 'resRfSaving' }
   },
   {
@@ -1253,7 +1255,7 @@ async function main() {
       ['mortgage-payoff-calculator', { mpBalance: '1e308', mpRate: '50', mpYears: '50', mpExtra: '1e308' }, 'resMpSaved'],
       ['auto-loan-calculator', { autoPrice: '1e308', autoRate: '50', autoTerm: '120' }, 'resAutoMonthly'],
       ['savings-goal-calculator', { saveTarget: '1e308', saveSaved: '1e308', saveMonths: '600', saveReturn: '50' }, 'resSaveMonthly'],
-      ['inflation-calculator', { infAmount: '1e308' }, 'resInfFutureCost'],
+      ['inflation-calculator', { infAmount: '1e308', infRate: '9.5' }, 'resInfFutureCost'],
       ['retirement-calculator', { retSavings: '1e308' }, 'resRetCorpus'],
       ['investment-return-calculator', { roiInitial: '5e-324' }, 'resRoiPercent'],
       ['profit-margin-calculator', { pmCost: '5e-324' }, 'resPmProfit'],
@@ -1343,20 +1345,20 @@ async function main() {
       check(slug, 'sub-month term shows error', String(env.errorText().includes('whole number of months')), 'true');
     }
     // Whole-month decimal years still work, with honest labels.
-    // EMI 500,000 at 16% over 30 months = 20,331.04 -> 20,331.
+    // EMI 25,000 at 11% over 30 months = 956.95 -> 957.
     let env = await runCalculator('emi-calculator');
     env.drive({ emiTenureUnit: 'years', emiTenure: '2.5' });
-    check('emi', '2.5y monthly', env.text('resEmiMonthly'), 'USD 20,331');
+    check('emi', '2.5y monthly', env.text('resEmiMonthly'), 'USD 957');
     check('emi', '2.5y months', env.text('resEmiMonths'), '30 Months');
     check('emi', '2.5y label', env.text('emiTenureLabel'), '2.5 Years (30 mos)');
     // Mortgage 300,000 loan at 6.5% over 3 months = 101,085.28 -> 101,085.
     env = await runCalculator('mortgage-calculator');
     env.drive({ mortTermYears: '0.25' });
     check('mortgage', '0.25y monthly', env.text('resMortTotalMonthly'), 'USD 101,085');
-    // Compound 0.5y: contributions 10,000 x 6 = 60,000.
+    // Compound 0.5y: contributions 500 x 6 = 3,000.
     env = await runCalculator('compound-interest-calculator');
     env.drive({ ciYears: '0.5' });
-    check('compound', '0.5y contributions', env.text('resCiContributions'), 'USD 60,000');
+    check('compound', '0.5y contributions', env.text('resCiContributions'), 'USD 3,000');
     // Loan 25,000 at 11% over 3 months = 8,486.58 -> 8,487, payoff 3 months.
     env = await runCalculator('loan-calculator');
     env.drive({ loanTermYears: '0.25' });
@@ -1732,6 +1734,78 @@ async function main() {
     // ceil(10000/0.017) = 588,236 bags.
     env.drive({ ccLength: '100', ccWidth: '100', ccThickness: '100', ccWaste: '0' });
     check('concrete', 'B4 bag separators', env.text('resCcBags'), '588,236 bags');
+  }
+
+
+  // Batch 5 audit fixes (2026-12-20): realistic finance defaults,
+  // refinance true net break-even, debt-payoff no silent truncation.
+  console.log('\nbatch5-audit-regressions');
+  {
+    // Reset restores the new realistic defaults (markup = JS reset).
+    const resets = [
+      ['auto-loan-calculator', 'resetAutoForm', 'resAutoMonthly', 'USD 554'],
+      ['emi-calculator', 'resetEmiForm', 'resEmiMonthly', 'USD 544'],
+      ['salary-calculator', 'resetSalForm', 'resSalYearly', 'USD 60,000'],
+      ['compound-interest-calculator', 'resetCiForm', 'resCiFutureValue', 'USD 343,778'],
+      ['savings-goal-calculator', 'resetSaveForm', 'resSaveMonthly', 'USD 1,667'],
+      ['inflation-calculator', 'resetInfForm', 'resInfFutureCost', 'USD 4,032']
+    ];
+    for (const [slug, btn, primary, expected] of resets) {
+      const env = await runCalculator(slug);
+      env.document.getElementById(btn).dispatch('click');
+      check(slug, 'B5 reset default', env.text(primary), expected);
+    }
+  }
+  {
+    // Refinance audit repros. Closing 60,000 on the defaults: simple
+    // shortcut said 328 months on a 300-month loan, net -4,992. True
+    // net never reaches zero within the term.
+    let env = await runCalculator('refinance-calculator');
+    env.drive({ rfClosing: '60000' });
+    check('refinance', 'B5 closing60k never in term', env.text('resRfBreakEven'), 'Never within loan term');
+    check('refinance', 'B5 closing60k net', env.text('resRfNet'), '-USD 4,992');
+    // Tiny saving 6.49% + 100,000 closing: shortcut said 53,357 months.
+    env.drive({ rfNewRate: '6.49', rfClosing: '100000' });
+    check('refinance', 'B5 tiny saving never in term', env.text('resRfBreakEven'), 'Never within loan term');
+    // Restart 20y left -> fresh 30y, 6.5%->5.5%, closing 6,000:
+    // saving 533/mo but interest saved -76,399, net -82,399. At the
+    // shortcut's 12 months the true net was -3,122 (balance 3,522
+    // higher); first month ahead is 27, and it falls behind again,
+    // so the break-even is labelled temporary only.
+    env = await runCalculator('refinance-calculator');
+    env.drive({ rfCurYears: '20', rfNewYears: '30' });
+    check('refinance', 'B5 restart saving', env.text('resRfSaving'), 'USD 533');
+    check('refinance', 'B5 restart break-even temporary', env.text('resRfBreakEven'), '27 months (temporary only \u2014 net loss by term end)');
+    check('refinance', 'B5 restart interest saved', env.text('resRfInterestSaved'), '-USD 76,399');
+    check('refinance', 'B5 restart net', env.text('resRfNet'), '-USD 82,399');
+    // No closing costs and a lower rate: ahead immediately.
+    env = await runCalculator('refinance-calculator');
+    env.drive({ rfClosing: '0' });
+    check('refinance', 'B5 zero closing break-even', env.text('resRfBreakEven'), '0 months');
+    // Shorter term, higher payment, still a true break-even:
+    // 300k 6.5%/25y -> 5.5%/15y pays 426/mo more but cumulative
+    // interest saved covers 6,000 closing at month 22.
+    env.drive({ rfClosing: '6000', rfNewYears: '15' });
+    check('refinance', 'B5 shorter term saving negative', env.text('resRfSaving'), '-USD 426');
+    check('refinance', 'B5 shorter term break-even', env.text('resRfBreakEven'), '22 months');
+  }
+  {
+    // Debt-payoff audit repro: 5,000 at 22% paying 91.66666667 (just
+    // above first interest 91.666...6) was silently truncated at
+    // 1,200 months / 109,466 interest. True payoff is 1,324 months,
+    // interest 116,286.
+    let env = await runCalculator('debt-payoff-calculator');
+    env.drive({ ccPayment: '91.66666667' });
+    check('debt-payoff', 'B5 repro true months', env.text('resCcTime'), '110 years 4 months (1324 months)');
+    check('debt-payoff', 'B5 repro true interest', env.text('resCcInterest'), 'USD 116,286');
+    check('debt-payoff', 'B5 repro true total', env.text('resCcTotal'), 'USD 121,286');
+    // Beyond the 1,000-year bound: explicit error, blanked result,
+    // never a truncated date. 1,000,000 at 0.12% APR: first interest
+    // is 100/mo; paying 100.0000001 needs ~207,000 months.
+    env = await runCalculator('debt-payoff-calculator');
+    env.drive({ ccBalance: '1000000', ccApr: '0.12', ccPayment: '100.0000001' });
+    check('debt-payoff', 'B5 beyond bound blanks', env.text('resCcTime'), '\u2014');
+    check('debt-payoff', 'B5 beyond bound errors', String(env.errorText().includes('over 1,000 years')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
