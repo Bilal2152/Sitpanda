@@ -2,7 +2,7 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
   const IDS = ['resTipPerPerson', 'resTipAmount', 'resTipTax', 'resTipTotal'];
-  const money = (n) => `$${U.formatNumber(n, 2)}`;
+  const money = (n) => U.formatCurrency(n, document.getElementById('tipCurrency').value || 'USD', 2);
 
   function calculate() {
     const v = U.validateFields({
@@ -17,6 +17,8 @@
     }
     const noteEl = document.getElementById('tipSplitNote');
     if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
+    const pfx = document.getElementById('tipCurr1');
+    if (pfx) pfx.textContent = document.getElementById('tipCurrency').value || 'USD';
     const { bill, tipPct, people, taxPct } = v.values;
     const tip = bill * (tipPct / 100);
     const tax = bill * (taxPct / 100);
@@ -30,7 +32,7 @@
     document.getElementById('resTipPerPerson').textContent = money(perPerson);
     // Cent-exact split: when the total does not divide evenly, the
     // rounded per-person figure times the headcount misses the total
-    // by a few cents ($33.33 x 3 = $99.99, not $100.00). Allocate the
+    // by a few cents (33.33 x 3 = 99.99, not 100.00). Allocate the
     // remainder cents largest-remainder style and say who pays what.
     if (noteEl && document.getElementById('tipRound').value !== 'up' && people > 1) {
       const totalCents = Math.round(total * 100);

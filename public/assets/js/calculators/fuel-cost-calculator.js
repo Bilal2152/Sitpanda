@@ -2,7 +2,7 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
   const IDS = ['resFuelCost', 'resFuelLiters', 'resFuelPerPerson', 'resFuelPerKm', 'resFuelDistance'];
-  const money = (n) => `$${U.formatNumber(n, 2)}`;
+  const money = (n) => U.formatCurrency(n, document.getElementById('fuelCurrency').value || 'USD', 2);
 
   function calculate() {
     const v = U.validateFields({
@@ -16,6 +16,8 @@
       return C.showError('The number of people splitting must be a whole number.', IDS);
     }
     const { distance, efficiency, price, passengers } = v.values;
+    const pfx = document.getElementById('fuelCurr1');
+    if (pfx) pfx.textContent = document.getElementById('fuelCurrency').value || 'USD';
     const unit = document.getElementById('fuelEffUnit').value;
     const roundTrip = document.getElementById('fuelRoundTrip').value === 'yes';
     const totalDistance = distance * (roundTrip ? 2 : 1);
@@ -39,13 +41,14 @@
     document.getElementById('resFuelLiters').textContent = `${U.formatNumber(liters, 2)} L`;
     document.getElementById('resFuelPerPerson').textContent = money(cost / passengers);
     // Cost per km to enough decimals to reconcile with the total
-    // (1000 km at $0.125/km is $125, not the $130 that $0.13 implies):
+    // (1000 km at 0.125/km is 125, not the 130 that 0.13 implies):
     // up to 4 decimals, trailing zeros trimmed, at least cents.
     const perKm = cost / totalDistance;
     let perKmText = U.formatNumber(perKm, 4);
     if (perKmText.includes('.')) perKmText = perKmText.replace(/0+$/, '').replace(/\.$/, '.00');
     if (/\.\d$/.test(perKmText)) perKmText += '0';
-    document.getElementById('resFuelPerKm').textContent = `$${perKmText}`;
+    const curr = document.getElementById('fuelCurrency').value || 'USD';
+    document.getElementById('resFuelPerKm').textContent = `${curr} ${perKmText}`;
     document.getElementById('resFuelDistance').textContent = `${U.formatNumber(totalDistance, 1)} km${roundTrip ? ' (round trip)' : ''}`;
   }
 

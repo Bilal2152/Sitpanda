@@ -56,7 +56,10 @@ ui: |
           <input type="date" id="zakatRateDate" value="2026-12-19">
         </div>
 
-        <p class="data-source-note">Example rates prefilled in PKR — the default currency is PKR to match these examples: gold PKR 33,285/g, silver PKR 409/g (silver Nisab = PKR 250,455.24). If you switch currency, replace both rates with your local per-gram rate in that currency before paying Zakat.</p>
+        <p class="data-source-note" id="zakatRateNote" aria-live="polite">Loading live gold and silver spot rates… If they cannot load, example rates are prefilled in PKR (gold PKR 33,285/g, silver PKR 409/g, silver Nisab = PKR 250,455.24) — replace them with your local per-gram rate before paying Zakat.</p>
+        <div class="calc-actions">
+          <button type="button" class="btn-reset" id="zakatRefreshRates">↻ Refresh live rates</button>
+        </div>
 
         <div class="input-group">
           <label for="zakatCash">Cash in Hand &amp; Bank Balances</label>
@@ -110,7 +113,7 @@ ui: |
         <div class="result-primary">
           <span class="result-primary-label">Annual Zakat Payable (2.5%)</span>
           <div class="result-primary-value" id="resZakatDue">—</div>
-          <span class="result-sub" id="resZakatStatus">Enter your assets to calculate — example rates prefilled; replace with your local rate</span>
+          <span class="result-sub" id="resZakatStatus">Enter your assets to calculate</span>
         </div>
 
         <div class="result-breakdown">
@@ -140,7 +143,9 @@ ui: |
   </form>
 faqs:
   - q: "What is the exact Nisab weight for Gold and Silver?"
-    a: "The Gold Nisab is 87.48 grams of pure 24K gold, and the Silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by your local per-gram market rate to get the cash Nisab in your currency."
+    a: "The Gold Nisab is 87.48 grams of pure 24K gold, and the Silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by the per-gram rate — the calculator prefills the live spot rate where available, or you can enter your local market rate — to get the cash Nisab in your currency."
+  - q: "Where do the gold and silver rates come from?"
+    a: "When the page loads, the calculator fetches the live spot price from Gold-API.com and converts it from per troy ounce to per gram, showing the source and update time under the rate fields. Spot is the wholesale market price before dealer premiums, so you can overwrite either rate with your local market rate — your entry is never overwritten. For currencies the source does not quote (such as PKR, AED or SAR), the live USD spot is shown labelled as USD and nothing is converted or prefilled; enter your local per-gram rate. If the live load fails, clearly labelled example rates are shown instead."
   - q: "What happens if my savings are below the Nisab threshold?"
     a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, at an example silver rate of PKR 409/gram, the Silver Nisab is PKR 250,455.24 — someone with PKR 100,000 in savings owes zero Zakat, and even PKR 250,455 exactly is still just below Nisab; Zakat becomes due at PKR 250,455.24, where 2.5% is PKR 6,261.38."
   - q: "Should I use the Silver Nisab or Gold Nisab for cash savings?"
@@ -157,7 +162,7 @@ faqs:
 
 ## How Zakat Is Calculated
 
-Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that remains at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). Because gold and silver prices fluctuate daily, entering your local bullion market's current per-gram price ensures your Nisab threshold matches the exact date of your calculation. The calculator defaults to PKR only because its prefilled example gold and silver rates are in PKR; switch the currency selector and enter your local per-gram rates to calculate in any other currency.
+Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that remains at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). Because gold and silver prices fluctuate daily, the calculator loads the live spot price (via Gold-API.com, converted from per troy ounce to per gram) so your Nisab threshold matches the date of your calculation — and you can overwrite either rate with your local bullion market's per-gram price, which is never overwritten in return. Your currency is pre-selected from your browser region and can be changed in the selector; for currencies the live source does not quote (such as PKR, AED or SAR) the USD spot is shown labelled as USD, nothing is converted, and you enter your local per-gram rate.
 
 ### Standard Zakat Formula
 

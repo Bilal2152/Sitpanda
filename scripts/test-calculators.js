@@ -661,17 +661,17 @@ const CASES = [
   ,{
     slug: 'fuel-cost-calculator',
     // 300 km / 15 km/L = 20 L; 20 x $1.50 = $30.00; $0.10/km.
-    defaults: { resFuelCost: '$30.00', resFuelLiters: '20.00 L', resFuelPerKm: '$0.10' },
+    defaults: { resFuelCost: 'USD 30.00', resFuelLiters: '20.00 L', resFuelPerKm: 'USD 0.10' },
     // Round trip, 4 people: 600 km, 40 L, $60 total, $15 each.
-    changed: { set: { fuelRoundTrip: 'yes', fuelPassengers: '4' }, expect: { resFuelCost: '$60.00', resFuelPerPerson: '$15.00', resFuelLiters: '40.00 L' } },
+    changed: { set: { fuelRoundTrip: 'yes', fuelPassengers: '4' }, expect: { resFuelCost: 'USD 60.00', resFuelPerPerson: 'USD 15.00', resFuelLiters: '40.00 L' } },
     invalid: { set: { fuelEfficiency: '0' }, primary: 'resFuelCost' }
   },
   {
     slug: 'tip-calculator',
     // 15% of $100 = $15 tip; total $115; /4 = $28.75.
-    defaults: { resTipPerPerson: '$28.75', resTipAmount: '$15.00', resTipTotal: '$115.00' },
+    defaults: { resTipPerPerson: 'USD 28.75', resTipAmount: 'USD 15.00', resTipTotal: 'USD 115.00' },
     // $200, 20% tip=$40, 10% tax=$20, total $260, /5 = $52.
-    changed: { set: { tipBill: '200', tipPercent: '20', tipPeople: '5', tipTax: '10' }, expect: { resTipPerPerson: '$52.00', resTipAmount: '$40.00', resTipTotal: '$260.00' } },
+    changed: { set: { tipBill: '200', tipPercent: '20', tipPeople: '5', tipTax: '10' }, expect: { resTipPerPerson: 'USD 52.00', resTipAmount: 'USD 40.00', resTipTotal: 'USD 260.00' } },
     invalid: { set: { tipPeople: '0' }, primary: 'resTipPerPerson' }
   },
   {
@@ -704,9 +704,9 @@ const CASES = [
   {
     slug: 'investment-return-calculator',
     // 10,000->15,000: profit 5,000, ROI 50%, CAGR 1.5^(1/5)-1=8.45%.
-    defaults: { resRoiPercent: '50.00%', resRoiCagr: '8.45%', resRoiProfit: '$5,000.00' },
+    defaults: { resRoiPercent: '50.00%', resRoiCagr: '8.45%', resRoiProfit: 'USD 5,000.00' },
     // 5,000->4,000 in 2y: ROI -20%, CAGR sqrt(0.8)-1=-10.56%.
-    changed: { set: { roiInitial: '5000', roiFinal: '4000', roiYears: '2' }, expect: { resRoiPercent: '-20.00%', resRoiCagr: '-10.56%', resRoiProfit: '-$1,000.00' } },
+    changed: { set: { roiInitial: '5000', roiFinal: '4000', roiYears: '2' }, expect: { resRoiPercent: '-20.00%', resRoiCagr: '-10.56%', resRoiProfit: '-USD 1,000.00' } },
     invalid: { set: { roiYears: '0' }, primary: 'resRoiPercent' }
   },
   {
@@ -1887,29 +1887,29 @@ async function main() {
     // 15 km/L = 6.6667 L/100km: 300 km uses 20.00 L, $30.00.
     env.drive({ fuelEffUnit: 'l100km', fuelEfficiency: '6.6666667' });
     check('fuel', 'B6 L/100km litres', env.text('resFuelLiters'), '20.00 L');
-    check('fuel', 'B6 L/100km cost', env.text('resFuelCost'), '$30.00');
+    check('fuel', 'B6 L/100km cost', env.text('resFuelCost'), 'USD 30.00');
     env = await runCalculator('fuel-cost-calculator');
     // 1000 km at 6.25 L/100km = 62.5 L; x $1.60 = $100.00.
     env.drive({ fuelDistance: '1000', fuelEffUnit: 'l100km', fuelEfficiency: '6.25', fuelPrice: '1.60' });
     check('fuel', 'B6 L/100km exact litres', env.text('resFuelLiters'), '62.50 L');
-    check('fuel', 'B6 L/100km exact cost', env.text('resFuelCost'), '$100.00');
+    check('fuel', 'B6 L/100km exact cost', env.text('resFuelCost'), 'USD 100.00');
     // Per-km: 1000 km / 12 km/L x $1.50 = $125 total, $0.125/km
     // (was $0.13, implying $130).
     env = await runCalculator('fuel-cost-calculator');
     env.drive({ fuelDistance: '1000', fuelEfficiency: '12' });
-    check('fuel', 'B6 per-km reconciles', env.text('resFuelPerKm'), '$0.125');
-    check('fuel', 'B6 per-km total', env.text('resFuelCost'), '$125.00');
+    check('fuel', 'B6 per-km reconciles', env.text('resFuelPerKm'), 'USD 0.125');
+    check('fuel', 'B6 per-km total', env.text('resFuelCost'), 'USD 125.00');
   }
   {
     // Tip cent reconciliation: $100 / 3 people.
     const env = await runCalculator('tip-calculator');
     check('tip', 'B6 default note hidden', String(env.document.getElementById('tipSplitNote').hidden), 'true');
     env.drive({ tipBill: '100', tipPercent: '0', tipPeople: '3', tipTax: '0' });
-    check('tip', 'B6 per person', env.text('resTipPerPerson'), '$33.33');
+    check('tip', 'B6 per person', env.text('resTipPerPerson'), 'USD 33.33');
     check('tip', 'B6 cent-exact note', env.text('tipSplitNote'),
-      'Cent-exact split: 1 person pays $33.34 and 2 pay $33.33, so the shares sum to $100.00 exactly.');
+      'Cent-exact split: 1 person pays USD 33.34 and 2 pay USD 33.33, so the shares sum to USD 100.00 exactly.');
     env.drive({ tipRound: 'up' });
-    check('tip', 'B6 round-up per person', env.text('resTipPerPerson'), '$34.00');
+    check('tip', 'B6 round-up per person', env.text('resTipPerPerson'), 'USD 34.00');
     check('tip', 'B6 round-up note hidden', String(env.document.getElementById('tipSplitNote').hidden), 'true');
   }
   {
@@ -2059,6 +2059,166 @@ async function main() {
     check('unit', 'B6 absolute-zero prose', String(read('unit-converter.md').includes('rejected with an error')), 'true');
     check('discount', 'B6 currency step text', String(read('discount-calculator.md').includes('in the selected currency')), 'true');
     check('fuel', 'B6 L/100km documented', String(read('fuel-cost-calculator.md').includes('L/100km = 100')), 'true');
+  }
+
+  {
+    // Region-aware currency: pure mapping/detection/precedence and
+    // grouping, plus selector behaviour in the DOM stub. Known
+    // answers derived from the country/time-zone tables by hand.
+    const env = await runCalculator('loan-calculator');
+    const CUR = env.sandbox.SitPandaCurrency;
+    const U = env.sandbox.SitPandaUtils;
+    check('currency', 'country PK', CUR.currencyForCountry('PK'), 'PKR');
+    check('currency', 'country DE eurozone', CUR.currencyForCountry('DE'), 'EUR');
+    check('currency', 'country GB', CUR.currencyForCountry('gb'), 'GBP');
+    check('currency', 'country unknown', String(CUR.currencyForCountry('ZZ')), 'null');
+    check('currency', 'timezone Karachi', CUR.currencyForTimezone('Asia/Karachi'), 'PKR');
+    check('currency', 'timezone Dubai', CUR.currencyForTimezone('Asia/Dubai'), 'AED');
+    check('currency', 'timezone unknown', String(CUR.currencyForTimezone('UTC')), 'null');
+    check('currency', 'language ur-PK', CUR.currencyFromLanguages(['ur-PK', 'en']), 'PKR');
+    check('currency', 'language de-DE', CUR.currencyFromLanguages(['de-DE']), 'EUR');
+    check('currency', 'language es-419 no country', String(CUR.currencyFromLanguages(['es-419'])), 'null');
+    check('currency', 'language bare en', String(CUR.currencyFromLanguages(['en'])), 'null');
+    // Locale beats time zone; time zone is the secondary signal.
+    check('currency', 'detect locale first',
+      CUR.detectCurrency({ languages: ['en-GB'], timeZone: 'Asia/Karachi' }).currency, 'GBP');
+    check('currency', 'detect timezone fallback',
+      CUR.detectCurrency({ languages: ['en'], timeZone: 'Asia/Karachi' }).currency, 'PKR');
+    check('currency', 'detect no signal',
+      String(CUR.detectCurrency({ languages: ['en'], timeZone: 'UTC' })), 'null');
+    // Precedence: URL > stored > detected > page default.
+    check('currency', 'resolve url wins', CUR.resolveCurrency({
+      urlCurrency: 'cad', stored: 'PKR',
+      detected: { currency: 'EUR', source: 'locale' }, fallback: 'USD'
+    }).currency, 'CAD');
+    check('currency', 'resolve stored wins', CUR.resolveCurrency({
+      stored: 'PKR', detected: { currency: 'EUR', source: 'locale' }, fallback: 'USD'
+    }).currency, 'PKR');
+    check('currency', 'resolve invalid stored ignored', CUR.resolveCurrency({
+      stored: 'HACKED', detected: null, fallback: 'PKR'
+    }).currency, 'PKR');
+    // Grouping: INR lakh/crore, PKR western (Intl en-PK), EUR western.
+    check('currency', 'format INR lakh', U.formatCurrency(1234567.89, 'INR', 2), 'INR 12,34,567.89');
+    check('currency', 'format PKR western', U.formatCurrency(1234567.89, 'PKR', 2), 'PKR 1,234,567.89');
+    check('currency', 'format EUR', U.formatCurrency(1896.2, 'EUR', 2), 'EUR 1,896.20');
+    check('currency', 'format negative', U.formatCurrency(-1000, 'USD', 2), '-USD 1,000.00');
+    // Selector expanded to the full list; no signal in harness -> USD.
+    const loanSel = env.document.getElementById('loanCurrency');
+    check('currency', 'selector has CAD option',
+      String(loanSel.options.some((o) => o.value === 'CAD')), 'true');
+    check('currency', 'selector has KWD option',
+      String(loanSel.options.some((o) => o.value === 'KWD')), 'true');
+    check('currency', 'no signal keeps USD default', loanSel.value, 'USD');
+    check('currency', 'loan default still USD 544', env.text('resLoanMonthly'), 'USD 544');
+  }
+  {
+    // Detected locale pre-selects; stored choice and ?currency=
+    // override detection; a shared-link field parameter wins overall.
+    async function loanEnv(setupFn, search) {
+      const env = createEnvironment('loan-calculator');
+      if (search) env.sandbox.location.search = search;
+      if (setupFn) setupFn(env);
+      env.load(path.join(ROOT, 'public/assets/js/utils.js'));
+      env.load(path.join(ROOT, 'public/assets/js/calculator-core.js'));
+      env.load(path.join(CALC_JS_DIR, 'loan-calculator.js'));
+      env.fireDomContentLoaded();
+      await settle();
+      return env;
+    }
+    let env = await loanEnv((e) => { e.sandbox.navigator.languages = ['en-PK']; });
+    check('currency', 'detected PKR applied', env.document.getElementById('loanCurrency').value, 'PKR');
+    check('currency', 'detected PKR result label', env.text('resLoanMonthly'), 'PKR 544');
+    env = await loanEnv((e) => {
+      e.sandbox.navigator.languages = ['en-PK'];
+      e.sandbox.localStorage.setItem('sitpanda-currency', 'AED');
+    });
+    check('currency', 'stored AED beats detected', env.document.getElementById('loanCurrency').value, 'AED');
+    env = await loanEnv((e) => { e.sandbox.navigator.languages = ['en-PK']; }, '?currency=EUR');
+    check('currency', 'url currency beats detected', env.document.getElementById('loanCurrency').value, 'EUR');
+    env = await loanEnv(null, '?currency=EUR&loanCurrency=GBP');
+    check('currency', 'shared-link field wins', env.document.getElementById('loanCurrency').value, 'GBP');
+    // Changing currency relabels only: amount unchanged.
+    env = await loanEnv(null);
+    env.drive({ loanCurrency: 'INR' });
+    check('currency', 'relabel only amount same', env.text('resLoanMonthly'), 'INR 544');
+  }
+  {
+    // Zakat live rates: troy-ounce conversion, nisab maths, prefill,
+    // typed-rate protection, unsupported-currency and failure paths.
+    // Stub spot: gold 3110.34768/oz = exactly 100/g; silver
+    // 31.1034768/oz = exactly 1/g (31.1034768 g per troy ounce).
+    async function zakatEnv(currency, fetchImpl, beforeSettle) {
+      const env = createEnvironment('zakat-calculator');
+      const store = new Map();
+      env.sandbox.sessionStorage = {
+        getItem: (k) => (store.has(k) ? store.get(k) : null),
+        setItem: (k, v) => store.set(k, String(v)),
+        removeItem: (k) => store.delete(k)
+      };
+      env.sandbox.fetch = fetchImpl;
+      if (currency) env.setValues({ zakatCurrency: currency });
+      env.load(path.join(ROOT, 'public/assets/js/utils.js'));
+      env.load(path.join(ROOT, 'public/assets/js/calculator-core.js'));
+      env.load(path.join(CALC_JS_DIR, 'zakat-calculator.js'));
+      env.fireDomContentLoaded();
+      if (beforeSettle) beforeSettle(env);
+      await settle();
+      return { env, store };
+    }
+    const spotFetch = async (url) => {
+      const isGold = String(url).includes('/XAU/');
+      const quote = String(url).split('/').pop();
+      return {
+        ok: true, status: 200,
+        json: async () => ({
+          currency: quote,
+          price: isGold ? 3110.34768 : 31.1034768,
+          updatedAt: '2026-12-20T12:00:00Z'
+        })
+      };
+    };
+    let { env, store } = await zakatEnv('USD', spotFetch);
+    const R = env.sandbox.SitPandaZakatRates;
+    check('zakat-live', 'troy oz to gram gold', String(R.perGramFromTroyOunce(3110.34768)), '100');
+    check('zakat-live', 'troy oz to gram silver', String(R.perGramFromTroyOunce(31.1034768)), '1');
+    check('zakat-live', 'silver nisab at 2/g', String(R.nisabFor('silver', 2)), '1224.72');
+    check('zakat-live', 'gold nisab at 100/g', String(R.nisabFor('gold', 100)), '8748');
+    check('zakat-live', 'gold field prefilled', env.document.getElementById('zakatGoldPerGram').value, '100');
+    check('zakat-live', 'silver field prefilled', env.document.getElementById('zakatSilverPerGram').value, '1');
+    check('zakat-live', 'nisab from live silver', env.text('resZakatNisab'), 'USD 612.36');
+    check('zakat-live', 'note names source',
+      String(env.text('zakatRateNote').includes('Live spot rate via Gold-API.com')), 'true');
+    check('zakat-live', 'spot cached in session', String(store.has('sitpanda-metals-USD')), 'true');
+    // A typed rate is never overwritten by the live fill.
+    ({ env } = await zakatEnv('USD', spotFetch, (e) => {
+      const el = e.document.getElementById('zakatSilverPerGram');
+      el.value = '5';
+      el.dispatch('input');
+    }));
+    check('zakat-live', 'typed silver kept', env.document.getElementById('zakatSilverPerGram').value, '5');
+    check('zakat-live', 'untyped gold filled', env.document.getElementById('zakatGoldPerGram').value, '100');
+    check('zakat-live', 'nisab from typed silver', env.text('resZakatNisab'), 'USD 3,061.80');
+    // PKR is not quoted by the source: USD spot shown labelled,
+    // example PKR rates kept and labelled, nothing converted.
+    ({ env } = await zakatEnv('PKR', spotFetch));
+    check('zakat-live', 'PKR example silver kept', env.document.getElementById('zakatSilverPerGram').value, '409');
+    check('zakat-live', 'PKR nisab example', env.text('resZakatNisab'), 'PKR 250,455.24');
+    check('zakat-live', 'PKR note says not converted',
+      String(env.text('zakatRateNote').includes('nothing was converted')), 'true');
+    check('zakat-live', 'PKR note labels USD spot',
+      String(env.text('zakatRateNote').includes('USD 100.00/g')), 'true');
+    // Failure in a supported currency: example rates cleared (they
+    // are PKR figures), clear message, manual entry prompt.
+    ({ env } = await zakatEnv('EUR', async () => ({ ok: false, status: 503, json: async () => ({}) })));
+    check('zakat-live', 'failure clears example silver', env.document.getElementById('zakatSilverPerGram').value, '');
+    check('zakat-live', 'failure note shown',
+      String(env.text('zakatRateNote').includes('could not be loaded')), 'true');
+    check('zakat-live', 'failure nisab prompts manual', env.text('resZakatNisab'), 'Enter Silver rate/g');
+    // Failure in PKR: labelled examples remain.
+    ({ env } = await zakatEnv('PKR', async () => { throw new Error('offline'); }));
+    check('zakat-live', 'PKR failure keeps example', env.document.getElementById('zakatSilverPerGram').value, '409');
+    check('zakat-live', 'PKR failure labels example',
+      String(env.text('zakatRateNote').includes('examples dated 2026-12-19')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

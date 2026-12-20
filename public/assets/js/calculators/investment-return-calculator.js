@@ -2,7 +2,7 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
   const IDS = ['resRoiPercent', 'resRoiCagr', 'resRoiProfit', 'resRoiInvested'];
-  const money = (n) => `${n < 0 ? '-' : ''}$${U.formatNumber(Math.abs(n), 2)}`;
+  const money = (n) => U.formatCurrency(n, document.getElementById('roiCurrency').value || 'USD', 2);
 
   function calculate() {
     const v = U.validateFields({
@@ -13,6 +13,10 @@
     });
     if (!v.ok) return C.showError(v.error, IDS);
     const { initial, final, years, contrib } = v.values;
+    ['roiCurr1', 'roiCurr2', 'roiCurr3'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = document.getElementById('roiCurrency').value || 'USD';
+    });
     const invested = initial + contrib;
     const profit = final - invested;
     const roi = (profit / invested) * 100;
