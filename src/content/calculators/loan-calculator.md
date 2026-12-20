@@ -6,7 +6,7 @@ ui: |
         <label for="loanCurrency">Currency</label>
         <div class="input-row">
           <select id="loanCurrency">
-            <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+            <option value="PKR" selected>PKR</option>
             <option value="USD">USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
@@ -100,9 +100,9 @@ faqs:
   - q: "How is a monthly loan payment calculated?"
     a: "Monthly loan payments use the standard reducing-balance amortization formula: M = P × [r(1 + r)^n] / [(1 + r)^n − 1], where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12), and n is the total number of monthly installments."
   - q: "How does making an extra monthly payment reduce loan interest?"
-    a: "Every extra dollar or rupee paid above the scheduled installment goes directly toward reducing your remaining loan principal, which lowers the interest charged in every subsequent month and shortens your payoff timeline."
+    a: "Every extra unit of currency paid above the scheduled installment goes directly toward reducing your remaining loan principal, which lowers the interest charged in every subsequent month and shortens your payoff timeline."
   - q: "What is the difference between a Loan Calculator and an EMI Calculator?"
-    a: "Both use the same reducing-balance amortization math. An EMI (Equated Monthly Installment) calculator is commonly used in South Asia for personal, auto, and consumer loans, while a Loan Calculator often includes extra payment payoff simulations."
+    a: "Both use the same reducing-balance amortization math. An EMI (Equated Monthly Installment) calculator is commonly used for personal, auto, and consumer loans, while a Loan Calculator often includes extra payment payoff simulations."
 ---
 
 ## How to Use the Loan Calculator
@@ -137,7 +137,7 @@ Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual inter
 
 ## Assumptions & Limitations
 
-- Assumes a **fixed interest rate** compounded monthly over the full loan term. Variable-rate loans tied to KIBOR, SOFR, or bank base rates will adjust when benchmark rates reset.
+- Assumes a **fixed interest rate** compounded monthly over the full loan term. Variable-rate loans tied to SOFR, another benchmark rate, or a lender base rate will adjust when benchmark rates reset.
 - Upfront loan processing fees, stamp duty, life/vehicle insurance premiums, and early-settlement penalties (if charged by your lender) are not included in the principal balance.
 - Buying a home with property tax, insurance, and down payment inputs? Use our dedicated [Mortgage Calculator](/finance/mortgage-calculator/).
 

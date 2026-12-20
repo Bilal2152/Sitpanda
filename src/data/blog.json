@@ -4,8 +4,8 @@
   "posts": [
     {
       "slug": "pakistan-salary-tax-slabs-guide",
-      "published": true,
-      "featured": true,
+      "published": false,
+      "featured": false,
       "title": "Pakistan Salary Tax Slabs & Income Tax Guide (2026-27)",
       "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples — see exactly how much tax is deducted from a PKR 150,000 salary.",
       "category": "Pakistan",
@@ -23,7 +23,7 @@
     },
     {
       "slug": "marla-to-square-feet-pakistan-guide",
-      "published": true,
+      "published": false,
       "title": "Marla to Square Feet in Pakistan: 225 vs 250 vs 272.25 Explained",
       "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town — with conversion tables for Marla, Kanal, Gaj and square feet.",
       "category": "Property",
@@ -37,29 +37,31 @@
       ],
       "ctaTool": "marla-kanal-converter",
       "ctaTitle": "Convert Marla, Kanal and square feet",
-      "ctaText": "Pick your regional standard — 225, 250 or 272.25 sq ft — and convert instantly."
+      "ctaText": "Pick your regional standard — 225, 250 or 272.25 sq ft — and convert instantly.",
+      "featured": false
     },
     {
       "slug": "zakat-calculation-complete-guide",
       "published": true,
       "title": "How to Calculate Zakat on Cash, Gold, Silver & Investments",
-      "metaDescription": "Step-by-step 2.5% Zakat calculation: gold vs silver Nisab, dated PKR thresholds, worked examples, and which debts you may deduct.",
+      "metaDescription": "Step-by-step 2.5% Zakat calculation: gold vs silver Nisab, example thresholds, worked examples, and which debts you may deduct.",
       "category": "Finance",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
       "readTime": "6 min read",
       "relatedTools": [
         "zakat-calculator",
-        "tola-gold-converter",
-        "salary-tax-pakistan"
+        "compound-interest-calculator",
+        "savings-goal-calculator"
       ],
       "ctaTool": "zakat-calculator",
       "ctaTitle": "Calculate your Zakat in seconds",
-      "ctaText": "Dated APGJSA reference rates prefilled — replace with today's rate and get your exact amount."
+      "ctaText": "Example rates prefilled — replace them with your local gold and silver rates to get your exact amount.",
+      "featured": false
     },
     {
       "slug": "electricity-bill-pakistan-explained",
-      "published": true,
+      "published": false,
       "title": "Electricity Bill Pakistan Explained: Slabs & Taxes",
       "metaDescription": "Pakistan electricity bill explained: protected vs unprotected slabs, fixed charges, FPA, GST and why crossing 300 units adds about PKR 1,370.",
       "category": "Pakistan",
@@ -68,18 +70,19 @@
       "readTime": "6 min read",
       "relatedTools": [
         "electricity-bill-pakistan",
-        "solar-savings-pakistan",
+        "solar-savings-calculator",
         "petrol-cost-pakistan"
       ],
       "ctaTool": "electricity-bill-pakistan",
       "ctaTitle": "Estimate your electricity bill",
-      "ctaText": "Enter your units, category and sanctioned load — 2026 NEPRA slabs, FPA and taxes included."
+      "ctaText": "Enter your units, category and sanctioned load — 2026 NEPRA slabs, FPA and taxes included.",
+      "featured": false
     },
     {
       "slug": "emi-vs-flat-interest-rate",
       "published": true,
       "title": "EMI vs Flat Interest Rate: Which Loan Is Cheaper?",
-      "metaDescription": "EMI vs flat interest rate compared on a PKR 500,000 loan: 16% reducing costs PKR 132,827 interest, 16% flat costs PKR 240,000. See which is cheaper.",
+      "metaDescription": "EMI vs flat interest rate compared on a 500,000 loan: 16% reducing costs 132,827 in interest, 16% flat costs 240,000. See which is cheaper.",
       "category": "Finance",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
@@ -91,7 +94,8 @@
       ],
       "ctaTool": "emi-calculator",
       "ctaTitle": "Calculate your exact EMI",
-      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds."
+      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
+      "featured": true
     },
     {
       "slug": "bmi-chart-healthy-weight-range",
@@ -109,7 +113,8 @@
       ],
       "ctaTool": "bmi-calculator",
       "ctaTitle": "Check your BMI instantly",
-      "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height."
+      "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height.",
+      "featured": false
     }
   ]
 }

@@ -61,7 +61,7 @@ faqs:
 
 1. **Enter the Original Price:** The full price before any sale or promotion, in PKR.
 2. **Enter the Discount Percentage:** The percentage off, from 0% to 100% — for example, enter 20 for a "20% OFF" sale.
-3. **Read the Result:** The panel shows the final sale price you pay, how much you save in rupees, the discount rate, and the price multiplier you can use to check other items in the same sale quickly.
+3. **Read the Result:** The panel shows the final sale price you pay, how much you save, the discount rate, and the price multiplier you can use to check other items in the same sale quickly.
 
 ## Discount Formula
 
@@ -81,4 +81,4 @@ The term in brackets is the **price multiplier**: at 20% off it is 0.80, meaning
 
 - The original price must be greater than zero and the discount must be between 0% and 100%. A 100% discount correctly returns a sale price of PKR 0.
 - Sales tax, delivery charges, and cashback are not included. If tax is charged on the discounted price, apply it to the sale price shown here; if a store taxes the original price, your final bill will be higher.
-- Results are rounded for display: amounts to the nearest rupee and the discount rate to two decimal places. Stores may round to the nearest rupee or five rupees at the till, so the amount charged can differ by a rupee or two.
+- Results are rounded for display: amounts to the nearest whole currency unit and the discount rate to two decimal places. Stores may round to the nearest whole unit or five units at the till, so the amount charged can differ by a unit or two.

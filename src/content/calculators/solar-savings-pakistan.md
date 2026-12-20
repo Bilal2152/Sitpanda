@@ -11,7 +11,7 @@ ui: |
             <option value="GBP">GBP (£)</option>
             <option value="AED">AED (UAE Dirham)</option>
             <option value="SAR">SAR (Saudi Riyal)</option>
-            <option value="PKR">PKR (Pakistani Rupee)</option>
+            <option value="PKR">PKR</option>
             <option value="INR">INR (Indian Rupee)</option>
           </select>
         </div>
@@ -105,7 +105,7 @@ faqs:
 ## How to Size a Solar PV System & Estimate Savings
 
 1. **Select Your Currency & Monthly Usage:** Choose your currency (**USD, EUR, GBP, AED, SAR, PKR, or INR**) and enter your average monthly electricity consumption in **kWh** from your utility bill.
-2. **Enter Your Grid Electricity Tariff:** Input your average price per kWh (or calculate it first using our [Electricity Bill & kWh Cost Calculator](/everyday/electricity-bill-pakistan/)).
+2. **Enter Your Grid Electricity Tariff:** Input your average price per kWh from your utility bill (divide the bill total by the kWh used if only the total is shown). Financing a system? Compare repayments with our [Loan Calculator](/finance/loan-calculator/), or model savings growth with our [Compound Interest Calculator](/finance/compound-interest-calculator/).
 3. **Set Peak Sun Hours:** Use **3.5–4.0 hrs/day** for northern Europe/UK, **4.5–5.5 hrs/day** for most US states and South Asia, or **5.5–6.5 hrs/day** for the Middle East and sunny desert climates.
 4. **Review kW Size & Payback:** See the recommended **kW capacity**, monthly/annual savings, and estimated break-even timeline.
 

@@ -3,13 +3,16 @@
   const RECENT_KEY = 'sitpanda_recent_v1';
 
   const FORMULA_TAGS = {
-    '/finance/salary-tax-pakistan/': 'PKR 150k → PKR 144k Net',
-    '/everyday/solar-savings-pakistan/': '6.5 kW → Net Billing',
-    '/everyday/electricity-bill-pakistan/': '350 kWh → Slab + Tax',
+    '/everyday/solar-savings-calculator/': 'kW → Generation + Payback',
     '/finance/zakat-calculator/': 'Wealth ≥ Nisab → 2.5%',
-    '/everyday/marla-kanal-converter/': '5 Marla → 1,361 sq ft',
-    '/everyday/tola-gold-converter/': '1 Tola → 11.6638 g',
-    '/finance/emi-calculator/': 'PKR 500k @ 16% → EMI',
+    '/finance/gst-vat-calculator/': 'Price + Tax % → Total',
+    '/everyday/unit-converter/': 'km ↔ miles · kg ↔ lb',
+    '/everyday/discount-calculator/': '% Off → Sale Price',
+    '/finance/emi-calculator/': '$10k @ 8% → EMI',
+    '/finance/auto-loan-calculator/': 'Down Payment → Car Payment',
+    '/finance/savings-goal-calculator/': 'Goal ÷ Months → Saving',
+    '/finance/simple-interest-calculator/': 'I = P × R × T',
+    '/finance/profit-margin-calculator/': 'Margin ≠ Markup',
     '/finance/loan-calculator/': 'Extra Pay → Save Interest',
     '/finance/mortgage-calculator/': 'P&I + Escrow Split',
     '/finance/compound-interest-calculator/': 'Principal + APY Growth',

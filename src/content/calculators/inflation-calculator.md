@@ -6,7 +6,7 @@ ui: |
         <label for="infCurrency">Currency</label>
         <div class="input-row">
           <select id="infCurrency">
-            <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+            <option value="PKR" selected>PKR</option>
             <option value="USD">USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
@@ -90,14 +90,14 @@ faqs:
   - q: "How do you calculate the future purchasing power of money?"
     a: "To see what today's uninvested cash will be worth in real goods after t years of inflation, divide the amount by (1 + r)^t: Purchasing Power = Current Amount ÷ (1 + r)^t."
   - q: "Why does inflation erode cash savings over time?"
-    a: "When the annual inflation rate exceeds the after-tax return earned on your savings account, the nominal balance may stay the same or grow slowly, but each rupee or dollar buys fewer goods and services every year."
+    a: "When the annual inflation rate exceeds the after-tax return earned on your savings account, the nominal balance may stay the same or grow slowly, but each unit of cash buys fewer goods and services every year."
 ---
 
 ## How to Use the Inflation Calculator
 
 1. **Select Currency:** Choose **PKR**, **USD**, **GBP**, **EUR**, **AED**, or **INR**.
 2. **Enter Current Amount:** Input today's expense, salary, savings target, or product price.
-3. **Set Annual Inflation Rate (%):** Enter the expected average annual Consumer Price Index (CPI) inflation rate (for example, `2.5%`–`3.5%` for USD/EUR long-term averages, or `8%`–`12%` for emerging economies like Pakistan).
+3. **Set Annual Inflation Rate (%):** Enter the expected average annual Consumer Price Index (CPI) inflation rate (for example, `2.5%`–`3.5%` for USD/EUR long-term averages, or `8%`–`12%` in high-inflation emerging economies).
 4. **Choose Time Period (Years):** Enter the number of years to see both the **Future Equivalent Cost** and the **Future Purchasing Power** of uninvested cash.
 
 ## Inflation & Purchasing Power Formulas

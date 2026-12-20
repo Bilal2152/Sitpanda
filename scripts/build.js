@@ -139,7 +139,7 @@ function buildSite() {
   fs.rmSync(DIST, { recursive: true, force: true });
   ensureDir(DIST);
 
-  // Copy public/ -> dist/ and src/data/ -> dist/data/
+  // Copy public/ -> dist/ (src/data/ is build-time only, see below)
   copyDir(PUBLIC, DIST);
   // Write generated binary brand assets (og-image/favicon PNG+ICO) into dist
   const generatedAssets = require('./generated-assets');
@@ -148,11 +148,25 @@ function buildSite() {
   for (const [name, b64] of Object.entries(generatedAssets)) {
     fs.writeFileSync(path.join(imgDir, name), Buffer.from(b64, 'base64'));
   }
-  copyDir(path.join(SRC, 'data'), path.join(DIST, 'data'));
-
   const site = readJson('data/site.json');
   const calculatorsData = readJson('data/calculators.json');
   const blogData = readJson('data/blog.json');
+
+  // Prune calculator JS for unpublished tools so removed/draft calculators
+  // ship no code. src/data/ is NOT copied to dist: no published calculator
+  // fetches /data/ at runtime (verified by grep), so reference datasets
+  // stay build-time only.
+  const publishedSlugs = new Set(
+    calculatorsData.calculators.filter((c) => c.published).map((c) => c.slug)
+  );
+  const distCalcJsDir = path.join(DIST, 'assets', 'js', 'calculators');
+  if (fs.existsSync(distCalcJsDir)) {
+    for (const file of fs.readdirSync(distCalcJsDir)) {
+      if (file.endsWith('.js') && !publishedSlugs.has(file.replace(/\.js$/, ''))) {
+        fs.rmSync(path.join(distCalcJsDir, file), { force: true });
+      }
+    }
+  }
   const baseUrl = site.url.replace(/\/$/, '');
 
   // Load Partials & Templates
@@ -266,10 +280,10 @@ function buildSite() {
     .filter(Boolean)
     .join('\n\n');
 
-  // Curated "Most used" row: Pakistan traffic drivers, same card component
+  // Curated "Most used" row: global traffic drivers, same card component
   // as the main grid (duplicates are excluded from counts/filter totals in
   // dashboard.js and the row hides while searching/filtering).
-  const mostUsedSlugs = ['salary-tax-pakistan', 'zakat-calculator', 'emi-calculator', 'electricity-bill-pakistan'];
+  const mostUsedSlugs = ['emi-calculator', 'bmi-calculator', 'compound-interest-calculator', 'zakat-calculator'];
   const mostUsedCardsHtml = mostUsedSlugs
     .map((slug) => calcMap[slug])
     .filter(Boolean)
@@ -299,7 +313,7 @@ function buildSite() {
           name: site.name,
           url: `${baseUrl}/`,
           description: site.description,
-          inLanguage: 'en-PK',
+          inLanguage: 'en',
           publisher: { '@id': `${baseUrl}/#organization` },
           potentialAction: {
             '@type': 'SearchAction',
@@ -383,7 +397,7 @@ function buildSite() {
         title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
         metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
         schemas: hubSchemas
       }),
       header: headerHtml,
@@ -436,11 +450,11 @@ function buildSite() {
         applicationCategory: 'UtilityApplication',
         operatingSystem: 'Any',
         description: calc.metaDescription,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         author: { '@type': 'Person', name: site.author.name, url: site.author.url },
         publisher: { '@id': `${baseUrl}/#organization` },
         dateModified: calc.lastReviewed,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' }
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
       },
       {
         '@context': 'https://schema.org',
@@ -473,7 +487,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=25">\n<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=26">\n<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
         schemas
       }),
       header: headerHtml,
@@ -531,7 +545,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
           ads: false
         }),
         header: headerHtml,
@@ -603,7 +617,7 @@ function buildSite() {
           description: post.metaDescription,
           url: `${baseUrl}/guides/${post.slug}/`,
           mainEntityOfPage: `${baseUrl}/guides/${post.slug}/`,
-          inLanguage: 'en-PK',
+          inLanguage: 'en',
           datePublished: post.date,
           dateModified: post.lastReviewed || post.date,
           author: { '@type': 'Person', name: site.author.name, url: site.author.url },
@@ -640,7 +654,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
           schemas
         }),
         header: headerHtml,
@@ -663,22 +677,22 @@ function buildSite() {
     });
 
     // Guides Hub Index
-    const guideCategories = ['All', 'Pakistan', 'Finance', 'Property', 'Health', 'Everyday'];
+    const guideCategories = ['All', 'Finance', 'Health'];
     const featuredPost = publishedPosts.find((p) => p.featured) || publishedPosts[0];
     const gridPosts = publishedPosts.filter((p) => p !== featuredPost);
     const guidesHubHtml = renderVars(guidesHubTpl, {
       head: buildHead({
-        title: `Guides — Pakistan Tax, Zakat, Marla & Finance Explainers — ${site.name}`,
-        metaDescription: 'Clear, Pakistan-first guides behind every SitPanda calculator: FBR salary tax slabs 2026-27, Zakat nisab, Marla sizes, and everyday finance explained.',
+        title: `Guides — Zakat, Loan Interest & BMI Explainers — ${site.name}`,
+        metaDescription: 'Clear guides behind SitPanda calculators: how Zakat and Nisab work, EMI versus flat interest rates, and reading a BMI chart — explained in plain language.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=25">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=26">',
         schemas: [
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: 'SitPanda Guides',
             url: `${baseUrl}/guides/`,
-            inLanguage: 'en-PK',
+            inLanguage: 'en',
             publisher: { '@id': `${baseUrl}/#organization` },
             mainEntity: {
               '@type': 'ItemList',

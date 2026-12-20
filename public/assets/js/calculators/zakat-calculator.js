@@ -124,7 +124,7 @@
     document.getElementById('resZakatDue').textContent = `${curr} ${U.formatNumber(zakatDue, 2)}`;
     document.getElementById('resZakatStatus').textContent = eligible
       ? 'Above Nisab — Zakat Obligatory (2.5%)'
-      : 'Below Nisab — Not Due (PKR 0)';
+      : `Below Nisab — Not Due (${curr} 0)`;
   }
 
   const dateInput = document.getElementById('zakatRateDate');
@@ -147,7 +147,7 @@
     resetBtn.addEventListener('click', () => {
       document.getElementById('zakatCurrency').value = 'PKR';
       document.getElementById('zakatNisabStandard').value = 'silver';
-      // Restore APGJSA reference rates announced 19 December 2026.
+      // Restore the example reference rates.
       document.getElementById('zakatSilverPerGram').value = '409';
       document.getElementById('zakatGoldPerGram').value = '33285';
       document.getElementById('zakatRateDate').value = '2026-12-19';

@@ -92,5 +92,5 @@ The same **PKR 100,000 at 10% for 3 years** grows to **PKR 130,000** with simple
 
 - The rate is assumed to stay **fixed** for the entire period, and interest is calculated on the original principal only — there are no partial repayments, deposits, or withdrawals during the term.
 - Taxes on profit, bank charges, processing fees, and penalties are not included, so the amount you actually receive or repay may differ.
-- Results are rounded to the nearest rupee for display; the underlying calculation keeps full precision.
+- Results are rounded to the nearest whole currency unit for display; the underlying calculation keeps full precision.
 - Always confirm whether a lender quotes simple or compound interest, and whether the quoted rate is annual or monthly, before comparing offers.

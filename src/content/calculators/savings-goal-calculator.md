@@ -108,4 +108,4 @@ Where **n** is the number of months. If the gap is zero or negative, no monthly 
 - Deposits are assumed to be made at the **end of each month** and to earn the same monthly rate throughout. Real profit rates change, and market-linked returns are not smooth or guaranteed.
 - The expected return is your own assumption (capped at 50% per year to catch typing errors); it is not a forecast or a recommendation of any product.
 - Inflation is not deducted: a PKR 1,000,000 goal reached in two years buys less than PKR 1,000,000 buys today, so consider raising the target for long-term goals.
-- Taxes on profit, account fees, and zakat on savings are excluded. Amounts are rounded to the nearest rupee for display, so totals may differ by a rupee from hand calculations.
+- Taxes on profit, account fees, and zakat on savings are excluded. Amounts are rounded to the nearest whole currency unit for display, so totals may differ by one unit from hand calculations.

@@ -61,11 +61,11 @@ faqs:
 
 1. **Enter the Cost Price:** What you paid for the item, including purchase price and any direct cost of getting it ready to sell, in PKR.
 2. **Enter the Selling Price:** The price your customer actually pays, after any discount you give at the counter.
-3. **Read the Result:** The panel shows your gross profit in rupees, your gross margin as a percentage of the selling price, your markup as a percentage of cost, and whether the sale is a profit, a loss, or break-even.
+3. **Read the Result:** The panel shows your gross profit amount, your gross margin as a percentage of the selling price, your markup as a percentage of cost, and whether the sale is a profit, a loss, or break-even.
 
 ## Profit Margin vs Markup: The Key Difference
 
-Margin and markup describe the same profit from two different bases, and confusing them is one of the most common pricing mistakes in small shops and online stores. **Markup** answers: "How much did I add on top of my cost?" **Margin** answers: "How much of every rupee I take in is actually profit?" Because the selling price is larger than the cost whenever you make a profit, the margin percentage is always smaller than the markup percentage for the same sale.
+Margin and markup describe the same profit from two different bases, and confusing them is one of the most common pricing mistakes in small shops and online stores. **Markup** answers: "How much did I add on top of my cost?" **Margin** answers: "How much of every unit of revenue I take in is actually profit?" Because the selling price is larger than the cost whenever you make a profit, the margin percentage is always smaller than the markup percentage for the same sale.
 
 <p class="formula-block">Gross Profit = Selling Price − Cost Price</p>
 
@@ -75,7 +75,7 @@ Margin and markup describe the same profit from two different bases, and confusi
 
 ### Worked Examples
 
-- **A 25% markup is a 20% margin:** You buy an item for **PKR 800** and sell it for **PKR 1,000**. Profit is PKR 200. Markup = 200 ÷ 800 = **25.00%**, but margin = 200 ÷ 1,000 = **20.00%**. If you planned your expenses assuming "25% profit" on sales revenue, you would overestimate your earnings — only 20 paisa of every rupee taken in is profit.
+- **A 25% markup is a 20% margin:** You buy an item for **PKR 800** and sell it for **PKR 1,000**. Profit is PKR 200. Markup = 200 ÷ 800 = **25.00%**, but margin = 200 ÷ 1,000 = **20.00%**. If you planned your expenses assuming "25% profit" on sales revenue, you would overestimate your earnings — only 0.20 of every 1 unit taken in is profit.
 - **Selling at a loss:** You buy for **PKR 1,000** but have to clear stock at **PKR 800**. Profit is **−PKR 200**, margin is −200 ÷ 800 = **−25.00%**, and markup is −200 ÷ 1,000 = **−20.00%**. The status shows **Loss**.
 - **Break-even:** Cost and selling price are both **PKR 1,000**. Profit, margin, and markup are all zero, and the status shows **Break-even** — you recovered your cost but earned nothing.
 
@@ -83,4 +83,4 @@ Margin and markup describe the same profit from two different bases, and confusi
 
 - This is a **gross** margin: it covers only the direct cost of the item. Rent, salaries, delivery, packaging, payment fees, taxes, and returns must still come out of this profit before you reach net profit.
 - Both prices must be greater than zero. Enter the cost and selling price for a single unit, or totals for a batch — the percentages are identical either way as long as both figures cover the same quantity.
-- Results are rounded for display: profit to the nearest rupee and percentages to two decimal places.
+- Results are rounded for display: profit to the nearest whole currency unit and percentages to two decimal places.

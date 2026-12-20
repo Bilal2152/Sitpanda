@@ -6,7 +6,7 @@ ui: |
         <label for="ciCurrency">Currency</label>
         <div class="input-row">
           <select id="ciCurrency">
-            <option value="PKR" selected>PKR (Pakistani Rupee)</option>
+            <option value="PKR" selected>PKR</option>
             <option value="USD">USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>

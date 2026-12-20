@@ -57,10 +57,10 @@ faqs:
     a: "December 2026 has 23 working days on a Monday-to-Friday schedule. The month runs from Tuesday, December 1 to Thursday, December 31, giving 31 calendar days, of which 8 fall on Saturdays and Sundays, so 31 − 8 = 23 weekdays before any public holidays are deducted."
   - q: "Does this calculator count both the start and end dates?"
     a: "Yes. The range is inclusive, so if you enter the same weekday as both the start and end date, the result is 1 working day. This matches how leave periods, project schedules, and delivery windows are usually counted when both the first and last day are working days."
-  - q: "How do I account for Pakistan public holidays?"
-    a: "Enter the number of public holidays that fall on weekdays inside your date range in the holidays field, and they will be subtracted from the weekday count. Pakistan's public holidays vary from year to year — Eid-ul-Fitr, Eid-ul-Adha, and other lunar holidays move with the Islamic calendar and are announced by official notification — so check the notified holidays for your period and enter the count manually. Do not count a holiday that already falls on a Saturday or Sunday."
+  - q: "How do I account for public holidays?"
+    a: "Enter the number of public holidays that fall on weekdays inside your date range in the holidays field, and they will be subtracted from the weekday count. Public holidays vary by country, region, and year, and some move each year, so check the official holidays for your area and period and enter the count manually. Do not count a holiday that already falls on a Saturday or Sunday."
   - q: "What if my employer works on Saturdays?"
-    a: "This calculator assumes a Monday-to-Friday week, so Saturdays are excluded. Some employers in Pakistan run a six-day week with Saturday as a working day; in that case add the Saturdays in your range back to the result, or treat the weekend-days figure as Sundays plus Saturdays and adjust accordingly."
+    a: "This calculator assumes a Monday-to-Friday week, so Saturdays are excluded. Some employers run a six-day week with Saturday as a working day; in that case add the Saturdays in your range back to the result, or treat the weekend-days figure as Sundays plus Saturdays and adjust accordingly."
 ---
 
 ## How to Use the Working Days Calculator
@@ -76,7 +76,7 @@ This is useful for planning leave, estimating project timelines, counting billab
 
 ## How the Calculation Works
 
-The calculator first counts every calendar day from the start date to the end date **inclusive**, using UTC date arithmetic so time zones and daylight-saving changes can never shift a day. It then works out how many of those days fall on a Saturday or Sunday and subtracts them, leaving the Monday-to-Friday weekdays. Finally, it subtracts the weekday public holidays you entered. The **working weeks** figure simply divides the final working-day count by 5, so 23 working days is 4.6 working weeks. Because Pakistan's public holidays are not fixed — Eid-ul-Fitr, Eid-ul-Adha, Muharram, and Rabi-ul-Awwal holidays follow the lunar calendar and are confirmed by government notification, sometimes at short notice — the calculator does not guess them; you enter the count for your exact period, which keeps the result accurate for any year or province.
+The calculator first counts every calendar day from the start date to the end date **inclusive**, using UTC date arithmetic so time zones and daylight-saving changes can never shift a day. It then works out how many of those days fall on a Saturday or Sunday and subtracts them, leaving the Monday-to-Friday weekdays. Finally, it subtracts the weekday public holidays you entered. The **working weeks** figure simply divides the final working-day count by 5, so 23 working days is 4.6 working weeks. Because public holidays vary by country, region, and year — and some move annually or are confirmed at short notice — the calculator does not guess them; you enter the count for your exact period, which keeps the result accurate wherever you are.
 
 ### Worked Examples
 
@@ -86,7 +86,7 @@ The calculator first counts every calendar day from the start date to the end da
 
 ## Assumptions & Limitations
 
-- Assumes a **Monday-to-Friday** working week. Some employers in Pakistan treat **Saturday as a working day**; if yours does, add the Saturdays in your range back to the result.
-- Public holidays are **entered manually**, because Pakistan's holiday dates vary by year and notification. Only count holidays falling on weekdays — a holiday on a Saturday or Sunday is already excluded.
+- Assumes a **Monday-to-Friday** working week. Some employers treat **Saturday as a working day**; if yours does, add the Saturdays in your range back to the result.
+- Public holidays are **entered manually**, because holiday dates vary by country, region, and year. Only count holidays falling on weekdays — a holiday on a Saturday or Sunday is already excluded.
 - The holiday count cannot exceed the number of weekdays in the range; if it does, the calculator shows an error instead of a negative result.
 - Half days, company-specific closures, and optional holidays are not modelled. For the plain gap between two dates, use our [Date Difference Calculator](/date/date-difference-calculator/).

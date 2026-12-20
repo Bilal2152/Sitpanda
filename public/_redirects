@@ -1,28 +1,33 @@
 # Old /pakistan/ Silo URLs -> New Global Silo URLs (301 Permanent Redirects)
 /pakistan/ /everyday/ 301
-/pakistan/marla-kanal-converter /everyday/marla-kanal-converter/ 301
-/pakistan/marla-kanal-converter/ /everyday/marla-kanal-converter/ 301
-/pakistan/marla-kanal-converter.html /everyday/marla-kanal-converter/ 301
-/pakistan/tola-gold-converter /everyday/tola-gold-converter/ 301
-/pakistan/tola-gold-converter/ /everyday/tola-gold-converter/ 301
-/pakistan/tola-gold-converter.html /everyday/tola-gold-converter/ 301
-/pakistan/electricity-bill-pakistan /everyday/electricity-bill-pakistan/ 301
-/pakistan/electricity-bill-pakistan/ /everyday/electricity-bill-pakistan/ 301
-/pakistan/electricity-bill-pakistan.html /everyday/electricity-bill-pakistan/ 301
-/pakistan/solar-savings-pakistan /everyday/solar-savings-pakistan/ 301
-/pakistan/solar-savings-pakistan/ /everyday/solar-savings-pakistan/ 301
-/pakistan/solar-savings-pakistan.html /everyday/solar-savings-pakistan/ 301
-/pakistan/salary-tax-pakistan /finance/salary-tax-pakistan/ 301
-/pakistan/salary-tax-pakistan/ /finance/salary-tax-pakistan/ 301
-/pakistan/salary-tax-pakistan.html /finance/salary-tax-pakistan/ 301
+/pakistan/marla-kanal-converter /everyday/ 301
+/pakistan/marla-kanal-converter/ /everyday/ 301
+/pakistan/marla-kanal-converter.html /everyday/ 301
+/pakistan/tola-gold-converter /everyday/ 301
+/pakistan/tola-gold-converter/ /everyday/ 301
+/pakistan/tola-gold-converter.html /everyday/ 301
+/pakistan/electricity-bill-pakistan /everyday/ 301
+/pakistan/electricity-bill-pakistan/ /everyday/ 301
+/pakistan/electricity-bill-pakistan.html /everyday/ 301
+/pakistan/solar-savings-pakistan /everyday/solar-savings-calculator/ 301
+/pakistan/solar-savings-pakistan/ /everyday/solar-savings-calculator/ 301
+/pakistan/solar-savings-pakistan.html /everyday/solar-savings-calculator/ 301
+/pakistan/salary-tax-pakistan /finance/ 301
+/pakistan/salary-tax-pakistan/ /finance/ 301
+/pakistan/salary-tax-pakistan.html /finance/ 301
+
+# Renamed solar calculator (global slug)
+/everyday/solar-savings-pakistan /everyday/solar-savings-calculator/ 301
+/everyday/solar-savings-pakistan/ /everyday/solar-savings-calculator/ 301
+/everyday/solar-savings-pakistan.html /everyday/solar-savings-calculator/ 301
 
 # Old /calculators/ URLs (extensionless, trailing slash, and .html) -> New Global Silo URLs
 /calculators/salary-calculator /finance/salary-calculator/ 301
 /calculators/salary-calculator/ /finance/salary-calculator/ 301
 /calculators/salary-calculator.html /finance/salary-calculator/ 301
-/calculators/income-tax-calculator /finance/salary-tax-pakistan/ 301
-/calculators/income-tax-calculator/ /finance/salary-tax-pakistan/ 301
-/calculators/income-tax-calculator.html /finance/salary-tax-pakistan/ 301
+/calculators/income-tax-calculator /finance/ 301
+/calculators/income-tax-calculator/ /finance/ 301
+/calculators/income-tax-calculator.html /finance/ 301
 /calculators/zakat-calculator /finance/zakat-calculator/ 301
 /calculators/zakat-calculator/ /finance/zakat-calculator/ 301
 /calculators/zakat-calculator.html /finance/zakat-calculator/ 301
@@ -103,8 +108,8 @@
 /zakat-calculator /finance/zakat-calculator/ 301
 /emi-calculator.html /finance/emi-calculator/ 301
 /emi-calculator /finance/emi-calculator/ 301
-/tax-calculator.html /finance/salary-tax-pakistan/ 301
-/tax-calculator /finance/salary-tax-pakistan/ 301
+/tax-calculator.html /finance/ 301
+/tax-calculator /finance/ 301
 /savings-goal-calculator.html /finance/compound-interest-calculator/ 301
 /savings-goal-calculator /finance/compound-interest-calculator/ 301
 /retirement-calculator.html /finance/compound-interest-calculator/ 301
@@ -159,12 +164,43 @@
 /fuel-cost-calculator /everyday/ 301
 /tip-calculator.html /everyday/ 301
 /tip-calculator /everyday/ 301
-/unit-converter.html /everyday/marla-kanal-converter/ 301
-/unit-converter /everyday/marla-kanal-converter/ 301
+/unit-converter.html /everyday/unit-converter/ 301
+/unit-converter /everyday/unit-converter/ 301
 
 # Legacy v1 Blog URLs
 /blog/compound-interest-guide/ /finance/compound-interest-calculator/ 301
 /blog/compound-interest-guide /finance/compound-interest-calculator/ 301
+
+# Removed calculators (global repositioning) -> category hubs
+/finance/salary-tax-pakistan /finance/ 301
+/finance/salary-tax-pakistan/ /finance/ 301
+/finance/salary-tax-pakistan.html /finance/ 301
+/everyday/electricity-bill-pakistan /everyday/ 301
+/everyday/electricity-bill-pakistan/ /everyday/ 301
+/everyday/electricity-bill-pakistan.html /everyday/ 301
+/everyday/marla-kanal-converter /everyday/ 301
+/everyday/marla-kanal-converter/ /everyday/ 301
+/everyday/marla-kanal-converter.html /everyday/ 301
+/everyday/tola-gold-converter /everyday/ 301
+/everyday/tola-gold-converter/ /everyday/ 301
+/everyday/tola-gold-converter.html /everyday/ 301
+/everyday/petrol-cost-pakistan /everyday/ 301
+/everyday/petrol-cost-pakistan/ /everyday/ 301
+/everyday/petrol-cost-pakistan.html /everyday/ 301
+
+# Removed guides -> guides hub (specific rules before the /blog/* splat)
+/guides/pakistan-salary-tax-slabs-guide /guides/ 301
+/guides/pakistan-salary-tax-slabs-guide/ /guides/ 301
+/blog/pakistan-salary-tax-slabs-guide /guides/ 301
+/blog/pakistan-salary-tax-slabs-guide/ /guides/ 301
+/guides/marla-to-square-feet-pakistan-guide /guides/ 301
+/guides/marla-to-square-feet-pakistan-guide/ /guides/ 301
+/blog/marla-to-square-feet-pakistan-guide /guides/ 301
+/blog/marla-to-square-feet-pakistan-guide/ /guides/ 301
+/guides/electricity-bill-pakistan-explained /guides/ 301
+/guides/electricity-bill-pakistan-explained/ /guides/ 301
+/blog/electricity-bill-pakistan-explained /guides/ 301
+/blog/electricity-bill-pakistan-explained/ /guides/ 301
 
 # Guides (formerly Blog) — keep old /blog/ URLs working
 /blog/ /guides/ 301
