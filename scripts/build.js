@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '41';
+const ASSET_VERSION = '42';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -287,6 +287,11 @@ function buildSite() {
     name: site.name,
     url: `${baseUrl}/`,
     logo: `${baseUrl}/assets/img/apple-touch-icon.png`,
+    sameAs: [
+      'https://www.facebook.com/sitpandacom',
+      'https://www.instagram.com/sitpandacom/',
+      'https://www.pinterest.com/sitpandacom/'
+    ],
     founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
   };
   function buildHead({ title, metaDescription, canonical, robots = 'index, follow', ogType = 'website', extraCss = '', schemas = [], ads = true }) {
@@ -383,6 +388,11 @@ function buildSite() {
           name: site.name,
           url: `${baseUrl}/`,
           logo: `${baseUrl}/assets/img/apple-touch-icon.png`,
+          sameAs: [
+            'https://www.facebook.com/sitpandacom',
+            'https://www.instagram.com/sitpandacom/',
+            'https://www.pinterest.com/sitpandacom/'
+          ],
           founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
         },
         {
