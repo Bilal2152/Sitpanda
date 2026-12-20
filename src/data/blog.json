@@ -172,6 +172,63 @@
       "ctaTitle": "Generate a 103-bit password",
       "ctaText": "Cryptographically random, generated locally in your browser \u2014 never sent anywhere or put in the URL.",
       "featured": false
+    },
+    {
+      "slug": "how-long-to-pay-off-credit-card",
+      "published": true,
+      "title": "How Long to Pay Off a Credit Card?",
+      "metaDescription": "Paying off $5,000 at 22% APR: minimum-only takes 230 months and $8,100 interest; $150 a month clears it in 52 months. Avalanche, snowball and transfers.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "debt-payoff-calculator",
+        "loan-calculator",
+        "compound-interest-calculator"
+      ],
+      "ctaTool": "debt-payoff-calculator",
+      "ctaTitle": "Find your debt-free date",
+      "ctaText": "Enter your balance, APR and monthly payment for months to clear and total interest \u2014 minimum trap included.",
+      "featured": false
+    },
+    {
+      "slug": "how-much-do-you-need-to-retire",
+      "published": true,
+      "title": "How Much Do You Need to Retire? The 25x Rule",
+      "metaDescription": "Retirement target explained: 25 times annual spending, so $40,000 a year implies $1,000,000. Saving by starting age, 4% rule limits and inflation.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "retirement-calculator",
+        "compound-interest-calculator",
+        "savings-goal-calculator"
+      ],
+      "ctaTool": "retirement-calculator",
+      "ctaTitle": "Project your retirement corpus",
+      "ctaText": "Ages, savings and monthly contributions projected in nominal and today's money \u2014 assumptions stated openly.",
+      "featured": false
+    },
+    {
+      "slug": "how-to-calculate-gpa",
+      "published": true,
+      "title": "How to Calculate GPA: 4.0 Scale, Weighted & Cumulative",
+      "metaDescription": "Calculate GPA step by step: grade points times credits, worked example 3.35, weighted vs unweighted, cumulative maths and what raising GPA requires.",
+      "category": "Math",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "gpa-calculator",
+        "average-calculator",
+        "percentage-calculator"
+      ],
+      "ctaTool": "gpa-calculator",
+      "ctaTitle": "Calculate your GPA",
+      "ctaText": "Paste each course grade and credits \u2014 term GPA, total points and credits in one view.",
+      "featured": false
     }
   ]
 }
