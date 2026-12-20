@@ -80,14 +80,14 @@
     'resetMortForm',
     {
       mortCurrency: 'USD',
-      homePrice: 15000000,
-      homePriceSlider: 15000000,
+      homePrice: 375000,
+      homePriceSlider: 375000,
       downPaymentPercent: 20,
       downPaymentSlider: 20,
-      mortRate: 14.5,
-      mortRateSlider: 14.5,
-      mortTermYears: 15,
-      mortTermSlider: 15,
+      mortRate: 6.5,
+      mortRateSlider: 6.5,
+      mortTermYears: 30,
+      mortTermSlider: 30,
       annualTaxIns: 0
     },
     calculate
