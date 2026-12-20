@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '38';
+const ASSET_VERSION = '39';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -254,7 +254,7 @@ function buildSite() {
   const adsenseMetaHtml = adsConfig.publisherId
     ? `<meta name="google-adsense-account" content="${escapeHtml(adsConfig.publisherId)}">`
     : '';
-  const adScriptHtml = adsenseMetaHtml + (adsLive
+  const adScriptHtml = adsenseMetaHtml + ((adsLive || adsConfig.verificationScript) && adsConfig.publisherId
     ? `\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(adsConfig.publisherId)}" crossorigin="anonymous"></script>`
     : '');
 

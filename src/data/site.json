@@ -13,6 +13,7 @@
   "contactEmail": "support@sitpanda.com",
   "ads": {
     "enabled": false,
+    "verificationScript": true,
     "publisherId": "ca-pub-3883301552007179",
     "slots": {
       "home-top": "",
