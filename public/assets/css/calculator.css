@@ -152,3 +152,9 @@ body.dark .calc-error { color: #FCA5A5; }
 .checkbox-group label { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
 .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand); cursor: pointer; }
 .password-output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
+
+/* Scientific calculator keypad */
+.sci-pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 12px 0; }
+.sci-key { padding: 10px 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface, transparent); color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer; min-height: 44px; }
+.sci-key:hover { border-color: var(--brand); }
+@media (max-width: 560px) { .sci-pad { grid-template-columns: repeat(4, 1fr); } }

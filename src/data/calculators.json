@@ -36,9 +36,9 @@
       "badge": "",
       "description": "Track your body mass, calories, hydration, and wellness metrics.",
       "seoTitle": "Health Calculators — BMI, BMR, Calories & Body Fat — SitPanda",
-      "meta": "{count} free health calculators: BMI, BMR, daily calories, macros, body fat and ideal weight. Instant estimates with formulas and healthy ranges explained.",
+      "meta": "{count} free health calculators: BMI and kids BMI percentile, BMR, calories, macros, body fat, running pace, heart rate zones, due date and ovulation.",
       "intro": "SitPanda's {count} health calculators turn a few body measurements into the numbers people actually plan around: body mass index, basal metabolic rate, daily calorie needs, macro targets, body fat percentage and a healthy weight range. They are free, private — everything runs in your browser — and each result comes with the formula and context needed to interpret it sensibly.",
-      "content": "<h2>Start with BMI, then go deeper</h2>\n<p>The <a href=\"/health/bmi-calculator/\">BMI Calculator</a> is the quick screening number: weight relative to height, with the standard healthy range. It cannot tell muscle from fat, so pair it with the <a href=\"/health/body-fat-calculator/\">Body Fat Calculator</a>, which uses the US Navy tape method (waist, neck and, for women, hip measurements) to estimate body fat percentage and category. The <a href=\"/health/ideal-weight-calculator/\">Ideal Weight Calculator</a> shows several established formulas side by side plus the healthy BMI weight range for your height, which is more honest than any single target number.</p>\n<h2>Calories and macros for eating plans</h2>\n<p>Energy planning starts with the <a href=\"/health/bmr-calculator/\">BMR Calculator</a>: the calories your body burns at rest, using the Mifflin-St Jeor equation. Multiply by activity and you get maintenance calories, which the <a href=\"/health/calorie-calculator/\">Calorie Calculator</a> adjusts for weight loss or gain goals. Once a calorie target is set, the <a href=\"/health/macro-calculator/\">Macro Calculator</a> splits it into protein, carbohydrate and fat grams for balanced, high-protein or low-carb approaches. Used together, these three tools take you from body measurements to a daily eating target in about a minute.</p>\n<h2>Estimates, not medical advice</h2>\n<p>Every health result here is an estimate from population formulas, not a measurement of your body and not medical advice. Tape measurements, activity guesses and formula choice can each shift results, so treat the numbers as planning guides and trends rather than verdicts. If you are pregnant, managing a medical condition, or making significant diet changes, talk to a doctor or registered dietitian. Inputs are validated, formulas are displayed, and nothing you enter leaves your device. For the money side of a fitness plan, see <a href=\"/finance/\">Finance Calculators</a>; for everyday conversions, <a href=\"/everyday/\">Everyday Tools</a>.</p><p>Track results over weeks rather than reacting to single readings: weigh and measure at the same time of day, keep the same tape positions, and let the trend — not daily fluctuation — guide adjustments to food and training.</p>",
+      "content": "<h2>Start with BMI, then go deeper</h2>\n<p>The <a href=\"/health/bmi-calculator/\">BMI Calculator</a> is the quick screening number: weight relative to height, with the standard healthy range. It cannot tell muscle from fat, so pair it with the <a href=\"/health/body-fat-calculator/\">Body Fat Calculator</a>, which uses the US Navy tape method (waist, neck and, for women, hip measurements) to estimate body fat percentage and category. The <a href=\"/health/ideal-weight-calculator/\">Ideal Weight Calculator</a> shows several established formulas side by side plus the healthy BMI weight range for your height, which is more honest than any single target number.</p>\n<h2>Calories and macros for eating plans</h2>\n<p>Energy planning starts with the <a href=\"/health/bmr-calculator/\">BMR Calculator</a>: the calories your body burns at rest, using the Mifflin-St Jeor equation. Multiply by activity and you get maintenance calories, which the <a href=\"/health/calorie-calculator/\">Calorie Calculator</a> adjusts for weight loss or gain goals. Once a calorie target is set, the <a href=\"/health/macro-calculator/\">Macro Calculator</a> splits it into protein, carbohydrate and fat grams for balanced, high-protein or low-carb approaches. Used together, these three tools take you from body measurements to a daily eating target in about a minute.</p>\n<h2>Estimates, not medical advice</h2>\n<p>Every health result here is an estimate from population formulas, not a measurement of your body and not medical advice. Tape measurements, activity guesses and formula choice can each shift results, so treat the numbers as planning guides and trends rather than verdicts. If you are pregnant, managing a medical condition, or making significant diet changes, talk to a doctor or registered dietitian. Inputs are validated, formulas are displayed, and nothing you enter leaves your device. For the money side of a fitness plan, see <a href=\"/finance/\">Finance Calculators</a>; for everyday conversions, <a href=\"/everyday/\">Everyday Tools</a>.</p><p>Track results over weeks rather than reacting to single readings: weigh and measure at the same time of day, keep the same tape positions, and let the trend — not daily fluctuation — guide adjustments to food and training.</p>\n<h2>Children, running and pregnancy</h2>\n<p>For ages 2–19 the <a href=\"/health/bmi-kids-calculator/\">Kids &amp; Teen BMI Calculator</a> reports the CDC BMI-for-age percentile instead of adult cut-offs. Runners can turn a finish time into pace per kilometre and mile with the <a href=\"/health/running-pace-calculator/\">Running Pace Calculator</a>, and the <a href=\"/health/pregnancy-due-date-calculator/\">Pregnancy Due Date Calculator</a> and <a href=\"/health/ovulation-calculator/\">Ovulation Calculator</a> estimate due dates and fertile windows from cycle length — estimates to discuss with a clinician, not medical advice.</p>",
       "faqs": [
         {
           "q": "What is a healthy BMI range?",
@@ -64,9 +64,9 @@
       "badge": "",
       "description": "Percentages, averages, ratios, statistics, triangles and GPA — with formulas shown.",
       "seoTitle": "Math Calculators — Percentage, Ratio, Statistics & GPA — SitPanda",
-      "meta": "{count} free math calculators: percentage, average, fractions, ratio, standard deviation, quadratic solver, triangle, GPA and random numbers. Formulas shown.",
+      "meta": "{count} free math calculators: scientific calculator, percentage, average, fractions, ratio, standard deviation, quadratic solver, triangle, GPA and random numbers.",
       "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages, fractions, ratios, statistics and geometry. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free — the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
-      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Statistics, algebra and geometry</h2>\n<p>The <a href=\"/math/ratio-calculator/\">Ratio Calculator</a> simplifies ratios such as 12 : 18 to 2 : 3 and solves proportions, while the <a href=\"/math/standard-deviation-calculator/\">Standard Deviation Calculator</a> measures spread for both population and sample data. Students can solve any quadratic — including complex roots — with the <a href=\"/math/quadratic-equation-solver/\">Quadratic Equation Solver</a>, find a triangle's area and angles from its three sides with the <a href=\"/math/triangle-calculator/\">Triangle Calculator</a>, and check a credit-weighted result with the <a href=\"/math/gpa-calculator/\">GPA Calculator</a>. For fair draws and classroom picks, the <a href=\"/math/random-number-generator/\">Random Number Generator</a> uses cryptographic randomness with an optional no-repeats mode.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All of these tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>",
+      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Statistics, algebra and geometry</h2>\n<p>The <a href=\"/math/ratio-calculator/\">Ratio Calculator</a> simplifies ratios such as 12 : 18 to 2 : 3 and solves proportions, while the <a href=\"/math/standard-deviation-calculator/\">Standard Deviation Calculator</a> measures spread for both population and sample data. Students can solve any quadratic — including complex roots — with the <a href=\"/math/quadratic-equation-solver/\">Quadratic Equation Solver</a>, find a triangle's area and angles from its three sides with the <a href=\"/math/triangle-calculator/\">Triangle Calculator</a>, and check a credit-weighted result with the <a href=\"/math/gpa-calculator/\">GPA Calculator</a>. For fair draws and classroom picks, the <a href=\"/math/random-number-generator/\">Random Number Generator</a> uses cryptographic randomness with an optional no-repeats mode.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All of these tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>\n<h2>Scientific calculations</h2>\n<p>The <a href=\"/math/scientific-calculator/\">Scientific Calculator</a> evaluates full expressions — trigonometry in degrees or radians, logarithms, powers and factorials — with a safe parser and shareable expression links.</p>",
       "faqs": [
         {
           "q": "How do I calculate percentage increase?",
@@ -92,9 +92,9 @@
       "badge": "",
       "description": "Age, days between dates, working days, countdowns and sleep cycles — exact calendar maths.",
       "seoTitle": "Date Calculators — Age, Days Between, Countdown & Sleep — SitPanda",
-      "meta": "{count} free date calculators: exact age, days between dates, working days, time duration, event countdown and sleep cycles. Leap-year correct, instant answers.",
+      "meta": "{count} free date calculators: exact age, days between dates, working days, time duration, countdown, sleep cycles and a daylight-saving-aware time zone converter.",
       "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, how many working days a period contains, and how long is left until a big day. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
-      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>",
+      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>\n<h2>Across time zones</h2>\n<p>The <a href=\"/date/time-zone-converter/\">Time Zone Converter</a> converts wall-clock times between major world zones using the IANA database, so daylight-saving offsets are correct for the exact date you enter.</p>",
       "faqs": [
         {
           "q": "How is exact age calculated?",
@@ -120,9 +120,9 @@
       "badge": "",
       "description": "Fuel costs, tips, passwords, cooking and unit conversions, solar savings and discounts for daily life.",
       "seoTitle": "Everyday Calculators — Fuel, Tips, Units & More — SitPanda",
-      "meta": "{count} free everyday calculators: trip fuel cost, tip and bill splitting, password generator, cooking and unit conversions, aspect ratios, solar and discounts.",
+      "meta": "{count} free everyday calculators: trip fuel, tips, passwords, unit and cooking conversions, aspect ratio, solar, discounts, concrete volume and Ohm’s law.",
       "intro": "These {count} everyday tools solve the practical calculations of daily life: what a road trip costs in fuel and how to split it, the tip on a restaurant bill, a strong password generated privately in your browser, recipe conversions between cups and millilitres, image sizes that keep their shape, solar sizing, unit conversions and sale prices. Each one is free, instant, and works wherever you live.",
-      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>",
+      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>\n<h2>DIY and electrical</h2>\n<p>Planning a pour? The <a href=\"/everyday/concrete-calculator/\">Concrete Calculator</a> turns slab dimensions into cubic metres, cubic feet and premix bag counts with a waste allowance. For circuits, the <a href=\"/everyday/ohms-law-calculator/\">Ohm’s Law Calculator</a> solves volts, amps, ohms and watts from any two values.</p>",
       "faqs": [
         {
           "q": "How big a solar system do I need?",
@@ -281,9 +281,9 @@
       "answerSummary": "A 1 kW solar system typically generates about 3.6–4.8 kWh per day, depending on peak sun hours where you live. System size in kW equals daily kWh use divided by (peak sun hours × 0.80) — enter your local sun hours, electricity tariff and system cost for your own estimate.",
       "dataDependencies": [],
       "related": [
+        "ohms-law-calculator",
         "unit-converter",
-        "compound-interest-calculator",
-        "loan-calculator"
+        "compound-interest-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -767,9 +767,9 @@
       "answerSummary": "BMI = weight (kg) ÷ height (m)². At 72 kg and 173 cm, BMI is 24.1 (Normal Weight); the healthy range is 18.5–24.9, or 55.4–74.5 kg at that height.",
       "dataDependencies": [],
       "related": [
+        "bmi-kids-calculator",
         "ideal-weight-calculator",
-        "body-fat-calculator",
-        "bmr-calculator"
+        "body-fat-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -799,24 +799,26 @@
     {
       "slug": "bmi-kids-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🧒",
-      "title": "Kids & Teen BMI Calculator",
+      "title": "Kids & Teen BMI Calculator — CDC Percentile by Age & Sex",
       "shortTitle": "Kids BMI",
-      "metaDescription": "Check age- and sex-specific BMI status for children and teens aged 2 to 19.",
+      "metaDescription": "Free kids and teen BMI calculator: BMI-for-age percentile and CDC category for ages 2-19 using CDC LMS growth-chart parameters. Instant, no signup.",
       "keywords": [
-        "child bmi",
-        "teen bmi calculator"
+        "kids bmi calculator",
+        "child bmi percentile",
+        "teen bmi",
+        "bmi for age"
       ],
-      "answerSummary": "Calculate BMI for children and teenagers alongside age-adjusted growth reference guidance.",
+      "answerSummary": "A 10-year-old boy at 140 cm and 35 kg has BMI 17.9, about the 71st CDC percentile — healthy weight. Enter age, sex, height and weight for the exact percentile.",
       "dataDependencies": [],
       "related": [
         "bmi-calculator",
         "ideal-weight-calculator",
         "calorie-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "macro-calculator",
@@ -946,8 +948,8 @@
       "answerSummary": "At 40 with resting heart rate 60, Tanaka max is 180 bpm and Zone 2 (60–70%) is 132–144 bpm; Zone 5 is 168–180 bpm.",
       "dataDependencies": [],
       "related": [
+        "running-pace-calculator",
         "calorie-calculator",
-        "bmr-calculator",
         "water-intake-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -955,68 +957,72 @@
     {
       "slug": "running-pace-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🏃",
-      "title": "Running Pace, Speed & Split Calculator",
+      "title": "Running Pace Calculator — Pace per km & Mile, Race Predictions",
       "shortTitle": "Running Pace",
-      "metaDescription": "Calculate running pace per kilometer or mile, average speed, and race finish times for 5K, 10K, and marathons.",
+      "metaDescription": "Free running pace calculator: 10 km in 50 minutes is 5:00/km (8:03/mile). Pace, speed and 5K, half marathon and marathon predictions instantly.",
       "keywords": [
         "running pace calculator",
-        "min per km to kmh"
+        "pace per km",
+        "marathon pace",
+        "min per mile"
       ],
-      "answerSummary": "Compute your pace per km or mile and predict finish times across standard race distances.",
+      "answerSummary": "Running 10 km in 50:00 is a 5:00/km pace (8:03/mile, 12.0 km/h), predicting 25:00 for 5K and 3:30:59 for a marathon at the same pace.",
       "dataDependencies": [],
       "related": [
         "heart-rate-zones-calculator",
         "calorie-calculator",
-        "unit-converter"
+        "water-intake-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "pregnancy-due-date-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "👶",
-      "title": "Pregnancy Due Date & Trimester Calculator",
+      "title": "Pregnancy Due Date Calculator — From LMP & Cycle Length",
       "shortTitle": "Due Date",
-      "metaDescription": "Estimate your baby's due date, current gestational week, and trimester timeline from last menstrual period.",
+      "metaDescription": "Free pregnancy due date calculator: estimated due date, current week and trimester from your last period and cycle length. LMP 1 Sep 2026 gives 8 Jun 2027.",
       "keywords": [
-        "pregnancy due date",
-        "gestational age calculator"
+        "pregnancy due date calculator",
+        "due date from lmp",
+        "how many weeks pregnant"
       ],
-      "answerSummary": "Estimate your expected delivery date (40 weeks from LMP) along with current week and trimester milestones.",
+      "answerSummary": "With a last period starting 1 September 2026 and a 28-day cycle, the estimated due date is 8 June 2027 (40 weeks from LMP, adjusted for cycle length).",
       "dataDependencies": [],
       "related": [
         "ovulation-calculator",
         "age-calculator",
         "date-difference-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ovulation-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🌸",
-      "title": "Ovulation & Fertile Window Calculator",
+      "title": "Ovulation Calculator — Fertile Window by Cycle Length",
       "shortTitle": "Ovulation",
-      "metaDescription": "Estimate your most fertile days and next ovulation window based on menstrual cycle length.",
+      "metaDescription": "Free ovulation calculator: estimated ovulation day and 6-day fertile window from your last period and cycle length. Not a contraception method.",
       "keywords": [
         "ovulation calculator",
-        "fertile window"
+        "fertile window calculator",
+        "when do i ovulate"
       ],
-      "answerSummary": "Identify your estimated ovulation day and 6-day fertile window from your last period date and cycle length.",
+      "answerSummary": "With a last period starting 1 December 2026 and a 28-day cycle, ovulation is estimated on 15 December with a fertile window of 10-16 December.",
       "dataDependencies": [],
       "related": [
         "pregnancy-due-date-calculator",
         "date-difference-calculator",
         "sleep-cycle-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "percentage-calculator",
@@ -1035,8 +1041,8 @@
       "answerSummary": "15% of 2,500 is 375; 50 out of 200 is 25%; and a rise from 100 to 150 is a 50% increase. All three percentage modes are solved instantly.",
       "dataDependencies": [],
       "related": [
+        "scientific-calculator",
         "discount-calculator",
-        "gst-vat-calculator",
         "fraction-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -1067,24 +1073,25 @@
     {
       "slug": "scientific-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔬",
-      "title": "Online Scientific Calculator",
+      "title": "Scientific Calculator Online — Trig, Log, Powers & Factorial",
       "shortTitle": "Scientific Calc",
-      "metaDescription": "Free browser-based scientific calculator with trigonometry (sin, cos, tan), logarithms, powers, and roots.",
+      "metaDescription": "Free online scientific calculator with sin, cos, tan (degrees/radians), log, ln, sqrt, powers and factorial. Safe parser, shareable expression links.",
       "keywords": [
-        "scientific calculator",
-        "online trig calculator"
+        "scientific calculator online",
+        "trig calculator",
+        "sin cos tan calculator"
       ],
-      "answerSummary": "Perform scientific math including sin, cos, tan, log, ln, square roots, exponents, and factorials.",
+      "answerSummary": "Evaluate expressions like 2+3*4 = 14, sin(30) = 0.5 in degrees and sqrt(16)+2^3 = 12, with a keypad and degree/radian modes.",
       "dataDependencies": [],
       "related": [
         "percentage-calculator",
         "fraction-calculator",
         "quadratic-equation-solver"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "fraction-calculator",
@@ -1303,9 +1310,9 @@
       "answerSummary": "09:00 to 17:30 is 8 hours 30 minutes — 510 minutes or 8.50 decimal hours. Calculate shift durations including overnight, or add and subtract time from any start.",
       "dataDependencies": [],
       "related": [
+        "time-zone-converter",
         "sleep-cycle-calculator",
-        "countdown-calculator",
-        "working-days-calculator"
+        "countdown-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1356,25 +1363,26 @@
     {
       "slug": "time-zone-converter",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🌍",
-      "title": "World Time Zone Converter (PKT, GMT, EST, GST)",
+      "title": "Time Zone Converter — Convert Times Between Cities & UTC",
       "shortTitle": "Time Zone",
-      "metaDescription": "Convert meeting times between Pakistan (PKT), UAE (GST), UK (GMT/BST), US (EST/PST), and UTC.",
+      "metaDescription": "Free time zone converter with daylight-saving handled by the IANA database: 12:00 in Karachi is 07:00 UTC. Convert between major world zones instantly.",
       "keywords": [
-        "pkt to est",
-        "pkt to uae time",
-        "time zone converter"
+        "time zone converter",
+        "convert time zones",
+        "utc converter",
+        "world clock converter"
       ],
-      "answerSummary": "Convert local time effortlessly across Pakistan, Middle East, Europe, and North American time zones.",
+      "answerSummary": "12:00 on 20 December 2026 in Karachi is 07:00 UTC the same day. Pick any two zones and the converter applies the offset in force on that exact date.",
       "dataDependencies": [],
       "related": [
         "time-calculator",
         "working-days-calculator",
         "date-difference-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "sleep-cycle-calculator",
@@ -1417,9 +1425,9 @@
       "answerSummary": "100 kilometres equals 62.1371 miles, and 1 mile equals exactly 1.609344 km. Convert length, weight, temperature, area, volume and speed with exact constants.",
       "dataDependencies": [],
       "related": [
+        "concrete-calculator",
         "cooking-converter",
-        "aspect-ratio-calculator",
-        "solar-savings-calculator"
+        "aspect-ratio-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1581,47 +1589,50 @@
     },
     {
       "slug": "concrete-calculator",
-      "silo": "business",
-      "published": false,
+      "silo": "everyday",
+      "published": true,
       "featured": false,
       "icon": "🧱",
-      "title": "Concrete Volume & Bag Calculator",
+      "title": "Concrete Calculator — Slab Volume, Cubic Feet & Bags",
       "shortTitle": "Concrete Calc",
-      "metaDescription": "Estimate cubic meters, cubic feet, and cement bags required for slabs, footings, and columns.",
+      "metaDescription": "Free concrete calculator: a 5 m x 4 m slab 15 cm thick needs 3.30 cubic metres with 10% waste, about 195 premix bags. Volume and bag count instantly.",
       "keywords": [
         "concrete calculator",
-        "cement volume"
+        "concrete volume calculator",
+        "how many bags of concrete",
+        "slab calculator"
       ],
-      "answerSummary": "Calculate total concrete volume in cubic feet and cubic meters from length, width, and thickness.",
+      "answerSummary": "A 5 m × 4 m slab 15 cm thick is 3.00 m³ of concrete — 3.30 m³ with 10% waste, about 116.5 ft³ or 195 bags at 0.017 m³ yield per bag.",
       "dataDependencies": [],
       "related": [
-        "marla-kanal-converter",
         "unit-converter",
-        "triangle-calculator"
+        "triangle-calculator",
+        "solar-savings-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ohms-law-calculator",
-      "silo": "business",
-      "published": false,
+      "silo": "everyday",
+      "published": true,
       "featured": false,
       "icon": "🔌",
-      "title": "Ohm's Law & Electrical Power Calculator",
+      "title": "Ohm's Law Calculator — Volts, Amps, Ohms & Watts",
       "shortTitle": "Ohm's Law",
-      "metaDescription": "Calculate Voltage (V), Current (I), Resistance (R), and Power (W) from any two known values.",
+      "metaDescription": "Free Ohm's law calculator: enter any two of voltage, current, resistance and power to solve the rest. 12 V at 2 A is 6 ohms and 24 watts.",
       "keywords": [
         "ohms law calculator",
-        "watts amps volts"
+        "volts amps ohms watts",
+        "power calculator electrical"
       ],
-      "answerSummary": "Enter any two electrical values—voltage, current, resistance, or watts—to compute the remaining two.",
+      "answerSummary": "Enter any two values: 12 volts at 2 amps means 6 ohms resistance and 24 watts of power, from V = I × R and P = V × I.",
       "dataDependencies": [],
       "related": [
         "solar-savings-calculator",
-        "electricity-bill-pakistan",
-        "scientific-calculator"
+        "scientific-calculator",
+        "unit-converter"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     }
   ]
 }
