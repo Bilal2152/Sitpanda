@@ -7,7 +7,7 @@
       "published": false,
       "featured": false,
       "title": "Pakistan Salary Tax Slabs & Income Tax Guide (2026-27)",
-      "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples — see exactly how much tax is deducted from a PKR 150,000 salary.",
+      "metaDescription": "Complete FBR salaried tax slabs for 2026-27 with worked examples \u2014 see exactly how much tax is deducted from a PKR 150,000 salary.",
       "category": "Pakistan",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
@@ -25,7 +25,7 @@
       "slug": "marla-to-square-feet-pakistan-guide",
       "published": false,
       "title": "Marla to Square Feet in Pakistan: 225 vs 250 vs 272.25 Explained",
-      "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town — with conversion tables for Marla, Kanal, Gaj and square feet.",
+      "metaDescription": "Why Marla size varies across Lahore, Islamabad, Karachi, DHA and Bahria Town \u2014 with conversion tables for Marla, Kanal, Gaj and square feet.",
       "category": "Property",
       "date": "2026-12-20",
       "lastReviewed": "2026-12-20",
@@ -37,7 +37,7 @@
       ],
       "ctaTool": "marla-kanal-converter",
       "ctaTitle": "Convert Marla, Kanal and square feet",
-      "ctaText": "Pick your regional standard — 225, 250 or 272.25 sq ft — and convert instantly.",
+      "ctaText": "Pick your regional standard \u2014 225, 250 or 272.25 sq ft \u2014 and convert instantly.",
       "featured": false
     },
     {
@@ -56,7 +56,7 @@
       ],
       "ctaTool": "zakat-calculator",
       "ctaTitle": "Calculate your Zakat in seconds",
-      "ctaText": "Example rates prefilled — replace them with your local gold and silver rates to get your exact amount.",
+      "ctaText": "Example rates prefilled \u2014 replace them with your local gold and silver rates to get your exact amount.",
       "featured": false
     },
     {
@@ -75,7 +75,7 @@
       ],
       "ctaTool": "electricity-bill-pakistan",
       "ctaTitle": "Estimate your electricity bill",
-      "ctaText": "Enter your units, category and sanctioned load — 2026 NEPRA slabs, FPA and taxes included.",
+      "ctaText": "Enter your units, category and sanctioned load \u2014 2026 NEPRA slabs, FPA and taxes included.",
       "featured": false
     },
     {
@@ -94,8 +94,8 @@
       ],
       "ctaTool": "emi-calculator",
       "ctaTitle": "Calculate your exact EMI",
-      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
-      "featured": true
+      "ctaText": "Reducing-balance instalment for any amount, rate and tenure \u2014 check a quoted EMI in seconds.",
+      "featured": false
     },
     {
       "slug": "bmi-chart-healthy-weight-range",
@@ -114,6 +114,63 @@
       "ctaTool": "bmi-calculator",
       "ctaTitle": "Check your BMI instantly",
       "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height.",
+      "featured": false
+    },
+    {
+      "slug": "compound-interest-explained",
+      "published": true,
+      "title": "Compound Interest Explained: Rule of 72 & Starting Early",
+      "metaDescription": "Compound interest explained with worked tables: $10,000 at 8% becomes $100,627 in 30 years, $200 a month becomes $298,072. Rule of 72, frequency and inflation.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "compound-interest-calculator",
+        "retirement-calculator",
+        "savings-goal-calculator"
+      ],
+      "ctaTool": "compound-interest-calculator",
+      "ctaTitle": "Calculate your compound growth",
+      "ctaText": "Lump sum or monthly contributions, any rate and compounding frequency \u2014 see growth versus what you paid in.",
+      "featured": true
+    },
+    {
+      "slug": "extra-mortgage-payments-save-interest",
+      "published": true,
+      "title": "How Extra Mortgage Payments Save Interest",
+      "metaDescription": "Extra mortgage payments explained: on $300,000 at 6% over 25 years, $200 extra a month saves $60,313 and clears the loan 4 years 8 months early.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "mortgage-payoff-calculator",
+        "mortgage-calculator",
+        "refinance-calculator"
+      ],
+      "ctaTool": "mortgage-payoff-calculator",
+      "ctaTitle": "See what extra payments save you",
+      "ctaText": "Enter your balance, rate and extra amount for your payoff date and interest saved, lump sum included.",
+      "featured": false
+    },
+    {
+      "slug": "password-entropy-explained",
+      "published": true,
+      "title": "How Strong Is Your Password? Entropy Explained",
+      "metaDescription": "Password entropy explained in bits: 8 lowercase letters is 37.6 bits and falls in seconds, 16 random characters is 103.4 bits. Length, passphrases and reuse.",
+      "category": "Everyday",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "password-generator",
+        "unit-converter",
+        "aspect-ratio-calculator"
+      ],
+      "ctaTool": "password-generator",
+      "ctaTitle": "Generate a 103-bit password",
+      "ctaText": "Cryptographically random, generated locally in your browser \u2014 never sent anywhere or put in the URL.",
       "featured": false
     }
   ]

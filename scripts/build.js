@@ -397,7 +397,7 @@ function buildSite() {
         title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
         metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=32">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
         schemas: hubSchemas
       }),
       header: headerHtml,
@@ -487,7 +487,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=32">\n<link rel="stylesheet" href="/assets/css/blog.css?v=32">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=33">\n<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
         schemas
       }),
       header: headerHtml,
@@ -545,7 +545,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=32">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
           ads: false
         }),
         header: headerHtml,
@@ -654,7 +654,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=32">',
+          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
           schemas
         }),
         header: headerHtml,
@@ -677,15 +677,15 @@ function buildSite() {
     });
 
     // Guides Hub Index
-    const guideCategories = ['All', 'Finance', 'Health'];
+    const guideCategories = ['All', 'Finance', 'Health', 'Everyday'];
     const featuredPost = publishedPosts.find((p) => p.featured) || publishedPosts[0];
     const gridPosts = publishedPosts.filter((p) => p !== featuredPost);
     const guidesHubHtml = renderVars(guidesHubTpl, {
       head: buildHead({
-        title: `Guides — Zakat, Loan Interest & BMI Explainers — ${site.name}`,
-        metaDescription: 'Clear guides behind SitPanda calculators: how Zakat and Nisab work, EMI versus flat interest rates, and reading a BMI chart — explained in plain language.',
+        title: `Guides — Compound Interest, Mortgages, Zakat & BMI — ${site.name}`,
+        metaDescription: 'Clear guides behind SitPanda calculators: compound interest and the Rule of 72, extra mortgage payments, password entropy, Zakat and Nisab, EMI versus flat rates, and BMI charts.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=32">',
+        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
         schemas: [
           {
             '@context': 'https://schema.org',
