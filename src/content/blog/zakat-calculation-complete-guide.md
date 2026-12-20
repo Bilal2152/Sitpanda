@@ -1,10 +1,10 @@
 ---
-quickAnswer: "Zakat is 2.5% (1/40th) of your net zakatable wealth held for one full lunar year, once it reaches the Nisab: 87.48 grams of pure gold or 612.36 grams of pure silver. At an example silver rate of 409 per gram (replace it with your local rate), the silver Nisab is 250,455, so savings of 450,000 owe 11,250."
+quickAnswer: "Zakat is 2.5% (1/40th) of your net zakatable wealth held for one full lunar year, once it reaches the Nisab: 87.48 grams of pure gold or 612.36 grams of pure silver. At an example silver rate of 409 per gram (replace it with your local rate), the silver Nisab is 250,455.24, so savings of 450,000 owe 11,250."
 faqs:
   - q: "What is the exact Nisab weight for gold and silver?"
     a: "The gold Nisab is 87.48 grams of pure 24K gold, and the silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by today's local per-gram market rate to get the exact cash Nisab in your currency."
   - q: "What happens if my savings are below the Nisab threshold?"
-    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (0 due). For example, at an example silver rate of 409 per gram the silver Nisab is 250,455, so someone with savings of 100,000 owes zero Zakat. Replace the example rate with your local rate for your own threshold."
+    a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (0 due). For example, at an example silver rate of 409 per gram the silver Nisab is 250,455.24, so someone with savings of 100,000 owes zero Zakat — Zakat becomes due at or above 250,455.24, and 250,455 exactly is still just below Nisab. Replace the example rate with your local rate for your own threshold."
   - q: "Should I use the silver Nisab or gold Nisab for cash savings?"
     a: "Most scholars recommend using the silver Nisab (612.36g) when calculating Zakat on cash and mixed assets, because its lower threshold ensures more eligible wealth is shared with those in need."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
@@ -28,8 +28,8 @@ Using **example rates** — gold 33,285 per gram and silver 409 per gram, in cur
 
 | Standard | Nisab weight | Example rate | Nisab at the example rate |
 | :--- | :--- | :--- | :--- |
-| Silver | 612.36 g | 409/g | **250,455** |
-| Gold | 87.48 g | 33,285/g | **2,911,772** |
+| Silver | 612.36 g | 409/g | **250,455.24** |
+| Gold | 87.48 g | 33,285/g | **2,911,771.80** |
 
 The gap between the two is large, which is why the choice of standard matters. For cash and mixed assets, most scholars recommend the **silver Nisab**, because its lower threshold means Zakat is paid by more people and reaches more of those in need. Whichever standard you follow, use the rate on your Zakat due date rather than a remembered figure from months earlier — the calculator lets you replace the prefilled example rates with today's local rate before you pay.
 
@@ -59,10 +59,10 @@ If your net zakatable wealth is below the Nisab, no Zakat is due this year. If i
 
 ### Worked example 1: savings only
 
-Suppose your only zakatable asset is **450,000** in cash and bank savings, with no due debts, using the silver Nisab of 250,455 from the example-rate table above:
+Suppose your only zakatable asset is **450,000** in cash and bank savings, with no due debts, using the silver Nisab of 250,455.24 from the example-rate table above:
 
 1. **Net zakatable wealth:** 450,000
-2. **Compare with Nisab:** 450,000 ≥ 250,455, so Zakat is obligatory.
+2. **Compare with Nisab:** 450,000 ≥ 250,455.24, so Zakat is obligatory.
 3. **Zakat due:** 450,000 × 2.5% = **11,250**
 
 ### Worked example 2: mixed assets and a due debt
@@ -71,10 +71,10 @@ Now suppose you hold cash and bank savings of **450,000**, gold jewellery worth 
 
 1. **Total zakatable assets:** 450,000 + 120,000 = 570,000
 2. **Net zakatable wealth:** 570,000 − 20,000 = **550,000**
-3. **Compare with Nisab:** 550,000 ≥ 250,455, so Zakat is obligatory.
+3. **Compare with Nisab:** 550,000 ≥ 250,455.24, so Zakat is obligatory.
 4. **Zakat due:** 550,000 × 2.5% = **13,750**
 
-And the opposite case: if your net wealth were **100,000** at the same example silver rate, it would fall below the 250,455 Nisab and **0** Zakat would be due, however long you had held it.
+And the opposite case: if your net wealth were **100,000** at the same example silver rate, it would fall below the 250,455.24 Nisab and **0** Zakat would be due, however long you had held it.
 
 ## The Hawl: one full lunar year
 

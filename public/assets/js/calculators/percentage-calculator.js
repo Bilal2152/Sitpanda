@@ -11,6 +11,9 @@
     const suffixB = document.getElementById('pctSuffixB');
     const hintEl = document.getElementById('pctFormulaHint');
 
+    const addedLabel = document.getElementById('resPctAddedLabel');
+    const subLabel = document.getElementById('resPctSubtractedLabel');
+    const decLabel = document.getElementById('resPctDecimalLabel');
     const resLabel = document.getElementById('resPctLabel');
     const resMain = document.getElementById('resPctMain');
     const resAdded = document.getElementById('resPctAdded');
@@ -21,19 +24,25 @@
       'resPctSubtracted', 'resPctDecimal'
     ];
 
+    // Decimals and negative values are supported in every mode, as the
+    // page promises (change mode divides by |X|). Only a zero divisor
+    // (total in share mode, initial value in change mode) errors below.
     const v = U.validateFields({
-      valA: ['pctValA', { label: 'the first value', min: 0 }],
-      valB: ['pctValB', { label: 'the second value', min: 0 }]
+      valA: ['pctValA', { label: 'the first value' }],
+      valB: ['pctValB', { label: 'the second value' }]
     });
     if (!v.ok) {
       // Still refresh mode labels/hint below via the mode branches is skipped;
       // set them here so the form stays coherent while results are blanked.
       const labels = {
-        of: ['Percentage (X %)', '%', 'Total Value (Y)', 'Value', 'Formula: (X ÷ 100) × Y'],
-        iswhat: ['Part / Obtained Value (X)', 'Part', 'Total / Whole Value (Y)', 'Total', 'Formula: (X ÷ Y) × 100'],
-        change: ['Initial Value (From X)', 'Old', 'Final Value (To Y)', 'New', 'Formula: [(Y − X) ÷ |X|] × 100']
+        of: ['Percentage (X %)', '%', 'Total Value (Y)', 'Value', 'Formula: (X ÷ 100) × Y',
+          'Value + Percentage (Y + Result)', 'Value − Percentage (Y − Result)', 'Decimal Multiplier'],
+        iswhat: ['Part / Obtained Value (X)', 'Part', 'Total / Whole Value (Y)', 'Total', 'Formula: (X ÷ Y) × 100',
+          'Total + Part (Y + X)', 'Total − Part (Y − X)', 'Decimal Share (X ÷ Y)'],
+        change: ['Initial Value (From X)', 'Old', 'Final Value (To Y)', 'New', 'Formula: [(Y − X) ÷ |X|] × 100',
+          'Net Difference (Y − X)', 'Final Value (Y)', 'Growth Multiplier (Y ÷ X)']
       }[mode] || [];
-      [labelA, suffixA, labelB, suffixB, hintEl].forEach((el, i) => {
+      [labelA, suffixA, labelB, suffixB, hintEl, addedLabel, subLabel, decLabel].forEach((el, i) => {
         if (el && labels[i]) el.textContent = labels[i];
       });
       return C.showError(v.error, RESULT_IDS);
@@ -46,6 +55,9 @@
       labelB.textContent = 'Total / Whole Value (Y)';
       suffixB.textContent = 'Total';
       hintEl.textContent = 'Formula: (X ÷ Y) × 100';
+      if (addedLabel) addedLabel.textContent = 'Total + Part (Y + X)';
+      if (subLabel) subLabel.textContent = 'Total − Part (Y − X)';
+      if (decLabel) decLabel.textContent = 'Decimal Share (X ÷ Y)';
       return C.showError(
         'The total value cannot be 0 — a part cannot be a percentage of zero.',
         RESULT_IDS
@@ -57,6 +69,9 @@
       labelB.textContent = 'Final Value (To Y)';
       suffixB.textContent = 'New';
       hintEl.textContent = 'Formula: [(Y − X) ÷ |X|] × 100';
+      if (addedLabel) addedLabel.textContent = 'Net Difference (Y − X)';
+      if (subLabel) subLabel.textContent = 'Final Value (Y)';
+      if (decLabel) decLabel.textContent = 'Growth Multiplier (Y ÷ X)';
       return C.showError(
         'The initial value cannot be 0 — percentage change from zero is undefined.',
         RESULT_IDS
@@ -68,6 +83,9 @@
       labelB.textContent = 'Total Value (Y)';
       suffixB.textContent = 'Value';
       hintEl.textContent = 'Formula: (X ÷ 100) × Y';
+      if (addedLabel) addedLabel.textContent = 'Value + Percentage (Y + Result)';
+      if (subLabel) subLabel.textContent = 'Value − Percentage (Y − Result)';
+      if (decLabel) decLabel.textContent = 'Decimal Multiplier';
 
       const result = (valA / 100) * valB;
       if (!U.isFiniteResult(result, valB + result, valB - result, valA / 100)) {
@@ -85,6 +103,9 @@
       labelB.textContent = 'Total / Whole Value (Y)';
       suffixB.textContent = 'Total';
       hintEl.textContent = 'Formula: (X ÷ Y) × 100';
+      if (addedLabel) addedLabel.textContent = 'Total + Part (Y + X)';
+      if (subLabel) subLabel.textContent = 'Total − Part (Y − X)';
+      if (decLabel) decLabel.textContent = 'Decimal Share (X ÷ Y)';
 
       const pct = valB !== 0 ? (valA / valB) * 100 : 0;
       if (!U.isFiniteResult(pct, valB + valA, valB - valA, pct / 100)) {
@@ -102,6 +123,9 @@
       labelB.textContent = 'Final Value (To Y)';
       suffixB.textContent = 'New';
       hintEl.textContent = 'Formula: [(Y − X) ÷ |X|] × 100';
+      if (addedLabel) addedLabel.textContent = 'Net Difference (Y − X)';
+      if (subLabel) subLabel.textContent = 'Final Value (Y)';
+      if (decLabel) decLabel.textContent = 'Growth Multiplier (Y ÷ X)';
 
       const diff = valB - valA;
       const pctChange = valA !== 0 ? (diff / Math.abs(valA)) * 100 : 0;

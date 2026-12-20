@@ -2,12 +2,14 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
   const IDS = ['resGpaPrimary', 'resGpaCredits', 'resGpaPoints', 'resGpaCourses', 'resGpaStanding'];
+  // Exact documented grade set: A+ counts as 4.0 (same as A), D- as 0.7,
+  // and F+, F and F- are all fails worth 0. There is no E grade.
   const POINTS = {
     'A+': 4.0, A: 4.0, 'A-': 3.7,
     'B+': 3.3, B: 3.0, 'B-': 2.7,
     'C+': 2.3, C: 2.0, 'C-': 1.7,
     'D+': 1.3, D: 1.0, 'D-': 0.7,
-    F: 0
+    'F+': 0, F: 0, 'F-': 0
   };
   function standing(gpa) {
     if (gpa >= 3.5) return 'Excellent';
@@ -29,7 +31,7 @@
       }
       const grade = m[1].toUpperCase();
       if (!(grade in POINTS)) {
-        return C.showError(`"${grade}" is not a recognised grade. Use A, B, C, D or F with an optional + or -.`, IDS);
+        return C.showError(`"${grade}" is not a recognised grade. Use A+, A, A-, B+, B, B-, C+, C, C-, D+, D, D-, F+, F or F- (there is no E grade).`, IDS);
       }
       const cr = Number(m[2]);
       if (!(cr > 0)) {

@@ -25,8 +25,11 @@
     C.clearError();
     const ov = new Date(lmp.getTime() + (v.values.cycle - 14) * DAY);
     document.getElementById('resOvDay').textContent = fmt(ov);
-    document.getElementById('resOvWindow').textContent = range(new Date(ov.getTime() - 5 * DAY), new Date(ov.getTime() + DAY));
-    document.getElementById('resOvPeak').textContent = range(new Date(ov.getTime() - DAY), ov);
+    // Six-day fertile window as documented: the five days before
+    // ovulation plus ovulation day itself. Most fertile: the two days
+    // before ovulation and ovulation day, matching the page FAQ.
+    document.getElementById('resOvWindow').textContent = range(new Date(ov.getTime() - 5 * DAY), ov);
+    document.getElementById('resOvPeak').textContent = range(new Date(ov.getTime() - 2 * DAY), ov);
     document.getElementById('resOvNext').textContent = fmt(new Date(lmp.getTime() + v.values.cycle * DAY));
     document.getElementById('resOvCycleDay').textContent = 'Day ' + (v.values.cycle - 13);
   }

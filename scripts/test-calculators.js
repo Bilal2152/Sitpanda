@@ -418,8 +418,8 @@ const CASES = [
   },
   {
     slug: 'zakat-calculator',
-    // Silver nisab 612.36g × USD 409 = 250,455.24 → 250,455; no assets entered yet → due blank.
-    defaults: { resZakatNisab: 'PKR 250,455', resZakatDue: '—' },
+    // Silver nisab 612.36g x PKR 409 = 250,455.24, shown to the cent; no assets yet -> due blank.
+    defaults: { resZakatNisab: 'PKR 250,455.24', resZakatDue: '—' },
     // Cash 450,000 above nisab: 2.5% × 450,000 = 11,250.00.
     changed: {
       set: { zakatCash: '450000' },
@@ -610,7 +610,7 @@ const CASES = [
   {
     slug: 'body-fat-calculator',
     // Navy men: 495/(1.0324-0.19077*log10(85-38)+0.15456*log10(173))-450 = 17.28 -> 17.3%.
-    defaults: { resBfPercent: '17.3%', resBfCategory: 'Average' },
+    defaults: { resBfPercent: '17.3%', resBfCategory: 'Fitness' },
     // Navy women 165cm neck32 waist75 hip95:
     // 495/(1.29579-0.35004*log10(138)+0.221*log10(165))-450 = 27.43 -> 27.4%.
     changed: { set: { bfSex: 'female', bfHeight: '165', bfNeck: '32', bfWaist: '75', bfHip: '95' }, expect: { resBfPercent: '27.4%', resBfCategory: 'Average' } },
@@ -881,8 +881,8 @@ const CASES = [
   },
   {
     slug: 'ovulation-calculator',
-    // LMP 2026-12-01, 28d cycle: ovulation +14d = 15 Dec; window 10-16 Dec; next 29 Dec.
-    defaults: { resOvDay: '15 December 2026', resOvWindow: '10 \u2013 16 December 2026', resOvNext: '29 December 2026' },
+    // LMP 2026-12-01, 28d cycle: ovulation +14d = 15 Dec; six-day window 10-15 Dec; next 29 Dec.
+    defaults: { resOvDay: '15 December 2026', resOvWindow: '10 \u2013 15 December 2026', resOvPeak: '13 \u2013 15 December 2026', resOvNext: '29 December 2026' },
     // 32d cycle: ovulation +18d = 19 Dec, cycle day 19.
     changed: { set: { ovCycle: '32' }, expect: { resOvDay: '19 December 2026', resOvCycleDay: 'Day 19' } },
     invalid: { set: { ovCycle: '10' }, primary: 'resOvDay' }
@@ -1066,12 +1066,16 @@ async function main() {
     check('calorie', 'F-03 weight below bound errors', env.text('resCalMaintain'), '\u2014');
   }
   {
-    // F-04: 100cm formula rows suppressed, BMI range still shown.
-    // BMI range at 1.00m: 18.5-24.9 kg.
+    // F-04 (revised Batch 3): below 5 ft the formulas extrapolate as
+    // the page documents, with a note; only a non-positive result is
+    // marked below range. At 100cm man: Devine 50-2.3x20.63=2.6 kg,
+    // Hamwi 48-2.7x20.63 is negative. BMI range at 1.00m: 18.5-24.9.
     const env = await runCalculator('ideal-weight-calculator');
     env.drive({ iwHeight: '100' });
-    check('ideal-weight', 'F-04 Hamwi suppressed', env.text('resIwHamwi'), 'Not valid under 152 cm');
+    check('ideal-weight', 'F-04 Hamwi below range', env.text('resIwHamwi'), 'Below formula range');
+    check('ideal-weight', 'F-04 Devine extrapolated', env.text('resIwDevine'), '2.6 kg');
     check('ideal-weight', 'F-04 BMI range kept', env.text('resIwRange'), '18.5 \u2013 24.9 kg');
+    check('ideal-weight', 'F-04 extrapolation note', String(env.text('iwExtrapolationNote').includes('Extrapolated below')), 'true');
   }
   {
     // F-05: below absolute zero errors; reverse shows step rate.
@@ -1414,6 +1418,228 @@ async function main() {
     check('calorie', 'age10 maintain', env.text('resCalMaintain'), '1,623 kcal/day');
     check('calorie', 'age10 steady at floor', env.text('resCalLoss'), '1,500 kcal/day');
     check('calorie', 'age10 note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
+  }
+
+
+  // Batch 3 audit fixes (2026-12-20): pregnancy cycle-adjusted age,
+  // copy-vs-code alignment (body-fat ACE bands, ideal-weight below
+  // 5 ft, ovulation six-day window, percentage negatives, zakat nisab
+  // boundary, GPA grade set, countdown share/default, income-tax
+  // marginal rate at exact thresholds).
+  console.log('\nbatch3-audit-regressions');
+  {
+    // Pregnancy: week/trimester use cycle-adjusted dating, so
+    // age + days-to-go = 280. LMP 110 days ago: raw 15w5d.
+    const isoDaysAgo = (n) => {
+      const d = new Date(); d.setUTCHours(0, 0, 0, 0);
+      return new Date(d.getTime() - n * 86400000).toISOString().slice(0, 10);
+    };
+    const env = await runCalculator('pregnancy-due-date-calculator');
+    env.drive({ pdLmp: isoDaysAgo(110), pdCycle: '35' });
+    check('pregnancy', 'cycle35 adjusted week', env.text('resPdWeek'), '14 weeks, 5 days');
+    check('pregnancy', 'cycle35 days to go', env.text('resPdDays'), '177 days');
+    check('pregnancy', 'cycle35 trimester', env.text('resPdTrimester'), 'Second trimester');
+    env.drive({ pdCycle: '20' });
+    check('pregnancy', 'cycle20 adjusted week', env.text('resPdWeek'), '16 weeks, 6 days');
+    check('pregnancy', 'cycle20 days to go', env.text('resPdDays'), '162 days');
+    env.drive({ pdCycle: '28' });
+    check('pregnancy', 'cycle28 week unchanged', env.text('resPdWeek'), '15 weeks, 5 days');
+    check('pregnancy', 'cycle28 days to go', env.text('resPdDays'), '170 days');
+    // Trimester flips that were wrong before: raw 13w6d cycle20 is
+    // adjusted 15w0d (second); raw 14w0d cycle35 is adjusted 13w0d (first).
+    env.drive({ pdLmp: isoDaysAgo(97), pdCycle: '20' });
+    check('pregnancy', 'cycle20 trimester flip week', env.text('resPdWeek'), '15 weeks, 0 days');
+    check('pregnancy', 'cycle20 trimester flip', env.text('resPdTrimester'), 'Second trimester');
+    env.drive({ pdLmp: isoDaysAgo(98), pdCycle: '35' });
+    check('pregnancy', 'cycle35 trimester flip week', env.text('resPdWeek'), '13 weeks, 0 days');
+    check('pregnancy', 'cycle35 trimester flip', env.text('resPdTrimester'), 'First trimester');
+    // 28-week boundary on adjusted dating: raw 203d cycle35 = 196d = 28w0d.
+    env.drive({ pdLmp: isoDaysAgo(203), pdCycle: '35' });
+    check('pregnancy', 'cycle35 third trimester start', env.text('resPdTrimester'), 'Third trimester');
+    // Too recent for the cycle: conception would be in the future.
+    env.drive({ pdLmp: isoDaysAgo(3), pdCycle: '35' });
+    check('pregnancy', 'too recent blanks due', env.text('resPdDue'), '—');
+    check('pregnancy', 'too recent errors', String(env.errorText().includes('too recent')), 'true');
+    // Adjusted age over 44 weeks errors even when raw age does not.
+    env.drive({ pdLmp: isoDaysAgo(301), pdCycle: '20' });
+    check('pregnancy', 'adjusted >44w blanks', env.text('resPdDue'), '—');
+    env.drive({ pdCycle: '28' });
+    check('pregnancy', 'raw 301d cycle28 week', env.text('resPdWeek'), '43 weeks, 0 days');
+    check('pregnancy', 'raw 301d past due', env.text('resPdDays'), '21 days past due date');
+  }
+  {
+    // Body fat: ACE bands exactly as printed — decimal results stay in
+    // the lower band until the next band starts. Waists solved from the
+    // Navy formula for the stated percentages (man 173/38, woman
+    // 165/32/hip95).
+    const env = await runCalculator('body-fat-calculator');
+    const manCases = [
+      ['71.769', '5.5%', 'Essential Fat'],
+      ['80.348', '13.5%', 'Athlete'],
+      ['94.795', '24.3%', 'Average'],
+      ['96.5', '25.4%', 'Obese']
+    ];
+    for (const [waist, pct, cat] of manCases) {
+      env.drive({ bfSex: 'male', bfHeight: '173', bfNeck: '38', bfWaist: waist });
+      check('body-fat', `man waist ${waist} pct`, env.text('resBfPercent'), pct);
+      check('body-fat', `man ${pct} category`, env.text('resBfCategory'), cat);
+    }
+    const womanCases = [
+      ['49.431', '13.5%', 'Essential Fat'],
+      ['61.819', '20.5%', 'Athlete'],
+      ['69.317', '24.5%', 'Fitness'],
+      ['83.198', '31.5%', 'Average'],
+      ['85', '32.4%', 'Obese']
+    ];
+    for (const [waist, pct, cat] of womanCases) {
+      env.drive({ bfSex: 'female', bfHeight: '165', bfNeck: '32', bfWaist: waist, bfHip: '95' });
+      check('body-fat', `woman waist ${waist} pct`, env.text('resBfPercent'), pct);
+      check('body-fat', `woman ${pct} category`, env.text('resBfCategory'), cat);
+    }
+  }
+  {
+    // Ideal weight below 5 ft: extrapolated values shown with a note,
+    // matching the page's 147 cm worked example (no 152 cm cliff).
+    const env = await runCalculator('ideal-weight-calculator');
+    check('ideal-weight', 'default note empty', env.text('iwExtrapolationNote'), '');
+    env.drive({ iwSex: 'male', iwHeight: '147' });
+    check('ideal-weight', '147cm range', env.text('resIwRange'), '40.0 – 53.8 kg');
+    check('ideal-weight', '147cm Devine', env.text('resIwDevine'), '45.1 kg');
+    check('ideal-weight', '147cm Robinson', env.text('resIwRobinson'), '48.0 kg');
+    check('ideal-weight', '147cm Miller', env.text('resIwMiller'), '53.2 kg');
+    check('ideal-weight', '147cm Hamwi', env.text('resIwHamwi'), '42.3 kg');
+    check('ideal-weight', '147cm note shown', String(env.text('iwExtrapolationNote').includes('Extrapolated below')), 'true');
+    check('ideal-weight', '147cm note visible', String(env.document.getElementById('iwExtrapolationNote').hidden), 'false');
+    env.drive({ iwHeight: '151.9' });
+    check('ideal-weight', '151.9cm Devine no cliff', env.text('resIwDevine'), '49.5 kg');
+    env.drive({ iwSex: 'female', iwHeight: '147' });
+    check('ideal-weight', 'woman 147cm Devine', env.text('resIwDevine'), '40.6 kg');
+    env.drive({ iwHeight: '173' });
+    check('ideal-weight', 'back above baseline note clears', env.text('iwExtrapolationNote'), '');
+  }
+  {
+    // Ovulation: six-day window (ovulation-5 .. ovulation), most
+    // fertile = two days before + ovulation day.
+    const env = await runCalculator('ovulation-calculator');
+    env.drive({ ovCycle: '32' });
+    check('ovulation', 'cycle32 window six days', env.text('resOvWindow'), '14 – 19 December 2026');
+    check('ovulation', 'cycle32 peak', env.text('resOvPeak'), '17 – 19 December 2026');
+    env.drive({ ovLmp: '2026-12-20', ovCycle: '28' });
+    check('ovulation', 'cross-year ovulation', env.text('resOvDay'), '3 January 2027');
+    check('ovulation', 'cross-year window', env.text('resOvWindow'), '29 December – 3 January 2027');
+    check('ovulation', 'cross-year peak', env.text('resOvPeak'), '1 – 3 January 2027');
+  }
+  {
+    // Percentage: negatives supported in every mode as documented;
+    // breakdown labels follow the mode; zero divisors still error.
+    const env = await runCalculator('percentage-calculator');
+    env.drive({ pctMode: 'of', pctValA: '-50', pctValB: '200' });
+    check('percentage', '-50% of 200', env.text('resPctMain'), '-100.00');
+    check('percentage', '-50% of 200 added', env.text('resPctAdded'), '100.00');
+    check('percentage', '-50% of 200 subtracted', env.text('resPctSubtracted'), '300.00');
+    check('percentage', '-50% decimal', env.text('resPctDecimal'), '-0.5000');
+    env.drive({ pctMode: 'iswhat', pctValA: '-50', pctValB: '200' });
+    check('percentage', '-50 out of 200', env.text('resPctMain'), '-25.00%');
+    check('percentage', 'iswhat added label', env.text('resPctAddedLabel'), 'Total + Part (Y + X)');
+    check('percentage', 'iswhat decimal label', env.text('resPctDecimalLabel'), 'Decimal Share (X ÷ Y)');
+    env.drive({ pctValA: '50', pctValB: '-200' });
+    check('percentage', '50 out of -200', env.text('resPctMain'), '-25.00%');
+    env.drive({ pctMode: 'change', pctValA: '-100', pctValB: '50' });
+    check('percentage', 'change -100 to 50', env.text('resPctMain'), '+150.00%');
+    check('percentage', 'change net diff', env.text('resPctAdded'), '+150.00 (Net Diff)');
+    check('percentage', 'change added label', env.text('resPctAddedLabel'), 'Net Difference (Y − X)');
+    check('percentage', 'change growth multiplier', env.text('resPctDecimal'), '-0.5000x');
+    env.drive({ pctValA: '100', pctValB: '-50' });
+    check('percentage', 'change 100 to -50', env.text('resPctMain'), '-150.00%');
+    env.drive({ pctValA: '-100', pctValB: '-50' });
+    check('percentage', 'change -100 to -50', env.text('resPctMain'), '+50.00%');
+    env.drive({ pctMode: 'iswhat', pctValA: '50', pctValB: '0' });
+    check('percentage', 'share of zero blanks', env.text('resPctMain'), '—');
+    check('percentage', 'share of zero errors', String(env.errorText().length > 0), 'true');
+  }
+  {
+    // Zakat nisab boundary: due at >= nisab, compared/shown to the
+    // cent. Example silver nisab 612.36 x 409 = 250,455.24.
+    const env = await runCalculator('zakat-calculator');
+    env.drive({ zakatCash: '250455' });
+    check('zakat', '250455 below nisab due', env.text('resZakatDue'), 'PKR 0.00');
+    check('zakat', '250455 below status', String(env.text('resZakatStatus').includes('Below Nisab')), 'true');
+    check('zakat', 'nisab shown to cent', env.text('resZakatNisab'), 'PKR 250,455.24');
+    env.drive({ zakatCash: '250455.23' });
+    check('zakat', 'one paisa below due', env.text('resZakatDue'), 'PKR 0.00');
+    env.drive({ zakatCash: '', zakatSilver: '204500' });
+    check('zakat', '500g silver alone below nisab', env.text('resZakatDue'), 'PKR 0.00');
+    // Gold standard exact nisab: 87.48 x 33,285 = 2,911,771.80;
+    // 2.5% = 72,794.295 -> 72,794.30.
+    env.drive({ zakatNisabStandard: 'gold', zakatSilver: '', zakatCash: '2911771.80' });
+    check('zakat', 'gold nisab to cent', env.text('resZakatNisab'), 'PKR 2,911,771.80');
+    check('zakat', 'gold exact nisab status', env.text('resZakatStatus'), 'At Nisab — Zakat Obligatory (2.5%)');
+    check('zakat', 'gold exact nisab due', env.text('resZakatDue'), 'PKR 72,794.30');
+  }
+  {
+    // GPA documented grade set = implemented: F+/F- are fails (0),
+    // A+ = 4.0, D- = 0.7, no E grade, error lists the exact set.
+    const env = await runCalculator('gpa-calculator');
+    env.drive({ gpaInput: 'F+ 3\nA 3' });
+    check('gpa', 'F+ counts zero', env.text('resGpaPrimary'), '2.00');
+    env.drive({ gpaInput: 'F- 3\nA 3' });
+    check('gpa', 'F- counts zero', env.text('resGpaPrimary'), '2.00');
+    env.drive({ gpaInput: 'A+ 3\nD- 3' });
+    check('gpa', 'A+ and D- points', env.text('resGpaPoints'), '14.10');
+    check('gpa', 'A+ and D- gpa', env.text('resGpaPrimary'), '2.35');
+    env.drive({ gpaInput: 'E 3' });
+    check('gpa', 'E grade blanks', env.text('resGpaPrimary'), '—');
+    check('gpa', 'E grade error lists set', String(env.errorText().includes('F+, F or F-')), 'true');
+    check('gpa', 'E grade error says no E', String(env.errorText().includes('no E grade')), 'true');
+  }
+  {
+    // Countdown: relative 30-day default (never expires), shared-link
+    // target still overrides, elapsed label, thousands separators.
+    let env = await runCalculator('countdown-calculator');
+    check('countdown', 'relative default primary', env.text('resCdPrimary'), '30 days left');
+    check('countdown', 'relative default status', env.text('resCdStatus'), 'Remaining');
+    check('countdown', 'relative default weeks', env.text('resCdWeeks'), '4 weeks, 2 days');
+    check('countdown', 'relative default label', env.text('resCdLabel'), 'Time Remaining');
+    const targetMs = new Date(env.document.getElementById('cdTarget').value).getTime() - Date.now();
+    check('countdown', 'default ~30 days ahead', String(targetMs > 30 * 86400000 && targetMs <= 30 * 86400000 + 3600000), 'true');
+    env = await runCalculator('countdown-calculator', null, '?cdTarget=2030-06-15T12:00');
+    check('countdown', 'share param overrides default', env.document.getElementById('cdTarget').value, '2030-06-15T12:00');
+    check('countdown', 'share param remaining', env.text('resCdStatus'), 'Remaining');
+    env.drive({ cdTarget: '2020-01-01T00:00' });
+    check('countdown', 'elapsed label', env.text('resCdLabel'), 'Time Elapsed');
+    check('countdown', 'elapsed status', env.text('resCdStatus'), 'Elapsed');
+    env.document.getElementById('resetCdForm').dispatch('click');
+    check('countdown', 'reset restores relative default', env.text('resCdPrimary'), '30 days left');
+    env.drive({ cdTarget: '9999-01-01T00:00' });
+    check('countdown', 'far future thousands separator', String(env.text('resCdPrimary').includes(',')), 'true');
+  }
+  {
+    // Income tax: marginal rate is the rate on the next unit, so at
+    // exact thresholds it is the bracket starting there.
+    const env = await runCalculator('income-tax-calculator');
+    env.drive({ taxIncome: '10000', taxDeductions: '0' });
+    check('income-tax', 'taxable 10000 tax', env.text('resTaxTax'), 'USD 0');
+    check('income-tax', 'taxable 10000 marginal', env.text('resTaxMarginal'), '10%');
+    env.drive({ taxIncome: '40000' });
+    check('income-tax', 'taxable 40000 tax', env.text('resTaxTax'), 'USD 3,000');
+    check('income-tax', 'taxable 40000 marginal', env.text('resTaxMarginal'), '20%');
+    check('income-tax', 'taxable 40000 effective', env.text('resTaxEffective'), '7.50%');
+    env.drive({ taxIncome: '100000' });
+    check('income-tax', 'taxable 100000 tax', env.text('resTaxTax'), 'USD 15,000');
+    check('income-tax', 'taxable 100000 marginal', env.text('resTaxMarginal'), '30%');
+    env.drive({ taxIncome: '9999' });
+    check('income-tax', 'taxable 9999 marginal', env.text('resTaxMarginal'), '0%');
+    env.drive({ taxIncome: '39999' });
+    check('income-tax', 'taxable 39999 marginal', env.text('resTaxMarginal'), '10%');
+    env.drive({ taxIncome: '5000', taxDeductions: '10000' });
+    check('income-tax', 'deductions exceed income tax', env.text('resTaxTax'), 'USD 0');
+    check('income-tax', 'deductions exceed income marginal', env.text('resTaxMarginal'), '0%');
+    check('income-tax', 'deductions exceed income take-home', env.text('resTaxTakeHome'), 'USD 5,000');
+    env.drive({ taxIncome: '10000', taxDeductions: '10000', taxBrackets: '0 10\n50000 20' });
+    check('income-tax', 'income equals deductions marginal', env.text('resTaxMarginal'), '10%');
+    env.drive({ taxBrackets: '0 0\n0 10\n40000 20' });
+    check('income-tax', 'duplicate threshold blanks', env.text('resTaxTax'), '—');
+    check('income-tax', 'duplicate threshold errors', String(env.errorText().includes('entered twice')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

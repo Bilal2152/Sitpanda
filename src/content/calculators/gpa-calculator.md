@@ -5,7 +5,7 @@ ui: |
       <div class="form-group"><label for="gpaInput">Courses — one per line: grade, then credits (e.g. A 3)</label><div class="input-row"><textarea id="gpaInput" rows="5" placeholder="A 3&#10;B+ 3&#10;A- 4" style="flex:1;width:100%;border:none;outline:none;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:11px 14px;resize:vertical;">A 3
       B 3
       A- 4</textarea></div></div>
-      <p class="data-source-note">Grade points: A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0, F = 0.</p>
+      <p class="data-source-note">Grade points: A+ = 4.0, A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0, D− = 0.7, F+ = F = F− = 0.</p>
     </div>
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">GPA (4.0 Scale)</div>
@@ -26,7 +26,7 @@ faqs:
   - q: "How is GPA calculated on a 4.0 scale?"
     a: "Multiply each course's grade points by its credits, add those products together, then divide by the total credits. For A (3 credits), B (3) and A− (4): points are 12 + 9 + 14.8 = 35.8 over 10 credits, giving a GPA of 3.58."
   - q: "What grade points does each letter grade carry?"
-    a: "On the standard 4.0 scale: A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0 and F = 0. Some schools use A+ = 4.0 as well, and a few weight honours courses higher — check your institution's scale."
+    a: "On the standard 4.0 scale used here: A+ = 4.0, A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0, D− = 0.7, and F+, F and F− all = 0. There is no E grade. A few schools weight honours courses higher — check your institution's scale."
   - q: "Why do credits matter in GPA?"
     a: "Credits weight each grade by how much of your timetable the course occupies. An A in a 4-credit course lifts your GPA more than an A in a 1-credit course, and a poor grade in a heavy course hurts more. That weighting is exactly what the points-times-credits step captures."
   - q: "What is a good GPA?"
@@ -45,7 +45,7 @@ Because credits weight every grade, a simple average of letter grades misleads. 
 
 <p class="formula-block">GPA = Σ (grade points × credits) ÷ Σ credits</p>
 
-Grade points on the standard 4.0 scale are A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0 and F = 0. Each course contributes its points multiplied by its credits; dividing the total by all credits gives the weighted average.
+Grade points on the standard 4.0 scale used here are A+ = 4.0, A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7, C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0, D− = 0.7, and F+ = F = F− = 0 — exactly the grade set the calculator accepts (there is no E grade). Each course contributes its points multiplied by its credits; dividing the total by all credits gives the weighted average.
 
 ### Worked Examples
 
@@ -56,5 +56,5 @@ Grade points on the standard 4.0 scale are A = 4.0, A− = 3.7, B+ = 3.3, B = 3.
 ## Assumptions & Limitations
 
 - The standard unweighted 4.0 scale is used. Schools that award A+ = 4.3, weight honours or AP courses, or use a 5.0 scale will produce different figures; enter grades on the scale your institution reports.
-- Every line must be a valid grade (A to F, with optional + or −) followed by positive credits. An unknown grade or missing credits is named in an error and the results are blanked, rather than silently skipped.
+- Every line must be one of the accepted grades — A+, A, A−, B+, B, B−, C+, C, C−, D+, D, D−, F+, F or F− (no E grade) — followed by positive credits. A+ counts the same as A (4.0) and every F variant counts 0. An unknown grade or missing credits is named in an error and the results are blanked, rather than silently skipped.
 - Pass/fail, withdrawn and audited courses normally carry no grade points and should be left out. The standing label is general guidance only — your institution's own thresholds decide honours and probation.

@@ -28,10 +28,14 @@
     ];
     const sex = document.getElementById('iwSex').value === 'female' ? 'female' : 'male';
 
+    const noteEl = document.getElementById('iwExtrapolationNote');
     const v = U.validateFields({
       height: ['iwHeight', { label: 'your height in cm', min: 100, max: 250 }]
     });
-    if (!v.ok) return C.showError(v.error, RESULT_IDS);
+    if (!v.ok) {
+      if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
+      return C.showError(v.error, RESULT_IDS);
+    }
     C.clearError();
 
     const { height } = v.values;
@@ -45,14 +49,26 @@
     const f = FORMULAS[sex];
     const estimate = ([base, perInch]) => base + perInch * inchesOverFiveFeet;
     // Devine/Robinson/Miller/Hamwi are defined from a 5 ft (152.4 cm)
-    // baseline; extrapolating far below it yields zero/negative weights.
-    // Suppress those rows under 152 cm — the BMI range above still applies.
+    // baseline. Below it the per-inch amount is subtracted, exactly as
+    // the page's 147 cm worked example shows, and the result is flagged
+    // as an extrapolation. Far below the baseline the line can cross
+    // zero; a non-positive "weight" is marked below formula range
+    // instead of being shown as a number.
     const fmtEstimate = (pair) => {
       const kg = estimate(pair);
-      return height < 152 || kg <= 0
-        ? 'Not valid under 152 cm'
-        : `${U.formatNumber(kg, 1)} kg`;
+      return kg <= 0 ? 'Below formula range' : `${U.formatNumber(kg, 1)} kg`;
     };
+    if (noteEl) {
+      if (height < 152.4) {
+        noteEl.textContent = height < 140
+          ? 'Extrapolated below the formulas’ 5 ft (152.4 cm) baseline — this far below it the named formulas break down (some fall below their valid range), so rely on the healthy BMI range above.'
+          : 'Extrapolated below the formulas’ 5 ft (152.4 cm) baseline by subtracting the per-inch amount — treat the named formulas as rough estimates and rely mainly on the healthy BMI range above.';
+        noteEl.hidden = false;
+      } else {
+        noteEl.textContent = '';
+        noteEl.hidden = true;
+      }
+    }
 
     document.getElementById('resIwRange').textContent =
       `${U.formatNumber(rangeLow, 1)} – ${U.formatNumber(rangeHigh, 1)} kg`;
