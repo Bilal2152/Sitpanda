@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '52';
+const ASSET_VERSION = '53';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -144,6 +144,43 @@ function renderGuideCard(post) {
 </a>`;
 }
 
+// Optional guide video (post.video in src/data/blog.json): self-hosted MP4
+// embed near the top of the guide + VideoObject schema. Reusable for future
+// guides — add the media to scripts/generated-media.js (MP4/poster) and
+// public/ (captions .vtt), then set the video field. No autoplay; metadata
+// preload keeps the page light until the reader presses play.
+function renderGuideVideo(post) {
+  const v = post.video;
+  if (!v || !v.src) return '';
+  const track = v.captions
+    ? `\n          <track kind="captions" src="${escapeHtml(v.captions)}" srclang="en" label="English" default>`
+    : '';
+  const poster = v.poster ? ` poster="${escapeHtml(v.poster)}"` : '';
+  const dims = v.width && v.height ? ` width="${v.width}" height="${v.height}"` : '';
+  return `<figure class="guide-video">
+        <video controls preload="metadata" playsinline${poster}${dims} aria-label="${escapeHtml(v.name || post.title)}">
+          <source src="${escapeHtml(v.src)}" type="video/mp4">${track}
+          Your browser does not support embedded video. <a href="${escapeHtml(v.src)}">Download the video</a> instead.
+        </video>
+        <figcaption>${escapeHtml(v.name || post.title)}</figcaption>
+      </figure>`;
+}
+function guideVideoSchema(post, baseUrl) {
+  const v = post.video;
+  if (!v || !v.src) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.name || post.title,
+    description: v.description || post.metaDescription,
+    thumbnailUrl: v.poster ? `${baseUrl}${v.poster}` : `${baseUrl}/assets/img/og-image.png`,
+    uploadDate: v.uploadDate || post.date,
+    duration: v.duration,
+    contentUrl: `${baseUrl}${v.src}`,
+    embedUrl: `${baseUrl}/guides/${post.slug}/`
+  };
+}
+
 function buildSite() {
   console.log('🐼 Building SitPanda...');
 
@@ -163,6 +200,14 @@ function buildSite() {
   // Root favicon.ico (browsers/crawlers request it by default) + service
   // worker version/precache injection (R-02/P-01): precache list is
   // generated from the actual CSS/JS shipped, so it cannot go stale.
+  // Guide videos/posters: binary media embedded as base64 text (snapshot-push
+  // is UTF-8 only), written to their dist paths (e.g. media/guides/*.mp4).
+  const generatedMedia = require('./generated-media');
+  for (const [relPath, b64] of Object.entries(generatedMedia)) {
+    const dest = path.join(DIST, relPath);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, Buffer.from(b64, 'base64'));
+  }
   if (generatedAssets['favicon.ico']) {
     fs.writeFileSync(path.join(DIST, 'favicon.ico'), Buffer.from(generatedAssets['favicon.ico'], 'base64'));
   }
@@ -782,6 +827,8 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
           ]
         }
       ];
+      const videoSchema = guideVideoSchema(post, baseUrl);
+      if (videoSchema) schemas.push(videoSchema);
       if (faqs.length > 0) {
         schemas.push({
           '@context': 'https://schema.org',
@@ -816,6 +863,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         h1: post.title,
         metaDescription: post.metaDescription,
         quickAnswer: quickAnswerHtml,
+        guideVideo: renderGuideVideo(post),
         toc: tocHtml,
         contentHtml: bodyHtml + getAdHtml('guide-before-faq') + renderFaqs(faqs),
         guideCta: guideCtaHtml,
