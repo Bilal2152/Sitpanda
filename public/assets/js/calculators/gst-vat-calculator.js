@@ -4,6 +4,7 @@
 
   const RESULT_IDS = [
     'resGstPrimary', 'resGstTax', 'resGstNet', 'resGstRate'
+  , 'resGstPrimaryLabel'
   ];
 
   function calculate() {

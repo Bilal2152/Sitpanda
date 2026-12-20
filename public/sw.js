@@ -1,22 +1,15 @@
-const CACHE_VERSION = 'sitpanda-v33';
-const CORE_ASSETS = [
-  '/',
-  '/offline/',
-  '/assets/css/main.css?v=33',
-  '/assets/css/calculator.css?v=33',
-  '/assets/js/main.js?v=33',
-  '/assets/js/search.js?v=33',
-  '/assets/js/utils.js?v=33',
-  '/assets/js/calculator-core.js?v=33',
-  '/assets/img/favicon.svg',
-  '/manifest.json'
-];
+// Version + precache list injected by scripts/build.js (single source:
+// ASSET_VERSION there). Do not hand-edit version numbers here.
+const CACHE_VERSION = 'sitpanda-v__ASSET_VERSION__';
+const CORE_ASSETS = __PRECACHE_ASSETS__;
 
 // Install: Pre-cache core shell & offline fallback
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      // Individual adds, not atomic addAll: one missing asset must not
+      // kill the whole service-worker install.
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -57,7 +50,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline/'))
+          caches.match(request).then((cached) => cached || caches.match('/offline'))
         )
     );
   } else {

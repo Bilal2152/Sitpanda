@@ -4,6 +4,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  # CSP (no-ads posture): only the AdSense loader origin is pre-allowed in
+  # script-src; ad iframes/beacons stay blocked until go-live. At AdSense
+  # enablement, apply the exact CSP extension documented in ADSENSE.md
+  # ("CSP change required at go-live") and test before flipping ads on.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'
 
 /*.html
@@ -12,13 +16,22 @@
 /
   Cache-Control: public, max-age=0, must-revalidate
 
-/404.html
-  Cache-Control: public, max-age=0, must-revalidate
+# CSS/JS URLs are versioned (?v=<ASSET_VERSION> from scripts/build.js),
+# so they can be cached immutably; a version bump changes the URL.
+# Images under /assets/img/ are NOT versioned and keep the bounded rule.
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /assets/*
   Cache-Control: public, max-age=604800, must-revalidate
 
-/data/*.json
+/search-index.json
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/manifest.json
   Cache-Control: public, max-age=3600, must-revalidate
 
 /sitemap.xml

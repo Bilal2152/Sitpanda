@@ -1,7 +1,7 @@
 (function initCookingConverter() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
-  const IDS = ['resCookPrimary', 'resCookReverse', 'resCookFormula'];
+  const IDS = ['resCookPrimary', 'resCookReverse', 'resCookFormula', 'resCookLabel'];
 
   // Exact US customary definitions in millilitres / grams.
   const CATEGORIES = {
@@ -114,13 +114,23 @@
     if (category !== 'temperature' && value < 0) {
       return C.showError('The amount to convert must be at least 0. Only temperature can be negative.', IDS);
     }
+    if (category === 'temperature' && toCelsius(value, from.value) < -273.15 - 1e-9) {
+      return C.showError('That temperature is below absolute zero (−273.15 °C / −459.67 °F) and cannot exist.', IDS);
+    }
     C.clearError();
     const result = convert(value, category, from, to);
-    const reverse = convert(1, category, to, from);
+    // Temperature/Gas Mark are affine: show step size, not absolute 1.
+    const reverse =
+      category === 'temperature'
+        ? convert(1, category, to, from) - convert(0, category, to, from)
+        : convert(1, category, to, from);
     const label = document.getElementById('resCookLabel');
     if (label) label.textContent = `${trim(value)} ${from.short} in ${to.short}`;
     document.getElementById('resCookPrimary').textContent = `${primary(result)} ${to.short}`;
-    document.getElementById('resCookReverse').textContent = `1 ${to.short} = ${trim(reverse)} ${from.short}`;
+    document.getElementById('resCookReverse').textContent =
+      category === 'temperature'
+        ? `1 ${to.short} step = ${trim(reverse)} ${from.short} step`
+        : `1 ${to.short} = ${trim(reverse)} ${from.short}`;
     document.getElementById('resCookFormula').textContent =
       category === 'temperature'
         ? '°F = °C × 9/5 + 32 · Gas Mark ≈ (°F − 250) ÷ 25'

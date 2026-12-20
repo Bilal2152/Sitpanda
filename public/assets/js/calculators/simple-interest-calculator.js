@@ -12,7 +12,7 @@
 
     const v = U.validateFields({
       principal: ['siPrincipal', { label: 'the principal amount', min: 0, minExclusive: true }],
-      rate: ['siRate', { label: 'the annual interest rate', min: 0, max: 100 }],
+      rate: ['siRate', { label: 'the annual interest rate', min: 0, max: 50 }],
       years: ['siYears', { label: 'the time period in years', min: 0, minExclusive: true, max: 50 }]
     });
     if (!v.ok) return C.showError(v.error, RESULT_IDS);

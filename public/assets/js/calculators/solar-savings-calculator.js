@@ -26,11 +26,11 @@
     if (c2) c2.textContent = `${curr} / kW`;
 
     const v = U.validateFields({
-      monthlyUnits: ['solMonthlyUnits', { label: 'your monthly units (kWh)', min: 0 }],
-      tariff: ['solTariff', { label: 'the tariff per kWh', min: 0 }],
+      monthlyUnits: ['solMonthlyUnits', { label: 'your monthly units (kWh)', min: 0, minExclusive: true }],
+      tariff: ['solTariff', { label: 'the tariff per kWh', min: 0, minExclusive: true }],
       sunHours: ['solSunHours', { label: 'peak sun hours per day', min: 0, minExclusive: true, max: 24 }],
-      offsetPct: ['solOffset', { label: 'the bill offset percentage', min: 0, minExclusive: true, max: 200 }],
-      costPerKw: ['solCostPerKw', { label: 'the cost per kW', min: 0 }]
+      offsetPct: ['solOffset', { label: 'the bill offset percentage (at most 100% of your bill)', min: 0, minExclusive: true, max: 100 }],
+      costPerKw: ['solCostPerKw', { label: 'the cost per kW', min: 0, minExclusive: true }]
     });
     if (!v.ok) {
       return C.showError(v.error, [

@@ -234,7 +234,10 @@
   catChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       activeCategory = chip.dataset.filter || 'all';
-      catChips.forEach((c) => c.classList.toggle('active', c === chip));
+      catChips.forEach((c) => {
+        c.classList.toggle('active', c === chip);
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
       applyFilters();
     });
   });

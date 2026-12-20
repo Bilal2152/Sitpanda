@@ -42,7 +42,8 @@ htmlFiles.forEach((file) => {
     errors++;
   }
 
-  if (!canonicalMatch) {
+  // 404/offline are noindex and deliberately canonical-free (S-07).
+  if (!canonicalMatch && rel !== '404.html' && rel !== 'offline.html') {
     console.error(`❌ Missing canonical tag in ${rel}`);
     errors++;
   }

@@ -17,7 +17,7 @@
       price: ['autoPrice', { label: 'the car price', min: 0, minExclusive: true }],
       downPct: ['autoDownPct', { label: 'the down payment percentage (0% is allowed)', min: 0, max: 90 }],
       rate: ['autoRate', { label: 'the annual interest rate (0% is allowed)', min: 0, max: 50 }],
-      term: ['autoTerm', { label: 'the loan term in months', min: 1, max: 120 }]
+      term: ['autoTerm', { label: 'the loan term in months', min: 1, max: 120, integer: true }]
     });
     if (!v.ok) {
       return C.showError(v.error, RESULT_IDS);

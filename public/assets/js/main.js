@@ -8,12 +8,16 @@
     document.body.classList.add('dark');
     if (themeToggle) themeToggle.textContent = '☀️';
   }
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark')));
+  }
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       document.body.classList.toggle('dark');
       const isDark = document.body.classList.contains('dark');
       themeToggle.textContent = isDark ? '☀️' : '🌙';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
       localStorage.setItem('sitpanda-theme', isDark ? 'dark' : 'light');
     });
   }
@@ -47,8 +51,9 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
-/* Cookie/storage consent banner (no ads or tracking cookies run today;
-   see Privacy Policy > Advertising). Consent choice storage unchanged. */
+/* Storage notice (truthful): no ads/tracking cookies run today, so there
+   is no consent to collect — this only records that the notice was seen.
+   A certified CMP must replace this before ads are enabled (ADSENSE.md). */
 (function initCookieConsent() {
   const STORAGE_KEY = 'sitpanda_cookie_consent';
   if (localStorage.getItem(STORAGE_KEY)) return;
@@ -56,7 +61,7 @@ if ('serviceWorker' in navigator) {
   const banner = document.createElement('div');
   banner.id = 'spCookieBanner';
   banner.setAttribute('role', 'region');
-  banner.setAttribute('aria-label', 'Cookie Consent');
+  banner.setAttribute('aria-label', 'Storage notice');
   banner.style.cssText =
     'position:fixed;bottom:16px;left:16px;right:16px;max-width:680px;margin:0 auto;' +
     'background:#0F172A;color:#F8FAFC;padding:14px 18px;border-radius:12px;' +
@@ -72,8 +77,7 @@ if ('serviceWorker' in navigator) {
       '&amp; <a href="/terms/" style="color:#93C5FD;text-decoration:underline;">Terms</a>.' +
     '</div>' +
     '<div style="display:flex;gap:8px;flex-shrink:0;">' +
-      '<button type="button" id="spCookieDecline" style="background:transparent;color:#CBD5E1;border:1px solid #475569;padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:600;">Essential Only</button>' +
-      '<button type="button" id="spCookieAccept" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:600;">Accept All</button>' +
+      '<button type="button" id="spCookieAccept" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:600;">Got it</button>' +
     '</div>';
 
   document.body.appendChild(banner);
@@ -83,8 +87,7 @@ if ('serviceWorker' in navigator) {
     banner.remove();
   }
 
-  document.getElementById('spCookieAccept').addEventListener('click', () => closeBanner('accepted'));
-  document.getElementById('spCookieDecline').addEventListener('click', () => closeBanner('essential'));
+  document.getElementById('spCookieAccept').addEventListener('click', () => closeBanner('acknowledged'));
 })();
 // 4. Track Recently Opened Calculator in Browser LocalStorage
 (function trackRecentCalculator() {
@@ -109,8 +112,12 @@ if ('serviceWorker' in navigator) {
   const empty = document.getElementById('guideEmpty');
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.remove('active'));
+      chips.forEach((c) => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
       const filter = chip.getAttribute('data-guide-filter');
       let visible = 0;
       cards.forEach((card) => {

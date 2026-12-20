@@ -75,6 +75,27 @@ body.dark .skip-link { color: #0B1120; }
 }
 #main-content:focus:not(:focus-visible) { outline: none; }
 
+/* Visible keyboard focus everywhere (A-05) */
+:focus-visible {
+  outline: 3px solid var(--brand-hover);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--brand-hover);
+  outline-offset: 1px;
+}
+
+/* Respect reduced-motion preference (A-05) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ===== HEADER & NAVIGATION ===== */
 .site-header {
   position: sticky; top: 0; z-index: 100;

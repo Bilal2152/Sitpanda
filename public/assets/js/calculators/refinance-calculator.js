@@ -7,9 +7,9 @@
     ['pfxRfBalance','pfxRfClosing'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = cur; });
     const v = U.validateFields({
       balance: ['rfBalance', { label: 'the current balance', min: 0, minExclusive: true }],
-      curRate: ['rfCurRate', { label: 'the current rate', min: 0, max: 30 }],
+      curRate: ['rfCurRate', { label: 'the current rate', min: 0, max: 50 }],
       curYears: ['rfCurYears', { label: 'the years remaining', min: 0, minExclusive: true, max: 50 }],
-      newRate: ['rfNewRate', { label: 'the new rate', min: 0, max: 30 }],
+      newRate: ['rfNewRate', { label: 'the new rate', min: 0, max: 50 }],
       newYears: ['rfNewYears', { label: 'the new term in years', min: 0, minExclusive: true, max: 50 }],
       closing: ['rfClosing', { label: 'the closing costs (0 is allowed)', min: 0 }]
     });

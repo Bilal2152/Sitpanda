@@ -2,7 +2,7 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
 
-  const RESULT_IDS = ['resUnitPrimary', 'resUnitReverse', 'resUnitFormula'];
+  const RESULT_IDS = ['resUnitPrimary', 'resUnitReverse', 'resUnitFormula', 'resUnitLabel'];
 
   // factor = exact number of base units in one of this unit.
   // Base units: metre, kilogram, square metre, litre, metre/second.
@@ -84,7 +84,7 @@
   // Up to 8 significant figures, trailing zeros trimmed, with commas:
   // 1.609344 stays 1.609344, 0.621371192… becomes 0.62137119.
   function formatTrimmed(num) {
-    if (!Number.isFinite(num)) return '0';
+    if (!Number.isFinite(num)) return '—';
     if (num === 0) return '0';
     const rounded = parseFloat(num.toPrecision(8));
     return rounded.toLocaleString('en-US', { maximumFractionDigits: 12 });
@@ -215,10 +215,21 @@
         RESULT_IDS
       );
     }
+    if (category === 'temperature' && toCelsius(value, fromUnit.value) < -273.15 - 1e-9) {
+      return C.showError(
+        'That temperature is below absolute zero (−273.15 °C / −459.67 °F / 0 K) and cannot exist.',
+        RESULT_IDS
+      );
+    }
     C.clearError();
 
     const result = convert(value, category, fromUnit, toUnit);
-    const reverse = convert(1, category, toUnit, fromUnit);
+    // Reverse rate: for affine temperature, 1 unit as an absolute value is
+    // meaningless (1 °F = −17.22 °C); show the step size instead.
+    const reverse =
+      category === 'temperature'
+        ? convert(1, category, toUnit, fromUnit) - convert(0, category, toUnit, fromUnit)
+        : convert(1, category, toUnit, fromUnit);
     const primaryText = `${formatPrimary(result)} ${toUnit.short}`;
 
     const labelEl = document.getElementById('resUnitLabel');
@@ -229,7 +240,10 @@
     if (primaryEl) primaryEl.textContent = primaryText;
     const reverseEl = document.getElementById('resUnitReverse');
     if (reverseEl) {
-      reverseEl.textContent = `1 ${toUnit.short} = ${formatTrimmed(reverse)} ${fromUnit.short}`;
+      reverseEl.textContent =
+        category === 'temperature'
+          ? `1 ${toUnit.short} step = ${formatTrimmed(reverse)} ${fromUnit.short} step`
+          : `1 ${toUnit.short} = ${formatTrimmed(reverse)} ${fromUnit.short}`;
     }
     const formulaEl = document.getElementById('resUnitFormula');
     if (formulaEl) {

@@ -12,8 +12,8 @@
     const v = U.validateFields({
       homePrice: ['homePrice', { label: 'the home price', min: 0, minExclusive: true }],
       downPct: ['downPaymentPercent', { label: 'the down payment percentage', min: 0, max: 100 }],
-      annualRate: ['mortRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
-      years: ['mortTermYears', { label: 'the mortgage term in years', min: 0, minExclusive: true }],
+      annualRate: ['mortRate', { label: 'the interest rate (0% is allowed)', min: 0, max: 50 }],
+      years: ['mortTermYears', { label: 'the mortgage term in years', min: 0, minExclusive: true, max: 50 }],
       annualTaxIns: ['annualTaxIns', { label: 'the annual tax & insurance', min: 0 }]
     });
     if (!v.ok) {

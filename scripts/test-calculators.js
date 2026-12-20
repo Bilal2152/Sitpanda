@@ -985,6 +985,87 @@ async function main() {
     check('utils', 'isFiniteResult guard', String(U.isFiniteResult(1, Infinity)), 'false');
   }
 
+
+  // Audit Medium boundary regressions (F-03..F-10).
+  console.log('\naudit-medium-regressions');
+  {
+    // F-03: tiny TDEE — loss target must not exceed maintenance.
+    // Female 100y 20kg 100cm: BMR=200+625-500-161=164; TDEE x1.2=197.
+    let env = await runCalculator('calorie-calculator');
+    env.drive({ calGender: 'female', calAge: '100', calWeight: '20', calHeight: '100', calActivity: '1.2' });
+    check('calorie', 'F-03 loss <= maintenance', env.text('resCalLoss'), env.text('resCalMaintain'));
+    check('calorie', 'F-03 maintenance value', env.text('resCalMaintain'), '197 kcal/day');
+    env.drive({ calWeight: '10' });
+    check('calorie', 'F-03 weight below bound errors', env.text('resCalMaintain'), '\u2014');
+  }
+  {
+    // F-04: 100cm formula rows suppressed, BMI range still shown.
+    // BMI range at 1.00m: 18.5-24.9 kg.
+    const env = await runCalculator('ideal-weight-calculator');
+    env.drive({ iwHeight: '100' });
+    check('ideal-weight', 'F-04 Hamwi suppressed', env.text('resIwHamwi'), 'Not valid under 152 cm');
+    check('ideal-weight', 'F-04 BMI range kept', env.text('resIwRange'), '18.5 \u2013 24.9 kg');
+  }
+  {
+    // F-05: below absolute zero errors; reverse shows step rate.
+    let env = await runCalculator('unit-converter');
+    env.drive({ unitCategory: 'temperature', unitValue: '-300', unitFrom: 'celsius', unitTo: 'kelvin' });
+    check('unit', 'F-05 below absolute zero blanks', env.text('resUnitPrimary'), '\u2014');
+    check('unit', 'F-10 stale label blanked', env.text('resUnitLabel'), '\u2014');
+    env = await runCalculator('unit-converter');
+    env.drive({ unitCategory: 'temperature', unitValue: '100', unitFrom: 'celsius', unitTo: 'fahrenheit' });
+    // 1 degF step = 5/9 degC step = 0.55555556.
+    check('unit', 'F-05 reverse step rate', env.text('resUnitReverse'), '1 \u00b0F step = 0.55555556 \u00b0C step');
+    env = await runCalculator('cooking-converter');
+    env.drive({ cookCategory: 'temperature', cookValue: '-500', cookFrom: 'fahrenheit', cookTo: 'celsius' });
+    check('cooking', 'F-05 below absolute zero blanks', env.text('resCookPrimary'), '\u2014');
+  }
+  {
+    // F-06: extra 1e9 on 1,000,000 loan — monthly capped at first-month due
+    // 1,000,000 + 1,000,000x14%/12 = 1,011,667; payoff 1 month.
+    const env = await runCalculator('loan-calculator');
+    env.drive({ loanExtraPayment: '1000000000' });
+    check('loan', 'F-06 monthly capped', env.text('resLoanMonthly'), 'USD 1,011,667');
+    check('loan', 'F-06 payoff 1 month', env.text('resLoanPayoffTime'), '1 Month (0.1 yrs)');
+  }
+  {
+    // F-07: offset >100% and zero tariff/units error instead of silent dash.
+    let env = await runCalculator('solar-savings-calculator');
+    env.drive({ solOffset: '150' });
+    check('solar', 'F-07 offset >100 errors', env.text('resSolSize'), '\u2014');
+    env = await runCalculator('solar-savings-calculator');
+    env.drive({ solTariff: '0' });
+    check('solar', 'F-07 zero tariff errors', env.text('resSolPayback'), '\u2014');
+  }
+  {
+    // F-08: exact nisab cash 250,455.24 (612.36 x 409) is At Nisab, due 2.5%.
+    const env = await runCalculator('zakat-calculator');
+    env.drive({ zakatCash: '250455.24' });
+    check('zakat', 'F-08 exact nisab status', env.text('resZakatStatus'), 'At Nisab \u2014 Zakat Obligatory (2.5%)');
+    check('zakat', 'F-08 exact nisab due', env.text('resZakatDue'), 'PKR 6,261.38');
+  }
+  {
+    // F-09: decimal months rejected; rate cap harmonized at 50%.
+    let env = await runCalculator('emi-calculator');
+    env.drive({ emiTenure: '36.5' });
+    check('emi', 'F-09 decimal months error', env.text('resEmiMonthly'), '\u2014');
+    env = await runCalculator('emi-calculator');
+    env.drive({ emiRate: '60' });
+    check('emi', 'F-09 rate >50 errors', env.text('resEmiMonthly'), '\u2014');
+    env = await runCalculator('auto-loan-calculator');
+    env.drive({ autoTerm: '60.5' });
+    check('auto-loan', 'F-09 decimal term errors', env.text('resAutoMonthly'), '\u2014');
+  }
+  {
+    // F-10: -0 normalization + inflation 0% shows 0.0% not -0.0%.
+    const env = await runCalculator('inflation-calculator');
+    const U = env.sandbox.SitPandaUtils || env.sandbox.window.SitPandaUtils;
+    check('utils', 'F-10 formatNumber(-0.001)', U.formatNumber(-0.001, 1), '0.0');
+    env.drive({ infRate: '0' });
+    check('inflation', 'F-10 value lost 0.0%', env.text('resInfValueLost'), '0.0%');
+    check('inflation', 'F-10 cumulative 0.0%', env.text('resInfCumulativePct'), '0.0%');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

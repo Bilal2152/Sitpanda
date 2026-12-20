@@ -10,6 +10,10 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const PUBLIC = path.join(ROOT, 'public');
 const DIST = path.join(ROOT, 'dist');
+// Single source of truth for asset cache-busting (R-02): bump ONLY here.
+// Templates use {{assetVersion}}; the service worker gets it injected at
+// build time along with its generated precache list.
+const ASSET_VERSION = '34';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -50,9 +54,10 @@ function formatDate(value) {
 }
 
 function renderVars(template, vars) {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, key) =>
-    vars[key] !== undefined ? String(vars[key]) : ''
-  );
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (key === 'assetVersion') return ASSET_VERSION;
+    return vars[key] !== undefined ? String(vars[key]) : '';
+  });
 }
 
 function buildJsonLd(schemas) {
@@ -148,6 +153,30 @@ function buildSite() {
   for (const [name, b64] of Object.entries(generatedAssets)) {
     fs.writeFileSync(path.join(imgDir, name), Buffer.from(b64, 'base64'));
   }
+  // Root favicon.ico (browsers/crawlers request it by default) + service
+  // worker version/precache injection (R-02/P-01): precache list is
+  // generated from the actual CSS/JS shipped, so it cannot go stale.
+  if (generatedAssets['favicon.ico']) {
+    fs.writeFileSync(path.join(DIST, 'favicon.ico'), Buffer.from(generatedAssets['favicon.ico'], 'base64'));
+  }
+  const precache = ['/', '/offline'];
+  for (const css of fs.readdirSync(path.join(DIST, 'assets', 'css')).filter((f) => f.endsWith('.css')).sort()) {
+    precache.push(`/assets/css/${css}?v=${ASSET_VERSION}`);
+  }
+  for (const js of ['main.js', 'search.js', 'dashboard.js', 'utils.js', 'calculator-core.js']) {
+    precache.push(`/assets/js/${js}?v=${ASSET_VERSION}`);
+  }
+  precache.push('/assets/img/favicon.svg', '/manifest.json');
+  const swPath = path.join(DIST, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    fs.writeFileSync(
+      swPath,
+      fs.readFileSync(swPath, 'utf8')
+        .replaceAll('__ASSET_VERSION__', ASSET_VERSION)
+        .replace('__PRECACHE_ASSETS__', JSON.stringify(precache, null, 2)),
+      'utf8'
+    );
+  }
   const site = readJson('data/site.json');
   const calculatorsData = readJson('data/calculators.json');
   const blogData = readJson('data/blog.json');
@@ -238,8 +267,22 @@ function buildSite() {
     });
   }
 
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${baseUrl}/#organization`,
+    name: site.name,
+    url: `${baseUrl}/`,
+    logo: `${baseUrl}/assets/img/apple-touch-icon.png`,
+    founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
+  };
   function buildHead({ title, metaDescription, canonical, robots = 'index, follow', ogType = 'website', extraCss = '', schemas = [], ads = true }) {
-    return renderVars(headTpl, {
+    // Publisher @id must resolve on every page that references it (S-04):
+    // emit the Organization node sitewide unless already present.
+    const allSchemas = schemas.some((s) => s['@type'] === 'Organization')
+      ? schemas
+      : [organizationSchema, ...schemas];
+    let head = renderVars(headTpl, {
       title,
       metaDescription,
       robots,
@@ -249,8 +292,15 @@ function buildSite() {
       ogImage: site.ogImage || `${baseUrl}/assets/img/og-image.png`,
       extraCss,
       adScript: ads ? adScriptHtml : '',
-      schemaBlock: buildJsonLd(schemas)
+      schemaBlock: buildJsonLd(allSchemas)
     });
+    if (!canonical) {
+      // 404/offline: no canonical (the /404/ URL itself redirects).
+      head = head
+        .replace(/<link rel="canonical"[^>]*>\n/, '')
+        .replace(/<meta property="og:url"[^>]*>\n/, '');
+    }
+    return head;
   }
 
   const publishedCalcs = calculatorsData.calculators.filter((c) => c.published);
@@ -290,12 +340,28 @@ function buildSite() {
     .map((c) => renderCard(c, calculatorsData.silos[c.silo]?.shortTitle || c.silo))
     .join('\n');
 
+  // Homepage guides strip (S-02): guides linked depth-1 from homepage.
+  const homeGuidePosts = (blogData.posts || []).filter((p) => p.published);
+  const homeGuidesHtml = homeGuidePosts.length
+    ? `<section class="section" id="guides" aria-label="Guides">
+  <div class="container">
+    <div class="section-header"><div>
+      <h2 class="section-title"><a href="/guides/">📖 Guides</a></h2>
+      <p class="section-desc">Clear explanations behind the calculators — worked examples, tables and sources.</p>
+    </div></div>
+    <div class="guide-grid">
+      ${[...homeGuidePosts.filter((p) => p.featured), ...homeGuidePosts.filter((p) => !p.featured)].slice(0, 3).map((p) => renderGuideCard(p)).join('\n      ')}
+    </div>
+  </div>
+</section>`
+    : '';
   const homePageRaw = readText('pages/index.html');
   const homeHtml = renderVars(homePageRaw, {
     head: buildHead({
       title: `${site.name} — ${site.tagline}`,
       metaDescription: site.description,
       canonical: `${baseUrl}/`,
+      extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
       schemas: [
         {
           '@context': 'https://schema.org',
@@ -328,7 +394,8 @@ function buildSite() {
     adHomeTop: getAdHtml('home-top'),
     adHomeBottom: getAdHtml('home-bottom'),
     mostUsedCards: mostUsedCardsHtml,
-    siloSections: siloSectionsHtml
+    siloSections: siloSectionsHtml,
+    homeGuides: homeGuidesHtml
   });
   fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml, 'utf8');
 
@@ -340,7 +407,7 @@ function buildSite() {
       head: buildHead({
         title,
         metaDescription: site.description,
-        canonical: `${baseUrl}/${pageName}/`,
+        canonical: '',
         robots: 'noindex, nofollow',
         ads: false
       }),
@@ -366,6 +433,9 @@ function buildSite() {
         name: fillCount(siloInfo.seoTitle) || siloInfo.title,
         description: fillCount(siloInfo.meta) || siloInfo.description,
         url: `${baseUrl}/${siloKey}/`,
+        inLanguage: 'en',
+        image: `${baseUrl}/assets/img/og-image.png`,
+        publisher: { '@id': `${baseUrl}/#organization` },
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: tools.length,
@@ -397,7 +467,7 @@ function buildSite() {
         title: fillCount(siloInfo.seoTitle) || `${siloInfo.title} — ${site.name}`,
         metaDescription: fillCount(siloInfo.meta) || siloInfo.description,
         canonical: `${baseUrl}/${siloKey}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
+        extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
         schemas: hubSchemas
       }),
       header: headerHtml,
@@ -450,6 +520,7 @@ function buildSite() {
         applicationCategory: 'UtilityApplication',
         operatingSystem: 'Any',
         description: calc.metaDescription,
+        image: `${baseUrl}/assets/img/og-image.png`,
         inLanguage: 'en',
         author: { '@type': 'Person', name: site.author.name, url: site.author.url },
         publisher: { '@id': `${baseUrl}/#organization` },
@@ -487,7 +558,7 @@ function buildSite() {
         title: `${calc.title} — ${site.name}`,
         metaDescription: calc.metaDescription,
         canonical: `${baseUrl}/${calc.silo}/${calc.slug}/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/calculator.css?v=33">\n<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
+        extraCss: `<link rel="stylesheet" href="/assets/css/calculator.css?v=${ASSET_VERSION}">\n<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
         schemas
       }),
       header: headerHtml,
@@ -501,7 +572,8 @@ function buildSite() {
       shortTitle: calc.shortTitle,
       slug: calc.slug,
       answerBox: renderVars(answerBoxTpl, {
-        lastReviewed: calc.lastReviewed,
+        authorName: site.author.name,
+        lastReviewed: formatDate(calc.lastReviewed),
         answerSummary: calc.answerSummary,
         sourceNote: calc.sourceNote
           ? `<p class="answer-source">${escapeHtml(calc.sourceNote)}</p>`
@@ -545,7 +617,7 @@ function buildSite() {
           title: `${title} — ${site.name}`,
           metaDescription: parsed.data.metaDescription || `${title} for ${site.name}`,
           canonical: `${baseUrl}/${slug}/`,
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
+          extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
           ads: false
         }),
         header: headerHtml,
@@ -615,6 +687,7 @@ function buildSite() {
           '@type': 'Article',
           headline: post.title,
           description: post.metaDescription,
+          image: `${baseUrl}/assets/img/og-image.png`,
           url: `${baseUrl}/guides/${post.slug}/`,
           mainEntityOfPage: `${baseUrl}/guides/${post.slug}/`,
           inLanguage: 'en',
@@ -654,7 +727,7 @@ function buildSite() {
           metaDescription: post.metaDescription,
           canonical: `${baseUrl}/guides/${post.slug}/`,
           ogType: 'article',
-          extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
+          extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
           schemas
         }),
         header: headerHtml,
@@ -685,7 +758,7 @@ function buildSite() {
         title: `Guides — Compound Interest, Mortgages, Zakat & BMI — ${site.name}`,
         metaDescription: 'Clear guides behind SitPanda calculators: compound interest and the Rule of 72, extra mortgage payments, password entropy, Zakat and Nisab, EMI versus flat rates, and BMI charts.',
         canonical: `${baseUrl}/guides/`,
-        extraCss: '<link rel="stylesheet" href="/assets/css/blog.css?v=33">',
+        extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
         schemas: [
           {
             '@context': 'https://schema.org',
@@ -693,6 +766,7 @@ function buildSite() {
             name: 'SitPanda Guides',
             url: `${baseUrl}/guides/`,
             inLanguage: 'en',
+            image: `${baseUrl}/assets/img/og-image.png`,
             publisher: { '@id': `${baseUrl}/#organization` },
             mainEntity: {
               '@type': 'ItemList',
@@ -720,7 +794,7 @@ function buildSite() {
       guideChips: guideCategories
         .map(
           (c, i) =>
-            `<button type="button" class="guide-chip${i === 0 ? ' active' : ''}" data-guide-filter="${c}">${c}</button>`
+            `<button type="button" class="guide-chip${i === 0 ? ' active' : ''}" data-guide-filter="${c}" aria-pressed="${i === 0}">${c}</button>`
         )
         .join('\n      '),
       featuredGuide: `<a href="/guides/${featuredPost.slug}/" class="guide-featured" data-guide-category="${escapeHtml(featuredPost.category)}">

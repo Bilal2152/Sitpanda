@@ -10,7 +10,7 @@
     const tenureUnit = document.getElementById('emiTenureUnit').value;
     const v = U.validateFields({
       principal: ['emiPrincipal', { label: 'the financed amount', min: 0, minExclusive: true }],
-      annualRate: ['emiRate', { label: 'the interest rate (0% is allowed)', min: 0 }],
+      annualRate: ['emiRate', { label: 'the interest rate (0% is allowed)', min: 0, max: 50 }],
       rawTenure: ['emiTenure', { label: 'the loan tenure', min: 0, minExclusive: true }]
     });
     if (!v.ok) {
@@ -19,8 +19,25 @@
         'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
       ]);
     }
-    C.clearError();
     const { principal, annualRate, rawTenure } = v.values;
+    // Tenure in months must be whole (no silent 36.5 -> 37 rounding);
+    // decimal years are fine and convert to whole months.
+    if (tenureUnit !== 'years' && !Number.isInteger(rawTenure)) {
+      return C.showError('The loan tenure in months must be a whole number.', [
+        'resEmiMonthly', 'resEmiPrincipal', 'resEmiInterest',
+        'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
+      ]);
+    }
+    if (rawTenure > (tenureUnit === 'years' ? 50 : 600)) {
+      return C.showError(
+        tenureUnit === 'years'
+          ? 'The loan tenure must be at most 50 years.'
+          : 'The loan tenure must be at most 600 months.',
+        ['resEmiMonthly', 'resEmiPrincipal', 'resEmiInterest',
+         'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths']
+      );
+    }
+    C.clearError();
 
     const totalMonths = tenureUnit === 'years' ? Math.round(rawTenure * 12) : Math.round(rawTenure);
     const monthlyRate = annualRate / 100 / 12;

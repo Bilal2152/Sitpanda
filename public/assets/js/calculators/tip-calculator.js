@@ -8,7 +8,7 @@
     const v = U.validateFields({
       bill: ['tipBill', { label: 'the bill amount', min: 0, minExclusive: true }],
       tipPct: ['tipPercent', { label: 'the tip percentage', min: 0, max: 200 }],
-      people: ['tipPeople', { label: 'the number of people', min: 1, max: 100 }],
+      people: ['tipPeople', { label: 'the number of people', min: 1, max: 100, integer: true }],
       taxPct: ['tipTax', { label: 'the tax percentage', min: 0, max: 100 }]
     });
     if (!v.ok) return C.showError(v.error, IDS);

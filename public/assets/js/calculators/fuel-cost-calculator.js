@@ -9,7 +9,7 @@
       distance: ['fuelDistance', { label: 'the trip distance', min: 0, minExclusive: true }],
       efficiency: ['fuelEfficiency', { label: 'the fuel efficiency', min: 0, minExclusive: true }],
       price: ['fuelPrice', { label: 'the fuel price per litre', min: 0 }],
-      passengers: ['fuelPassengers', { label: 'the number of people splitting', min: 1, max: 100 }]
+      passengers: ['fuelPassengers', { label: 'the number of people splitting', min: 1, max: 100, integer: true }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
     if (!Number.isInteger(v.values.passengers)) {
