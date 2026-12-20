@@ -95,14 +95,14 @@
     'resetCiForm',
     {
       ciCurrency: 'USD',
-      ciPrincipal: 100000,
-      ciPrincipalSlider: 100000,
-      ciMonthlyAdd: 10000,
-      ciMonthlySlider: 10000,
-      ciRate: 12,
-      ciRateSlider: 12,
-      ciYears: 10,
-      ciYearsSlider: 10,
+      ciPrincipal: 10000,
+      ciPrincipalSlider: 10000,
+      ciMonthlyAdd: 500,
+      ciMonthlySlider: 500,
+      ciRate: 8,
+      ciRateSlider: 8,
+      ciYears: 20,
+      ciYearsSlider: 20,
       ciCompoundFreq: '12'
     },
     calculate

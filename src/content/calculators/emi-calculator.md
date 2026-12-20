@@ -19,25 +19,25 @@ ui: |
       <div class="form-group">
         <label for="emiPrincipal">
           <span>Financed Amount (Principal)</span>
-          <span id="emiPrincipalLabel">USD 500,000</span>
+          <span id="emiPrincipalLabel">USD 25,000</span>
         </label>
         <div class="input-row">
           <span class="input-prefix" id="pfxEmiPrincipal">USD</span>
-          <input type="number" id="emiPrincipal" value="500000" min="1000" step="1000">
+          <input type="number" id="emiPrincipal" value="25000" min="1000" step="1000">
         </div>
-        <input type="range" id="emiPrincipalSlider" aria-label="Financed Amount (Principal) slider" min="10000" max="10000000" step="10000" value="500000">
+        <input type="range" id="emiPrincipalSlider" aria-label="Financed Amount (Principal) slider" min="1000" max="200000" step="1000" value="25000">
       </div>
 
       <div class="form-group">
         <label for="emiRate">
           <span>Annual Interest / Markup Rate</span>
-          <span id="emiRateLabel">16.0%</span>
+          <span id="emiRateLabel">11.0%</span>
         </label>
         <div class="input-row">
-          <input type="number" id="emiRate" value="16" min="0" max="60" step="0.1">
+          <input type="number" id="emiRate" value="11" min="0" max="60" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="emiRateSlider" aria-label="Annual Interest / Markup Rate slider" min="0" max="36" step="0.25" value="16">
+        <input type="range" id="emiRateSlider" aria-label="Annual Interest / Markup Rate slider" min="0" max="36" step="0.25" value="11">
       </div>
 
       <div class="form-group">
@@ -53,13 +53,13 @@ ui: |
       <div class="form-group">
         <label for="emiTenure">
           <span>Loan Tenure</span>
-          <span id="emiTenureLabel">36 Months</span>
+          <span id="emiTenureLabel">60 Months</span>
         </label>
         <div class="input-row">
-          <input type="number" id="emiTenure" value="36" min="1" max="360" step="1">
+          <input type="number" id="emiTenure" value="60" min="1" max="360" step="1">
           <span class="input-suffix" id="emiTenureSuffix">Months</span>
         </div>
-        <input type="range" id="emiTenureSlider" aria-label="Loan Tenure slider" min="3" max="84" step="1" value="36">
+        <input type="range" id="emiTenureSlider" aria-label="Loan Tenure slider" min="3" max="84" step="1" value="60">
       </div>
 
       <p class="data-source-note">Computes Equated Monthly Installment (EMI) on a reducing-balance basis.</p>
@@ -67,28 +67,28 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Monthly EMI</div>
-      <div class="result-primary-value" id="resEmiMonthly">USD 17,579</div>
+      <div class="result-primary-value" id="resEmiMonthly">USD 544</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Principal Amount</span>
-          <strong id="resEmiPrincipal">USD 500,000</strong>
+          <strong id="resEmiPrincipal">USD 25,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest Payable</span>
-          <strong id="resEmiInterest">USD 132,827</strong>
+          <strong id="resEmiInterest">USD 7,614</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Amount Payable</span>
-          <strong id="resEmiTotal">USD 632,827</strong>
+          <strong id="resEmiTotal">USD 32,614</strong>
         </div>
         <div class="breakdown-row">
           <span>Interest Share of Total</span>
-          <strong id="resEmiInterestShare">20.99%</strong>
+          <strong id="resEmiInterestShare">23.34%</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Installments</span>
-          <strong id="resEmiMonths">36 Months</strong>
+          <strong id="resEmiMonths">60 Months</strong>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ faqs:
   - q: "What happens if I miss an EMI payment?"
     a: "Lenders typically charge a late fee and interest on the overdue amount, and missed payments can damage your credit record, making future borrowing more expensive. The exact charges are in your loan agreement; if you expect difficulty, contact the lender before the due date rather than after."
   - q: "Can I reduce my EMI by making a larger down payment?"
-    a: "Yes. The EMI is calculated on the financed amount, so every extra unit paid upfront reduces the principal, the monthly EMI and total interest. On the default loan, financing USD 450,000 instead of USD 500,000 at 16% over 36 months cuts the EMI from USD 17,579 to about USD 15,821."
+    a: "Yes. The EMI is calculated on the financed amount, so every extra unit paid upfront reduces the principal, the monthly EMI and total interest. On the default loan, financing USD 20,000 instead of USD 25,000 at 11% over 60 months cuts the EMI from USD 544 to about USD 435."
   - q: "Is a zero-percent EMI really free?"
     a: "Not always. Zero-percent installment plans sometimes carry processing fees, a higher product price than the cash price, or interest that applies retroactively if a payment is missed. Compare the total payable under the plan with the cash price before signing."
 ---
@@ -133,55 +133,55 @@ Where:
 
 ### Worked Example
 
-Suppose you finance a vehicle or appliance worth **USD 500,000** at **16% annual markup** for **36 months (3 years)**:
+Suppose you finance a vehicle or appliance worth **USD 25,000** at **11% annual markup** for **60 months (5 years)**:
 
-1. **Monthly Interest Rate (r):** 16% ÷ 12 = 1.3333% (0.013333)
-2. **Monthly EMI:** **USD 17,579**
-3. **Total Amount Payable:** USD 17,578.52 × 36 = **USD 632,827**
-4. **Total Interest Cost:** USD 632,827 - USD 500,000 = **USD 132,827**
+1. **Monthly Interest Rate (r):** 11% ÷ 12 = 0.9167% (0.009167)
+2. **Monthly EMI:** **USD 544**
+3. **Total Amount Payable:** USD 543.56 × 60 = **USD 32,614**
+4. **Total Interest Cost:** USD 32,614 - USD 25,000 = **USD 7,614**
 
 
 ## How Each EMI Splits Between Interest and Principal
 
-The EMI itself never changes, but what it pays for does. Interest is charged each month on the balance still owed, so early installments are interest-heavy and later ones mostly repay principal. For the default USD 500,000 loan at 16% over 36 months (EMI USD 17,579):
+The EMI itself never changes, but what it pays for does. Interest is charged each month on the balance still owed, so early installments are interest-heavy and later ones mostly repay principal. For the default USD 25,000 loan at 11% over 60 months (EMI USD 544):
 
 | Installment | Interest part | Principal part | Balance after payment |
 | --- | ---: | ---: | ---: |
-| Month 1 | USD 6,667 | USD 10,912 | USD 489,088 |
-| Month 12 | USD 4,955 | USD 12,623 | USD 359,016 |
-| Month 18 | USD 3,911 | USD 13,667 | USD 279,661 |
-| Month 36 | USD 231 | USD 17,347 | USD 0 |
+| Month 1 | USD 229 | USD 314 | USD 24,686 |
+| Month 12 | USD 196 | USD 348 | USD 21,031 |
+| Month 30 | USD 134 | USD 410 | USD 14,200 |
+| Month 60 | USD 5 | USD 539 | USD 0 |
 
-This front-loaded interest is why settling a loan very early saves less than many borrowers expect: by month 12 you have already paid a large share of the total interest, even though roughly 72% of the principal is still outstanding. It is also why extra payments made early are worth more than the same extra payments made near the end.
+This front-loaded interest is why settling a loan very early saves less than many borrowers expect: by month 12 you have already paid a large share of the total interest, even though roughly 84% of the principal is still outstanding. It is also why extra payments made early are worth more than the same extra payments made near the end.
 
 ## Choosing a Tenure: Monthly Comfort vs Total Cost
 
-Stretching the same USD 500,000 at 16% over a longer tenure cuts the monthly EMI sharply, but total interest climbs just as sharply:
+Stretching the same USD 25,000 at 11% over a longer tenure cuts the monthly EMI sharply, but total interest climbs just as sharply:
 
 | Tenure | Monthly EMI | Total interest | Total payable |
 | --- | ---: | ---: | ---: |
-| 12 months | USD 45,365 | USD 44,385 | USD 544,385 |
-| 24 months | USD 24,482 | USD 87,557 | USD 587,557 |
-| 36 months | USD 17,579 | USD 132,827 | USD 632,827 |
-| 48 months | USD 14,170 | USD 180,167 | USD 680,167 |
-| 60 months | USD 12,159 | USD 229,542 | USD 729,542 |
-| 84 months | USD 9,931 | USD 334,207 | USD 834,207 |
+| 12 months | USD 2,210 | USD 1,514 | USD 26,514 |
+| 24 months | USD 1,165 | USD 2,965 | USD 27,965 |
+| 36 months | USD 818 | USD 4,465 | USD 29,465 |
+| 48 months | USD 646 | USD 6,015 | USD 31,015 |
+| 60 months | USD 544 | USD 7,614 | USD 32,614 |
+| 84 months | USD 428 | USD 10,957 | USD 35,957 |
 
-Moving from 36 to 60 months lowers the EMI by USD 5,420 a month, yet adds USD 96,715 in interest — the loan costs about 46% of the amount borrowed in interest alone. A practical approach is to pick the shortest tenure whose EMI still leaves room in your monthly budget for essentials and an emergency buffer, rather than the longest tenure a lender will approve. Our [Auto Loan Calculator](/finance/auto-loan-calculator/) applies the same trade-off with a down payment included.
+Moving from 36 to 60 months lowers the EMI by USD 275 a month, yet adds USD 3,149 in interest — the 60-month loan costs about 30% of the amount borrowed in interest alone. A practical approach is to pick the shortest tenure whose EMI still leaves room in your monthly budget for essentials and an emergency buffer, rather than the longest tenure a lender will approve. Our [Auto Loan Calculator](/finance/auto-loan-calculator/) applies the same trade-off with a down payment included.
 
 ## How Sensitive Is the EMI to the Interest Rate?
 
-Small rate differences compound over the tenure. On USD 500,000 over 36 months:
+Small rate differences compound over the tenure. On USD 25,000 over 60 months:
 
 | Annual rate | Monthly EMI | Total interest |
 | --- | ---: | ---: |
-| 8% | USD 15,668 | USD 64,055 |
-| 12% | USD 16,607 | USD 97,858 |
-| 16% | USD 17,579 | USD 132,827 |
-| 20% | USD 18,582 | USD 168,945 |
-| 24% | USD 19,616 | USD 206,191 |
+| 6% | USD 483 | USD 3,999 |
+| 8% | USD 507 | USD 5,415 |
+| 11% | USD 544 | USD 7,614 |
+| 14% | USD 582 | USD 9,902 |
+| 17% | USD 621 | USD 12,279 |
 
-Each extra percentage point of rate adds roughly USD 240–260 to the monthly EMI on this loan, and close to USD 9,000 in total interest. That is why comparing offers by total interest — not just the headline rate or the monthly figure — matters, and why improving a credit profile before borrowing can be worth real money.
+Each extra percentage point of rate adds roughly USD 13 to the monthly EMI on this loan, and close to USD 750 in total interest. That is why comparing offers by total interest — not just the headline rate or the monthly figure — matters, and why improving a credit profile before borrowing can be worth real money.
 
 ## Paying Extra Each Month
 
@@ -189,17 +189,17 @@ If your lender allows penalty-free extra payments applied to principal, even a m
 
 | Extra per month | Loan cleared in | Total interest | Interest saved |
 | --- | ---: | ---: | ---: |
-| USD 0 | 36 months | USD 132,827 | — |
-| USD 1,000 | 34 months | USD 123,473 | USD 9,354 |
-| USD 2,500 | 31 months | USD 111,719 | USD 21,108 |
-| USD 5,000 | 27 months | USD 96,554 | USD 36,273 |
-| USD 10,000 | 21 months | USD 76,192 | USD 56,635 |
+| USD 0 | 60 months | USD 7,614 | — |
+| USD 50 | 54 months | USD 6,738 | USD 876 |
+| USD 100 | 49 months | USD 6,047 | USD 1,567 |
+| USD 200 | 41 months | USD 5,026 | USD 2,588 |
+| USD 300 | 35 months | USD 4,306 | USD 3,308 |
 
 Always confirm that extra payments reduce principal immediately and check for early-settlement charges first. The [Loan Calculator](/finance/loan-calculator/) models extra payments directly, and for home loans the [Mortgage Payoff Calculator](/finance/mortgage-payoff-calculator/) does the same job.
 
 ## Reducing Balance vs Flat Rate: Compare Total Interest
 
-A flat rate charges interest on the original principal for the whole term. The same USD 500,000 over 36 months at a 16% flat rate costs USD 240,000 in interest (USD 20,556 a month), versus USD 132,827 on a reducing balance — a difference of USD 107,173 for the same quoted percentage. Our guide [EMI vs Flat Interest Rate: Which Loan Is Cheaper?](/guides/emi-vs-flat-interest-rate/) works through the break-even flat rate and how to spot which method a quote is using.
+A flat rate charges interest on the original principal for the whole term. The same USD 25,000 over 60 months at an 11% flat rate costs USD 13,750 in interest (USD 646 a month), versus USD 7,614 on a reducing balance — a difference of USD 6,136 for the same quoted percentage. Our guide [EMI vs Flat Interest Rate: Which Loan Is Cheaper?](/guides/emi-vs-flat-interest-rate/) works through the break-even flat rate and how to spot which method a quote is using.
 
 ## Assumptions & Limitations
 

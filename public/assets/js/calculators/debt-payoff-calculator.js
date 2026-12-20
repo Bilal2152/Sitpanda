@@ -14,8 +14,12 @@
     const firstInterest = balance * apr / 1200;
     if (!Number.isFinite(firstInterest)) return C.showError(U.OVERFLOW_ERROR, IDS);
     if (payment <= firstInterest) return C.showError(`That payment does not cover the first month's interest (${U.formatCurrency(firstInterest, cur, 0)}), so the balance would never fall. Increase the monthly payment.`, IDS);
+    // Simulate to true payoff. The 12,000-month (1,000-year) bound only
+    // guards against pathological inputs; hitting it is an explicit
+    // error, never a silently truncated payoff date or interest total.
     let bal = balance, months = 0, interest = 0;
-    while (bal > 0.005 && months < 1200) { const i = bal * apr / 1200; interest += i; bal -= Math.min(bal, payment - i); months++; }
+    while (bal > 0.005 && months < 12000) { const i = bal * apr / 1200; interest += i; bal -= Math.min(bal, payment - i); months++; }
+    if (bal > 0.005) return C.showError('At that payment the balance would take over 1,000 years (12,000 months) to clear, so no payoff date is shown. Increase the monthly payment.', IDS);
     if (!U.isFiniteResult(interest, balance + interest)) {
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }

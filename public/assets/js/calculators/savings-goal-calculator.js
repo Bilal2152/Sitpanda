@@ -65,7 +65,7 @@
 
   C.bindReset(
     'resetSaveForm',
-    { saveCurrency: 'USD', saveTarget: 1000000, saveSaved: 200000, saveMonths: 24, saveReturn: 0 },
+    { saveCurrency: 'USD', saveTarget: 50000, saveSaved: 10000, saveMonths: 24, saveReturn: 0 },
     calculate
   );
 

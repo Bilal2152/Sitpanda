@@ -5,7 +5,7 @@ ui: |
       <div class="form-group">
         <label for="salAmount">Salary / Wage Amount</label>
         <div class="input-row">
-          <input type="number" id="salAmount" value="100000" min="0" step="100">
+          <input type="number" id="salAmount" value="5000" min="0" step="100">
           <select id="salCurrency" aria-label="Salary currency" style="max-width:95px;">
             <option value="PKR">PKR</option>
             <option value="USD" selected>USD ($)</option>
@@ -52,28 +52,28 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Annual Gross Salary</div>
-      <div class="result-primary-value" id="resSalYearly">USD 1,200,000</div>
+      <div class="result-primary-value" id="resSalYearly">USD 60,000</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Monthly Salary (÷ 12)</span>
-          <strong id="resSalMonthly">USD 100,000</strong>
+          <strong id="resSalMonthly">USD 5,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Bi-Weekly Pay (÷ 26)</span>
-          <strong id="resSalBiweekly">USD 46,154</strong>
+          <strong id="resSalBiweekly">USD 2,308</strong>
         </div>
         <div class="breakdown-row">
           <span>Weekly Pay (÷ 52)</span>
-          <strong id="resSalWeekly">USD 23,077</strong>
+          <strong id="resSalWeekly">USD 1,154</strong>
         </div>
         <div class="breakdown-row">
           <span>Daily Wage (Per Working Day)</span>
-          <strong id="resSalDaily">USD 4,615</strong>
+          <strong id="resSalDaily">USD 230.77</strong>
         </div>
         <div class="breakdown-row">
           <span>Hourly Wage Rate</span>
-          <strong id="resSalHourly">USD 576.92</strong>
+          <strong id="resSalHourly">USD 28.85</strong>
         </div>
       </div>
 
@@ -123,7 +123,7 @@ From **Annual Salary**, every other period is derived consistently:
 
 ### Worked Examples
 
-- **Example 1 (Monthly to Per-Day Salary):** A monthly salary of **USD 100,000** equals **USD 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **USD 4,615.38/day** and hourly rate is **USD 576.92/hour**.
+- **Example 1 (Monthly to Per-Day Salary):** A monthly salary of **USD 5,000** equals **USD 60,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **USD 230.77/day** and hourly rate is **USD 28.85/hour**.
 - **Example 2 (Hourly to Yearly Wage):** Earning **33.03/hour** at `40` hours/week equals 33.03 × 2,080 = **68,702.40/year** (**5,725.20/month**).
 - **Example 3 (Annual to Bi-Weekly Pay):** An annual salary of **112,000/year** divided by `26` pay periods equals **4,307.69 bi-weekly**.
 

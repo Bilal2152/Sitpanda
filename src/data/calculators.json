@@ -345,13 +345,13 @@
       "icon": "📊",
       "title": "EMI Calculator (Home, Car & Personal Loan)",
       "shortTitle": "EMI Calculator",
-      "metaDescription": "Free EMI calculator: a $10,000 loan at 8% over 36 months costs about $313/month. See total interest and the principal split for home, car and personal loans.",
+      "metaDescription": "Free EMI calculator: a $25,000 loan at 11% over 60 months costs about $544/month. See total interest and the principal split for home, car and personal loans.",
       "keywords": [
         "emi calculator",
         "monthly installment",
         "loan emi"
       ],
-      "answerSummary": "A $10,000 loan at 8% annual interest over 36 months has an EMI of about $313 per month; at 0% interest it is $278 per month.",
+      "answerSummary": "A $25,000 loan at 11% annual interest over 60 months has an EMI of about $544 per month and about $7,614 of total interest; at 0% interest it is $417 per month.",
       "dataDependencies": [],
       "related": [
         "loan-calculator",
@@ -393,13 +393,13 @@
       "title": "Compound Interest Calculator — Savings Growth & APY",
       "seoTitle": "Compound Interest Calculator — Growth & APY",
       "shortTitle": "Compound Interest",
-      "metaDescription": "Free compound interest calculator: $10,000 at 10% for 10 years grows to $25,937. Add monthly contributions and compare compounding frequency.",
+      "metaDescription": "Free compound interest calculator: $10,000 plus $500 a month at 8% for 20 years grows to about $343,778. Compare compounding frequency and APY.",
       "keywords": [
         "compound interest",
         "investment growth",
         "compounding calculator"
       ],
-      "answerSummary": "$10,000 invested at 10% annual interest, compounded yearly for 10 years, grows to about $25,937 before any monthly contributions.",
+      "answerSummary": "$10,000 invested plus $500 a month at 8% annual interest, compounded monthly for 20 years, grows to about $343,778 — $130,000 put in and about $213,778 of growth.",
       "dataDependencies": [],
       "related": [
         "retirement-calculator",
@@ -514,7 +514,7 @@
         "refinance mortgage",
         "refinance break even"
       ],
-      "answerSummary": "Refinancing $300,000 from 6.5% to 5.5% saves about $183 a month; with $6,000 closing costs the break-even is about 33 months.",
+      "answerSummary": "Refinancing $300,000 from 6.5% to 5.5% saves about $183 a month; with $6,000 closing costs the true break-even — counting the balance difference — is about 25 months.",
       "dataDependencies": [],
       "related": [
         "mortgage-calculator",
@@ -531,14 +531,14 @@
       "icon": "🚗",
       "title": "Auto Loan Calculator — Car Payment & Down Payment",
       "shortTitle": "Auto Loan",
-      "metaDescription": "Free car loan calculator: a $40,000 car with 20% down at 8% over 60 months costs about $649 a month. See loan amount, total interest and total cost.",
+      "metaDescription": "Free car loan calculator: a $35,000 car with 20% down at 7% over 60 months costs about $554 a month. See loan amount, total interest and total cost.",
       "keywords": [
         "car loan calculator",
         "auto loan calculator",
         "car payment calculator",
         "auto finance"
       ],
-      "answerSummary": "A $40,000 car with 20% down ($8,000) leaves a $32,000 loan. At 8% over 60 months the monthly payment is about $649 and total interest about $6,931.",
+      "answerSummary": "A $35,000 car with 20% down ($7,000) leaves a $28,000 loan. At 7% over 60 months the monthly payment is about $554 and total interest about $5,266.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
@@ -646,13 +646,13 @@
       "icon": "📉",
       "title": "Inflation Calculator — Purchasing Power Over Time",
       "shortTitle": "Inflation Calculator",
-      "metaDescription": "Free inflation calculator: $10,000 at 8% inflation becomes $21,589 in 10 years. See future prices and how much purchasing power cash loses.",
+      "metaDescription": "Free inflation calculator: $3,000 of monthly expenses at 3% inflation becomes about $4,032 in 10 years. See future prices and purchasing power lost.",
       "keywords": [
         "inflation calculator",
         "purchasing power calculator",
         "future price calculator"
       ],
-      "answerSummary": "At 8% annual inflation, something costing $10,000 today will cost about $21,589 in 10 years, and the purchasing power of a fixed amount roughly halves every 9 years.",
+      "answerSummary": "At 3% annual inflation, monthly expenses of $3,000 today will cost about $4,032 in 10 years, and the purchasing power of a fixed amount roughly halves every 23 years.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",

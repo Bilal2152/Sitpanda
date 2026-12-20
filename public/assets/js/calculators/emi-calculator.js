@@ -114,13 +114,13 @@
     'resetEmiForm',
     {
       emiCurrency: 'USD',
-      emiPrincipal: 500000,
-      emiPrincipalSlider: 500000,
-      emiRate: 16,
-      emiRateSlider: 16,
+      emiPrincipal: 25000,
+      emiPrincipalSlider: 25000,
+      emiRate: 11,
+      emiRateSlider: 11,
       emiTenureUnit: 'months',
-      emiTenure: 36,
-      emiTenureSlider: 36
+      emiTenure: 60,
+      emiTenureSlider: 60
     },
     calculate
   );

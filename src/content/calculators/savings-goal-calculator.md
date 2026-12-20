@@ -21,7 +21,7 @@ ui: |
         <label for="saveTarget">Savings Goal / Target Amount</label>
         <div class="input-row">
           <span class="input-prefix" id="pfxSaveTarget">USD</span>
-          <input type="number" id="saveTarget" value="1000000" min="0" step="any">
+          <input type="number" id="saveTarget" value="50000" min="0" step="any">
         </div>
       </div>
 
@@ -29,7 +29,7 @@ ui: |
         <label for="saveSaved">Already Saved</label>
         <div class="input-row">
           <span class="input-prefix" id="pfxSaveSaved">USD</span>
-          <input type="number" id="saveSaved" value="200000" min="0" step="any">
+          <input type="number" id="saveSaved" value="10000" min="0" step="any">
         </div>
       </div>
 
@@ -54,12 +54,12 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Save Every Month</div>
-      <div class="result-primary-value" id="resSaveMonthly">USD 33,333</div>
+      <div class="result-primary-value" id="resSaveMonthly">USD 1,667</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Total Monthly Contributions</span>
-          <strong id="resSaveContrib">USD 800,000</strong>
+          <strong id="resSaveContrib">USD 40,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Interest / Profit Earned</span>
@@ -67,7 +67,7 @@ ui: |
         </div>
         <div class="breakdown-row">
           <span>Projected Final Balance</span>
-          <strong id="resSaveProjected">USD 1,000,000</strong>
+          <strong id="resSaveProjected">USD 50,000</strong>
         </div>
       </div>
 
@@ -81,9 +81,9 @@ ui: |
   </div>
 faqs:
   - q: "How much do I need to save each month to reach my goal?"
-    a: "Subtract what you have already saved from your target and divide by the number of months. For a USD 1,000,000 goal with USD 200,000 already saved over 24 months, that is (1,000,000 − 200,000) ÷ 24 = USD 33,333 per month, before any interest or profit."
+    a: "Subtract what you have already saved from your target and divide by the number of months. For a USD 50,000 goal with USD 10,000 already saved over 24 months, that is (50,000 − 10,000) ÷ 24 = USD 1,667 per month, before any interest or profit."
   - q: "How does an expected return change the monthly amount?"
-    a: "If your savings earn a return, your existing balance grows on its own and each monthly deposit earns profit too, so the required deposit falls. The same USD 1,000,000 goal over 24 months needs about USD 28,583 a month at a 10% annual return instead of USD 33,333 at 0%."
+    a: "If your savings earn a return, your existing balance grows on its own and each monthly deposit earns profit too, so the required deposit falls. The same USD 50,000 goal over 24 months needs about USD 1,429 a month at a 10% annual return instead of USD 1,667 at 0%."
   - q: "What if I have already saved enough to reach my goal?"
     a: "If your current savings — including their expected growth over the period — already cover the target, the calculator shows a required monthly deposit of USD 0 and an 'already on track' note, along with the projected final balance so you can see the expected surplus."
   - q: "Is the expected return guaranteed?"
@@ -93,7 +93,7 @@ faqs:
 ## How to Use the Savings Goal Calculator
 
 1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **SAR**, **INR**, or **PKR**. The maths is identical in every currency.
-2. **Enter Your Target Amount:** Type the goal you are saving towards — a house down payment, a car, university fees, Hajj, or an emergency fund. The default example uses a **USD 1,000,000** goal.
+2. **Enter Your Target Amount:** Type the goal you are saving towards — a house down payment, a car, university fees, Hajj, or an emergency fund. The default example uses a **USD 50,000** goal.
 3. **Enter What You Have Already Saved:** Add any amount already set aside for this goal. It counts towards the target from day one and, if you enter a return, it also grows over the saving period.
 4. **Set the Timeframe:** Enter how many months you have until you need the money — **24 months** (two years) in the default example. Shorter deadlines mean larger monthly deposits; stretching the deadline is often the easiest way to make a goal affordable.
 5. **Add an Expected Return (Optional):** Leave this at **0%** if the money sits in cash or a non-profit account. If it will sit in a profit-bearing savings account or an investment, enter the expected annual rate and the calculator will credit that growth against your goal.
@@ -115,15 +115,15 @@ Where **n** is the number of months. If the gap is zero or negative, no monthly 
 
 ### Worked Examples
 
-- **Cash Savings, No Return (defaults):** A **USD 1,000,000** goal with **USD 200,000** already saved and **24 months** to go leaves a gap of USD 800,000, so you must save 800,000 ÷ 24 = **USD 33,333 per month**. Total contributions are **USD 800,000**, interest is **USD 0**, and the projected balance is exactly **USD 1,000,000**.
-- **With a 10% Annual Return:** The same goal needs only about **USD 28,583 per month**. Your USD 200,000 grows to roughly USD 244,078 on its own, your deposits total about **USD 685,983**, and interest contributes the remaining **USD 114,017** — a saving of nearly USD 4,750 every month compared with cash.
-- **Already on Track:** With **USD 900,000** saved towards the USD 1,000,000 goal at a **12%** return over 24 months, the existing balance alone is projected to reach about **USD 1,142,761**, so the required monthly deposit drops to **USD 0**.
+- **Cash Savings, No Return (defaults):** A **USD 50,000** goal with **USD 10,000** already saved and **24 months** to go leaves a gap of USD 40,000, so you must save 40,000 ÷ 24 = **USD 1,667 per month**. Total contributions are **USD 40,000**, interest is **USD 0**, and the projected balance is exactly **USD 50,000**.
+- **With a 10% Annual Return:** The same goal needs only about **USD 1,429 per month**. Your USD 10,000 grows to roughly USD 12,204 on its own, your deposits total about **USD 34,299**, and interest contributes the remaining **USD 5,701** — a saving of nearly USD 238 every month compared with cash.
+- **Already on Track:** With **USD 45,000** saved towards the USD 50,000 goal at a **12%** return over 24 months, the existing balance alone is projected to reach about **USD 57,138**, so the required monthly deposit drops to **USD 0**.
 
 ## Assumptions & Limitations
 
 - Deposits are assumed to be made at the **end of each month** and to earn the same monthly rate throughout. Real profit rates change, and market-linked returns are not smooth or guaranteed.
 - The expected return is your own assumption (capped at 50% per year to catch typing errors); it is not a forecast or a recommendation of any product.
-- Inflation is not deducted: a USD 1,000,000 goal reached in two years buys less than USD 1,000,000 buys today, so consider raising the target for long-term goals.
+- Inflation is not deducted: a USD 50,000 goal reached in two years buys less than USD 50,000 buys today, so consider raising the target for long-term goals.
 - Taxes on profit, account fees, and zakat on savings are excluded. Amounts are rounded to the nearest whole currency unit for display, so totals may differ by one unit from hand calculations.
 
 ## Sources

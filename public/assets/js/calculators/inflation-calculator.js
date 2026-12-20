@@ -69,10 +69,10 @@
     'resetInfForm',
     {
       infCurrency: 'USD',
-      infAmount: 100000,
-      infAmountSlider: 100000,
-      infRate: 9.5,
-      infRateSlider: 9.5,
+      infAmount: 3000,
+      infAmountSlider: 3000,
+      infRate: 3,
+      infRateSlider: 3,
       infYears: 10,
       infYearsSlider: 10
     },

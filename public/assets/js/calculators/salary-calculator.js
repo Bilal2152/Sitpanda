@@ -82,7 +82,7 @@
   const resetBtn = document.getElementById('resetSalForm');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      document.getElementById('salAmount').value = 100000;
+      document.getElementById('salAmount').value = 5000;
       document.getElementById('salCurrency').value = 'USD';
       document.getElementById('salFrequency').value = 'monthly';
       document.getElementById('salHoursPerWeek').value = 40;
