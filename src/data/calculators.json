@@ -118,11 +118,11 @@
       "title": "Everyday Calculators",
       "shortTitle": "Everyday",
       "badge": "",
-      "description": "Solar savings, unit conversions and shopping discounts for daily life.",
-      "seoTitle": "Everyday Calculators — Solar, Units & Discounts — SitPanda",
-      "meta": "{count} free everyday calculators: solar panel size and payback, unit conversions for length, weight and temperature, and discount sale prices. Instant, no signup.",
-      "intro": "These {count} everyday tools solve the practical calculations of daily life: sizing a rooftop solar system against your electricity usage, converting between metric and imperial units, and checking what a sale price really saves you. Each one is free, instant, and works wherever you live — enter your local electricity tariff, currency and units rather than relying on someone else’s defaults.",
-      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>",
+      "description": "Fuel costs, tips, passwords, cooking and unit conversions, solar savings and discounts for daily life.",
+      "seoTitle": "Everyday Calculators — Fuel, Tips, Units & More — SitPanda",
+      "meta": "{count} free everyday calculators: trip fuel cost, tip and bill splitting, password generator, cooking and unit conversions, aspect ratios, solar and discounts.",
+      "intro": "These {count} everyday tools solve the practical calculations of daily life: what a road trip costs in fuel and how to split it, the tip on a restaurant bill, a strong password generated privately in your browser, recipe conversions between cups and millilitres, image sizes that keep their shape, solar sizing, unit conversions and sale prices. Each one is free, instant, and works wherever you live.",
+      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>",
       "faqs": [
         {
           "q": "How big a solar system do I need?",
@@ -139,6 +139,14 @@
         {
           "q": "Do stacked discounts simply add up?",
           "a": "No. An extra 10% off a price already reduced by 20% gives 0.80 × 0.90 = 0.72 of the original, a 28% total discount rather than 30%. The Discount Calculator shows the final price and saving so you can check any offer."
+        },
+        {
+          "q": "How much does a road trip cost in fuel?",
+          "a": "Divide the distance by your car's efficiency to get litres, then multiply by the fuel price. For example, 300 km at 15 km/L uses 20 litres; at $1.50 per litre that is $30.00 one way. The Trip Fuel Cost Calculator also splits the cost per person."
+        },
+        {
+          "q": "Is the password generator private?",
+          "a": "Yes. Passwords are generated in your browser with crypto.getRandomValues and are never sent to a server, stored, or placed in the URL. A 16-character password from all character types has about 103 bits of entropy."
         }
       ]
     },
@@ -393,7 +401,7 @@
       "dataDependencies": [],
       "related": [
         "savings-goal-calculator",
-        "simple-interest-calculator",
+        "investment-return-calculator",
         "inflation-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -531,7 +539,7 @@
       "related": [
         "emi-calculator",
         "loan-calculator",
-        "mortgage-calculator"
+        "fuel-cost-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -560,25 +568,25 @@
     {
       "slug": "investment-return-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💹",
-      "title": "Investment Return (ROI & CAGR) Calculator",
+      "title": "ROI & CAGR Calculator — Investment Return",
       "shortTitle": "Investment Return",
-      "metaDescription": "Calculate total Return on Investment (ROI) and Compound Annual Growth Rate (CAGR).",
+      "metaDescription": "Free ROI and CAGR calculator: measure total investment return and the compound annual growth rate between initial and final values instantly.",
       "keywords": [
         "roi calculator",
         "cagr calculator",
         "investment return"
       ],
-      "answerSummary": "Measure overall return percentage (ROI) and annualized growth rate (CAGR) between initial and final values.",
+      "answerSummary": "$10,000 growing to $15,000 over 5 years is a 50% total return (ROI) and a CAGR of 8.45% per year. Enter your initial value, final value and years to compare investments fairly.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
-        "inflation-calculator",
-        "retirement-calculator"
+        "savings-goal-calculator",
+        "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "salary-calculator",
@@ -784,7 +792,7 @@
       "related": [
         "macro-calculator",
         "bmr-calculator",
-        "bmi-calculator"
+        "water-intake-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -902,24 +910,24 @@
     {
       "slug": "water-intake-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💧",
-      "title": "Daily Water Intake Calculator",
+      "title": "Daily Water Intake Calculator — Litres & Glasses",
       "shortTitle": "Water Intake",
-      "metaDescription": "Calculate how many liters and glasses of water you should drink daily based on weight and exercise.",
+      "metaDescription": "Free daily water intake calculator: estimate litres, millilitres and glasses per day from body weight, exercise and climate. Estimate, not medical advice.",
       "keywords": [
         "daily water intake",
         "hydration calculator"
       ],
-      "answerSummary": "Estimate your daily water requirement in liters, milliliters, and glasses based on body weight and activity.",
+      "answerSummary": "A 70 kg adult needs an estimated 2.45 litres of water a day (35 ml per kg), about 9.8 glasses of 250 ml. Exercise and hot weather increase the estimate.",
       "dataDependencies": [],
       "related": [
         "calorie-calculator",
         "bmi-calculator",
-        "running-pace-calculator"
+        "bmr-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "heart-rate-zones-calculator",
@@ -1281,25 +1289,25 @@
     {
       "slug": "time-calculator",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "⏱️",
-      "title": "Time Duration & Hours Calculator",
+      "title": "Time Duration Calculator — Hours Between Times",
       "shortTitle": "Time Calculator",
-      "metaDescription": "Add or subtract hours, minutes, and seconds or compute total shift duration.",
+      "metaDescription": "Free time calculator: find the duration between two times, overnight shift hours, decimal hours for payroll, or add and subtract hours and minutes.",
       "keywords": [
         "hours calculator",
         "add time",
         "time duration"
       ],
-      "answerSummary": "Add or subtract hours, minutes, and seconds to calculate total shift or task duration.",
+      "answerSummary": "09:00 to 17:30 is 8 hours 30 minutes — 510 minutes or 8.50 decimal hours. Calculate shift durations including overnight, or add and subtract time from any start.",
       "dataDependencies": [],
       "related": [
         "working-days-calculator",
         "date-difference-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "working-days-calculator",
@@ -1319,7 +1327,7 @@
       "related": [
         "date-difference-calculator",
         "age-calculator",
-        "salary-calculator"
+        "time-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1409,8 +1417,8 @@
       "answerSummary": "100 kilometres equals 62.1371 miles, and 1 mile equals exactly 1.609344 km. Convert length, weight, temperature, area, volume and speed with exact constants.",
       "dataDependencies": [],
       "related": [
-        "discount-calculator",
-        "solar-savings-calculator",
+        "cooking-converter",
+        "aspect-ratio-calculator",
         "percentage-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -1433,7 +1441,7 @@
       "dataDependencies": [],
       "related": [
         "percentage-calculator",
-        "profit-margin-calculator",
+        "tip-calculator",
         "gst-vat-calculator"
       ],
       "lastReviewed": "2026-12-20"
@@ -1441,113 +1449,113 @@
     {
       "slug": "fuel-cost-calculator",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🛣️",
-      "title": "Trip Fuel Cost & Mileage Calculator",
+      "title": "Trip Fuel Cost Calculator — Cost per Trip & Person",
       "shortTitle": "Fuel Cost",
-      "metaDescription": "Estimate fuel required and total trip fuel expense based on distance, fuel efficiency, and fuel price.",
+      "metaDescription": "Free trip fuel cost calculator: enter distance, km/L or mpg and fuel price to get litres needed, total cost and cost per person instantly. No signup needed.",
       "keywords": [
         "fuel cost calculator",
         "gas mileage trip cost"
       ],
-      "answerSummary": "Calculate total liters needed and fuel expense for any journey from distance and vehicle efficiency.",
+      "answerSummary": "A 300 km trip at 15 km/L uses 20 litres of fuel. At $1.50 per litre that is $30.00 one way, $0.10 per km — enter your distance, efficiency and local fuel price for your trip.",
       "dataDependencies": [],
       "related": [
-        "petrol-cost-pakistan",
+        "unit-converter",
         "auto-loan-calculator",
-        "unit-converter"
+        "tip-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "tip-calculator",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🍽️",
-      "title": "Tip & Restaurant Bill Split Calculator",
+      "title": "Tip Calculator — Split the Bill Fairly",
       "shortTitle": "Tip Calculator",
-      "metaDescription": "Calculate tip amount, total bill, and per-person split for dining out with friends.",
+      "metaDescription": "Free tip calculator: work out the tip, tax and total, then split the bill evenly between any number of people, with optional round-up. No signup.",
       "keywords": [
         "tip calculator",
         "split bill calculator"
       ],
-      "answerSummary": "Quickly compute tip percentage and divide the total bill evenly among any number of people.",
+      "answerSummary": "A 15% tip on a $100 bill is $15.00, making the total $115.00. Split between 4 people, each pays $28.75 — enter your bill, tip percentage and group size.",
       "dataDependencies": [],
       "related": [
-        "percentage-calculator",
         "discount-calculator",
+        "percentage-calculator",
         "gst-vat-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "cooking-converter",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🥄",
-      "title": "Cooking & Kitchen Measurement Converter",
-      "shortTitle": "Cooking Units",
-      "metaDescription": "Convert cups, tablespoons, teaspoons, milliliters, ounces, and grams for baking and cooking.",
+      "title": "Cooking Converter — Cups, Spoons, Grams & Oven Temps",
+      "shortTitle": "Cooking Converter",
+      "metaDescription": "Free cooking converter for cups to ml, tablespoons, teaspoons, grams to ounces and oven temperatures including Gas Mark, with exact constants.",
       "keywords": [
         "cups to ml",
         "tablespoon to grams",
         "kitchen converter"
       ],
-      "answerSummary": "Convert kitchen volume and weight units between cups, spoons, milliliters, grams, and ounces.",
+      "answerSummary": "1 US cup equals 236.59 ml, 1 tablespoon is 14.79 ml and 1 teaspoon is 4.93 ml. Convert recipe volumes, weights and oven temperatures with exact defined constants.",
       "dataDependencies": [],
       "related": [
         "unit-converter",
-        "calorie-calculator",
-        "ratio-calculator"
+        "aspect-ratio-calculator",
+        "discount-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "password-generator",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔐",
-      "title": "Strong Random Password Generator",
-      "shortTitle": "Password Gen",
-      "metaDescription": "Generate cryptographically strong, random passwords locally in your browser without sending data anywhere.",
+      "title": "Strong Random Password Generator — Free & Private",
+      "shortTitle": "Password Generator",
+      "metaDescription": "Generate strong random passwords locally in your browser with crypto-grade randomness. Choose length and characters; nothing is sent or stored.",
       "keywords": [
         "password generator",
         "strong random password"
       ],
-      "answerSummary": "Create high-entropy passwords with custom length, symbols, and numbers entirely offline in your browser.",
+      "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy — excellent strength. It is generated in your browser and never leaves your device.",
       "dataDependencies": [],
       "related": [
-        "random-number-generator",
-        "age-calculator",
-        "unit-converter"
+        "unit-converter",
+        "aspect-ratio-calculator",
+        "cooking-converter"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "aspect-ratio-calculator",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🖼️",
-      "title": "Aspect Ratio & Image Dimension Calculator",
+      "title": "Aspect Ratio Calculator — Resize Without Distortion",
       "shortTitle": "Aspect Ratio",
-      "metaDescription": "Calculate 16:9, 9:16, 4:5, and 1:1 dimensions when resizing images or videos without distortion.",
+      "metaDescription": "Free aspect ratio calculator: simplify 1920×1080 to 16:9 and find the matching width or height for any image, video or screen size. No signup.",
       "keywords": [
         "aspect ratio calculator",
         "16:9 dimensions"
       ],
-      "answerSummary": "Find proportional width or height dimensions for any image, video, or screen aspect ratio.",
+      "answerSummary": "1920 × 1080 simplifies to a 16:9 aspect ratio. Scaled to a 1280 width, the matching height is 720 — enter any size to resize images and video without distortion.",
       "dataDependencies": [],
       "related": [
-        "ratio-calculator",
-        "percentage-calculator",
-        "unit-converter"
+        "unit-converter",
+        "cooking-converter",
+        "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "break-even-calculator",

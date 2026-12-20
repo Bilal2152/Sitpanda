@@ -163,12 +163,14 @@ function parseDefaults(slug) {
     const typeMatch = tag.match(/\btype="([^"]*)"/);
     const valueMatch = tag.match(/\bvalue="([^"]*)"/);
     const minMatch = tag.match(/\bmin="([^"]*)"/);
+    const checked = /\bchecked\b/.test(tag);
     const maxMatch = tag.match(/\bmax="([^"]*)"/);
     const field = {
       id,
       kind,
       type: typeMatch ? typeMatch[1] : kind === 'select' ? 'select-one' : 'text',
       value: valueMatch ? valueMatch[1] : '',
+      checked,
       min: minMatch ? minMatch[1] : '',
       max: maxMatch ? maxMatch[1] : '',
       options: []
@@ -227,6 +229,7 @@ function createEnvironment(slug) {
     const el = new El(f.kind, f.id);
     el.type = f.type;
     el.value = f.value;
+    el.checked = !!f.checked;
     el.min = f.min;
     el.max = f.max;
     el.options = f.options;
@@ -297,6 +300,18 @@ function createEnvironment(slug) {
       pushState() {}
     },
     alert() {},
+    // Deterministic crypto stub: sequential bytes, so password tests can
+    // assert exact length/charset without randomness. Production code
+    // uses the browser's real crypto.getRandomValues.
+    crypto: (() => {
+      let counter = 0;
+      return {
+        getRandomValues(arr) {
+          for (let i = 0; i < arr.length; i++) arr[i] = counter++ % 256;
+          return arr;
+        }
+      };
+    })(),
     fetch: async (url) => {
       const name = String(url).split('/').pop();
       const file = path.join(DATA_DIR, name);
@@ -334,7 +349,9 @@ function createEnvironment(slug) {
     },
     setValues(values) {
       Object.entries(values).forEach(([id, value]) => {
-        document.getElementById(id).value = value;
+        const el = document.getElementById(id);
+        if (typeof value === 'boolean') el.checked = value;
+        else el.value = value;
       });
     },
     /* Set values then fire input+change on the first field (like a user edit). */
@@ -640,6 +657,72 @@ const CASES = [
     invalid: { set: { macroCalories: '100' }, primary: 'resMacroProtein' }
   }
 
+  ,{
+    slug: 'fuel-cost-calculator',
+    // 300 km / 15 km/L = 20 L; 20 x $1.50 = $30.00; $0.10/km.
+    defaults: { resFuelCost: '$30.00', resFuelLiters: '20.00 L', resFuelPerKm: '$0.10' },
+    // Round trip, 4 people: 600 km, 40 L, $60 total, $15 each.
+    changed: { set: { fuelRoundTrip: 'yes', fuelPassengers: '4' }, expect: { resFuelCost: '$60.00', resFuelPerPerson: '$15.00', resFuelLiters: '40.00 L' } },
+    invalid: { set: { fuelEfficiency: '0' }, primary: 'resFuelCost' }
+  },
+  {
+    slug: 'tip-calculator',
+    // 15% of $100 = $15 tip; total $115; /4 = $28.75.
+    defaults: { resTipPerPerson: '$28.75', resTipAmount: '$15.00', resTipTotal: '$115.00' },
+    // $200, 20% tip=$40, 10% tax=$20, total $260, /5 = $52.
+    changed: { set: { tipBill: '200', tipPercent: '20', tipPeople: '5', tipTax: '10' }, expect: { resTipPerPerson: '$52.00', resTipAmount: '$40.00', resTipTotal: '$260.00' } },
+    invalid: { set: { tipPeople: '0' }, primary: 'resTipPerPerson' }
+  },
+  {
+    slug: 'password-generator',
+    // Deterministic crypto stub bytes 0..15 -> first 16 charset chars.
+    // Charset 26+26+10+26=88; entropy 16*log2(88)=103.35 -> 103.4 bits.
+    defaults: { resPwPassword: 'ABCDEFGHIJKLMNOP', resPwEntropy: '103.4 bits', resPwStrength: 'Excellent', resPwCharset: '88 characters' },
+    // 8 chars: entropy 8*log2(88)=51.68 -> 51.7 bits, Fair. Initial
+    // generation consumed stub bytes 0..15, regeneration uses 16..23.
+    changed: { set: { pwLength: '8' }, expect: { resPwPassword: 'YZabcdef', resPwEntropy: '51.7 bits', resPwStrength: 'Fair' } },
+    invalid: { set: { pwUpper: false, pwLower: false, pwDigits: false, pwSymbols: false }, primary: 'resPwPassword' }
+  },
+  {
+    slug: 'aspect-ratio-calculator',
+    // 1920x1080 / GCD 120 = 16:9; 1280 wide -> 1280*1080/1920=720 high.
+    defaults: { resArRatio: '16:9', resArScaled: '1280 × 720', resArOrientation: 'Landscape' },
+    // 1080x1920 = 9:16; 540 wide -> 960 high, Portrait.
+    changed: { set: { arWidth: '1080', arHeight: '1920', arTarget: '540' }, expect: { resArRatio: '9:16', resArScaled: '540 × 960', resArOrientation: 'Portrait' } },
+    invalid: { set: { arWidth: '0' }, primary: 'resArRatio' }
+  },
+  {
+    slug: 'cooking-converter',
+    // 1 US cup = 236.588 ml -> 236.59 ml.
+    defaults: { resCookPrimary: '236.59 ml' },
+    // 500 g / 28.349523125 = 17.637 oz -> 17.64 oz.
+    changed: { set: { cookCategory: 'weight', cookValue: '500', cookFrom: 'g', cookTo: 'oz' }, expect: { resCookPrimary: '17.64 oz' } },
+    invalid: { set: { cookValue: '-1' }, primary: 'resCookPrimary' }
+  },
+  {
+    slug: 'investment-return-calculator',
+    // 10,000->15,000: profit 5,000, ROI 50%, CAGR 1.5^(1/5)-1=8.45%.
+    defaults: { resRoiPercent: '50.00%', resRoiCagr: '8.45%', resRoiProfit: '$5,000.00' },
+    // 5,000->4,000 in 2y: ROI -20%, CAGR sqrt(0.8)-1=-10.56%.
+    changed: { set: { roiInitial: '5000', roiFinal: '4000', roiYears: '2' }, expect: { resRoiPercent: '-20.00%', resRoiCagr: '-10.56%', resRoiProfit: '-$1,000.00' } },
+    invalid: { set: { roiYears: '0' }, primary: 'resRoiPercent' }
+  },
+  {
+    slug: 'water-intake-calculator',
+    // 70 kg x 35 ml = 2,450 ml = 2.45 L = 9.8 glasses.
+    defaults: { resWaterLiters: '2.45 L', resWaterMl: '2,450 ml', resWaterGlasses: '9.8 glasses' },
+    // 80 kg, 60 min exercise (+700), hot (+500): 2,800+1,200=4,000 ml.
+    changed: { set: { waterWeight: '80', waterActivity: '700', waterClimate: '500' }, expect: { resWaterLiters: '4.00 L', resWaterGlasses: '16.0 glasses' } },
+    invalid: { set: { waterWeight: '0' }, primary: 'resWaterLiters' }
+  },
+  {
+    slug: 'time-calculator',
+    // 09:00->17:30 = 510 min = 8h 30m = 8.50 h.
+    defaults: { resTimePrimary: '8h 30m', resTimeMinutes: '510 minutes', resTimeDecimal: '8.50 hours' },
+    // Add mode: 09:00 + 2h30m = 11:30.
+    changed: { set: { timeMode: 'add' }, expect: { resTimePrimary: '11:30', resTimeNote: 'Same day' } },
+    invalid: { set: { timeEnd: '08:00' }, primary: 'resTimePrimary' }
+  }
 ];
 
 /* ------------------------------------------------------------------ */
@@ -733,6 +816,18 @@ async function main() {
     check('share', 'recalculated resEmiMonthly', env.text('resEmiMonthly'), 'PKR 88,849');
     const shareBtn = env.app.querySelector('.btn-share');
     check('share', 'share button injected', shareBtn ? shareBtn.textContent : '(none)', '🔗 Share');
+  }
+
+
+  // Password generator: share URL carries settings only, never the password.
+  {
+    const env = await runCalculator('password-generator');
+    env.drive({ pwLength: '20' });
+    await new Promise((r) => setTimeout(r, 500));
+    const href = env.sandbox.location.href;
+    const password = env.text('resPwPassword');
+    check('share', 'password length setting in URL', String(href.includes('pwLength=20')), 'true');
+    check('share', 'password itself NOT in URL', String(password.length === 20 && !href.includes(password)), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

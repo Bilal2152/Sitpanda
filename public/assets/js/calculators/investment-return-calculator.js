@@ -1,0 +1,34 @@
+(function initInvestmentReturnCalculator() {
+  const U = window.SitPandaUtils;
+  const C = window.SitPandaCalc;
+  const IDS = ['resRoiPercent', 'resRoiCagr', 'resRoiProfit', 'resRoiInvested'];
+  const money = (n) => `${n < 0 ? '-' : ''}$${U.formatNumber(Math.abs(n), 2)}`;
+
+  function calculate() {
+    const v = U.validateFields({
+      initial: ['roiInitial', { label: 'the initial investment', min: 0, minExclusive: true }],
+      final: ['roiFinal', { label: 'the final value', min: 0 }],
+      years: ['roiYears', { label: 'the number of years', min: 0, minExclusive: true }],
+      contrib: ['roiContrib', { label: 'the additional contributions', min: 0 }]
+    });
+    if (!v.ok) return C.showError(v.error, IDS);
+    C.clearError();
+    const { initial, final, years, contrib } = v.values;
+    const invested = initial + contrib;
+    const profit = final - invested;
+    const roi = (profit / invested) * 100;
+    const cagr = (Math.pow(final / invested, 1 / years) - 1) * 100;
+    document.getElementById('resRoiPercent').textContent = `${U.formatNumber(roi, 2)}%`;
+    document.getElementById('resRoiCagr').textContent = `${U.formatNumber(cagr, 2)}%`;
+    document.getElementById('resRoiProfit').textContent = money(profit);
+    document.getElementById('resRoiInvested').textContent = money(invested);
+  }
+
+  C.onAnyChange(calculate);
+  C.bindCopy('copyRoiResult', () => {
+    const t = (id) => document.getElementById(id).textContent;
+    return `SitPanda Investment Return\nROI: ${t('resRoiPercent')}\nCAGR: ${t('resRoiCagr')} per year\nProfit: ${t('resRoiProfit')}\nhttps://sitpanda.com/finance/investment-return-calculator/`;
+  });
+  C.bindReset('resetRoiForm', { roiInitial: 10000, roiFinal: 15000, roiYears: 5, roiContrib: 0 }, calculate);
+  calculate();
+})();

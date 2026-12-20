@@ -118,6 +118,11 @@ window.SitPandaCalc = {
     const buildShareUrl = () => {
       const params = new URLSearchParams();
       fields.forEach((el) => {
+        if (el.type === 'checkbox') {
+          // Only the setting travels in the URL (1/0), never a value.
+          params.set(el.id, el.checked ? '1' : '0');
+          return;
+        }
         const value = String(el.value == null ? '' : el.value).trim();
         if (value !== '') params.set(el.id, value);
       });
@@ -206,7 +211,8 @@ window.SitPandaCalc = {
           const valid = Array.from(el.options || []).some((o) => o.value === value);
           if (!valid) return;
         }
-        el.value = value;
+        if (el.type === 'checkbox') el.checked = value === '1';
+        else el.value = value;
         applied = true;
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
