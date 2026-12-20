@@ -56,6 +56,60 @@
       "ctaTool": "zakat-calculator",
       "ctaTitle": "Calculate your Zakat in seconds",
       "ctaText": "Dated APGJSA reference rates prefilled — replace with today's rate and get your exact amount."
+    },
+    {
+      "slug": "electricity-bill-pakistan-explained",
+      "published": true,
+      "title": "Electricity Bill Pakistan Explained: Slabs & Taxes",
+      "metaDescription": "Pakistan electricity bill explained: protected vs unprotected slabs, fixed charges, FPA, GST and why crossing 300 units adds about PKR 1,370.",
+      "category": "Pakistan",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "electricity-bill-pakistan",
+        "solar-savings-pakistan",
+        "petrol-cost-pakistan"
+      ],
+      "ctaTool": "electricity-bill-pakistan",
+      "ctaTitle": "Estimate your electricity bill",
+      "ctaText": "Enter your units, category and sanctioned load — 2026 NEPRA slabs, FPA and taxes included."
+    },
+    {
+      "slug": "emi-vs-flat-interest-rate",
+      "published": true,
+      "title": "EMI vs Flat Interest Rate: Which Loan Is Cheaper?",
+      "metaDescription": "EMI vs flat interest rate compared on a PKR 500,000 loan: 16% reducing costs PKR 132,827 interest, 16% flat costs PKR 240,000. See which is cheaper.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "emi-calculator",
+        "loan-calculator",
+        "auto-loan-calculator"
+      ],
+      "ctaTool": "emi-calculator",
+      "ctaTitle": "Calculate your exact EMI",
+      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds."
+    },
+    {
+      "slug": "bmi-chart-healthy-weight-range",
+      "published": true,
+      "title": "BMI Chart & Healthy Weight Range by Height",
+      "metaDescription": "BMI chart with healthy weight range by height from 150 to 190 cm, WHO categories, worked examples, and where BMI misleads for muscle and age.",
+      "category": "Health",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "bmi-calculator",
+        "ideal-weight-calculator",
+        "body-fat-calculator"
+      ],
+      "ctaTool": "bmi-calculator",
+      "ctaTitle": "Check your BMI instantly",
+      "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height."
     }
   ]
 }
