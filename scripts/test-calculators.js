@@ -623,6 +623,72 @@ const CASES = [
     // 5,5,10,15: sum 35, mean 8.75, median (5+10)/2=7.50, mode 5.
     changed: { set: { avgInput: '5, 5, 10, 15' }, expect: { resAvgMean: '8.75', resAvgMedian: '7.50', resAvgMode: '5.00' } },
     invalid: { set: { avgInput: '10, abc, 30' }, primary: 'resAvgMean' }
+  },
+  {
+    slug: 'gst-vat-calculator',
+    // Add 18% to 10,000: tax 1,800, total 11,800.
+    defaults: { resGstPrimary: 'PKR 11,800', resGstTax: 'PKR 1,800', resGstNet: 'PKR 10,000' },
+    // Extract from 11,800: 11,800/1.18 = 10,000 net, tax 1,800.
+    changed: { set: { gstAmount: '11800', gstMode: 'extract' }, expect: { resGstPrimary: 'PKR 10,000', resGstTax: 'PKR 1,800' } },
+    invalid: { set: { gstRate: '101' }, primary: 'resGstPrimary' }
+  },
+  {
+    slug: 'auto-loan-calculator',
+    // 4,000,000 car, 20% down = 800,000; loan 3,200,000 at 1.5%/mo x60:
+    // EMI = 3,200,000*0.015/(1-1.015^-60) = 81,258.97 -> 81,259; interest 1,675,538.
+    defaults: { resAutoMonthly: 'PKR 81,259', resAutoLoan: 'PKR 3,200,000', resAutoInterest: 'PKR 1,675,538', resAutoTotalCost: 'PKR 5,675,538' },
+    // 2,000,000, 25% down, 0% x36: loan 1,500,000/36 = 41,666.67 -> 41,667, interest 0.
+    changed: { set: { autoPrice: '2000000', autoDownPct: '25', autoRate: '0', autoTerm: '36' }, expect: { resAutoMonthly: 'PKR 41,667', resAutoInterest: 'PKR 0' } },
+    invalid: { set: { autoDownPct: '95' }, primary: 'resAutoMonthly' }
+  },
+  {
+    slug: 'body-fat-calculator',
+    // Navy men: 495/(1.0324-0.19077*log10(85-38)+0.15456*log10(173))-450 = 17.28 -> 17.3%.
+    defaults: { resBfPercent: '17.3%', resBfCategory: 'Average' },
+    // Navy women 165cm neck32 waist75 hip95:
+    // 495/(1.29579-0.35004*log10(138)+0.221*log10(165))-450 = 27.43 -> 27.4%.
+    changed: { set: { bfSex: 'female', bfHeight: '165', bfNeck: '32', bfWaist: '75', bfHip: '95' }, expect: { resBfPercent: '27.4%', resBfCategory: 'Average' } },
+    invalid: { set: { bfWaist: '30' }, primary: 'resBfPercent' }
+  },
+  {
+    slug: 'ideal-weight-calculator',
+    // 173cm: BMI range 18.5*1.73^2=55.37 to 24.9*1.73^2=74.52; Devine 50+2.3*(68.11-60)=68.65.
+    defaults: { resIwRange: '55.4 – 74.5 kg', resIwDevine: '68.7 kg', resIwHamwi: '69.9 kg' },
+    // Woman 165cm: range 50.37-67.79; Devine 45.5+2.3*4.96=56.91.
+    changed: { set: { iwSex: 'female', iwHeight: '165' }, expect: { resIwRange: '50.4 – 67.8 kg', resIwDevine: '56.9 kg' } },
+    invalid: { set: { iwHeight: '0' }, primary: 'resIwRange' }
+  },
+  {
+    slug: 'unit-converter',
+    // 100 km / 1.609344 = 62.1371 mile; 1 mile = 1.609344 km exactly.
+    defaults: { resUnitPrimary: '62.1371 mile', resUnitReverse: '1 mile = 1.609344 km' },
+    // 72 kg / 0.45359237 = 158.7328 pound.
+    changed: { set: { unitCategory: 'weight', unitValue: '72', unitFrom: 'kg', unitTo: 'pound' }, expect: { resUnitPrimary: '158.7328 pound' } },
+    invalid: { set: { unitValue: '-5' }, primary: 'resUnitPrimary' }
+  },
+  {
+    slug: 'fraction-calculator',
+    // 3/4 + 5/6 = 9/12+10/12 = 19/12 = 1 7/12 = 1.5833.
+    defaults: { resFracPrimary: '19/12', resFracMixed: '1 7/12', resFracDecimal: '1.5833' },
+    // 2/3 x 9/4 = 18/12 = 3/2 = 1 1/2 = 1.5000.
+    changed: { set: { fracA1: '2', fracB1: '3', fracOp: 'mul', fracA2: '9', fracB2: '4' }, expect: { resFracPrimary: '3/2', resFracMixed: '1 1/2', resFracDecimal: '1.5000' } },
+    invalid: { set: { fracB1: '0' }, primary: 'resFracPrimary' }
+  },
+  {
+    slug: 'working-days-calculator',
+    // Dec 2026: 31 days, weekends 5-6/12-13/19-20/26-27 = 8, working 23; 23/5=4.6 weeks.
+    defaults: { resWdWorking: '23 days', resWdTotal: '31 days', resWdWeekends: '8 days', resWdWeeks: '4.6 weeks' },
+    // Sun 2026-12-20 to Sun 2026-12-27 inclusive: 8 total, 3 weekend, 5 working.
+    changed: { set: { wdStart: '2026-12-20', wdEnd: '2026-12-27' }, expect: { resWdWorking: '5 days', resWdTotal: '8 days' } },
+    invalid: { set: { wdStart: '2026-12-31', wdEnd: '2026-12-01' }, primary: 'resWdWorking' }
+  },
+  {
+    slug: 'macro-calculator',
+    // 2,500 kcal 30/40/30: protein 750/4=187.5->188g, carbs 1000/4=250g, fat 750/9=83.3->83g.
+    defaults: { resMacroProtein: '188 g', resMacroCarbs: '250 g', resMacroFat: '83 g' },
+    // 2,000 kcal high-protein 40/30/30: protein 800/4=200g, carbs 600/4=150g, fat 600/9=66.7->67g.
+    changed: { set: { macroCalories: '2000', macroGoal: 'high-protein' }, expect: { resMacroProtein: '200 g', resMacroCarbs: '150 g', resMacroFat: '67 g' } },
+    invalid: { set: { macroCalories: '100' }, primary: 'resMacroProtein' }
   }
 
 ];

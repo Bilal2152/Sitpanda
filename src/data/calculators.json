@@ -86,9 +86,9 @@
       "answerSummary": "1 Kanal equals 20 Marlas. Convert Marla, Kanal, Square Feet, Square Yards (Gaj), and Acres instantly across 272.25, 250, and 225 sq ft standards.",
       "dataDependencies": [],
       "related": [
+        "unit-converter",
         "mortgage-calculator",
-        "electricity-bill-pakistan",
-        "solar-savings-pakistan"
+        "electricity-bill-pakistan"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -261,8 +261,8 @@
       "dataDependencies": [],
       "related": [
         "emi-calculator",
-        "mortgage-calculator",
-        "compound-interest-calculator"
+        "auto-loan-calculator",
+        "mortgage-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -329,9 +329,9 @@
       "answerSummary": "Buying at PKR 800 and selling at PKR 1,000 gives PKR 200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
       "dataDependencies": [],
       "related": [
+        "gst-vat-calculator",
         "discount-calculator",
-        "percentage-calculator",
-        "savings-goal-calculator"
+        "percentage-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -405,24 +405,24 @@
     {
       "slug": "auto-loan-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🚗",
-      "title": "Auto Loan Calculator",
+      "title": "Auto Loan Calculator Pakistan — Car EMI & Down Payment",
       "shortTitle": "Auto Loan",
-      "metaDescription": "Estimate monthly car loan payments including down payment, trade-in value, and interest rate.",
+      "metaDescription": "Free car loan calculator: a PKR 4,000,000 car with 20% down at 18% over 60 months costs PKR 81,259 a month. See loan, interest and total cost.",
       "keywords": [
         "car loan calculator",
         "auto finance"
       ],
-      "answerSummary": "Calculate monthly car payments and total interest after subtracting down payment and trade-in value.",
+      "answerSummary": "A PKR 4,000,000 car with 20% down (PKR 800,000) leaves a PKR 3,200,000 loan. At 18% over 60 months the monthly payment is PKR 81,259 and total interest PKR 1,675,538.",
       "dataDependencies": [],
       "related": [
         "emi-calculator",
         "loan-calculator",
-        "fuel-cost-calculator"
+        "petrol-cost-pakistan"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "simple-interest-calculator",
@@ -607,25 +607,25 @@
     {
       "slug": "gst-vat-calculator",
       "silo": "finance",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🧮",
-      "title": "GST / VAT & Sales Tax Calculator",
-      "shortTitle": "GST / VAT",
-      "metaDescription": "Add or extract GST, VAT, or sales tax from any net or gross invoice price.",
+      "title": "GST Calculator Pakistan — Add or Remove 18% Sales Tax",
+      "shortTitle": "GST / Sales Tax",
+      "metaDescription": "Free GST calculator for Pakistan: add 18% sales tax to PKR 10,000 for PKR 11,800, or extract tax from a tax-inclusive price. Any rate, instant result.",
       "keywords": [
         "gst calculator",
         "vat inclusive exclusive",
         "sales tax"
       ],
-      "answerSummary": "Instantly calculate tax-inclusive and tax-exclusive prices for any GST, VAT, or sales tax percentage.",
+      "answerSummary": "Adding Pakistan’s standard 18% GST to PKR 10,000 gives PKR 1,800 tax and a PKR 11,800 total. To extract tax from PKR 11,800, divide by 1.18 to get PKR 10,000 before tax.",
       "dataDependencies": [],
       "related": [
         "profit-margin-calculator",
         "discount-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "bmi-calculator",
@@ -644,9 +644,9 @@
       "answerSummary": "BMI is calculated as weight in kilograms divided by height in meters squared (kg/m²), categorizing adults from underweight to obese.",
       "dataDependencies": [],
       "related": [
-        "bmr-calculator",
-        "calorie-calculator",
-        "age-calculator"
+        "ideal-weight-calculator",
+        "body-fat-calculator",
+        "bmr-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -667,9 +667,9 @@
       "answerSummary": "Daily maintenance calories (TDEE) equal BMR from the Mifflin-St Jeor equation multiplied by an activity factor; a 500 kcal daily deficit loses ~0.5 kg/week.",
       "dataDependencies": [],
       "related": [
+        "macro-calculator",
         "bmr-calculator",
-        "bmi-calculator",
-        "age-calculator"
+        "bmi-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -698,47 +698,47 @@
     {
       "slug": "macro-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🥗",
-      "title": "Macronutrient (Protein, Carbs, Fat) Calculator",
-      "shortTitle": "Macro Calculator",
-      "metaDescription": "Split your daily calories into optimal grams of protein, carbohydrates, and healthy fats.",
+      "title": "Macro Calculator — Protein, Carbs & Fat Grams per Day",
+      "shortTitle": "Macros",
+      "metaDescription": "Free macro calculator: at 2,500 kcal with a balanced 30/40/30 split you need 188 g protein, 250 g carbs and 83 g fat daily. Three goal presets.",
       "keywords": [
         "macro calculator",
         "protein intake",
         "keto macros"
       ],
-      "answerSummary": "Convert your daily calorie target into exact daily grams of protein, carbs, and fats based on your fitness goal.",
+      "answerSummary": "At 2,500 kcal per day with a balanced 30/40/30 split, your macros are 188 g protein, 250 g carbs and 83 g fat. High-protein and low-carb presets are included.",
       "dataDependencies": [],
       "related": [
         "calorie-calculator",
         "bmr-calculator",
         "body-fat-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "body-fat-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "💪",
-      "title": "Body Fat Percentage Calculator (US Navy Method)",
-      "shortTitle": "Body Fat",
-      "metaDescription": "Estimate body fat percentage and lean body mass using waist, neck, hip, and height measurements.",
+      "title": "Body Fat Calculator — US Navy Method (Men & Women)",
+      "shortTitle": "Body Fat %",
+      "metaDescription": "Free body fat percentage calculator using the US Navy tape method: a man 173 cm, waist 85 cm, neck 38 cm is about 17.3% body fat. Instant category.",
       "keywords": [
         "body fat calculator",
         "navy body fat formula"
       ],
-      "answerSummary": "Estimate your body fat percentage, fat mass, and lean mass using standard tape measurements.",
+      "answerSummary": "By the US Navy method, a man who is 173 cm tall with an 85 cm waist and 38 cm neck has about 17.3% body fat, in the average range. It is an estimate, not a medical measurement.",
       "dataDependencies": [],
       "related": [
         "bmi-calculator",
-        "ideal-weight-calculator",
-        "calorie-calculator"
+        "bmr-calculator",
+        "ideal-weight-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "bmr-calculator",
@@ -757,32 +757,32 @@
       "dataDependencies": [],
       "related": [
         "calorie-calculator",
-        "bmi-calculator",
-        "age-calculator"
+        "macro-calculator",
+        "bmi-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ideal-weight-calculator",
       "silo": "health",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "📏",
-      "title": "Ideal Body Weight Calculator",
+      "title": "Ideal Body Weight Calculator — Healthy Weight Range",
       "shortTitle": "Ideal Weight",
-      "metaDescription": "Find your healthy target weight range based on height and gender using Devine, Robinson, and BMI formulas.",
+      "metaDescription": "Free ideal weight calculator: at 173 cm a healthy weight range is 55.4 to 74.5 kg (BMI 18.5-24.9), with Devine, Robinson, Miller and Hamwi estimates.",
       "keywords": [
         "ideal weight",
         "healthy weight for height"
       ],
-      "answerSummary": "Compare ideal weight estimates across Devine, Robinson, Miller, and healthy BMI range formulas.",
+      "answerSummary": "At 173 cm, the healthy BMI weight range is 55.4 to 74.5 kg. Classic formulas estimate ideal weight near 67 to 70 kg for a man of this height.",
       "dataDependencies": [],
       "related": [
         "bmi-calculator",
         "body-fat-calculator",
-        "calorie-calculator"
+        "bmr-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "water-intake-calculator",
@@ -913,8 +913,8 @@
       "dataDependencies": [],
       "related": [
         "discount-calculator",
-        "average-calculator",
-        "profit-margin-calculator"
+        "gst-vat-calculator",
+        "fraction-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -935,9 +935,9 @@
       "answerSummary": "The numbers 10, 20, 30, 40 and 50 have a mean of 30, a median of 30, no mode, a sum of 150 and a range of 40. Paste any comma-separated list to get all six instantly.",
       "dataDependencies": [],
       "related": [
+        "fraction-calculator",
         "percentage-calculator",
-        "date-difference-calculator",
-        "bmi-calculator"
+        "date-difference-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -966,24 +966,24 @@
     {
       "slug": "fraction-calculator",
       "silo": "math",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "➗",
-      "title": "Fraction Calculator & Simplifier",
-      "shortTitle": "Fraction Calc",
-      "metaDescription": "Add, subtract, multiply, divide, and simplify fractions with step-by-step decimal conversion.",
+      "title": "Fraction Calculator — Add, Subtract, Multiply, Divide",
+      "shortTitle": "Fractions",
+      "metaDescription": "Fraction calculator with simplified answers: 3/4 + 5/6 = 19/12, or 1 7/12 as a mixed number (1.5833). Add, subtract, multiply and divide fractions.",
       "keywords": [
         "fraction calculator",
         "simplify fractions"
       ],
-      "answerSummary": "Solve fraction arithmetic and automatically reduce answers to simplest form and decimal equivalents.",
+      "answerSummary": "3/4 + 5/6 = 19/12, which is 1 7/12 as a mixed number and 1.5833 as a decimal. Results are always simplified to lowest terms.",
       "dataDependencies": [],
       "related": [
+        "average-calculator",
         "percentage-calculator",
-        "ratio-calculator",
-        "average-calculator"
+        "discount-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "ratio-calculator",
@@ -1157,9 +1157,9 @@
       "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days — 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
       "dataDependencies": [],
       "related": [
+        "working-days-calculator",
         "age-calculator",
-        "average-calculator",
-        "salary-calculator"
+        "average-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1189,24 +1189,24 @@
     {
       "slug": "working-days-calculator",
       "silo": "date",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🗓️",
-      "title": "Business & Working Days Calculator",
+      "title": "Working Days Calculator — Business Days Between Dates",
       "shortTitle": "Working Days",
-      "metaDescription": "Count weekdays (Monday–Friday) between two dates excluding weekends.",
+      "metaDescription": "Free working days calculator: December 2026 has 23 working days excluding weekends (31 total days, 8 weekend days). Subtract public holidays too.",
       "keywords": [
         "business days calculator",
         "working days between dates"
       ],
-      "answerSummary": "Calculate total working weekdays between two dates automatically excluding Saturday and Sunday.",
+      "answerSummary": "December 2026 has 23 working days: 31 total days minus 8 weekend days. Enter a holiday count to subtract public holidays from the result.",
       "dataDependencies": [],
       "related": [
         "date-difference-calculator",
-        "time-calculator",
+        "age-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "countdown-calculator",
@@ -1279,26 +1279,26 @@
     {
       "slug": "unit-converter",
       "silo": "everyday",
-      "published": false,
+      "published": true,
       "featured": false,
       "icon": "🔄",
-      "title": "All-in-One Unit Converter (Length, Weight, Temp & Area)",
+      "title": "Unit Converter — Length, Weight, Temperature & More",
       "shortTitle": "Unit Converter",
-      "metaDescription": "Convert meters, feet, inches, kilometers, miles, kg, pounds, Celsius, Fahrenheit, and square feet.",
+      "metaDescription": "Free unit converter for length, weight, temperature, area, volume and speed: 100 km equals 62.1371 miles. Exact constants, instant two-way conversion.",
       "keywords": [
         "unit converter",
         "kg to lbs",
         "cm to inches",
         "celsius to fahrenheit"
       ],
-      "answerSummary": "Convert measurement units across length, weight, temperature, area, and speed instantly.",
+      "answerSummary": "100 kilometres equals 62.1371 miles, and 1 mile equals exactly 1.609344 km. Convert length, weight, temperature, area, volume and speed with exact constants.",
       "dataDependencies": [],
       "related": [
         "marla-kanal-converter",
         "tola-gold-converter",
-        "cooking-converter"
+        "discount-calculator"
       ],
-      "lastReviewed": "2026-12-02"
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "discount-calculator",
