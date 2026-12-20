@@ -20,7 +20,6 @@
         'resSalWeekly', 'resSalDaily', 'resSalHourly'
       ]);
     }
-    C.clearError();
     const { amount, hoursPerWeek, daysPerWeek } = v.values;
 
     const annualHours = hoursPerWeek * 52;
@@ -54,6 +53,13 @@
     const weekly = yearly / 52;
     const daily = annualDays > 0 ? yearly / annualDays : 0;
     const hourly = annualHours > 0 ? yearly / annualHours : 0;
+    if (!U.isFiniteResult(yearly, monthly, biweekly, weekly, daily, hourly)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resSalYearly', 'resSalMonthly', 'resSalBiweekly',
+        'resSalWeekly', 'resSalDaily', 'resSalHourly'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resSalYearly').textContent = fmtMoney(yearly, curr, 0);
     document.getElementById('resSalMonthly').textContent = fmtMoney(monthly, curr, 0);

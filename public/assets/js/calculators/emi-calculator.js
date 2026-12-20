@@ -28,6 +28,19 @@
         'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
       ]);
     }
+    // Years must convert to whole months, at least 1: 0.04y used to
+    // round to 0 months and silently show USD 0.
+    let totalMonths;
+    if (tenureUnit === 'years') {
+      const term = U.termMonths(rawTenure, 'the loan tenure');
+      if (term.error) return C.showError(term.error, [
+        'resEmiMonthly', 'resEmiPrincipal', 'resEmiInterest',
+        'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
+      ]);
+      totalMonths = term.months;
+    } else {
+      totalMonths = rawTenure;
+    }
     if (rawTenure > (tenureUnit === 'years' ? 50 : 600)) {
       return C.showError(
         tenureUnit === 'years'
@@ -37,9 +50,6 @@
          'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths']
       );
     }
-    C.clearError();
-
-    const totalMonths = tenureUnit === 'years' ? Math.round(rawTenure * 12) : Math.round(rawTenure);
     const monthlyRate = annualRate / 100 / 12;
 
     const principalLabel = document.getElementById('emiPrincipalLabel');
@@ -55,7 +65,7 @@
     if (tenureLabel) {
       tenureLabel.textContent =
         tenureUnit === 'years'
-          ? `${U.formatNumber(rawTenure, 0)} ${rawTenure === 1 ? 'Year' : 'Years'} (${totalMonths} ${totalMonths === 1 ? 'mo' : 'mos'})`
+          ? `${Number(rawTenure.toFixed(2))} ${rawTenure === 1 ? 'Year' : 'Years'} (${totalMonths} ${totalMonths === 1 ? 'mo' : 'mos'})`
           : `${totalMonths} ${totalMonths === 1 ? 'Month' : 'Months'}`;
     }
 
@@ -71,6 +81,13 @@
     const totalPayable = emi * totalMonths;
     const totalInterest = Math.max(0, totalPayable - principal);
     const interestShare = totalPayable > 0 ? (totalInterest / totalPayable) * 100 : 0;
+    if (!U.isFiniteResult(emi, totalPayable, totalInterest, interestShare)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resEmiMonthly', 'resEmiPrincipal', 'resEmiInterest',
+        'resEmiTotal', 'resEmiInterestShare', 'resEmiMonths'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resEmiMonthly').textContent = U.formatCurrency(emi, currency, 0);
     document.getElementById('resEmiPrincipal').textContent = U.formatCurrency(principal, currency, 0);

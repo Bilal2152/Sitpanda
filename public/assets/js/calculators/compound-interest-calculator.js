@@ -21,8 +21,14 @@
         'resCiTotalPrincipal', 'resCiInterestEarned', 'resCiApy'
       ]);
     }
-    C.clearError();
     const { principal, monthlyAdd, annualRate, years } = v.values;
+    const term = U.termMonths(years, 'the investment period');
+    if (term.error) {
+      return C.showError(term.error, [
+        'resCiFutureValue', 'resCiInitial', 'resCiContributions',
+        'resCiTotalPrincipal', 'resCiInterestEarned', 'resCiApy'
+      ]);
+    }
     const compFreq = Math.max(1, U.num(document.getElementById('ciCompoundFreq').value, 12));
 
     const pLabel = document.getElementById('ciPrincipalLabel');
@@ -35,10 +41,10 @@
     if (rLabel) rLabel.textContent = `${U.formatNumber(annualRate, 1)}%`;
 
     const yLabel = document.getElementById('ciYearsLabel');
-    if (yLabel) yLabel.textContent = `${U.formatNumber(years, 0)} ${years === 1 ? 'Year' : 'Years'}`;
+    if (yLabel) yLabel.textContent = `${Number(years.toFixed(2))} ${years === 1 ? 'Year' : 'Years'}`;
 
     const r = annualRate / 100;
-    const totalMonths = Math.round(years * 12);
+    const totalMonths = term.months;
 
     // Effective annual yield (APY)
     const apy = r > 0 ? (Math.pow(1 + r / compFreq, compFreq) - 1) * 100 : 0;
@@ -56,6 +62,13 @@
     const totalContributions = monthlyAdd * totalMonths;
     const totalPrincipal = principal + totalContributions;
     const interestEarned = Math.max(0, futureValue - totalPrincipal);
+    if (!U.isFiniteResult(futureValue, totalContributions, totalPrincipal, interestEarned, apy)) {
+      return C.showError(U.OVERFLOW_ERROR, [
+        'resCiFutureValue', 'resCiInitial', 'resCiContributions',
+        'resCiTotalPrincipal', 'resCiInterestEarned', 'resCiApy'
+      ]);
+    }
+    C.clearError();
 
     document.getElementById('resCiFutureValue').textContent = U.formatCurrency(futureValue, currency, 0);
     document.getElementById('resCiInitial').textContent = U.formatCurrency(principal, currency, 0);

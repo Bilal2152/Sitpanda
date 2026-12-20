@@ -1045,7 +1045,7 @@ async function main() {
 
   // F-02 overflow guard: non-finite results format as em dash, never 0.
   {
-    const env = await runCalculator('emi-calculator');
+    let env = await runCalculator('emi-calculator');
     const U = env.sandbox.SitPandaUtils || env.sandbox.window.SitPandaUtils;
     check('utils', 'formatNumber(Infinity)', U.formatNumber(Infinity), '\u2014');
     check('utils', 'formatCurrency(NaN)', U.formatCurrency(NaN, 'USD'), '\u2014');
@@ -1222,6 +1222,198 @@ async function main() {
     // Zero side errors and blanks (page-documented behaviour).
     env.drive({ ratioA: '0', ratioB: '2', ratioC: '1' });
     check('ratio', 'zero side blanks', env.text('resRatioPrimary'), '—');
+  }
+
+
+  // Batch 2 audit fixes (2026-12-20): finiteness/overflow guards,
+  // sub-month term validation, BMR/calorie loss-target floors.
+  console.log('\nbatch2-audit-regressions');
+  {
+    // Overflow must show a visible error and blank results — never a
+    // NaN/Infinity leak, a partial "—" with no error, or stale results.
+    const overflowCases = [
+      ['quadratic-equation-solver', { quadA: '5e-324', quadB: '1', quadC: '1' }, 'resQuadRoots'],
+      ['gpa-calculator', { gpaInput: 'A ' + '9'.repeat(400) }, 'resGpaPrimary'],
+      ['average-calculator', { avgInput: '1e308, 1e308' }, 'resAvgMean'],
+      ['standard-deviation-calculator', { sdInput: '1e200, 2e200' }, 'resSdPop'],
+      ['triangle-calculator', { triA: '1e200', triB: '1e200', triC: '1e200' }, 'resTriArea'],
+      ['triangle-calculator', { triA: '1e-200', triB: '1e-200', triC: '1e-200' }, 'resTriArea'],
+      ['percentage-calculator', { pctValA: '1e308', pctValB: '1e308' }, 'resPctMain'],
+      ['compound-interest-calculator', { ciPrincipal: '1e308' }, 'resCiFutureValue'],
+      ['mortgage-calculator', { homePrice: '1e308' }, 'resMortTotalMonthly'],
+      ['salary-calculator', { salAmount: '1e308' }, 'resSalYearly'],
+      ['simple-interest-calculator', { siPrincipal: '1e308' }, 'resSiTotal'],
+      ['emi-calculator', { emiPrincipal: '1e308', emiRate: '50', emiTenure: '50', emiTenureUnit: 'years' }, 'resEmiMonthly'],
+      ['loan-calculator', { loanAmount: '1e308', loanRate: '50', loanTermYears: '50' }, 'resLoanMonthly'],
+      ['refinance-calculator', { rfBalance: '1e308' }, 'resRfSaving'],
+      ['mortgage-payoff-calculator', { mpBalance: '1e308', mpRate: '50', mpYears: '50', mpExtra: '1e308' }, 'resMpSaved'],
+      ['auto-loan-calculator', { autoPrice: '1e308', autoRate: '50', autoTerm: '120' }, 'resAutoMonthly'],
+      ['savings-goal-calculator', { saveTarget: '1e308', saveSaved: '1e308', saveMonths: '600', saveReturn: '50' }, 'resSaveMonthly'],
+      ['inflation-calculator', { infAmount: '1e308' }, 'resInfFutureCost'],
+      ['retirement-calculator', { retSavings: '1e308' }, 'resRetCorpus'],
+      ['investment-return-calculator', { roiInitial: '5e-324' }, 'resRoiPercent'],
+      ['profit-margin-calculator', { pmCost: '5e-324' }, 'resPmProfit'],
+      ['income-tax-calculator', { taxIncome: '1e308' }, 'resTaxTax'],
+      ['currency-converter', { fxRate: '5e-324' }, 'resFxConverted'],
+      ['bmi-calculator', { bmiHeightCm: '1e308' }, 'resBmiValue'],
+      ['running-pace-calculator', { rpDistance: '5e-324' }, 'resRpPaceKm'],
+      ['concrete-calculator', { ccYield: '5e-324' }, 'resCcVolume'],
+      ['aspect-ratio-calculator', { arHeight: '5e-324' }, 'resArRatio'],
+      ['break-even-calculator', { beFixed: '1e308' }, 'resBeUnits'],
+      ['fuel-cost-calculator', { fuelEfficiency: '5e-324' }, 'resFuelCost'],
+      ['unit-converter', { unitValue: '1e308' }, 'resUnitPrimary'],
+      ['cooking-converter', { cookValue: '1e308' }, 'resCookPrimary'],
+      ['gst-vat-calculator', { gstAmount: '1e308', gstRate: '100' }, 'resGstPrimary'],
+      ['tip-calculator', { tipBill: '1e308', tipPercent: '100' }, 'resTipPerPerson'],
+      ['solar-savings-calculator', { solMonthlyUnits: '1e308' }, 'resSolSize'],
+      ['zakat-calculator', { zakatSilverPerGram: '1e308' }, 'resZakatNisab'],
+      ['debt-payoff-calculator', { ccBalance: '1e308' }, 'resCcTime']
+    ];
+    for (const [slug, set, primary] of overflowCases) {
+      const env = await runCalculator(slug);
+      env.drive(set);
+      await settle();
+      check(slug, `overflow blanks ${primary}`, env.text(primary), '—');
+      check(slug, 'overflow shows error', String(env.errorText().length > 0), 'true');
+    }
+  }
+  {
+    // Average: 200,000 distinct values used to throw RangeError from
+    // Math.max(...values) and leave stale results. Mean/median of
+    // 0..199,999 are both 99,999.5; no mode.
+    const env = await runCalculator('average-calculator');
+    env.drive({ avgInput: Array.from({ length: 200000 }, (_, i) => i).join(',') });
+    check('average', '200k count', env.text('resAvgCount'), '200,000');
+    check('average', '200k mean', env.text('resAvgMean'), '99,999.50');
+    check('average', '200k mode', env.text('resAvgMode'), 'No mode');
+    check('average', '200k no error', env.errorText(), '');
+    // Identical huge values: scaled std-dev is exactly 0, no error.
+    const env2 = await runCalculator('standard-deviation-calculator');
+    env2.drive({ sdInput: '1e308, 1e308' });
+    check('std-dev', 'identical huge sigma', env2.text('resSdPop'), '0.00');
+    check('std-dev', 'identical huge no error', env2.errorText(), '');
+    // Scaled triangle: 3-4-5 at 1e150 keeps exact angles.
+    const env3 = await runCalculator('triangle-calculator');
+    env3.drive({ triA: '3e150', triB: '4e150', triC: '5e150' });
+    check('triangle', 'scaled angles', env3.text('resTriAngles'), '36.87° / 53.13° / 90.00°');
+    check('triangle', 'scaled type', env3.text('resTriType'), 'Right scalene');
+  }
+  {
+    // Core safety net: exceptions and leaks blank + error; an em dash
+    // used as punctuation is not an overflow dash.
+    let env = await runCalculator('emi-calculator');
+    const C = env.sandbox.SitPandaCalc;
+    C.guarded(() => { throw new RangeError('Maximum call stack size exceeded'); })();
+    check('core', 'guard exception blanks', env.text('resEmiMonthly'), '—');
+    check('core', 'guard exception errors', String(env.errorText().length > 0), 'true');
+    C.clearError();
+    C.guarded(() => { env.document.getElementById('resEmiMonthly').textContent = 'NaN'; })();
+    check('core', 'guard leak blanks', env.text('resEmiMonthly'), '—');
+    env = await runCalculator('emi-calculator');
+    env.sandbox.SitPandaCalc.guarded(() => { env.document.getElementById('resEmiMonthly').textContent = 'Never — no monthly saving'; })();
+    check('core', 'guard punctuation dash kept', env.text('resEmiMonthly'), 'Never — no monthly saving');
+    check('core', 'guard punctuation no error', env.errorText(), '');
+    const U = env.sandbox.SitPandaUtils;
+    check('utils', 'termMonths 0.04y errors', String(U.termMonths(0.04).error !== null), 'true');
+    check('utils', 'termMonths 0.1y errors', String(U.termMonths(0.1).error !== null), 'true');
+    check('utils', 'termMonths 2.5y months', String(U.termMonths(2.5).months), '30');
+  }
+  {
+    // Sub-month / non-whole-month terms error and blank, never USD 0.
+    const termCases = [
+      ['emi-calculator', { emiTenureUnit: 'years', emiTenure: '0.04' }, 'resEmiMonthly'],
+      ['mortgage-calculator', { mortTermYears: '0.04' }, 'resMortTotalMonthly'],
+      ['compound-interest-calculator', { ciYears: '0.04' }, 'resCiFutureValue'],
+      ['mortgage-payoff-calculator', { mpYears: '0.04' }, 'resMpSaved'],
+      ['refinance-calculator', { rfCurYears: '0.04' }, 'resRfSaving'],
+      ['refinance-calculator', { rfNewYears: '0.04' }, 'resRfSaving'],
+      ['loan-calculator', { loanTermYears: '0.04' }, 'resLoanMonthly'],
+      ['loan-calculator', { loanTermYears: '0.1' }, 'resLoanMonthly'],
+      ['retirement-calculator', { retAge: '30', retRetireAge: '30.01' }, 'resRetCorpus']
+    ];
+    for (const [slug, set, primary] of termCases) {
+      const env = await runCalculator(slug);
+      env.drive(set);
+      await settle();
+      check(slug, `sub-month term blanks ${primary}`, env.text(primary), '—');
+      check(slug, 'sub-month term shows error', String(env.errorText().includes('whole number of months')), 'true');
+    }
+    // Whole-month decimal years still work, with honest labels.
+    // EMI 500,000 at 16% over 30 months = 20,331.04 -> 20,331.
+    let env = await runCalculator('emi-calculator');
+    env.drive({ emiTenureUnit: 'years', emiTenure: '2.5' });
+    check('emi', '2.5y monthly', env.text('resEmiMonthly'), 'USD 20,331');
+    check('emi', '2.5y months', env.text('resEmiMonths'), '30 Months');
+    check('emi', '2.5y label', env.text('emiTenureLabel'), '2.5 Years (30 mos)');
+    // Mortgage 300,000 loan at 6.5% over 3 months = 101,085.28 -> 101,085.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ mortTermYears: '0.25' });
+    check('mortgage', '0.25y monthly', env.text('resMortTotalMonthly'), 'USD 101,085');
+    // Compound 0.5y: contributions 10,000 x 6 = 60,000.
+    env = await runCalculator('compound-interest-calculator');
+    env.drive({ ciYears: '0.5' });
+    check('compound', '0.5y contributions', env.text('resCiContributions'), 'USD 60,000');
+    // Loan 25,000 at 11% over 3 months = 8,486.58 -> 8,487, payoff 3 months.
+    env = await runCalculator('loan-calculator');
+    env.drive({ loanTermYears: '0.25' });
+    check('loan', '0.25y monthly', env.text('resLoanMonthly'), 'USD 8,487');
+    check('loan', '0.25y payoff', env.text('resLoanPayoffTime'), '3 Months (0.3 yrs)');
+    // Retirement fractional ages with a whole-month gap still work.
+    env = await runCalculator('retirement-calculator');
+    env.drive({ retAge: '30.5', retRetireAge: '65' });
+    check('retirement', '34.5y gap label', env.text('resRetYears'), '34.5 years');
+    check('retirement', '34.5y gap no error', env.errorText(), '');
+  }
+  {
+    // BMR loss floor: default man sedentary BMR 1,656, TDEE 1,988;
+    // TDEE-500 = 1,488 was below BMR and the 1,500 floor. Now floored
+    // at BMR 1,656 with a minimum-recommended note (deficit ~331).
+    let env = await runCalculator('bmr-calculator');
+    check('bmr', 'default loss unfloored', env.text('resBmrLoss'), '2,067 kcal/day');
+    check('bmr', 'default note empty', env.text('bmrLossNote'), '');
+    env.drive({ bmrActivity: '1.2' });
+    check('bmr', 'sedentary maintenance', env.text('resBmrTdee'), '1,988 kcal/day');
+    check('bmr', 'sedentary loss floored at BMR', env.text('resBmrLoss'), '1,656 kcal/day');
+    check('bmr', 'sedentary note minimum', String(env.text('bmrLossNote').includes('Minimum recommended')), 'true');
+    check('bmr', 'sedentary note deficit', String(env.text('bmrLossNote').includes('331 kcal/day')), 'true');
+    // Woman 60y 50kg 150cm sedentary: BMR 977, TDEE 1,172; floor 1,200
+    // is above maintenance, so loss = maintenance, no deficit shown.
+    env = await runCalculator('bmr-calculator');
+    env.drive({ bmrSex: 'female', bmrAge: '60', bmrWeight: '50', bmrHeight: '150', bmrActivity: '1.2' });
+    check('bmr', 'small woman loss = maintenance', env.text('resBmrLoss'), '1,172 kcal/day');
+    check('bmr', 'small woman note no deficit', String(env.text('bmrLossNote').includes('no calorie deficit')), 'true');
+    // Boundary woman 100y 20kg 100cm sedentary: TDEE 197; loss was
+    // -303 kcal/day, now 197 (maintenance), never negative.
+    env = await runCalculator('bmr-calculator');
+    env.drive({ bmrSex: 'female', bmrAge: '100', bmrWeight: '20', bmrHeight: '100', bmrActivity: '1.2' });
+    check('bmr', 'boundary loss never negative', env.text('resBmrLoss'), '197 kcal/day');
+  }
+  {
+    // Calorie floor labels must not lie when the floor binds.
+    let env = await runCalculator('calorie-calculator');
+    check('calorie', 'default mild', env.text('resCalMildLoss'), '2,069 kcal/day');
+    check('calorie', 'default steady', env.text('resCalLoss'), '1,819 kcal/day');
+    check('calorie', 'default gain', env.text('resCalGain'), '2,819 kcal/day');
+    check('calorie', 'default note empty', env.text('calLossNote'), '');
+    // Woman 60y 50kg 150cm sedentary: maintain/mild/steady all 1,172.
+    env = await runCalculator('calorie-calculator');
+    env.drive({ calGender: 'female', calAge: '60', calWeight: '50', calHeight: '150', calActivity: '1.2' });
+    check('calorie', 'floored maintain', env.text('resCalMaintain'), '1,172 kcal/day');
+    check('calorie', 'floored mild = maintain', env.text('resCalMildLoss'), '1,172 kcal/day');
+    check('calorie', 'floored steady = maintain', env.text('resCalLoss'), '1,172 kcal/day');
+    check('calorie', 'floored note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
+    // Man 70y 55kg 160cm sedentary: maintain 1,446, floor 1,500 binds.
+    env = await runCalculator('calorie-calculator');
+    env.drive({ calGender: 'male', calAge: '70', calWeight: '55', calHeight: '160', calActivity: '1.2' });
+    check('calorie', 'man70 maintain', env.text('resCalMaintain'), '1,446 kcal/day');
+    check('calorie', 'man70 steady floored', env.text('resCalLoss'), '1,446 kcal/day');
+    check('calorie', 'man70 note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
+    // Age-10 case: maintain 1,623, mild/steady held at 1,500 floor.
+    env = await runCalculator('calorie-calculator');
+    env.drive({ calGender: 'male', calAge: '10', calWeight: '35', calHeight: '140', calActivity: '1.375' });
+    check('calorie', 'age10 maintain', env.text('resCalMaintain'), '1,623 kcal/day');
+    check('calorie', 'age10 steady at floor', env.text('resCalLoss'), '1,500 kcal/day');
+    check('calorie', 'age10 note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

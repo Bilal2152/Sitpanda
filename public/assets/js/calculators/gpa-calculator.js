@@ -1,4 +1,5 @@
 (function initGpaCalculator() {
+  const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
   const IDS = ['resGpaPrimary', 'resGpaCredits', 'resGpaPoints', 'resGpaCourses', 'resGpaStanding'];
   const POINTS = {
@@ -34,10 +35,16 @@
       if (!(cr > 0)) {
         return C.showError(`Credits must be greater than zero in "${line}".`, IDS);
       }
+      if (!Number.isFinite(cr)) {
+        return C.showError(U.OVERFLOW_ERROR, IDS);
+      }
       points += POINTS[grade] * cr;
       credits += cr;
     }
     const gpa = points / credits;
+    if (!U.isFiniteResult(gpa, points, credits)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
     C.clearError();
     document.getElementById('resGpaPrimary').textContent = gpa.toFixed(2);
     document.getElementById('resGpaCredits').textContent =

@@ -12,12 +12,15 @@
       contrib: ['roiContrib', { label: 'the additional contributions', min: 0 }]
     });
     if (!v.ok) return C.showError(v.error, IDS);
-    C.clearError();
     const { initial, final, years, contrib } = v.values;
     const invested = initial + contrib;
     const profit = final - invested;
     const roi = (profit / invested) * 100;
     const cagr = (Math.pow(final / invested, 1 / years) - 1) * 100;
+    if (!U.isFiniteResult(invested, profit, roi, cagr)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resRoiPercent').textContent = `${U.formatNumber(roi, 2)}%`;
     document.getElementById('resRoiCagr').textContent = `${U.formatNumber(cagr, 2)}%`;
     document.getElementById('resRoiProfit').textContent = money(profit);

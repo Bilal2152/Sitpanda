@@ -22,7 +22,6 @@
     if (!brackets.length) return C.showError('Enter at least one tax bracket, for example "0 0".', IDS);
     brackets.sort((a, b) => a.threshold - b.threshold);
     if (brackets[0].threshold !== 0) return C.showError('The first bracket must start at threshold 0 so all income is covered.', IDS);
-    C.clearError();
     const { income, deductions } = v.values;
     const taxable = Math.max(0, income - deductions);
     let tax = 0, marginal = brackets[0].rate;
@@ -31,9 +30,14 @@
       const end = i + 1 < brackets.length ? brackets[i + 1].threshold : Infinity;
       if (taxable > start) { tax += (Math.min(taxable, end) - start) * brackets[i].rate / 100; marginal = brackets[i].rate; }
     }
+    const effective = income > 0 ? tax / income * 100 : 0;
+    if (!U.isFiniteResult(taxable, tax, effective, income - tax)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resTaxTax').textContent = U.formatCurrency(tax, cur, 0);
     document.getElementById('resTaxTaxable').textContent = U.formatCurrency(taxable, cur, 0);
-    document.getElementById('resTaxEffective').textContent = income > 0 ? `${(tax / income * 100).toFixed(2)}%` : '0.00%';
+    document.getElementById('resTaxEffective').textContent = `${U.formatNumber(effective, 2)}%`;
     document.getElementById('resTaxMarginal').textContent = `${marginal}%`;
     document.getElementById('resTaxTakeHome').textContent = U.formatCurrency(income - tax, cur, 0);
   }

@@ -12,12 +12,15 @@
     if (!v.ok) return C.showError(v.error, IDS);
     const { fixed, price, varCost } = v.values;
     if (price <= varCost) return C.showError('Price must be greater than variable cost per unit — otherwise every sale loses money and break-even is impossible.', IDS);
-    C.clearError();
     const margin = price - varCost, units = fixed / margin;
+    if (!U.isFiniteResult(margin, units, Math.ceil(units) * price, margin / price * 100)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resBeUnits').textContent = `${U.formatNumber(Math.ceil(units), 0)} units`;
     document.getElementById('resBeRevenue').textContent = U.formatCurrency(Math.ceil(units) * price, cur, 0);
     document.getElementById('resBeMargin').textContent = U.formatCurrency(margin, cur, 0);
-    document.getElementById('resBeRatio').textContent = `${(margin / price * 100).toFixed(2)}%`;
+    document.getElementById('resBeRatio').textContent = `${U.formatNumber(margin / price * 100, 2)}%`;
   }
   C.onAnyChange(calculate);
   C.bindCopy('copyBeResult', () => `SitPanda Break-Even\nBreak-even: ${document.getElementById('resBeUnits').textContent}\nRevenue: ${document.getElementById('resBeRevenue').textContent}\nhttps://sitpanda.com/finance/break-even-calculator/`);

@@ -15,7 +15,6 @@
     if (!Number.isInteger(v.values.passengers)) {
       return C.showError('The number of people splitting must be a whole number.', IDS);
     }
-    C.clearError();
     const { distance, efficiency, price, passengers } = v.values;
     const unit = document.getElementById('fuelEffUnit').value;
     const roundTrip = document.getElementById('fuelRoundTrip').value === 'yes';
@@ -28,6 +27,10 @@
       liters = totalDistance / efficiency;
     }
     const cost = liters * price;
+    if (!U.isFiniteResult(totalDistance, liters, cost, cost / passengers, cost / totalDistance)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resFuelCost').textContent = money(cost);
     document.getElementById('resFuelLiters').textContent = `${U.formatNumber(liters, 2)} L`;
     document.getElementById('resFuelPerPerson').textContent = money(cost / passengers);

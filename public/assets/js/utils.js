@@ -5,6 +5,30 @@ window.SitPandaUtils = {
     return values.every((value) => Number.isFinite(value));
   },
 
+  // Shared user-facing message when finite inputs overflow/underflow
+  // into a result that cannot be represented (Infinity/NaN). Calculators
+  // show this and blank every result instead of a partial "—".
+  OVERFLOW_ERROR:
+    'Those values produce a result too large to represent. Please use smaller values.',
+
+  // Convert a term in years to whole months for monthly-payment
+  // calculators. A term under 1 month, or one that is not a whole
+  // number of months (0.04y, 0.1y, 3.33y), is a validation error —
+  // never silently rounded to 0 or 1 month. Decimal years that are
+  // whole months (0.25, 0.5, 2.5) are fine.
+  // Returns { months, error } with a user-facing error or null.
+  termMonths(years, label = 'the term') {
+    const exact = years * 12;
+    const months = Math.round(exact);
+    if (!Number.isFinite(exact) || months < 1 || Math.abs(exact - months) > 1e-9) {
+      return {
+        months: NaN,
+        error: `${label} must be at least 1 month and a whole number of months (for example 0.25, 0.5, 1 or 2.5 years).`
+      };
+    }
+    return { months, error: null };
+  },
+
   // Format number with commas and fixed decimals.
   // Non-finite results (overflow, NaN) render as an em dash, never as a
   // confident-looking 0.

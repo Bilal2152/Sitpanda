@@ -15,15 +15,22 @@
     if (!v.ok) return C.showError(v.error, IDS);
     const { age, retireAge, savings, monthly, ret, inflation } = v.values;
     if (retireAge <= age) return C.showError('Retirement age must be greater than your current age.', IDS);
-    C.clearError();
-    const years = retireAge - age, n = Math.round(years * 12), r = ret / 1200;
+    const years = retireAge - age;
+    const term = U.termMonths(years, 'the time until retirement');
+    if (term.error) return C.showError(term.error, IDS);
+    const n = term.months, r = ret / 1200;
     const corpus = savings * Math.pow(1 + r, n) + (r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r));
     const contrib = savings + monthly * n;
+    const todayMoney = corpus / Math.pow(1 + inflation / 100, years);
+    if (!U.isFiniteResult(corpus, todayMoney, contrib, corpus - contrib)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     document.getElementById('resRetCorpus').textContent = U.formatCurrency(corpus, cur, 0);
-    document.getElementById('resRetToday').textContent = U.formatCurrency(corpus / Math.pow(1 + inflation / 100, years), cur, 0);
+    document.getElementById('resRetToday').textContent = U.formatCurrency(todayMoney, cur, 0);
     document.getElementById('resRetContrib').textContent = U.formatCurrency(contrib, cur, 0);
     document.getElementById('resRetGrowth').textContent = U.formatCurrency(corpus - contrib, cur, 0);
-    document.getElementById('resRetYears').textContent = `${years} years`;
+    document.getElementById('resRetYears').textContent = `${Number(years.toFixed(2))} years`;
   }
   C.onAnyChange(calculate);
   C.bindCopy('copyRetResult', () => `SitPanda Retirement Projection\nCorpus: ${document.getElementById('resRetCorpus').textContent}\nIn today's money: ${document.getElementById('resRetToday').textContent}\nhttps://sitpanda.com/finance/retirement-calculator/`);

@@ -117,13 +117,16 @@
     if (category === 'temperature' && toCelsius(value, from.value) < -273.15 - 1e-9) {
       return C.showError('That temperature is below absolute zero (−273.15 °C / −459.67 °F) and cannot exist.', IDS);
     }
-    C.clearError();
     const result = convert(value, category, from, to);
     // Temperature/Gas Mark are affine: show step size, not absolute 1.
     const reverse =
       category === 'temperature'
         ? convert(1, category, to, from) - convert(0, category, to, from)
         : convert(1, category, to, from);
+    if (!U.isFiniteResult(result, reverse)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
+    }
+    C.clearError();
     const label = document.getElementById('resCookLabel');
     if (label) label.textContent = `${trim(value)} ${from.short} in ${to.short}`;
     document.getElementById('resCookPrimary').textContent = `${primary(result)} ${to.short}`;

@@ -24,7 +24,6 @@
       if (noteEl) noteEl.style.display = 'none';
       return C.showError(v.error, RESULT_IDS);
     }
-    C.clearError();
     const { target, saved, months, annualReturn } = v.values;
 
     const r = annualReturn / 1200;
@@ -41,6 +40,11 @@
     const projected =
       futureSaved + (r === 0 ? contributions : monthly * ((growth - 1) / r));
     const interest = Math.max(0, projected - saved - contributions);
+    if (!U.isFiniteResult(futureSaved, monthly, contributions, projected, interest)) {
+      if (noteEl) noteEl.style.display = 'none';
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
 
     document.getElementById('resSaveMonthly').textContent = U.formatCurrency(monthly, currency, 0);
     document.getElementById('resSaveContrib').textContent = U.formatCurrency(contributions, currency, 0);

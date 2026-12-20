@@ -4,6 +4,8 @@
 
   function calculate() {
     const RESULT_IDS = ['resBmrValue', 'resBmrTdee', 'resBmrLoss', 'resBmrGain'];
+    const noteEl = document.getElementById('bmrLossNote');
+    if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
     const sex = document.getElementById('bmrSex').value;
     const activity = parseFloat(document.getElementById('bmrActivity').value);
 
@@ -24,9 +26,24 @@
     const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'female' ? -161 : 5);
     const tdee = bmr * activity;
 
+    // Loss target floored at the minimum recommended intake: never
+    // below BMR and never below 1,500 (men) / 1,200 (women) kcal/day
+    // without medical supervision, and never above maintenance (a
+    // floor above TDEE must not prescribe eating more to lose weight).
+    // When the floor binds, the deficit is smaller than 500 — say so.
+    const floor = Math.max(bmr, sex === 'female' ? 1200 : 1500);
+    const loss = Math.min(tdee, Math.max(floor, tdee - 500));
+    const floored = loss > tdee - 500;
+    if (noteEl && floored) {
+      noteEl.textContent = loss >= tdee
+        ? 'Minimum recommended floor applied: maintenance is already at or below the minimum recommended intake, so no calorie deficit is shown. Do not restrict intake without medical supervision.'
+        : `Minimum recommended floor applied: this target is the lowest recommended intake, so the deficit is about ${U.formatNumber(tdee - loss, 0)} kcal/day, smaller than 500. Do not eat below it without medical supervision.`;
+      noteEl.hidden = false;
+    }
+
     document.getElementById('resBmrValue').textContent = `${U.formatNumber(bmr, 0)} kcal/day`;
     document.getElementById('resBmrTdee').textContent = `${U.formatNumber(tdee, 0)} kcal/day`;
-    document.getElementById('resBmrLoss').textContent = `${U.formatNumber(tdee - 500, 0)} kcal/day`;
+    document.getElementById('resBmrLoss').textContent = `${U.formatNumber(loss, 0)} kcal/day`;
     document.getElementById('resBmrGain').textContent = `${U.formatNumber(tdee + 500, 0)} kcal/day`;
   }
 

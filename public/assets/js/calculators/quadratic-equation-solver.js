@@ -22,18 +22,26 @@
     const k = a * h * h + b * h + c;
     let roots;
     let type;
+    let rootValues;
     if (disc > 0) {
       const s = Math.sqrt(disc);
-      roots = `x = ${trim((-b + s) / (2 * a))} or x = ${trim((-b - s) / (2 * a))}`;
+      rootValues = [(-b + s) / (2 * a), (-b - s) / (2 * a)];
+      roots = `x = ${trim(rootValues[0])} or x = ${trim(rootValues[1])}`;
       type = 'Two real roots';
     } else if (disc === 0) {
+      rootValues = [h];
       roots = `x = ${trim(h)} (repeated)`;
       type = 'One repeated real root';
     } else {
-      const real = trim(h);
-      const imag = trim(Math.sqrt(-disc) / Math.abs(2 * a));
-      roots = `x = ${real} + ${imag}i or x = ${real} − ${imag}i`;
+      const imagValue = Math.sqrt(-disc) / Math.abs(2 * a);
+      rootValues = [h, imagValue];
+      roots = `x = ${trim(h)} + ${trim(imagValue)}i or x = ${trim(h)} − ${trim(imagValue)}i`;
       type = 'Two complex roots';
+    }
+    // A tiny a (e.g. 5e-324) makes the vertex/roots overflow to
+    // Infinity/NaN even when the discriminant is finite.
+    if (!U.isFiniteResult(h, k, ...rootValues)) {
+      return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
     document.getElementById('resQuadRoots').textContent = roots;

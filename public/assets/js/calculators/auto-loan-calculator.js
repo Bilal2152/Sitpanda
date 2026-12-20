@@ -26,8 +26,6 @@
     if (!Number.isInteger(term)) {
       return C.showError('Please enter the loan term as a whole number of months.', RESULT_IDS);
     }
-    C.clearError();
-
     const down = price * (downPct / 100);
     const loan = price - down;
     const r = rate / 1200;
@@ -36,6 +34,10 @@
       : (loan * r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
     const interest = monthly * term - loan;
     const totalCost = down + monthly * term;
+    if (!U.isFiniteResult(down, loan, monthly, interest, totalCost)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
 
     document.getElementById('resAutoMonthly').textContent = U.formatCurrency(monthly, currency, 0);
     document.getElementById('resAutoLoan').textContent = U.formatCurrency(loan, currency, 0);

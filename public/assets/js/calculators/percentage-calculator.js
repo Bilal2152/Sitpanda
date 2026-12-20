@@ -62,8 +62,6 @@
         RESULT_IDS
       );
     }
-    C.clearError();
-
     if (mode === 'of') {
       labelA.textContent = 'Percentage (X %)';
       suffixA.textContent = '%';
@@ -72,6 +70,10 @@
       hintEl.textContent = 'Formula: (X ÷ 100) × Y';
 
       const result = (valA / 100) * valB;
+      if (!U.isFiniteResult(result, valB + result, valB - result, valA / 100)) {
+        return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+      }
+      C.clearError();
       resLabel.textContent = `${U.formatNumber(valA, 2)}% of ${U.formatNumber(valB, 2)}`;
       resMain.textContent = U.formatNumber(result, 2);
       resAdded.textContent = U.formatNumber(valB + result, 2);
@@ -85,6 +87,10 @@
       hintEl.textContent = 'Formula: (X ÷ Y) × 100';
 
       const pct = valB !== 0 ? (valA / valB) * 100 : 0;
+      if (!U.isFiniteResult(pct, valB + valA, valB - valA, pct / 100)) {
+        return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+      }
+      C.clearError();
       resLabel.textContent = `${U.formatNumber(valA, 2)} out of ${U.formatNumber(valB, 2)}`;
       resMain.textContent = `${U.formatNumber(pct, 2)}%`;
       resAdded.textContent = U.formatNumber(valB + valA, 2);
@@ -100,6 +106,10 @@
       const diff = valB - valA;
       const pctChange = valA !== 0 ? (diff / Math.abs(valA)) * 100 : 0;
       const sign = pctChange > 0 ? '+' : '';
+      if (!U.isFiniteResult(pctChange, diff, valB / valA)) {
+        return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+      }
+      C.clearError();
       resLabel.textContent = `Change from ${U.formatNumber(valA, 2)} to ${U.formatNumber(valB, 2)}`;
       resMain.textContent = `${sign}${U.formatNumber(pctChange, 2)}%`;
       resAdded.textContent = `${diff >= 0 ? '+' : ''}${U.formatNumber(diff, 2)} (Net Diff)`;

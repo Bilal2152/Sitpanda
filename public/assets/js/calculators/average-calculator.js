@@ -31,22 +31,34 @@
       }
       values.push(Number(token));
     }
-    C.clearError();
-
     const count = values.length;
     const sum = values.reduce((acc, v) => acc + v, 0);
-    const mean = sum / count;
+    // Scaled mean/median: 1e308 + 1e308 overflows a plain sum even
+    // though the mean itself is representable.
+    let maxAbs = 0;
+    values.forEach((v) => { maxAbs = Math.max(maxAbs, Math.abs(v)); });
+    const mean = maxAbs === 0
+      ? 0
+      : maxAbs * (values.reduce((acc, v) => acc + v / maxAbs, 0) / count);
 
     const sorted = [...values].sort((a, b) => a - b);
     const mid = Math.floor(count / 2);
     const median =
-      count % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      count % 2 === 1 ? sorted[mid] : sorted[mid - 1] / 2 + sorted[mid] / 2;
 
     const range = sorted[count - 1] - sorted[0];
 
     const frequencies = new Map();
     values.forEach((v) => frequencies.set(v, (frequencies.get(v) || 0) + 1));
-    const maxFrequency = Math.max(...frequencies.values());
+    // Loop, never Math.max(...values): spreading a huge paste throws
+    // RangeError and used to leave stale results on screen.
+    let maxFrequency = 0;
+    frequencies.forEach((freq) => { maxFrequency = Math.max(maxFrequency, freq); });
+
+    if (!U.isFiniteResult(sum, mean, median, range)) {
+      return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
+    }
+    C.clearError();
     const modes =
       maxFrequency <= 1
         ? []
@@ -74,13 +86,8 @@
     if (countEl) countEl.textContent = U.formatNumber(count, 0);
   }
 
+  // onAnyChange binds input, select and textarea elements.
   C.onAnyChange(calculate);
-  // onAnyChange only binds input/select elements, so bind the textarea too.
-  const avgInput = document.getElementById('avgInput');
-  if (avgInput) {
-    avgInput.addEventListener('input', calculate);
-    avgInput.addEventListener('change', calculate);
-  }
 
   C.bindCopy('copyAvgResult', () => {
     const mean = document.getElementById('resAvgMean')?.textContent || '';
