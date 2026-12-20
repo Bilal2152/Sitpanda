@@ -3,6 +3,11 @@
   const C = window.SitPandaCalc;
 
   function calculate() {
+    const currency = document.getElementById('pmCurrency').value || 'USD';
+    ['pfxPmCost', 'pfxPmSelling'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const v = U.validateFields({
       cost: ['pmCost', { label: 'the cost price', min: 0, minExclusive: true }],
       selling: ['pmSelling', { label: 'the selling price', min: 0, minExclusive: true }]
@@ -20,7 +25,7 @@
     const markup = (profit / cost) * 100;
     const status = profit > 0 ? 'Profit' : profit < 0 ? 'Loss' : 'Break-even';
 
-    document.getElementById('resPmProfit').textContent = U.formatCurrency(profit, 'PKR', 0);
+    document.getElementById('resPmProfit').textContent = U.formatCurrency(profit, currency, 0);
     document.getElementById('resPmMargin').textContent = `${U.formatNumber(margin, 2)}%`;
     document.getElementById('resPmMarkup').textContent = `${U.formatNumber(markup, 2)}%`;
     document.getElementById('resPmStatus').textContent = status;
@@ -38,7 +43,7 @@
 
   C.bindReset(
     'resetPmForm',
-    { pmCost: 800, pmSelling: 1000 },
+    { pmCurrency: 'USD', pmCost: 800, pmSelling: 1000 },
     calculate
   );
 

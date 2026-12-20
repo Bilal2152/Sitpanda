@@ -79,7 +79,7 @@
   C.bindReset(
     'resetEmiForm',
     {
-      emiCurrency: 'PKR',
+      emiCurrency: 'USD',
       emiPrincipal: 500000,
       emiPrincipalSlider: 500000,
       emiRate: 16,

@@ -58,7 +58,7 @@
   C.bindReset(
     'resetInfForm',
     {
-      infCurrency: 'PKR',
+      infCurrency: 'USD',
       infAmount: 100000,
       infAmountSlider: 100000,
       infRate: 9.5,

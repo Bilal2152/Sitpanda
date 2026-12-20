@@ -6,9 +6,9 @@ ui: |
         <label for="salAmount">Salary / Wage Amount</label>
         <div class="input-row">
           <input type="number" id="salAmount" value="100000" min="0" step="100">
-          <select id="salCurrency" style="max-width:95px;">
-            <option value="PKR" selected>PKR</option>
-            <option value="USD">USD ($)</option>
+          <select id="salCurrency" aria-label="Salary currency" style="max-width:95px;">
+            <option value="PKR">PKR</option>
+            <option value="USD" selected>USD ($)</option>
             <option value="GBP">GBP (£)</option>
             <option value="EUR">EUR (€)</option>
             <option value="AED">AED</option>
@@ -52,28 +52,28 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Annual Gross Salary</div>
-      <div class="result-primary-value" id="resSalYearly">PKR 1,200,000</div>
+      <div class="result-primary-value" id="resSalYearly">USD 1,200,000</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Monthly Salary (÷ 12)</span>
-          <strong id="resSalMonthly">PKR 100,000</strong>
+          <strong id="resSalMonthly">USD 100,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Bi-Weekly Pay (÷ 26)</span>
-          <strong id="resSalBiweekly">PKR 46,154</strong>
+          <strong id="resSalBiweekly">USD 46,154</strong>
         </div>
         <div class="breakdown-row">
           <span>Weekly Pay (÷ 52)</span>
-          <strong id="resSalWeekly">PKR 23,077</strong>
+          <strong id="resSalWeekly">USD 23,077</strong>
         </div>
         <div class="breakdown-row">
           <span>Daily Wage (Per Working Day)</span>
-          <strong id="resSalDaily">PKR 4,615</strong>
+          <strong id="resSalDaily">USD 4,615</strong>
         </div>
         <div class="breakdown-row">
           <span>Hourly Wage Rate</span>
-          <strong id="resSalHourly">PKR 576.92</strong>
+          <strong id="resSalHourly">USD 576.92</strong>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ faqs:
 
 ## How to Use the Salary & Wage Converter
 
-1. **Enter Pay Amount & Currency:** Type your current salary or wage and choose **PKR, USD, GBP, EUR, AED, or SAR**.
+1. **Enter Pay Amount & Currency:** Type your current salary or wage and choose **USD (the default), GBP, EUR, AED, SAR, or PKR**.
 2. **Select Pay Frequency:** Pick whether your entered figure is **Hourly, Daily, Weekly, Bi-Weekly, Monthly, or Yearly**.
 3. **Adjust Weekly Schedule:** Set your **Working Hours per Week** (default `40` hours; use `48` hours if you work 6 days × 8 hours) and **Working Days per Week** (`5` or `6`).
 4. **View All 6 Pay Frequencies Instantly:** Compare hourly, daily, weekly, bi-weekly, monthly, and annual gross equivalents side by side.
@@ -117,7 +117,7 @@ From **Annual Salary**, every other period is derived consistently:
 
 ### Worked Examples
 
-- **Example 1 (Monthly to Per-Day Salary):** A monthly salary of **PKR 100,000** equals **PKR 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **PKR 4,615.38/day** and hourly rate is **PKR 576.92/hour**.
+- **Example 1 (Monthly to Per-Day Salary):** A monthly salary of **USD 100,000** equals **USD 1,200,000/year**. On a 5-day workweek (`260` working days/year), your daily rate is **USD 4,615.38/day** and hourly rate is **USD 576.92/hour**.
 - **Example 2 (Hourly to Yearly Wage):** Earning **33.03/hour** at `40` hours/week equals 33.03 × 2,080 = **68,702.40/year** (**5,725.20/month**).
 - **Example 3 (Annual to Bi-Weekly Pay):** An annual salary of **112,000/year** divided by `26` pay periods equals **4,307.69 bi-weekly**.
 
@@ -126,3 +126,9 @@ From **Annual Salary**, every other period is derived consistently:
 - Figures represent **gross pay** before income tax, pension/provident fund, or health insurance deductions.
 - Planning around your monthly pay? Estimate a fixed monthly instalment with our [EMI Calculator](/finance/emi-calculator/), or work out a monthly deposit with our [Savings Goal Calculator](/finance/savings-goal-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [U.S. Bureau of Labor Statistics (BLS)](https://www.bls.gov/) — official wage and hours statistics behind hourly/weekly/annual conversions.
+- [U.S. Department of Labor (DOL)](https://www.dol.gov/) — wage-and-hour guidance for pay-period conversions.

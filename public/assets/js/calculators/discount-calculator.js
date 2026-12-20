@@ -3,6 +3,11 @@
   const C = window.SitPandaCalc;
 
   function calculate() {
+    const currency = document.getElementById('discCurrency').value || 'USD';
+    ['pfxDiscPrice'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const v = U.validateFields({
       price: ['discPrice', { label: 'the original price', min: 0, minExclusive: true }],
       percent: ['discPercent', { label: 'the discount percentage', min: 0, max: 100 }]
@@ -19,8 +24,8 @@
     const sale = price - save;
     const multiplier = 1 - percent / 100;
 
-    document.getElementById('resDiscSale').textContent = U.formatCurrency(sale, 'PKR', 0);
-    document.getElementById('resDiscSave').textContent = U.formatCurrency(save, 'PKR', 0);
+    document.getElementById('resDiscSale').textContent = U.formatCurrency(sale, currency, 0);
+    document.getElementById('resDiscSave').textContent = U.formatCurrency(save, currency, 0);
     document.getElementById('resDiscRate').textContent = `${U.formatNumber(percent, 2)}%`;
     document.getElementById('resDiscMultiplier').textContent = `${U.formatNumber(multiplier, 2)}×`;
   }
@@ -36,7 +41,7 @@
 
   C.bindReset(
     'resetDiscForm',
-    { discPrice: 5000, discPercent: 20 },
+    { discCurrency: 'USD', discPrice: 5000, discPercent: 20 },
     calculate
   );
 

@@ -21,7 +21,7 @@ ui: |
           <span class="input-prefix">PKR</span>
           <input type="number" id="salaryInput" value="150000" min="0" step="1000">
         </div>
-        <input type="range" id="salarySlider" min="0" max="1500000" step="5000" value="150000">
+        <input type="range" id="salarySlider" aria-label="Gross Salary slider" min="0" max="1500000" step="5000" value="150000">
       </div>
 
       <div class="form-group">

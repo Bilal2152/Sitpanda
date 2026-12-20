@@ -3,9 +3,24 @@ ui: |
   <div class="calc-split">
     <div class="calc-inputs">
       <div class="form-group">
+        <label for="siCurrency">Currency</label>
+        <div class="input-row">
+          <select id="siCurrency">
+            <option value="USD" selected>USD (US Dollar)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+            <option value="PKR">PKR (Pakistani Rupee)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
         <label for="siPrincipal">Principal Amount</label>
         <div class="input-row">
-          <span class="input-prefix">PKR</span>
+          <span class="input-prefix" id="pfxSiPrincipal">USD</span>
           <input type="number" id="siPrincipal" value="100000" min="0" step="1000">
         </div>
       </div>
@@ -31,16 +46,16 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Total Amount (Principal + Interest)</div>
-      <div class="result-primary-value" id="resSiTotal">PKR 130,000</div>
+      <div class="result-primary-value" id="resSiTotal">USD 130,000</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Total Simple Interest</span>
-          <strong id="resSiInterest">PKR 30,000</strong>
+          <strong id="resSiInterest">USD 30,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Average Interest per Month</span>
-          <strong id="resSiMonthly">PKR 833</strong>
+          <strong id="resSiMonthly">USD 833</strong>
         </div>
       </div>
 
@@ -52,21 +67,22 @@ ui: |
   </div>
 faqs:
   - q: "What is the simple interest formula?"
-    a: "Simple Interest = Principal × Rate × Time ÷ 100, where the rate is the annual percentage and time is measured in years. The total amount is then Principal + Interest. For example, PKR 100,000 at 10% per year for 3 years earns 100,000 × 10 × 3 ÷ 100 = PKR 30,000, for a total of PKR 130,000."
+    a: "Simple Interest = Principal × Rate × Time ÷ 100, where the rate is the annual percentage and time is measured in years. The total amount is then Principal + Interest. For example, USD 100,000 at 10% per year for 3 years earns 100,000 × 10 × 3 ÷ 100 = USD 30,000, for a total of USD 130,000."
   - q: "What is the difference between simple interest and compound interest?"
-    a: "Simple interest is always calculated on the original principal only, so it grows by the same amount every year. Compound interest is calculated on the principal plus previously earned interest, so it grows faster over time. PKR 100,000 at 10% for 3 years earns PKR 30,000 with simple interest but PKR 33,100 when compounded yearly."
+    a: "Simple interest is always calculated on the original principal only, so it grows by the same amount every year. Compound interest is calculated on the principal plus previously earned interest, so it grows faster over time. USD 100,000 at 10% for 3 years earns USD 30,000 with simple interest but USD 33,100 when compounded yearly."
   - q: "How do I enter a period shorter than one year?"
-    a: "Enter the time as a decimal fraction of a year: 6 months is 0.5 years, 3 months is 0.25 years, and 18 months is 1.5 years. For example, PKR 200,000 at 12% for 0.5 years earns 200,000 × 12 × 0.5 ÷ 100 = PKR 12,000."
+    a: "Enter the time as a decimal fraction of a year: 6 months is 0.5 years, 3 months is 0.25 years, and 18 months is 1.5 years. For example, USD 200,000 at 12% for 0.5 years earns 200,000 × 12 × 0.5 ÷ 100 = USD 12,000."
   - q: "Where is simple interest commonly used?"
     a: "Simple interest is commonly used for short-term personal loans, some car and consumer financing, late-payment charges, and informal lending between individuals. Most bank deposits, savings accounts, and long-term investments instead use compound interest, so always check which method a lender or bank is quoting."
 ---
 
 ## How to Use the Simple Interest Calculator
 
-1. **Enter the Principal:** Type the original amount borrowed, lent, or deposited in **PKR** — for example, `100000`.
-2. **Enter the Annual Rate:** Type the yearly interest rate as a percentage, such as `10` for 10% per year. A rate of `0` is allowed and simply returns your principal.
-3. **Enter the Time Period:** Type the duration in years. Decimals are allowed, so enter `0.5` for 6 months, `1.5` for 18 months, or `2.5` for 2 years and 6 months.
-4. **Read Your Result:** Instantly see the **total amount** (principal plus interest), the **total interest** earned or owed, and the **average interest per month** spread evenly across the whole period.
+1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **SAR**, **INR**, or **PKR**. The maths is identical in every currency.
+2. **Enter the Principal:** Type the original amount borrowed, lent, or deposited in **USD** — for example, `100000`.
+3. **Enter the Annual Rate:** Type the yearly interest rate as a percentage, such as `10` for 10% per year. A rate of `0` is allowed and simply returns your principal.
+4. **Enter the Time Period:** Type the duration in years. Decimals are allowed, so enter `0.5` for 6 months, `1.5` for 18 months, or `2.5` for 2 years and 6 months.
+5. **Read Your Result:** Instantly see the **total amount** (principal plus interest), the **total interest** earned or owed, and the **average interest per month** spread evenly across the whole period.
 
 ## Simple Interest Formula
 
@@ -80,13 +96,13 @@ Here **P** is the principal amount, **r** is the annual interest rate in percent
 
 ### Worked Examples
 
-- **Default Example:** A principal of **PKR 100,000** at **10% per year** for **3 years** earns I = 100,000 × 10 × 3 ÷ 100 = **PKR 30,000** in interest. The total amount is 100,000 + 30,000 = **PKR 130,000**, and the average interest works out to 30,000 ÷ 36 months ≈ **PKR 833 per month**.
-- **Short-Term Loan:** Borrowing **PKR 200,000** at **12% per year** for **6 months** (`0.5` years) costs I = 200,000 × 12 × 0.5 ÷ 100 = **PKR 12,000**, so you repay **PKR 212,000** in total.
-- **Fractional Period:** Depositing **PKR 50,000** at **8% per year** for **2.5 years** earns I = 50,000 × 8 × 2.5 ÷ 100 = **PKR 10,000**, giving a total of **PKR 60,000**.
+- **Default Example:** A principal of **USD 100,000** at **10% per year** for **3 years** earns I = 100,000 × 10 × 3 ÷ 100 = **USD 30,000** in interest. The total amount is 100,000 + 30,000 = **USD 130,000**, and the average interest works out to 30,000 ÷ 36 months ≈ **USD 833 per month**.
+- **Short-Term Loan:** Borrowing **USD 200,000** at **12% per year** for **6 months** (`0.5` years) costs I = 200,000 × 12 × 0.5 ÷ 100 = **USD 12,000**, so you repay **USD 212,000** in total.
+- **Fractional Period:** Depositing **USD 50,000** at **8% per year** for **2.5 years** earns I = 50,000 × 8 × 2.5 ÷ 100 = **USD 10,000**, giving a total of **USD 60,000**.
 
 ## Simple vs Compound Interest
 
-The same **PKR 100,000 at 10% for 3 years** grows to **PKR 130,000** with simple interest, because each year adds the same PKR 10,000. Compounded yearly instead, the balance would be 100,000 × 1.10³ = **PKR 133,100** — an extra **PKR 3,100**, because each year's interest also earns interest in the following years. That gap widens quickly at higher rates and longer periods, which is why the compounding method matters so much for savings and long-term loans. To model interest-on-interest growth with monthly deposits, use our [Compound Interest Calculator](/finance/compound-interest-calculator/).
+The same **USD 100,000 at 10% for 3 years** grows to **USD 130,000** with simple interest, because each year adds the same USD 10,000. Compounded yearly instead, the balance would be 100,000 × 1.10³ = **USD 133,100** — an extra **USD 3,100**, because each year's interest also earns interest in the following years. That gap widens quickly at higher rates and longer periods, which is why the compounding method matters so much for savings and long-term loans. To model interest-on-interest growth with monthly deposits, use our [Compound Interest Calculator](/finance/compound-interest-calculator/).
 
 ## Assumptions & Limitations
 
@@ -94,3 +110,10 @@ The same **PKR 100,000 at 10% for 3 years** grows to **PKR 130,000** with simple
 - Taxes on profit, bank charges, processing fees, and penalties are not included, so the amount you actually receive or repay may differ.
 - Results are rounded to the nearest whole currency unit for display; the underlying calculation keeps full precision.
 - Always confirm whether a lender quotes simple or compound interest, and whether the quoted rate is annual or monthly, before comparing offers.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Investor.gov (U.S. Securities and Exchange Commission)](https://www.investor.gov/) — SEC investor-education site; compound growth, saving and investment-return basics.
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.

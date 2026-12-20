@@ -79,7 +79,7 @@
   C.bindReset(
     'resetMortForm',
     {
-      mortCurrency: 'PKR',
+      mortCurrency: 'USD',
       homePrice: 15000000,
       homePriceSlider: 15000000,
       downPaymentPercent: 20,

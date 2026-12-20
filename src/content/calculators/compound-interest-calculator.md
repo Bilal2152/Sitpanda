@@ -6,8 +6,8 @@ ui: |
         <label for="ciCurrency">Currency</label>
         <div class="input-row">
           <select id="ciCurrency">
-            <option value="PKR" selected>PKR</option>
-            <option value="USD">USD (US Dollar)</option>
+            <option value="PKR">PKR</option>
+            <option value="USD" selected>USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
             <option value="AED">AED (UAE Dirham)</option>
@@ -19,25 +19,25 @@ ui: |
       <div class="form-group">
         <label for="ciPrincipal">
           <span>Initial Deposit (Principal)</span>
-          <span id="ciPrincipalLabel">PKR 100,000</span>
+          <span id="ciPrincipalLabel">USD 100,000</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxCiPrincipal">PKR</span>
+          <span class="input-prefix" id="pfxCiPrincipal">USD</span>
           <input type="number" id="ciPrincipal" value="100000" min="0" step="1000">
         </div>
-        <input type="range" id="ciPrincipalSlider" min="0" max="10000000" step="10000" value="100000">
+        <input type="range" id="ciPrincipalSlider" aria-label="Initial Deposit (Principal) slider" min="0" max="10000000" step="10000" value="100000">
       </div>
 
       <div class="form-group">
         <label for="ciMonthlyAdd">
           <span>Monthly Contribution</span>
-          <span id="ciMonthlyLabel">PKR 10,000 / mo</span>
+          <span id="ciMonthlyLabel">USD 10,000 / mo</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxCiMonthly">PKR</span>
+          <span class="input-prefix" id="pfxCiMonthly">USD</span>
           <input type="number" id="ciMonthlyAdd" value="10000" min="0" step="500">
         </div>
-        <input type="range" id="ciMonthlySlider" min="0" max="500000" step="1000" value="10000">
+        <input type="range" id="ciMonthlySlider" aria-label="Monthly Contribution slider" min="0" max="500000" step="1000" value="10000">
       </div>
 
       <div class="form-group">
@@ -49,7 +49,7 @@ ui: |
           <input type="number" id="ciRate" value="12" min="0" max="50" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="ciRateSlider" min="1" max="30" step="0.25" value="12">
+        <input type="range" id="ciRateSlider" aria-label="Expected Annual Return / Interest Rate slider" min="1" max="30" step="0.25" value="12">
       </div>
 
       <div class="form-group">
@@ -61,7 +61,7 @@ ui: |
           <input type="number" id="ciYears" value="10" min="1" max="50" step="1">
           <span class="input-suffix">Years</span>
         </div>
-        <input type="range" id="ciYearsSlider" min="1" max="40" step="1" value="10">
+        <input type="range" id="ciYearsSlider" aria-label="Investment Period (Years) slider" min="1" max="40" step="1" value="10">
       </div>
 
       <div class="form-group">
@@ -81,24 +81,24 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Future Investment Value</div>
-      <div class="result-primary-value" id="resCiFutureValue">PKR 2,630,425</div>
+      <div class="result-primary-value" id="resCiFutureValue">USD 2,630,426</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Initial Deposit</span>
-          <strong id="resCiInitial">PKR 100,000</strong>
+          <strong id="resCiInitial">USD 100,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Monthly Contributions</span>
-          <strong id="resCiContributions">PKR 1,200,000</strong>
+          <strong id="resCiContributions">USD 1,200,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Principal Invested</span>
-          <strong id="resCiTotalPrincipal">PKR 1,300,000</strong>
+          <strong id="resCiTotalPrincipal">USD 1,300,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Compound Interest Earned</span>
-          <strong id="resCiInterestEarned">PKR 1,330,425</strong>
+          <strong id="resCiInterestEarned">USD 1,330,426</strong>
         </div>
         <div class="breakdown-row">
           <span>Effective Annual Rate (APY)</span>
@@ -123,7 +123,7 @@ faqs:
 
 ## How to Use the Compound Interest Calculator
 
-1. **Select Currency:** Choose **PKR**, **USD**, **GBP**, **EUR**, **AED**, or **INR**.
+1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **INR**, or **PKR**.
 2. **Enter Initial Deposit:** Input your starting lump-sum savings or investment balance (set to `0` if starting purely with monthly savings).
 3. **Set Monthly Contribution:** Enter how much you plan to save and invest each month.
 4. **Enter Annual Rate & Years:** Set your expected annual return rate (`%`) and investment horizon in years.
@@ -143,11 +143,11 @@ For recurring monthly contributions (PMT), the effective monthly growth rate i =
 
 ### Worked Example
 
-Suppose you start with **PKR 100,000** and invest **PKR 10,000 every month** for **10 years** at **12% annual return** compounded monthly:
+Suppose you start with **USD 100,000** and invest **USD 10,000 every month** for **10 years** at **12% annual return** compounded monthly:
 
-1. **Total Principal Put In:** PKR 100,000 + (PKR 10,000 × 120 months) = **PKR 1,300,000**
-2. **Total Compound Growth Earned:** **PKR 1,330,425** (more than doubling your invested cash)
-3. **Final Portfolio Value:** **PKR 2,630,425**
+1. **Total Principal Put In:** USD 100,000 + (USD 10,000 × 120 months) = **USD 1,300,000**
+2. **Total Compound Growth Earned:** **USD 1,330,426** (more than doubling your invested cash)
+3. **Final Portfolio Value:** **USD 2,630,426**
 
 ## Assumptions & Limitations
 
@@ -155,3 +155,9 @@ Suppose you start with **PKR 100,000** and invest **PKR 10,000 every month** for
 - Withholding taxes on profit/dividends, capital gains tax (CGT), fund management fees, and inflation are not deducted from the nominal future value.
 - Want to see how much your future savings will actually buy after inflation? Check our [Inflation Calculator](/finance/inflation-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Investor.gov (U.S. Securities and Exchange Commission)](https://www.investor.gov/) — SEC investor-education site; compound growth, saving and investment-return basics.
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.

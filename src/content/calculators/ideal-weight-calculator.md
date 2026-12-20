@@ -100,3 +100,10 @@ The four named formulas all share one shape: a base weight for a height of exact
 - Height-only methods ignore muscle mass, frame size, fat distribution, age, and ethnicity. Athletes may sit above the BMI range with low body fat, while a weight inside it can still carry excess abdominal fat.
 - BMI is a population screening tool; pair it with waist and body fat measures, and discuss personal targets with a healthcare professional.
 - Check where your current weight falls with our [BMI Calculator](/health/bmi-calculator/), estimate body composition with the [Body Fat Calculator](/health/body-fat-calculator/), and find your resting calorie burn with the [BMR Calculator](/health/bmr-calculator/).
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [World Health Organization — Obesity and overweight fact sheet](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) — WHO adult BMI classifications and healthy-weight ranges.
+- [U.S. Centers for Disease Control and Prevention (CDC) — About BMI](https://www.cdc.gov/bmi/) — CDC guidance on BMI categories and their limits.

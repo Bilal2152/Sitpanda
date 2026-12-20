@@ -81,7 +81,7 @@
   C.bindReset(
     'resetCiForm',
     {
-      ciCurrency: 'PKR',
+      ciCurrency: 'USD',
       ciPrincipal: 100000,
       ciPrincipalSlider: 100000,
       ciMonthlyAdd: 10000,

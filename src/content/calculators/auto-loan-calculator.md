@@ -3,9 +3,24 @@ ui: |
   <div class="calc-split">
     <div class="calc-inputs">
       <div class="form-group">
+        <label for="autoCurrency">Currency</label>
+        <div class="input-row">
+          <select id="autoCurrency">
+            <option value="USD" selected>USD (US Dollar)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+            <option value="PKR">PKR (Pakistani Rupee)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
         <label for="autoPrice">Car Price</label>
         <div class="input-row">
-          <span class="input-prefix">PKR</span>
+          <span class="input-prefix" id="pfxAutoPrice">USD</span>
           <input type="number" id="autoPrice" value="4000000" min="0" step="any">
         </div>
       </div>
@@ -39,24 +54,24 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Monthly Payment</div>
-      <div class="result-primary-value" id="resAutoMonthly">PKR 81,259</div>
+      <div class="result-primary-value" id="resAutoMonthly">USD 81,259</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Loan Amount</span>
-          <strong id="resAutoLoan">PKR 3,200,000</strong>
+          <strong id="resAutoLoan">USD 3,200,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Down Payment</span>
-          <strong id="resAutoDown">PKR 800,000</strong>
+          <strong id="resAutoDown">USD 800,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest</span>
-          <strong id="resAutoInterest">PKR 1,675,538</strong>
+          <strong id="resAutoInterest">USD 1,675,538</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Cost of Car</span>
-          <strong id="resAutoTotalCost">PKR 5,675,538</strong>
+          <strong id="resAutoTotalCost">USD 5,675,538</strong>
         </div>
       </div>
 
@@ -68,7 +83,7 @@ ui: |
   </div>
 faqs:
   - q: "How is a car loan monthly payment calculated?"
-    a: "The down payment is subtracted from the car price to give the loan amount, which is repaid in equal monthly instalments using the EMI formula. For a PKR 4,000,000 car with 20% down, the loan is PKR 3,200,000; at 18% annual interest over 60 months the monthly payment is PKR 81,259."
+    a: "The down payment is subtracted from the car price to give the loan amount, which is repaid in equal monthly instalments using the EMI formula. For a USD 4,000,000 car with 20% down, the loan is USD 3,200,000; at 18% annual interest over 60 months the monthly payment is USD 81,259."
   - q: "How much down payment should I make on a car loan?"
     a: "A larger down payment means a smaller loan, lower monthly payments, and much less total interest, but it ties up more cash upfront. Many lenders finance up to a set share of the car's value and require the rest as down payment, so check your lender's limit. Try 20%, 30%, and 50% here to compare the monthly payment against the cash needed on day one."
   - q: "Does a longer loan term make a car cheaper?"
@@ -79,11 +94,12 @@ faqs:
 
 ## How to Use the Auto Loan Calculator
 
-1. **Enter the Car Price:** The full on-road price you have agreed with the seller, before financing. The default example uses **PKR 4,000,000**.
-2. **Set the Down Payment:** Enter it as a percentage of the price — **20%** in the example, which is PKR 800,000 upfront. Raising the down payment shrinks the loan and every figure that follows from it.
-3. **Enter the Interest Rate:** The annual rate your bank or leasing company quoted, **18%** in the example. Rates vary widely by lender, car age, and borrower profile, so use your actual quote rather than the default.
-4. **Set the Loan Term:** How many months you will repay over — **60 months** (five years) in the example. A longer term lowers the monthly payment but raises the total interest.
-5. **Read the Result:** The headline figure is your fixed monthly payment. The breakdown shows the loan amount, the down payment amount, the total interest over the full term, and the true total cost of the car including financing.
+1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **SAR**, **INR**, or **PKR**. The maths is identical in every currency.
+2. **Enter the Car Price:** The full on-road price you have agreed with the seller, before financing. The default example uses **USD 4,000,000**.
+3. **Set the Down Payment:** Enter it as a percentage of the price — **20%** in the example, which is USD 800,000 upfront. Raising the down payment shrinks the loan and every figure that follows from it.
+4. **Enter the Interest Rate:** The annual rate your bank or leasing company quoted, **18%** in the example. Rates vary widely by lender, car age, and borrower profile, so use your actual quote rather than the default.
+5. **Set the Loan Term:** How many months you will repay over — **60 months** (five years) in the example. A longer term lowers the monthly payment but raises the total interest.
+6. **Read the Result:** The headline figure is your fixed monthly payment. The breakdown shows the loan amount, the down payment amount, the total interest over the full term, and the true total cost of the car including financing.
 
 ## Auto Loan Formula
 
@@ -99,9 +115,9 @@ If the rate is 0% — an interest-free family loan, for example — the payment 
 
 ### Worked Examples
 
-- **Default example:** A **PKR 4,000,000** car with **20% down** means **PKR 800,000** upfront and a loan of **PKR 3,200,000**. At **18%** over **60 months** (r = 1.5% per month), the payment is **PKR 81,259 per month**. Total interest comes to **PKR 1,675,538**, so the car ultimately costs **PKR 5,675,538** — over 40% more than its sticker price.
-- **Smaller car, bigger deposit:** A **PKR 2,500,000** car with **30% down** (PKR 750,000) leaves a loan of PKR 1,750,000. At **18%** over **36 months**, the payment is **PKR 63,267 per month**, total interest is **PKR 527,601**, and the total cost is **PKR 3,027,601**.
-- **Interest-free loan:** The default car at **0%** over 60 months costs exactly 3,200,000 ÷ 60 ≈ **PKR 53,333 per month** with **PKR 0** interest and a total cost of **PKR 4,000,000** — a useful baseline showing how much of the default payment is interest.
+- **Default example:** A **USD 4,000,000** car with **20% down** means **USD 800,000** upfront and a loan of **USD 3,200,000**. At **18%** over **60 months** (r = 1.5% per month), the payment is **USD 81,259 per month**. Total interest comes to **USD 1,675,538**, so the car ultimately costs **USD 5,675,538** — over 40% more than its sticker price.
+- **Smaller car, bigger deposit:** A **USD 2,500,000** car with **30% down** (USD 750,000) leaves a loan of USD 1,750,000. At **18%** over **36 months**, the payment is **USD 63,267 per month**, total interest is **USD 527,601**, and the total cost is **USD 3,027,601**.
+- **Interest-free loan:** The default car at **0%** over 60 months costs exactly 3,200,000 ÷ 60 ≈ **USD 53,333 per month** with **USD 0** interest and a total cost of **USD 4,000,000** — a useful baseline showing how much of the default payment is interest.
 
 ## Assumptions & Limitations
 
@@ -109,3 +125,10 @@ If the rate is 0% — an interest-free family loan, for example — the payment 
 - **Insurance, registration, transfer, processing, and documentation fees are not included**, and financed cars usually require comprehensive insurance. Budget for those separately, on top of the down payment.
 - Bank rates, maximum financing share, and maximum term vary by lender, vehicle, and borrower, and Islamic auto financing structures rentals differently from conventional interest. Confirm the exact figures and early-settlement charges with your bank before committing.
 - Inputs are validated (price above zero, down payment 0–90%, rate 0–50%, term 1–120 whole months) and amounts are rounded to the nearest whole currency unit for display, so multiplying the rounded monthly payment by the term may differ from the totals by a few units.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
+- [U.S. Federal Trade Commission (FTC)](https://www.ftc.gov/) — consumer-protection guidance on financing offers and total cost.

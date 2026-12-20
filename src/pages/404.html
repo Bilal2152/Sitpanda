@@ -4,9 +4,10 @@
   {{head}}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {{header}}
 
-  <main class="container page-main">
+  <main class="container page-main" id="main-content" tabindex="-1">
     <section class="status-card">
       <div class="status-icon">🐼❓</div>
       <h1>404 — Page Not Found</h1>
@@ -15,7 +16,7 @@
       <div class="hero-search" style="margin: 24px auto;">
         <div class="search-box">
           <span class="icon">🔍</span>
-          <input type="text" id="globalSearchInput404" placeholder="Search live calculators (e.g. EMI, BMI, Zakat)..." autocomplete="off">
+          <input type="text" id="globalSearchInput404" aria-label="Search calculators" placeholder="Search live calculators (e.g. EMI, BMI, Zakat)..." autocomplete="off">
         </div>
       </div>
 
@@ -33,14 +34,14 @@
     <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="Search Calculators">
       <div class="search-modal-input-wrap">
         <span>🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Search calculators..." autocomplete="off">
+        <input type="text" id="globalSearchInput" aria-label="Search calculators" placeholder="Search calculators..." autocomplete="off">
         <button id="closeSearchModal" aria-label="Close search">ESC</button>
       </div>
       <div class="search-modal-results" id="globalSearchResults"></div>
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=30"></script>
-  <script src="/assets/js/search.js?v=30"></script>
+  <script src="/assets/js/main.js?v=31"></script>
+  <script src="/assets/js/search.js?v=31"></script>
 </body>
 </html>

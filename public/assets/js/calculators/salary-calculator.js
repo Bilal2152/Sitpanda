@@ -7,7 +7,7 @@
   }
 
   function calculate() {
-    const curr = document.getElementById('salCurrency').value || 'PKR';
+    const curr = document.getElementById('salCurrency').value || 'USD';
     const freq = document.getElementById('salFrequency').value || 'monthly';
     const v = U.validateFields({
       amount: ['salAmount', { label: 'the salary amount', min: 0 }],
@@ -77,7 +77,7 @@
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       document.getElementById('salAmount').value = 100000;
-      document.getElementById('salCurrency').value = 'PKR';
+      document.getElementById('salCurrency').value = 'USD';
       document.getElementById('salFrequency').value = 'monthly';
       document.getElementById('salHoursPerWeek').value = 40;
       document.getElementById('salDaysPerWeek').value = 5;

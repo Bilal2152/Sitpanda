@@ -6,8 +6,8 @@ ui: |
         <label for="loanCurrency">Currency</label>
         <div class="input-row">
           <select id="loanCurrency">
-            <option value="PKR" selected>PKR</option>
-            <option value="USD">USD (US Dollar)</option>
+            <option value="PKR">PKR</option>
+            <option value="USD" selected>USD (US Dollar)</option>
             <option value="GBP">GBP (British Pound)</option>
             <option value="EUR">EUR (Euro)</option>
             <option value="AED">AED (UAE Dirham)</option>
@@ -19,13 +19,13 @@ ui: |
       <div class="form-group">
         <label for="loanAmount">
           <span>Loan Principal Amount</span>
-          <span id="loanAmountLabel">PKR 1,000,000</span>
+          <span id="loanAmountLabel">USD 1,000,000</span>
         </label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxLoanAmt">PKR</span>
+          <span class="input-prefix" id="pfxLoanAmt">USD</span>
           <input type="number" id="loanAmount" value="1000000" min="1000" step="5000">
         </div>
-        <input type="range" id="loanAmountSlider" min="50000" max="20000000" step="50000" value="1000000">
+        <input type="range" id="loanAmountSlider" aria-label="Loan Principal Amount slider" min="50000" max="20000000" step="50000" value="1000000">
       </div>
 
       <div class="form-group">
@@ -37,7 +37,7 @@ ui: |
           <input type="number" id="loanRate" value="14" min="0" max="60" step="0.1">
           <span class="input-suffix">% / yr</span>
         </div>
-        <input type="range" id="loanRateSlider" min="1" max="35" step="0.25" value="14">
+        <input type="range" id="loanRateSlider" aria-label="Annual Interest Rate (APR) slider" min="1" max="35" step="0.25" value="14">
       </div>
 
       <div class="form-group">
@@ -49,13 +49,13 @@ ui: |
           <input type="number" id="loanTermYears" value="5" min="0.5" max="40" step="0.5">
           <span class="input-suffix">Years</span>
         </div>
-        <input type="range" id="loanTermSlider" min="1" max="30" step="1" value="5">
+        <input type="range" id="loanTermSlider" aria-label="Loan Term (Years) slider" min="1" max="30" step="1" value="5">
       </div>
 
       <div class="form-group">
         <label for="loanExtraPayment">Optional Extra Monthly Payment</label>
         <div class="input-row">
-          <span class="input-prefix" id="pfxLoanExtra">PKR</span>
+          <span class="input-prefix" id="pfxLoanExtra">USD</span>
           <input type="number" id="loanExtraPayment" value="0" min="0" step="1000">
         </div>
       </div>
@@ -65,20 +65,20 @@ ui: |
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Monthly Loan Payment</div>
-      <div class="result-primary-value" id="resLoanMonthly">PKR 23,268</div>
+      <div class="result-primary-value" id="resLoanMonthly">USD 23,268</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Loan Principal</span>
-          <strong id="resLoanPrincipal">PKR 1,000,000</strong>
+          <strong id="resLoanPrincipal">USD 1,000,000</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Interest Payable</span>
-          <strong id="resLoanInterest">PKR 396,095</strong>
+          <strong id="resLoanInterest">USD 396,095</strong>
         </div>
         <div class="breakdown-row">
           <span>Total Amount Repaid</span>
-          <strong id="resLoanTotalPaid">PKR 1,396,095</strong>
+          <strong id="resLoanTotalPaid">USD 1,396,095</strong>
         </div>
         <div class="breakdown-row">
           <span>Payoff Duration</span>
@@ -86,7 +86,7 @@ ui: |
         </div>
         <div class="breakdown-row">
           <span>Interest Saved via Extra Pay</span>
-          <strong id="resLoanSaved">PKR 0</strong>
+          <strong id="resLoanSaved">USD 0</strong>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ faqs:
 
 ## How to Use the Loan Calculator
 
-1. **Select Currency:** Pick **PKR**, **USD**, **GBP**, **EUR**, **AED**, or **INR**.
+1. **Select Currency:** Pick **USD** (the default), **GBP**, **EUR**, **AED**, **INR**, or **PKR**.
 2. **Enter Loan Principal Amount:** Input the exact amount you plan to borrow (excluding any upfront down payment).
 3. **Set Annual Interest Rate (APR):** Enter the annual percentage rate quoted by your bank or lender.
 4. **Choose Loan Term:** Set the repayment duration in years (e.g., `5` years = `60` monthly payments).
@@ -128,12 +128,12 @@ Where:
 
 ### Worked Example
 
-Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual interest** for **5 years (60 months)**:
+Suppose you take a **USD 1,000,000** personal or auto loan at **14% annual interest** for **5 years (60 months)**:
 
 1. **Monthly Interest Rate (r):** 14% ÷ 12 = 1.1667% (0.011667)
-2. **Scheduled Monthly Payment (M):** **PKR 23,268**
-3. **Total Repayment over 60 Months:** PKR 23,268.25 × 60 = **PKR 1,396,095**
-4. **Total Interest Cost:** PKR 1,396,095 - PKR 1,000,000 = **PKR 396,095**
+2. **Scheduled Monthly Payment (M):** **USD 23,268**
+3. **Total Repayment over 60 Months:** USD 23,268.25 × 60 = **USD 1,396,095**
+4. **Total Interest Cost:** USD 1,396,095 - USD 1,000,000 = **USD 396,095**
 
 ## Assumptions & Limitations
 
@@ -141,3 +141,9 @@ Suppose you take a **PKR 1,000,000** personal or auto loan at **14% annual inter
 - Upfront loan processing fees, stamp duty, life/vehicle insurance premiums, and early-settlement penalties (if charged by your lender) are not included in the principal balance.
 - Buying a home with property tax, insurance, and down payment inputs? Use our dedicated [Mortgage Calculator](/finance/mortgage-calculator/).
 
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
+- [U.S. Federal Trade Commission (FTC)](https://www.ftc.gov/) — consumer-protection guidance on financing offers and total cost.

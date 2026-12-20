@@ -8,6 +8,11 @@
   ];
 
   function calculate() {
+    const currency = document.getElementById('autoCurrency').value || 'USD';
+    ['pfxAutoPrice'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = currency;
+    });
     const v = U.validateFields({
       price: ['autoPrice', { label: 'the car price', min: 0, minExclusive: true }],
       downPct: ['autoDownPct', { label: 'the down payment percentage (0% is allowed)', min: 0, max: 90 }],
@@ -32,11 +37,11 @@
     const interest = monthly * term - loan;
     const totalCost = down + monthly * term;
 
-    document.getElementById('resAutoMonthly').textContent = U.formatCurrency(monthly, 'PKR', 0);
-    document.getElementById('resAutoLoan').textContent = U.formatCurrency(loan, 'PKR', 0);
-    document.getElementById('resAutoDown').textContent = U.formatCurrency(down, 'PKR', 0);
-    document.getElementById('resAutoInterest').textContent = U.formatCurrency(interest, 'PKR', 0);
-    document.getElementById('resAutoTotalCost').textContent = U.formatCurrency(totalCost, 'PKR', 0);
+    document.getElementById('resAutoMonthly').textContent = U.formatCurrency(monthly, currency, 0);
+    document.getElementById('resAutoLoan').textContent = U.formatCurrency(loan, currency, 0);
+    document.getElementById('resAutoDown').textContent = U.formatCurrency(down, currency, 0);
+    document.getElementById('resAutoInterest').textContent = U.formatCurrency(interest, currency, 0);
+    document.getElementById('resAutoTotalCost').textContent = U.formatCurrency(totalCost, currency, 0);
   }
 
   C.onAnyChange(calculate);
@@ -52,7 +57,7 @@
 
   C.bindReset(
     'resetAutoForm',
-    { autoPrice: 4000000, autoDownPct: 20, autoRate: 18, autoTerm: 60 },
+    { autoCurrency: 'USD', autoPrice: 4000000, autoDownPct: 20, autoRate: 18, autoTerm: 60 },
     calculate
   );
 

@@ -22,7 +22,7 @@ ui: |
             <input type="number" id="bmiWeightKg" value="72" min="20" max="300" step="0.5">
             <span class="input-suffix">kg</span>
           </div>
-          <input type="range" id="bmiWeightKgSlider" min="30" max="180" step="0.5" value="72">
+          <input type="range" id="bmiWeightKgSlider" aria-label="Weight (kg) slider" min="30" max="180" step="0.5" value="72">
         </div>
 
         <div class="form-group">
@@ -34,7 +34,7 @@ ui: |
             <input type="number" id="bmiHeightCm" value="173" min="90" max="250" step="0.5">
             <span class="input-suffix">cm</span>
           </div>
-          <input type="range" id="bmiHeightCmSlider" min="120" max="220" step="0.5" value="173">
+          <input type="range" id="bmiHeightCmSlider" aria-label="Height (cm) slider" min="120" max="220" step="0.5" value="173">
         </div>
       </div>
 
@@ -188,3 +188,10 @@ Small changes move BMI more than most people expect. At 173 cm, every kilogram c
 - BMI is a population-level screening tool for **adults aged 20 and older**, not a direct measurement of body fat percentage or muscle mass, and not medical advice.
 - Height should be measured barefoot against a wall; weight is most comparable first thing in the morning.
 - If your result concerns you, or you are pregnant, managing a medical condition, or planning significant diet changes, talk to a doctor or registered dietitian.
+
+## Sources
+
+The formulas, thresholds and methods above follow these references:
+
+- [World Health Organization — Obesity and overweight fact sheet](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) — WHO adult BMI classifications and healthy-weight ranges.
+- [U.S. Centers for Disease Control and Prevention (CDC) — About BMI](https://www.cdc.gov/bmi/) — CDC guidance on BMI categories and their limits.
