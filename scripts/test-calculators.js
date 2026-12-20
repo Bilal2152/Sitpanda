@@ -853,6 +853,73 @@ const CASES = [
     invalid: { set: { hrAge: '5' }, primary: 'resHrMax' }
   }
 
+  ,{
+    slug: 'bmi-kids-calculator',
+    // Boy 10y 140cm 35kg: BMI 17.857; CDC LMS 120.5mo L-2.7656 M16.6461 S0.12011
+    // z=0.531 -> 70.2nd percentile, healthy band.
+    defaults: { resKbPct: '70.6th percentile', resKbBmi: '17.9', resKbCat: 'Healthy weight', resKbZ: '0.54' },
+    // Girl 8y 128cm 32kg: BMI 19.531; LMS 96.5mo -> z=1.38 -> 91.6th, overweight.
+    changed: { set: { kbSex: 'female', kbAgeYears: '8', kbHeight: '128', kbWeight: '32' },
+      expect: { resKbPct: '91.8th percentile', resKbCat: 'Overweight' } },
+    invalid: { set: { kbAgeYears: '25' }, primary: 'resKbPct' }
+  },
+  {
+    slug: 'running-pace-calculator',
+    // 10km/3000s = 300s/km = 5:00/km; mile 300x1.609344=482.8s=8:03; 12.0 km/h.
+    defaults: { resRpPaceKm: '5:00 /km', resRpPaceMile: '8:03 /mile', resRpSpeed: '12.0 km/h', resRpMarathon: '3:30:59' },
+    // 5km in 20:00 = 240s/km = 4:00/km, 15.0 km/h.
+    changed: { set: { rpDistance: '5', rpMinutes: '20' }, expect: { resRpPaceKm: '4:00 /km', resRpSpeed: '15.0 km/h' } },
+    invalid: { set: { rpDistance: '0' }, primary: 'resRpPaceKm' }
+  },
+  {
+    slug: 'pregnancy-due-date-calculator',
+    // LMP 2026-09-01 +280d = 2027-06-08; conception +14d = 2026-09-15.
+    defaults: { resPdDue: '8 June 2027', resPdConception: '15 September 2026' },
+    // 35-day cycle shifts due date +7d.
+    changed: { set: { pdCycle: '35' }, expect: { resPdDue: '15 June 2027' } },
+    invalid: { set: { pdLmp: '2099-01-01' }, primary: 'resPdDue' }
+  },
+  {
+    slug: 'ovulation-calculator',
+    // LMP 2026-12-01, 28d cycle: ovulation +14d = 15 Dec; window 10-16 Dec; next 29 Dec.
+    defaults: { resOvDay: '15 December 2026', resOvWindow: '10 \u2013 16 December 2026', resOvNext: '29 December 2026' },
+    // 32d cycle: ovulation +18d = 19 Dec, cycle day 19.
+    changed: { set: { ovCycle: '32' }, expect: { resOvDay: '19 December 2026', resOvCycleDay: 'Day 19' } },
+    invalid: { set: { ovCycle: '10' }, primary: 'resOvDay' }
+  },
+  {
+    slug: 'scientific-calculator',
+    // 2+3*4 = 14 (multiplication first).
+    defaults: { resSciValue: '14' },
+    changed: { set: { sciExpr: 'sin(30)' }, expect: { resSciValue: '0.5' } },
+    invalid: { set: { sciExpr: '2+*3' }, primary: 'resSciValue' }
+  },
+  {
+    slug: 'time-zone-converter',
+    // Karachi UTC+5: 12:00 -> 07:00 UTC same day.
+    defaults: { resTzTime: '07:00', resTzDate: '20 December 2026', resTzUtc: '2026-12-20 07:00 UTC' },
+    // New York in December is EST (UTC-5): 07:00 UTC -> 02:00.
+    changed: { set: { tzTo: 'America/New_York' }, expect: { resTzTime: '02:00' } },
+    invalid: { set: { tzDateTime: '' }, primary: 'resTzTime' }
+  },
+  {
+    slug: 'concrete-calculator',
+    // 5x4x0.15 = 3.00 m3; +10% = 3.30 m3 = 116.5 ft3; ceil(3.3/0.017)=195 bags.
+    defaults: { resCcVolume: '3.30 m\u00b3', resCcNet: '3.00 m\u00b3', resCcFeet: '116.5 ft\u00b3', resCcBags: '195 bags' },
+    // No waste: 3.00 m3, ceil(3/0.017)=177 bags.
+    changed: { set: { ccWaste: '0' }, expect: { resCcVolume: '3.00 m\u00b3', resCcBags: '177 bags' } },
+    invalid: { set: { ccThickness: '0' }, primary: 'resCcVolume' }
+  },
+  {
+    slug: 'ohms-law-calculator',
+    // 12V/2A: R=6 ohm, P=24W.
+    defaults: { resOhmPrimary: '6 \u03a9', resOhmP: '24 W' },
+    // R=6, P=24 -> I=sqrt(24/6)=2A, V=12V.
+    changed: { set: { ohmV: '', ohmI: '', ohmR: '6', ohmP: '24' }, expect: { resOhmV: '12 V', resOhmI: '2 A' } },
+    // Three values entered -> error.
+    invalid: { set: { ohmR: '6' }, primary: 'resOhmPrimary' }
+  }
+
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1064,6 +1131,20 @@ async function main() {
     env.drive({ infRate: '0' });
     check('inflation', 'F-10 value lost 0.0%', env.text('resInfValueLost'), '0.0%');
     check('inflation', 'F-10 cumulative 0.0%', env.text('resInfCumulativePct'), '0.0%');
+  }
+
+
+  // Wave 6 scientific parser extras.
+  {
+    const env = await runCalculator('scientific-calculator');
+    env.drive({ sciExpr: 'sqrt(16)+2^3' });
+    check('scientific', 'sqrt+power', env.text('resSciValue'), '12');
+    env.drive({ sciExpr: '1/0' });
+    check('scientific', 'division by zero errors', env.text('resSciValue'), '\u2014');
+    env.drive({ sciExpr: '2^3^2' });
+    check('scientific', 'power right-assoc', env.text('resSciValue'), '512');
+    env.drive({ sciExpr: '5!' });
+    check('scientific', 'factorial', env.text('resSciValue'), '120');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
