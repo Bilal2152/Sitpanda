@@ -232,6 +232,86 @@
       "ctaTitle": "Calculate your GPA",
       "ctaText": "Paste each course grade and credits — term GPA, total points and credits in one view.",
       "featured": false
+    },
+    {
+      "slug": "how-loan-payments-work",
+      "published": true,
+      "title": "How Loan Payments Work: Amortization, APR & Extra Payments",
+      "seoTitle": "How Loan Payments Work — Amortization & APR",
+      "metaDescription": "How loan payments work: $25,000 at 11% over 5 years costs $543.56 a month and $7,614 interest. Amortization, APR vs rate, fees and extra payments.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "loan-calculator",
+        "emi-calculator",
+        "debt-payoff-calculator"
+      ],
+      "ctaTool": "loan-calculator",
+      "ctaTitle": "Calculate your loan payment",
+      "ctaText": "Monthly payment, total interest, APR with fees and extra-payment savings for any loan amount, rate and term.",
+      "featured": false
+    },
+    {
+      "slug": "date-calculator-guide",
+      "published": true,
+      "title": "Date Calculator Guide: Days Between Dates, Age & Countdowns",
+      "seoTitle": "Date Calculator Guide — Days Between Dates",
+      "metaDescription": "Days between dates, age in years months and days, countdowns and leap years explained — inclusive vs exclusive counting pitfalls with worked examples.",
+      "category": "Date",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "date-difference-calculator",
+        "age-calculator",
+        "countdown-calculator"
+      ],
+      "ctaTool": "date-difference-calculator",
+      "ctaTitle": "Count days between two dates",
+      "ctaText": "Exact days, weeks and years-months-days between any two dates — leap years handled automatically.",
+      "featured": false
+    },
+    {
+      "slug": "percentage-increase-decrease-explained",
+      "published": true,
+      "title": "Percentage Increase & Decrease Explained",
+      "seoTitle": "Percentage Increase & Decrease Explained",
+      "metaDescription": "Percentage increase and decrease explained: why +50% then −50% leaves 75, percentage points vs percent, stacked discounts and reverse percentages.",
+      "category": "Math",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "percentage-calculator",
+        "discount-calculator",
+        "gst-vat-calculator"
+      ],
+      "ctaTool": "percentage-calculator",
+      "ctaTitle": "Calculate percentages instantly",
+      "ctaText": "Percentage of, increase, decrease and difference — with the formula shown for every result.",
+      "featured": false
+    },
+    {
+      "slug": "how-much-house-can-you-afford",
+      "published": true,
+      "title": "How Much House Can You Afford? Payment Breakdown & 28/36 Rule",
+      "seoTitle": "How Much House Can You Afford? 28/36 Rule",
+      "metaDescription": "How much house you can afford: $375,000 with 20% down at 6.5% costs about $2,390 a month all-in. Payment breakdown, 28/36 rule and down payments.",
+      "category": "Finance",
+      "date": "2026-12-20",
+      "lastReviewed": "2026-12-20",
+      "readTime": "6 min read",
+      "relatedTools": [
+        "mortgage-calculator",
+        "mortgage-payoff-calculator",
+        "savings-goal-calculator"
+      ],
+      "ctaTool": "mortgage-calculator",
+      "ctaTitle": "Calculate your mortgage payment",
+      "ctaText": "Principal, interest, tax and insurance for any home price, down payment, rate and term.",
+      "featured": false
     }
   ]
 }
