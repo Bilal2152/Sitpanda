@@ -24,36 +24,17 @@
     return dt;
   }
 
-  function daysInMonth(year, monthZeroIndexed) {
-    // Day 0 of the next month is the last day of this month.
-    return makeUtcDate(year, monthZeroIndexed + 1, 0).getUTCDate();
-  }
-
   function plural(count, unit) {
     return `${U.formatNumber(count, 0)} ${unit}${count === 1 ? '' : 's'}`;
   }
 
-  // Calendar years/months/days from start to end (end >= start), borrowing
-  // the exact length of the preceding month, as in the age calculator.
+  // Calendar years/months/days from start to end (end >= start), via the
+  // shared clamped-borrow breakdown also used by the age calculator.
   function calendarBreakdown(start, end) {
-    let years = end.getUTCFullYear() - start.getUTCFullYear();
-    let months = end.getUTCMonth() - start.getUTCMonth();
-    let days = end.getUTCDate() - start.getUTCDate();
-
-    if (days < 0) {
-      months -= 1;
-      const prevMonthIndex = (end.getUTCMonth() - 1 + 12) % 12;
-      const prevMonthYear =
-        prevMonthIndex === 11 ? end.getUTCFullYear() - 1 : end.getUTCFullYear();
-      days += daysInMonth(prevMonthYear, prevMonthIndex);
-    }
-
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-
-    return { years, months, days };
+    return U.calendarBreakdown(
+      { year: start.getUTCFullYear(), month: start.getUTCMonth() + 1, day: start.getUTCDate() },
+      { year: end.getUTCFullYear(), month: end.getUTCMonth() + 1, day: end.getUTCDate() }
+    );
   }
 
   function calculate() {
