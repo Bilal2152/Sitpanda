@@ -15,7 +15,7 @@ ui: |
       <div class="form-group">
         <label for="bmrAge">Age (Years)</label>
         <div class="input-row">
-          <input type="number" id="bmrAge" value="30" min="10" max="100" step="1">
+          <input type="number" id="bmrAge" value="30" min="18" max="100" step="1">
           <span class="input-suffix">years</span>
         </div>
       </div>
@@ -123,7 +123,7 @@ This calculator uses the **Mifflin-St Jeor** equation, the formula most widely r
 
 - **BMR and TDEE are estimates, not measurements.** The Mifflin-St Jeor equation predicts resting metabolism from age, sex, weight, and height, but individual metabolism varies with lean muscle mass, thyroid and hormonal health, sleep, medications, and non-exercise movement (NEAT). Treat the result as a starting point and adjust based on how your weight actually responds over two to three weeks.
 - The ±500 kcal/day targets assume roughly 3,500 kcal per 0.45 kg of body fat, giving about 0.5 kg of change per week. The weight-loss target is floored at the minimum recommended intake — the higher of your BMR and about 1,200 kcal/day for women or 1,500 kcal/day for men — and a note appears when that floor makes the deficit smaller than 500 kcal/day. Avoid eating below that floor without medical supervision.
-- This calculator is intended for adults; children, teenagers, and people who are pregnant or breastfeeding have different energy needs and should seek professional advice.
+- This calculator is intended for adults aged 18 and over (younger ages are rejected — Mifflin-St Jeor is an adult equation); children, teenagers, and people who are pregnant or breastfeeding have different energy needs and should seek professional advice. This page is general information, not medical advice.
 - Check how your weight compares with your height using our [BMI Calculator](/health/bmi-calculator/), and plan full daily calorie targets for different goals with our [Calorie Calculator](/health/calorie-calculator/).
 
 ## Sources

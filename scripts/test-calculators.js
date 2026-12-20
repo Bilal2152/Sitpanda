@@ -521,14 +521,15 @@ const CASES = [
   },
   {
     slug: 'solar-savings-calculator',
-    // 900 kWh/mo, 4.5 sun hrs ×0.80: size = 30/3.6 = 8.33 kW;
-    // savings 900×$0.16 = $144/mo; payback 8.33×1,800/(144×12) = 8.7 yrs.
-    defaults: { resSolSize: '8.33 kW', resSolMonthlySave: 'USD 144', resSolPayback: '8.7 Years' },
-    // PKR: 600 kWh, 5 sun hrs ×0.80: size = 20/4 = 5.00 kW;
-    // savings 600×55 = 33,000/mo; payback 5×135,000/(33,000×12) = 1.7 yrs.
+    // 365-day year: daily = 900x12/365 = 29.6 kWh; size = 29.589/3.6
+    // = 8.22 kW; savings 900x$0.16 = $144/mo, $1,728/yr; cost
+    // 8.219x1,800 = $14,795; payback 14,795/1,728 = 8.6 yrs.
+    defaults: { resSolSize: '8.22 kW', resSolDailyKwh: '29.6 kWh / day', resSolMonthlySave: 'USD 144', resSolYearlySave: 'USD 1,728', resSolTotalCost: 'USD 14,795', resSolPayback: '8.6 Years' },
+    // PKR: daily = 600x12/365 = 19.726; size = 19.726/4 = 4.93 kW;
+    // savings 600x55 = 33,000/mo; payback 4.9315x135,000/396,000 = 1.7 yrs.
     changed: {
       set: { solCurrency: 'PKR', solMonthlyUnits: '600', solTariff: '55', solSunHours: '5', solCostPerKw: '135000' },
-      expect: { resSolSize: '5.00 kW', resSolMonthlySave: 'PKR 33,000', resSolPayback: '1.7 Years' }
+      expect: { resSolSize: '4.93 kW', resSolMonthlySave: 'PKR 33,000', resSolPayback: '1.7 Years' }
     },
     invalid: { set: { solSunHours: '0' }, primary: 'resSolSize' }
   }  ,
@@ -675,12 +676,13 @@ const CASES = [
   },
   {
     slug: 'password-generator',
-    // Deterministic crypto stub bytes 0..15 -> first 16 charset chars.
-    // Charset 26+26+10+26=88; entropy 16*log2(88)=103.35 -> 103.4 bits.
-    defaults: { resPwPassword: 'ABCDEFGHIJKLMNOP', resPwEntropy: '103.4 bits', resPwStrength: 'Excellent', resPwCharset: '88 characters' },
-    // 8 chars: entropy 8*log2(88)=51.68 -> 51.7 bits, Fair. Initial
-    // generation consumed stub bytes 0..15, regeneration uses 16..23.
-    changed: { set: { pwLength: '8' }, expect: { resPwPassword: 'YZabcdef', resPwEntropy: '51.7 bits', resPwStrength: 'Fair' } },
+    // Per-type guarantee + shuffle over the deterministic stub
+    // (simulated independently): one each of upper/lower/digit/symbol,
+    // filled from the 88-char set, Fisher-Yates shuffled.
+    // Entropy = log2(count with >=1 of each type) = 103.11 -> 103.1.
+    defaults: { resPwPassword: 'b$MHLJNPFOKIGE2A', resPwEntropy: '103.1 bits', resPwStrength: 'Excellent', resPwCharset: '88 characters' },
+    // 8 chars: constrained entropy 50.63 -> 50.6 bits, Fair.
+    changed: { set: { pwLength: '8' }, expect: { resPwPassword: 'vU>yz810', resPwEntropy: '50.6 bits', resPwStrength: 'Fair' } },
     invalid: { set: { pwUpper: false, pwLower: false, pwDigits: false, pwSymbols: false }, primary: 'resPwPassword' }
   },
   {
@@ -875,18 +877,20 @@ const CASES = [
   },
   {
     slug: 'pregnancy-due-date-calculator',
-    // LMP 2026-09-01 +280d = 2027-06-08; conception +14d = 2026-09-15.
-    defaults: { resPdDue: '8 June 2027', resPdConception: '15 September 2026' },
-    // 35-day cycle shifts due date +7d.
-    changed: { set: { pdCycle: '35' }, expect: { resPdDue: '15 June 2027' } },
+    // Relative default LMP = 110 days ago: 15w5d, 170 days to go,
+    // second trimester — on any run date (never the >44-week error).
+    defaults: { resPdWeek: '15 weeks, 5 days', resPdDays: '170 days', resPdTrimester: 'Second trimester' },
+    // 35-day cycle: adjusted age 103d = 14w5d, 177 days to go.
+    changed: { set: { pdCycle: '35' }, expect: { resPdWeek: '14 weeks, 5 days', resPdDays: '177 days' } },
     invalid: { set: { pdLmp: '2099-01-01' }, primary: 'resPdDue' }
   },
   {
     slug: 'ovulation-calculator',
-    // LMP 2026-12-01, 28d cycle: ovulation +14d = 15 Dec; six-day window 10-15 Dec; next 29 Dec.
-    defaults: { resOvDay: '15 December 2026', resOvWindow: '10 \u2013 15 December 2026', resOvPeak: '13 \u2013 15 December 2026', resOvNext: '29 December 2026' },
-    // 32d cycle: ovulation +18d = 19 Dec, cycle day 19.
-    changed: { set: { ovCycle: '32' }, expect: { resOvDay: '19 December 2026', resOvCycleDay: 'Day 19' } },
+    // Relative default LMP = 7 days ago, 28d cycle: ovulation is
+    // 7 days ahead (cycle day 15), window still upcoming.
+    defaults: { resOvCycleDay: 'Day 15' },
+    // 32d cycle: ovulation on cycle day 19.
+    changed: { set: { ovCycle: '32' }, expect: { resOvCycleDay: 'Day 19' } },
     invalid: { set: { ovCycle: '10' }, primary: 'resOvDay' }
   },
   {
@@ -1414,12 +1418,13 @@ async function main() {
     check('calorie', 'man70 maintain', env.text('resCalMaintain'), '1,446 kcal/day');
     check('calorie', 'man70 steady floored', env.text('resCalLoss'), '1,446 kcal/day');
     check('calorie', 'man70 note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
-    // Age-10 case: maintain 1,623, mild/steady held at 1,500 floor.
+    // Age-10 case (Batch 6): adult equation now rejects under-18s
+    // with blanked results instead of adult floor targets.
     env = await runCalculator('calorie-calculator');
     env.drive({ calGender: 'male', calAge: '10', calWeight: '35', calHeight: '140', calActivity: '1.375' });
-    check('calorie', 'age10 maintain', env.text('resCalMaintain'), '1,623 kcal/day');
-    check('calorie', 'age10 steady at floor', env.text('resCalLoss'), '1,500 kcal/day');
-    check('calorie', 'age10 note', String(env.text('calLossNote').includes('Minimum recommended')), 'true');
+    check('calorie', 'age10 blanks', env.text('resCalMaintain'), '\u2014');
+    check('calorie', 'age10 loss blanks', env.text('resCalLoss'), '\u2014');
+    check('calorie', 'age10 error adults', String(env.errorText().includes('adults 18')), 'true');
   }
 
 
@@ -1433,7 +1438,8 @@ async function main() {
     // Pregnancy: week/trimester use cycle-adjusted dating, so
     // age + days-to-go = 280. LMP 110 days ago: raw 15w5d.
     const isoDaysAgo = (n) => {
-      const d = new Date(); d.setUTCHours(0, 0, 0, 0);
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
       return new Date(d.getTime() - n * 86400000).toISOString().slice(0, 10);
     };
     const env = await runCalculator('pregnancy-due-date-calculator');
@@ -1523,7 +1529,7 @@ async function main() {
     // Ovulation: six-day window (ovulation-5 .. ovulation), most
     // fertile = two days before + ovulation day.
     const env = await runCalculator('ovulation-calculator');
-    env.drive({ ovCycle: '32' });
+    env.drive({ ovLmp: '2026-12-01', ovCycle: '32' });
     check('ovulation', 'cycle32 window six days', env.text('resOvWindow'), '14 – 19 December 2026');
     check('ovulation', 'cycle32 peak', env.text('resOvPeak'), '17 – 19 December 2026');
     env.drive({ ovLmp: '2026-12-20', ovCycle: '28' });
@@ -1806,6 +1812,253 @@ async function main() {
     env.drive({ ccBalance: '1000000', ccApr: '0.12', ccPayment: '100.0000001' });
     check('debt-payoff', 'B5 beyond bound blanks', env.text('resCcTime'), '\u2014');
     check('debt-payoff', 'B5 beyond bound errors', String(env.errorText().includes('over 1,000 years')), 'true');
+  }
+
+  // Batch 6 audit fixes (final): solar disclosure/365-day math/preset
+  // handling, stale date defaults + local today, fuel L/100km, tip cent
+  // reconciliation, BMI/kids bounds + boundary categories, calorie/BMR
+  // adult age bounds, payoff month-end clamp + mortgage cap, DST
+  // gap/overlap notes, password per-type guarantee.
+  console.log('\nbatch6-audit-regressions');
+  {
+    // Solar: sun hours capped at HTML max 8 (24 was accepted).
+    let env = await runCalculator('solar-savings-calculator');
+    check('solar', 'B6 default payback warning hidden', String(env.document.getElementById('solPaybackNote').hidden), 'true');
+    env.drive({ solSunHours: '24' });
+    check('solar', 'B6 sun 24 blanks', env.text('resSolSize'), '—');
+    check('solar', 'B6 sun 24 errors', String(env.errorText().includes('at most 8')), 'true');
+    // Absurd payback warns instead of presenting 761 years bare:
+    // size 8.22 kW x 10,000 = 82,192; savings 10,800 kWh x 0.01 = 108/yr.
+    env = await runCalculator('solar-savings-calculator');
+    env.drive({ solTariff: '0.01', solCostPerKw: '10000' });
+    check('solar', 'B6 absurd payback value', env.text('resSolPayback'), '761.0 Years');
+    check('solar', 'B6 absurd payback warns', String(env.text('solPaybackNote').includes('over 30 years')), 'true');
+    check('solar', 'B6 absurd payback warning visible', String(env.document.getElementById('solPaybackNote').hidden), 'false');
+    // Untouched fields: currency change applies the preset.
+    env = await runCalculator('solar-savings-calculator');
+    env.drive({ solCurrency: 'EUR' });
+    check('solar', 'B6 untouched preset tariff', String(env.document.getElementById('solTariff').value), '0.28');
+    check('solar', 'B6 untouched preset cost', String(env.document.getElementById('solCostPerKw').value), '1500');
+    // Edited fields: currency change keeps user values, note explains.
+    env = await runCalculator('solar-savings-calculator');
+    env.drive({ solTariff: '0.99' });
+    env.drive({ solCurrency: 'GBP' });
+    check('solar', 'B6 edited tariff kept', String(env.document.getElementById('solTariff').value), '0.99');
+    check('solar', 'B6 edited cost kept', String(env.document.getElementById('solCostPerKw').value), '1800');
+    check('solar', 'B6 kept-values note', String(env.text('solPresetNote').includes('were kept') && env.text('solPresetNote').includes('0.24')), 'true');
+    // Shared link: explicit tariff wins over the currency preset.
+    env = await runCalculator('solar-savings-calculator', null, '?solCurrency=EUR&solTariff=0.5&solCostPerKw=2000');
+    check('solar', 'B6 share tariff kept', env.document.getElementById('solTariff').value, '0.5');
+    check('solar', 'B6 share cost kept', env.document.getElementById('solCostPerKw').value, '2000');
+  }
+  {
+    // Relative date defaults + local today.
+    const localIso = (offsetDays) => {
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) + offsetDays * 86400000);
+      return d.toISOString().slice(0, 10);
+    };
+    const fmtGb = (offsetDays) => {
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) + offsetDays * 86400000);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    };
+    let env = await runCalculator('pregnancy-due-date-calculator');
+    check('pregnancy', 'B6 default LMP 110d ago', env.document.getElementById('pdLmp').value, localIso(-110));
+    check('pregnancy', 'B6 default due +170d', env.text('resPdDue'), fmtGb(170));
+    // LMP = local today is not "in the future" in any time zone.
+    env.drive({ pdLmp: localIso(0), pdCycle: '28' });
+    check('pregnancy', 'B6 LMP local today week', env.text('resPdWeek'), '0 weeks, 0 days');
+    check('pregnancy', 'B6 LMP local today no error', env.errorText(), '');
+    env.document.getElementById('resetPdForm').click();
+    check('pregnancy', 'B6 reset restores relative', env.document.getElementById('pdLmp').value, localIso(-110));
+    env = await runCalculator('ovulation-calculator');
+    check('ovulation', 'B6 default LMP 7d ago', env.document.getElementById('ovLmp').value, localIso(-7));
+    check('ovulation', 'B6 default ovulation +7d', env.text('resOvDay'), fmtGb(7));
+    check('ovulation', 'B6 default next period +21d', env.text('resOvNext'), fmtGb(21));
+    env.drive({ ovLmp: localIso(0) });
+    check('ovulation', 'B6 LMP local today no error', env.errorText(), '');
+    env.document.getElementById('resetOvForm').click();
+    check('ovulation', 'B6 reset restores relative', env.document.getElementById('ovLmp').value, localIso(-7));
+  }
+  {
+    // Fuel L/100km mode + per-km reconciliation.
+    let env = await runCalculator('fuel-cost-calculator');
+    // 15 km/L = 6.6667 L/100km: 300 km uses 20.00 L, $30.00.
+    env.drive({ fuelEffUnit: 'l100km', fuelEfficiency: '6.6666667' });
+    check('fuel', 'B6 L/100km litres', env.text('resFuelLiters'), '20.00 L');
+    check('fuel', 'B6 L/100km cost', env.text('resFuelCost'), '$30.00');
+    env = await runCalculator('fuel-cost-calculator');
+    // 1000 km at 6.25 L/100km = 62.5 L; x $1.60 = $100.00.
+    env.drive({ fuelDistance: '1000', fuelEffUnit: 'l100km', fuelEfficiency: '6.25', fuelPrice: '1.60' });
+    check('fuel', 'B6 L/100km exact litres', env.text('resFuelLiters'), '62.50 L');
+    check('fuel', 'B6 L/100km exact cost', env.text('resFuelCost'), '$100.00');
+    // Per-km: 1000 km / 12 km/L x $1.50 = $125 total, $0.125/km
+    // (was $0.13, implying $130).
+    env = await runCalculator('fuel-cost-calculator');
+    env.drive({ fuelDistance: '1000', fuelEfficiency: '12' });
+    check('fuel', 'B6 per-km reconciles', env.text('resFuelPerKm'), '$0.125');
+    check('fuel', 'B6 per-km total', env.text('resFuelCost'), '$125.00');
+  }
+  {
+    // Tip cent reconciliation: $100 / 3 people.
+    const env = await runCalculator('tip-calculator');
+    check('tip', 'B6 default note hidden', String(env.document.getElementById('tipSplitNote').hidden), 'true');
+    env.drive({ tipBill: '100', tipPercent: '0', tipPeople: '3', tipTax: '0' });
+    check('tip', 'B6 per person', env.text('resTipPerPerson'), '$33.33');
+    check('tip', 'B6 cent-exact note', env.text('tipSplitNote'),
+      'Cent-exact split: 1 person pays $33.34 and 2 pay $33.33, so the shares sum to $100.00 exactly.');
+    env.drive({ tipRound: 'up' });
+    check('tip', 'B6 round-up per person', env.text('resTipPerPerson'), '$34.00');
+    check('tip', 'B6 round-up note hidden', String(env.document.getElementById('tipSplitNote').hidden), 'true');
+  }
+  {
+    // BMI plausibility bounds + boundary display/category agreement.
+    let env = await runCalculator('bmi-calculator');
+    env.drive({ bmiWeightKg: '10000', bmiHeightCm: '10' });
+    check('bmi', 'B6 absurd metric blanks', env.text('resBmiValue'), '—');
+    check('bmi', 'B6 absurd metric errors', String(env.errorText().length > 0), 'true');
+    env = await runCalculator('bmi-calculator');
+    env.drive({ bmiUnitSystem: 'imperial', bmiWeightLbs: '159', bmiHeightFt: '0', bmiHeightIn: '8' });
+    check('bmi', 'B6 0ft8in blanks', env.text('resBmiValue'), '—');
+    env.drive({ bmiHeightFt: '5', bmiHeightIn: '20' });
+    check('bmi', 'B6 5ft20in blanks', env.text('resBmiValue'), '—');
+    // 99.84 kg / 2.00 m = 24.96 -> displays 25.0, category Overweight.
+    env = await runCalculator('bmi-calculator');
+    env.drive({ bmiWeightKg: '99.84', bmiHeightCm: '200' });
+    check('bmi', 'B6 boundary 25.0 shown', env.text('resBmiValue'), '25.0');
+    check('bmi', 'B6 boundary 25.0 category', env.text('resBmiCategory'), 'Overweight');
+    // 73.96 / 4 = 18.49 -> displays 18.5, category Normal Weight.
+    env.drive({ bmiWeightKg: '73.96' });
+    check('bmi', 'B6 boundary 18.5 shown', env.text('resBmiValue'), '18.5');
+    check('bmi', 'B6 boundary 18.5 category', env.text('resBmiCategory'), 'Normal Weight');
+  }
+  {
+    // Kids BMI: implausible combos, boundary categories, capped display.
+    let env = await runCalculator('bmi-kids-calculator');
+    env.drive({ kbAgeYears: '2', kbHeight: '220', kbWeight: '5' });
+    check('bmi-kids', 'B6 implausible low blanks', env.text('resKbPct'), '—');
+    check('bmi-kids', 'B6 implausible errors', String(env.errorText().includes('implausible')), 'true');
+    env.drive({ kbAgeYears: '19', kbHeight: '60', kbWeight: '300' });
+    check('bmi-kids', 'B6 implausible high blanks', env.text('resKbPct'), '—');
+    // Boy 10y 140 cm: 37.93 kg = 84.96th -> shows 85.0th, Overweight.
+    env = await runCalculator('bmi-kids-calculator');
+    env.drive({ kbWeight: '37.93' });
+    check('bmi-kids', 'B6 boundary 85.0 shown', env.text('resKbPct'), '85.0th percentile');
+    check('bmi-kids', 'B6 boundary 85.0 category', env.text('resKbCat'), 'Overweight');
+    // 27.838 kg = 4.96th -> shows 5.0th, Healthy weight.
+    env.drive({ kbWeight: '27.838' });
+    check('bmi-kids', 'B6 boundary 5.0 shown', env.text('resKbPct'), '5.0th percentile');
+    check('bmi-kids', 'B6 boundary 5.0 category', env.text('resKbCat'), 'Healthy weight');
+    // 20 kg (BMI 10.2): capped display, not exact 0.0th.
+    env.drive({ kbWeight: '20' });
+    check('bmi-kids', 'B6 low percentile capped', env.text('resKbPct'), '<0.1th percentile');
+    check('bmi-kids', 'B6 low category', env.text('resKbCat'), 'Underweight');
+    // 100 kg: 99.8th, never an exact-looking 100.0th.
+    env.drive({ kbWeight: '100' });
+    check('bmi-kids', 'B6 high percentile', env.text('resKbPct'), '99.8th percentile');
+    check('bmi-kids', 'B6 high category', env.text('resKbCat'), 'Obesity');
+  }
+  {
+    // Calorie/BMR adult bounds + integer age.
+    let env = await runCalculator('calorie-calculator');
+    env.drive({ calAge: '17' });
+    check('calorie', 'B6 age17 blanks', env.text('resCalMaintain'), '—');
+    env.drive({ calAge: '18' });
+    check('calorie', 'B6 age18 calculates', String(env.text('resCalMaintain').includes('kcal/day')), 'true');
+    env.drive({ calAge: '30.5' });
+    check('calorie', 'B6 fractional age blanks', env.text('resCalMaintain'), '—');
+    env = await runCalculator('bmr-calculator');
+    env.drive({ bmrAge: '10', bmrWeight: '35', bmrHeight: '140' });
+    check('bmr', 'B6 age10 blanks', env.text('resBmrValue'), '—');
+    check('bmr', 'B6 age10 error adults', String(env.errorText().includes('adults 18')), 'true');
+    env.drive({ bmrAge: '30.5', bmrWeight: '72', bmrHeight: '173' });
+    check('bmr', 'B6 fractional age blanks', env.text('resBmrValue'), '—');
+  }
+  {
+    // Payoff month-end clamp: run "today" as 31 Jan 2026; +1 month
+    // must land in February, not overflow to 3 March.
+    const RealDate = Date;
+    class Jan31 extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [2026, 0, 31, 12, 0, 0])); }
+      static now() { return new RealDate(2026, 0, 31, 12, 0, 0).getTime(); }
+    }
+    let env = await runCalculator('debt-payoff-calculator');
+    env.sandbox.Date = Jan31;
+    env.drive({ ccBalance: '100', ccApr: '0', ccPayment: '100' });
+    check('debt-payoff', 'B6 Jan31 +1mo is February', env.text('resCcDate'), 'February 2026');
+    env = await runCalculator('mortgage-payoff-calculator');
+    env.sandbox.Date = Jan31;
+    env.drive({ mpBalance: '1200', mpRate: '0', mpYears: '1', mpExtra: '1100', mpLump: '0' });
+    check('mortgage-payoff', 'B6 Jan31 +1mo is February', env.text('resMpDate'), 'February 2026');
+    // Mortgage sim bound raised to 12,000 with explicit error (the
+    // term cap makes it unreachable through valid inputs, so assert
+    // the guard exists in source, same pattern as debt-payoff B5).
+    const mpSrc = fs.readFileSync(path.join(CALC_JS_DIR, 'mortgage-payoff-calculator.js'), 'utf8');
+    check('mortgage-payoff', 'B6 12000 cap + bound error',
+      String(mpSrc.includes('months < 12000') && mpSrc.includes('over 1,000 years')), 'true');
+  }
+  {
+    // Time zone DST gap/overlap notes + invalid calendar date.
+    let env = await runCalculator('time-zone-converter');
+    check('time-zone', 'B6 normal note hidden', String(env.document.getElementById('tzDstNote').hidden), 'true');
+    // Spring forward 2026: 02:30 on 8 Mar does not exist in New York.
+    env.drive({ tzDateTime: '2026-03-08T02:30', tzFrom: 'America/New_York', tzTo: 'UTC' });
+    check('time-zone', 'B6 gap note', String(env.text('tzDstNote').includes('does not exist')), 'true');
+    check('time-zone', 'B6 gap note visible', String(env.document.getElementById('tzDstNote').hidden), 'false');
+    // Fall back 2026: 01:30 on 1 Nov occurs twice; first is EDT (05:30 UTC).
+    env.drive({ tzDateTime: '2026-11-01T01:30' });
+    check('time-zone', 'B6 overlap note', String(env.text('tzDstNote').includes('occurs twice')), 'true');
+    check('time-zone', 'B6 overlap first occurrence', env.text('resTzUtc'), '2026-11-01 05:30 UTC');
+    env.drive({ tzDateTime: '2026-12-20T12:00', tzFrom: 'Asia/Karachi' });
+    check('time-zone', 'B6 note clears', String(env.document.getElementById('tzDstNote').hidden), 'true');
+    env.drive({ tzDateTime: '2026-02-30T12:00' });
+    check('time-zone', 'B6 Feb30 blanks', env.text('resTzTime'), '—');
+  }
+  {
+    // Password per-type guarantee + honest entropy.
+    let env = await runCalculator('password-generator');
+    const pw = env.text('resPwPassword');
+    check('password', 'B6 has uppercase', String(/[A-Z]/.test(pw)), 'true');
+    check('password', 'B6 has lowercase', String(/[a-z]/.test(pw)), 'true');
+    check('password', 'B6 has digit', String(/[0-9]/.test(pw)), 'true');
+    check('password', 'B6 has symbol', String(/[^A-Za-z0-9]/.test(pw)), 'true');
+    env.drive({ pwLength: '8' });
+    const pw8 = env.text('resPwPassword');
+    check('password', 'B6 length8 all types',
+      String(pw8.length === 8 && /[A-Z]/.test(pw8) && /[a-z]/.test(pw8) && /[0-9]/.test(pw8) && /[^A-Za-z0-9]/.test(pw8)), 'true');
+    // Digits only: entropy 16 x log2(10) = 53.15 -> 53.2 bits.
+    env = await runCalculator('password-generator');
+    env.drive({ pwUpper: false, pwLower: false, pwSymbols: false });
+    check('password', 'B6 digits only', String(/^[0-9]{16}$/.test(env.text('resPwPassword'))), 'true');
+    check('password', 'B6 digits entropy', env.text('resPwEntropy'), '53.2 bits');
+    // Exclude ambiguous: 83-char set, constrained entropy 101.7 bits,
+    // no I/l/1/O/0, still one of each type.
+    env = await runCalculator('password-generator');
+    env.drive({ pwExcludeAmbiguous: true });
+    const pwEx = env.text('resPwPassword');
+    check('password', 'B6 exclude ambiguous chars', String(!/[Il1O0]/.test(pwEx)), 'true');
+    check('password', 'B6 exclude ambiguous all types',
+      String(/[A-Z]/.test(pwEx) && /[a-z]/.test(pwEx) && /[0-9]/.test(pwEx) && /[^A-Za-z0-9]/.test(pwEx)), 'true');
+    check('password', 'B6 exclude ambiguous entropy', env.text('resPwEntropy'), '101.7 bits');
+    check('password', 'B6 exclude ambiguous charset', env.text('resPwCharset'), '83 characters');
+  }
+  {
+    // Copy regressions: disclosures present, overclaims gone,
+    // calorie static placeholders match JS defaults (2,319 not 2,320).
+    const read = (f) => fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8');
+    const solarMd = read('solar-savings-calculator.md');
+    check('solar', 'B6 copy retail-value disclosure', String(solarMd.includes('100% self-consumption')), 'true');
+    check('solar', 'B6 copy no-degradation disclosure', String(solarMd.includes('no panel degradation')), 'true');
+    check('solar', 'B6 copy preset date', String(solarMd.includes('December 2026')), 'true');
+    check('solar', 'B6 copy 365-day formula', String(solarMd.includes('× 12 ÷ 365')), 'true');
+    const calMd = read('calorie-calculator.md');
+    check('calorie', 'B6 copy no clinically claim', String(!calMd.includes('clinically validated')), 'true');
+    check('calorie', 'B6 copy adult disclaimer', String(calMd.includes('not medical advice')), 'true');
+    check('calorie', 'B6 placeholders match JS', String(calMd.includes('id="resCalMaintain">2,319') && !calMd.includes('2,320')), 'true');
+    check('unit', 'B6 absolute-zero prose', String(read('unit-converter.md').includes('rejected with an error')), 'true');
+    check('discount', 'B6 currency step text', String(read('discount-calculator.md').includes('in the selected currency')), 'true');
+    check('fuel', 'B6 L/100km documented', String(read('fuel-cost-calculator.md').includes('L/100km = 100')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

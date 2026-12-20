@@ -75,7 +75,7 @@ faqs:
 ## How to Use the Discount Calculator
 
 1. **Select Currency:** Choose **USD** (the default), **GBP**, **EUR**, **AED**, **SAR**, **INR**, or **PKR**. The maths is identical in every currency.
-2. **Enter the Original Price:** The full price before any sale or promotion, in USD.
+2. **Enter the Original Price:** The full price before any sale or promotion, in the selected currency. Changing the currency relabels the amount — it does not convert it — so re-enter the price in the new currency.
 3. **Enter the Discount Percentage:** The percentage off, from 0% to 100% — for example, enter 20 for a "20% OFF" sale.
 4. **Read the Result:** The panel shows the final sale price you pay, how much you save, the discount rate, and the price multiplier you can use to check other items in the same sale quickly.
 

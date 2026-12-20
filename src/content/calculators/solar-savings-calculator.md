@@ -44,7 +44,7 @@ ui: |
       <div class="form-group">
         <label for="solOffset">Target Bill Offset (%)</label>
         <div class="input-row">
-          <input type="number" id="solOffset" value="100" min="20" max="150" step="5">
+          <input type="number" id="solOffset" value="100" min="1" max="100" step="5">
           <span class="input-suffix">%</span>
         </div>
       </div>
@@ -57,17 +57,18 @@ ui: |
         </div>
       </div>
 
-      <p class="data-source-note">Accounts for an 80% real-world system performance ratio (inverter, wiring, and temperature losses).</p>
+      <p class="data-source-note">Accounts for an 80% real-world system performance ratio (inverter, wiring, and temperature losses). Every generated kWh is valued at your full retail tariff — see Assumptions below.</p>
+      <p class="data-source-note" id="solPresetNote">Tariff and cost presets are illustrative December 2026 figures, not live rates — replace them with your bill tariff and installer quote. Changing currency only applies a preset while those fields are untouched; your edited values are kept.</p>
     </div>
 
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Recommended Solar System Size</div>
-      <div class="result-primary-value" id="resSolSize">8.33 kW</div>
+      <div class="result-primary-value" id="resSolSize">8.22 kW</div>
 
       <div class="result-breakdown">
         <div class="breakdown-row">
           <span>Estimated Daily Generation</span>
-          <strong id="resSolDailyKwh">30.0 kWh / day</strong>
+          <strong id="resSolDailyKwh">29.6 kWh / day</strong>
         </div>
         <div class="breakdown-row">
           <span>Estimated Monthly Savings</span>
@@ -79,14 +80,15 @@ ui: |
         </div>
         <div class="breakdown-row">
           <span>Estimated System Cost</span>
-          <strong id="resSolTotalCost">USD 15,000</strong>
+          <strong id="resSolTotalCost">USD 14,795</strong>
         </div>
         <div class="breakdown-row">
           <span>Estimated Payback Period</span>
-          <strong id="resSolPayback">8.7 Years</strong>
+          <strong id="resSolPayback">8.6 Years</strong>
         </div>
       </div>
 
+      <p class="data-source-note" id="solPaybackNote" hidden></p>
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copySolResult">📋 Copy Estimate</button>
         <button type="button" class="btn-reset" id="resetSolForm">↺ Reset</button>
@@ -95,11 +97,11 @@ ui: |
   </div>
 faqs:
   - q: "How do I calculate what size solar system I need?"
-    a: "Divide your target daily kWh consumption (Monthly kWh ÷ 30) by your area's peak sun hours and divide by 0.80 (the standard performance ratio) to account for inverter and heat losses."
+    a: "Divide your target daily kWh consumption (Monthly kWh × 12 ÷ 365) by your area's peak sun hours and divide by 0.80 (the standard performance ratio) to account for inverter and heat losses."
   - q: "How many kWh units does a 1kW solar system generate per day?"
-    a: "Depending on sunlight and panel tilt, a 1kW solar array generates roughly 3.5 to 5.0 kWh per day (105 to 150 kWh per month) after system losses."
+    a: "Depending on sunlight and panel tilt, a 1 kW solar array generates roughly 3.5 to 5.0 kWh per day (about 107 to 152 kWh per month) after system losses."
   - q: "How is solar payback period calculated?"
-    a: "Divide total net installation cost (after any tax credits or rebates) by your annual electricity bill savings."
+    a: "Divide total net installation cost (after any tax credits or rebates) by your annual electricity bill savings. This values every generated kWh at the full retail tariff and ignores degradation, maintenance, financing and tariff changes, so treat it as a best-case estimate."
 ---
 
 ## How to Size a Solar PV System & Estimate Savings
@@ -111,7 +113,7 @@ faqs:
 
 ## Solar Sizing & ROI Formulas
 
-- **Daily Target kWh** = (Monthly kWh ÷ 30) × (Offset % ÷ 100)
+- **Daily Target kWh** = (Monthly kWh × 12 ÷ 365) × (Offset % ÷ 100) — a 365-day year, not 30-day months
 - **System Size (kW)** = Daily Target kWh ÷ (Peak Sun Hours × 0.80)
 - **Payback Period (Years)** = (System Size in kW × Cost per kW) ÷ Annual Bill Savings
 
@@ -120,5 +122,8 @@ faqs:
 ## Assumptions & Disclaimer
 
 - Standard **0.80** performance ratio reflects real-world DC-to-AC inverter efficiency, dust, shading, and temperature derating.
-- Net-metering export credits and government solar tax rebates vary by utility and country; deduct any local subsidy from your cost per kW for exact payback.
+- **Every generated kWh is valued at your full retail tariff** — that assumes 100% self-consumption or full-rate net metering. If you export surplus power at a lower feed-in rate, or your bill includes fixed charges solar cannot offset, real savings will be lower and payback longer.
+- The estimate includes **no panel degradation, maintenance or inverter replacement, financing interest, or future tariff escalation** — degradation and upkeep lengthen payback, rising tariffs shorten it.
+- Currency presets (tariff and cost per kW) are **illustrative figures set in December 2026, not live rates or quotes**. Changing currency applies a preset only while you have not edited those fields; once edited, your values are kept and the note under the inputs shows what the preset would have been.
+- Net-metering export credits and government solar tax rebates vary by utility and country; deduct any local subsidy from your cost per kW for a closer payback.
 

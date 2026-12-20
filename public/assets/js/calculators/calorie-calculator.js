@@ -7,7 +7,7 @@
     if (noteEl) { noteEl.textContent = ''; noteEl.hidden = true; }
     const gender = document.getElementById('calGender').value;
     const v = U.validateFields({
-      age: ['calAge', { label: 'your age', min: 10, max: 100 }],
+      age: ['calAge', { label: 'your age (adults 18 and over — this equation is not for children)', min: 18, max: 100, integer: true }],
       weight: ['calWeight', { label: 'your weight in kg', min: 20, max: 400 }],
       height: ['calHeight', { label: 'your height in cm', min: 100, max: 250 }]
     });

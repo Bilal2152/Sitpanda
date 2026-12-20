@@ -12,13 +12,26 @@
     INR: { tariff: 8, costPerKw: 55000 }
   };
 
+  // Currency presets are illustrative figures set in December 2026,
+  // not live rates. They are only applied while the tariff/cost fields
+  // are untouched: once the user edits either field, changing currency
+  // keeps their values and the note says what the preset would have
+  // been, instead of silently overwriting their bill/quote figures.
+  let tariffCostEdited = false;
+  function presetNote(text) {
+    const el = document.getElementById('solPresetNote');
+    if (el) el.textContent = text;
+  }
   function applyCurrencyDefaults(curr) {
     const p = CURR_PRESETS[curr] || CURR_PRESETS.USD;
     document.getElementById('solTariff').value = p.tariff;
     document.getElementById('solCostPerKw').value = p.costPerKw;
+    presetNote(`Tariff and cost presets are illustrative December 2026 figures, not live rates — replace them with your bill tariff and installer quote.`);
   }
 
   function calculate() {
+    const warnEl = document.getElementById('solPaybackNote');
+    if (warnEl) { warnEl.textContent = ''; warnEl.hidden = true; }
     const curr = document.getElementById('solCurrency').value || 'USD';
     const c1 = document.getElementById('solCurr1');
     const c2 = document.getElementById('solCurr2');
@@ -28,7 +41,7 @@
     const v = U.validateFields({
       monthlyUnits: ['solMonthlyUnits', { label: 'your monthly units (kWh)', min: 0, minExclusive: true }],
       tariff: ['solTariff', { label: 'the tariff per kWh', min: 0, minExclusive: true }],
-      sunHours: ['solSunHours', { label: 'peak sun hours per day', min: 0, minExclusive: true, max: 24 }],
+      sunHours: ['solSunHours', { label: 'peak sun hours per day', min: 0, minExclusive: true, max: 8 }],
       offsetPct: ['solOffset', { label: 'the bill offset percentage (at most 100% of your bill)', min: 0, minExclusive: true, max: 100 }],
       costPerKw: ['solCostPerKw', { label: 'the cost per kW', min: 0, minExclusive: true }]
     });
@@ -40,13 +53,15 @@
     }
     const { monthlyUnits, tariff, sunHours, offsetPct, costPerKw } = v.values;
 
-    const dailyTargetKwh = (monthlyUnits / 30) * (offsetPct / 100);
+    // 365-day year: a monthly average is annualised (x12) then spread
+    // over 365 days, not 30-day months x12 = 360 days.
+    const dailyTargetKwh = (monthlyUnits * 12 / 365) * (offsetPct / 100);
     const effectiveSun = sunHours * 0.8;
     const systemKw = effectiveSun > 0 ? dailyTargetKwh / effectiveSun : 0;
 
-    const monthlyKwhGenerated = dailyTargetKwh * 30;
+    const monthlyKwhGenerated = dailyTargetKwh * 365 / 12;
     const monthlySavings = monthlyKwhGenerated * tariff;
-    const yearlySavings = monthlySavings * 12;
+    const yearlySavings = dailyTargetKwh * 365 * tariff;
     const totalCost = systemKw * costPerKw;
     const paybackYears = yearlySavings > 0 ? totalCost / yearlySavings : 0;
     if (!U.isFiniteResult(dailyTargetKwh, systemKw, monthlySavings, yearlySavings, totalCost, paybackYears) ||
@@ -65,12 +80,28 @@
     document.getElementById('resSolTotalCost').textContent = U.formatCurrency(totalCost, curr, 0);
     document.getElementById('resSolPayback').textContent =
       paybackYears > 0 ? `${U.formatNumber(paybackYears, 1)} Years` : '—';
+    const warn = document.getElementById('solPaybackNote');
+    if (warn) {
+      warn.textContent = paybackYears > 30
+        ? 'Warning: payback over 30 years exceeds the typical 25-year panel warranty/lifetime — at these tariff and cost figures the system is unlikely to pay for itself. Check the tariff and cost per kW.'
+        : '';
+      warn.hidden = paybackYears <= 30;
+    }
   }
 
+  ['solTariff', 'solCostPerKw'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => { tariffCostEdited = true; });
+  });
   const currSelect = document.getElementById('solCurrency');
   if (currSelect) {
     currSelect.addEventListener('change', (e) => {
-      applyCurrencyDefaults(e.target.value);
+      if (tariffCostEdited) {
+        const p = CURR_PRESETS[e.target.value] || CURR_PRESETS.USD;
+        presetNote(`Your tariff and cost were kept. The illustrative ${e.target.value} preset (December 2026, not a live rate) would be ${p.tariff} per kWh and ${U.formatNumber(p.costPerKw, 0)} per kW — edit the fields if you want those values.`);
+      } else {
+        applyCurrencyDefaults(e.target.value);
+      }
       calculate();
     });
   }
@@ -87,6 +118,7 @@
   const resetBtn = document.getElementById('resetSolForm');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
+      tariffCostEdited = false;
       document.getElementById('solCurrency').value = 'USD';
       document.getElementById('solMonthlyUnits').value = 900;
       applyCurrencyDefaults('USD');

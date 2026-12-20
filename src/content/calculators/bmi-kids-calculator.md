@@ -35,6 +35,7 @@ A **10-year-old boy, 140 cm, 35 kg** has BMI 35 ÷ 1.40² = **17.9**. With the C
 ## Assumptions & Limitations
 
 - Screening tool only: BMI does not measure body fat directly, and muscular or early/late-maturing children can plot high or low without a health problem.
+- The category is taken from the percentile as displayed (one decimal place), extreme percentiles are shown capped as <0.1th or >99.9th rather than as exact 0.0th/100.0th values, and height/weight combinations giving an implausible BMI are rejected as likely unit or entry errors.
 - Percentiles are only as good as the height and weight entered; measure height without shoes and weight in light clothing.
 - A single percentile matters less than the **trend** over time on the growth chart. This is general information, not medical advice. Adults should use the [BMI Calculator](/health/bmi-calculator/); see also [Ideal Weight](/health/ideal-weight-calculator/) and [Calorie Calculator](/health/calorie-calculator/).
 

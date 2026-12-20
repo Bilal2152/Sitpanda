@@ -52,6 +52,7 @@ ui: |
         <div class="breakdown-row"><span>Tax Amount</span><strong id="resTipTax">$0.00</strong></div>
         <div class="breakdown-row"><span>Total Bill</span><strong id="resTipTotal">$115.00</strong></div>
       </div>
+      <p class="data-source-note" id="tipSplitNote" hidden></p>
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copyTipResult">📋 Copy Result</button>
         <button type="button" class="btn-reset" id="resetTipForm">↺ Reset</button>
@@ -66,7 +67,7 @@ faqs:
   - q: "What is a standard tip percentage?"
     a: "In the United States, 15–20% for table service is standard, with 20% common for good service. In much of Europe and Asia a service charge may already be included, and rounding up is enough. Always check the bill for an included service charge first."
   - q: "How does rounding up per person work?"
-    a: "Each person's share is rounded up to the next whole dollar, which makes collecting cash easier and adds a little extra to the tip. For example, $28.75 per person becomes $29.00."
+    a: "Each person's share is rounded up to the next whole dollar (an exact whole dollar stays as it is), which makes collecting cash easier and adds a little extra to the tip. For example, $28.75 per person becomes $29.00."
 ---
 
 ## How to Use the Tip & Bill Split Calculator
@@ -100,4 +101,4 @@ Equal splits work when everyone ordered similarly, but groups often mix appetise
 
 - The split is equal. If one person ordered much more than the others, an itemised split is fairer.
 - Tip and tax are both calculated on the pre-tax bill amount you enter.
-- Amounts are shown to the cent; rounding up per person collects slightly more than the total, which effectively increases the tip.
+- Amounts are shown to the cent. When the total does not divide evenly, a note under the results gives the cent-exact split (for example one person pays $33.34 and two pay $33.33 on a $100 bill split 3 ways) so the shares sum to the total exactly. Rounding up per person collects slightly more than the total, which effectively increases the tip.

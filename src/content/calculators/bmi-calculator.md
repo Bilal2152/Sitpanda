@@ -179,12 +179,13 @@ For every height from 150 to 190 cm with overweight and obesity thresholds, see 
 
 ## BMI Prime and Reading Your Result
 
-This calculator also shows **BMI Prime**, your BMI divided by 25.0, the top of the healthy range. A prime below 1.0 sits inside the healthy band; the default example (BMI 24.1) gives 0.96, close to the upper edge. A prime of 1.20 means 20% above the healthy ceiling, which some people find easier to track than the raw index because it reads like a percentage of the limit.
+This calculator also shows **BMI Prime**, your BMI divided by 25.0, the top of the healthy range. A prime between 0.74 and 1.0 sits inside the healthy band (below 0.74 is underweight, above 1.0 is overweight or obesity); the default example (BMI 24.1) gives 0.96, close to the upper edge. A prime of 1.20 means 20% above the healthy ceiling, which some people find easier to track than the raw index because it reads like a percentage of the limit.
 
 Small changes move BMI more than most people expect. At 173 cm, every kilogram changes BMI by about 0.33 points, so losing or gaining 3 kg shifts the result by roughly a full point. That is why the healthy range for that height spans 55.4 to 74.5 kg — nearly 20 kg wide. There is no single "correct" weight inside it; where you feel and function best, supported by other health markers, matters more than landing on a particular decimal. If you are tracking progress, record weight, waist and BMI together once a month: waist shrinking while weight holds steady usually means fat loss with muscle preserved, a pattern BMI alone would miss entirely.
 
 ## Assumptions & Limitations
 
+- The category is taken from the BMI as displayed (one decimal place), so the number and its category always agree at boundaries such as 18.5 and 25.0. Inputs outside plausible adult ranges (20–300 kg, 90–250 cm, or imperial equivalents) are rejected rather than calculated.
 - BMI is a population-level screening tool for **adults aged 20 and older**, not a direct measurement of body fat percentage or muscle mass, and not medical advice.
 - Height should be measured barefoot against a wall; weight is most comparable first thing in the morning.
 - If your result concerns you, or you are pregnant, managing a medical condition, or planning significant diet changes, talk to a doctor or registered dietitian.

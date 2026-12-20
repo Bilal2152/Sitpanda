@@ -10,7 +10,7 @@
     const activity = parseFloat(document.getElementById('bmrActivity').value);
 
     const v = U.validateFields({
-      age: ['bmrAge', { label: 'your age', min: 10, max: 100 }],
+      age: ['bmrAge', { label: 'your age (adults 18 and over — this equation is not for children)', min: 18, max: 100, integer: true }],
       weight: ['bmrWeight', { label: 'your weight in kg', min: 20, max: 400 }],
       height: ['bmrHeight', { label: 'your height in cm', min: 100, max: 250 }]
     });
