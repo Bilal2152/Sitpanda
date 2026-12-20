@@ -55,12 +55,12 @@
 /calculators/water-intake-calculator /health/calorie-calculator/ 301
 /calculators/water-intake-calculator/ /health/calorie-calculator/ 301
 /calculators/water-intake-calculator.html /health/calorie-calculator/ 301
-/calculators/body-fat-calculator /health/bmi-calculator/ 301
-/calculators/body-fat-calculator/ /health/bmi-calculator/ 301
-/calculators/body-fat-calculator.html /health/bmi-calculator/ 301
-/calculators/ideal-weight-calculator /health/bmi-calculator/ 301
-/calculators/ideal-weight-calculator/ /health/bmi-calculator/ 301
-/calculators/ideal-weight-calculator.html /health/bmi-calculator/ 301
+/calculators/body-fat-calculator /health/body-fat-calculator/ 301
+/calculators/body-fat-calculator/ /health/body-fat-calculator/ 301
+/calculators/body-fat-calculator.html /health/body-fat-calculator/ 301
+/calculators/ideal-weight-calculator /health/ideal-weight-calculator/ 301
+/calculators/ideal-weight-calculator/ /health/ideal-weight-calculator/ 301
+/calculators/ideal-weight-calculator.html /health/ideal-weight-calculator/ 301
 /calculators/bmr-calculator /health/calorie-calculator/ 301
 /calculators/bmr-calculator/ /health/calorie-calculator/ 301
 /calculators/bmr-calculator.html /health/calorie-calculator/ 301
@@ -122,10 +122,10 @@
 /calorie-calculator /health/calorie-calculator/ 301
 /bmr-calculator.html /health/calorie-calculator/ 301
 /bmr-calculator /health/calorie-calculator/ 301
-/body-fat-calculator.html /health/bmi-calculator/ 301
-/body-fat-calculator /health/bmi-calculator/ 301
-/ideal-weight-calculator.html /health/bmi-calculator/ 301
-/ideal-weight-calculator /health/bmi-calculator/ 301
+/body-fat-calculator.html /health/body-fat-calculator/ 301
+/body-fat-calculator /health/body-fat-calculator/ 301
+/ideal-weight-calculator.html /health/ideal-weight-calculator/ 301
+/ideal-weight-calculator /health/ideal-weight-calculator/ 301
 /water-intake-calculator.html /health/calorie-calculator/ 301
 /water-intake-calculator /health/calorie-calculator/ 301
 /heart-rate-calculator.html /health/ 301
@@ -162,8 +162,8 @@
 /discount-calculator /everyday/ 301
 /fuel-cost-calculator.html /everyday/ 301
 /fuel-cost-calculator /everyday/ 301
-/tip-calculator.html /everyday/ 301
-/tip-calculator /everyday/ 301
+/tip-calculator.html /everyday/tip-calculator/ 301
+/tip-calculator /everyday/tip-calculator/ 301
 /unit-converter.html /everyday/unit-converter/ 301
 /unit-converter /everyday/unit-converter/ 301
 
@@ -206,3 +206,12 @@
 /blog/ /guides/ 301
 /blog /guides/ 301
 /blog/* /guides/:splat 301
+
+# GSC 404 fixes 2026-12-20
+/calculators/tip-calculator /everyday/tip-calculator/ 301
+/calculators/tip-calculator/ /everyday/tip-calculator/ 301
+/calculators/tip-calculator.html /everyday/tip-calculator/ 301
+/tip-calculator/ /everyday/tip-calculator/ 301
+/calculators/triangle-calculator /math/ 301
+/calculators/triangle-calculator/ /math/ 301
+/calculators/triangle-calculator.html /math/ 301
