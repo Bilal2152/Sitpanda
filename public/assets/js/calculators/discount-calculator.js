@@ -20,14 +20,40 @@
     C.clearError();
     const { price, percent } = v.values;
 
-    const save = price * (percent / 100);
-    const sale = price - save;
+    // Reconcile to the cent with largest-remainder allocation so
+    // sale + saving always equals the original price exactly
+    // ($99.99 at 33% is $66.99 + $33.00, not $67 + $33 = $100;
+    // $0.50 at 50% is $0.25 + $0.25, not USD 0 + USD 0).
+    const priceCents = Math.round(price * 100);
+    const saveExact = (priceCents * percent) / 100;
+    const saleExact = priceCents - saveExact;
+    let saveCents = Math.floor(saveExact);
+    let saleCents = Math.floor(saleExact);
+    let remainder = priceCents - saveCents - saleCents;
+    while (remainder > 0) {
+      if (saveExact - saveCents >= saleExact - saleCents) saveCents += 1;
+      else saleCents += 1;
+      remainder -= 1;
+    }
     const multiplier = 1 - percent / 100;
+    // Show cents only when either amount has them, so whole-unit
+    // results keep their clean form (USD 4,000, not USD 4,000.00).
+    const decimals = saleCents % 100 !== 0 || saveCents % 100 !== 0 ? 2 : 0;
+    // Significant figures when 2dp would misstate the value
+    // (0.1% off is 0.999x, not 1.00x; 99.9% off is 0.001x, not 0.00x).
+    const trim = (n) =>
+      n === 0 ? '0' : parseFloat(n.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 10 });
+    const rateText =
+      percent !== 0 && percent < 0.005 ? trim(percent) : U.formatNumber(percent, 2);
+    const multiplierText =
+      multiplier !== 0 && (multiplier < 0.005 || multiplier > 0.995) && multiplier !== 1
+        ? trim(multiplier)
+        : U.formatNumber(multiplier, 2);
 
-    document.getElementById('resDiscSale').textContent = U.formatCurrency(sale, currency, 0);
-    document.getElementById('resDiscSave').textContent = U.formatCurrency(save, currency, 0);
-    document.getElementById('resDiscRate').textContent = `${U.formatNumber(percent, 2)}%`;
-    document.getElementById('resDiscMultiplier').textContent = `${U.formatNumber(multiplier, 2)}×`;
+    document.getElementById('resDiscSale').textContent = U.formatCurrency(saleCents / 100, currency, decimals);
+    document.getElementById('resDiscSave').textContent = U.formatCurrency(saveCents / 100, currency, decimals);
+    document.getElementById('resDiscRate').textContent = `${rateText}%`;
+    document.getElementById('resDiscMultiplier').textContent = `${multiplierText}×`;
   }
 
   C.onAnyChange(calculate);

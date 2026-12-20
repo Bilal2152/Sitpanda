@@ -17,11 +17,17 @@
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
-    document.getElementById('resCcVolume').textContent = U.formatNumber(gross, 2) + ' m³';
-    document.getElementById('resCcNet').textContent = U.formatNumber(net, 2) + ' m³';
-    document.getElementById('resCcFeet').textContent = U.formatNumber(gross * 35.3146667, 1) + ' ft³';
-    document.getElementById('resCcBags').textContent = U.formatNumber(bags, 0) + ' bags';
-    document.getElementById('resCcArea').textContent = U.formatNumber(v.values.length * v.values.width, 1) + ' m²';
+    // Significant figures below 0.1 so a small slab is not "0.00 m3"
+    // (0.1 x 0.1 m at 1 cm is 0.0001 m3, 0.01 m2).
+    const fmt = (x, decimals) => (x !== 0 && Math.abs(x) < 0.1)
+      ? parseFloat(x.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 12 })
+      : U.formatNumber(x, decimals);
+    document.getElementById('resCcVolume').textContent = fmt(gross, 2) + ' m³';
+    document.getElementById('resCcNet').textContent = fmt(net, 2) + ' m³';
+    document.getElementById('resCcFeet').textContent = fmt(gross * 35.3146667, 1) + ' ft³';
+    document.getElementById('resCcBags').textContent =
+      U.formatNumber(bags, 0) + (bags === 1 ? ' bag' : ' bags');
+    document.getElementById('resCcArea').textContent = fmt(v.values.length * v.values.width, 1) + ' m²';
   }
   C.onAnyChange(calculate);
   C.bindCopy('copyCcResult', () => `SitPanda Concrete Calculator\nConcrete needed: ${document.getElementById('resCcVolume').textContent} (${document.getElementById('resCcBags').textContent})\nhttps://sitpanda.com/everyday/concrete-calculator/`);

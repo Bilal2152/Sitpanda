@@ -4,7 +4,12 @@
   const IDS = ['resArRatio', 'resArDecimal', 'resArScaled', 'resArOrientation', 'resArTargetLabel'];
 
   function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+  // Significant figures for tiny non-zero sizes that 2dp would show
+  // as 0 (target 0.001 at 16:9 is 0.001 x 0.0005625, not "0 x 0").
+  const sig = (n) =>
+    n === 0 ? '0' : parseFloat(n.toPrecision(8)).toLocaleString('en-US', { maximumFractionDigits: 12 });
   const trim = (n) => {
+    if (n !== 0 && Math.abs(n) < 0.01) return sig(n);
     const r = Math.round(n * 100) / 100;
     return Number.isInteger(r) ? String(r) : U.formatNumber(r, 2);
   };
@@ -33,7 +38,9 @@
     }
     C.clearError();
     document.getElementById('resArRatio').textContent = ratioText;
-    document.getElementById('resArDecimal').textContent = U.formatNumber(width / height, 4);
+    const decimal = width / height;
+    document.getElementById('resArDecimal').textContent =
+      decimal !== 0 && Math.abs(decimal) < 0.00005 ? sig(decimal) : U.formatNumber(decimal, 4);
     document.getElementById('resArScaled').textContent = `${trim(scaledW)} × ${trim(scaledH)}`;
     document.getElementById('resArOrientation').textContent =
       width > height ? 'Landscape' : width < height ? 'Portrait' : 'Square';

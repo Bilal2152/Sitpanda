@@ -41,7 +41,10 @@
     if (n === 0) return '0';
     return parseFloat(n.toPrecision(8)).toLocaleString('en-US', { maximumFractionDigits: 12 });
   };
-  const primary = (n) => (n !== 0 && Math.abs(n) < 0.00005 ? trim(n) : U.formatNumber(n, 2));
+  // Below 1, fixed 2dp loses real value (1 ml = 0.00422675 cup showed
+  // "0.00 cup"; 1 tsp = 0.0208333 cup showed "0.02"). Keep significant
+  // figures there, like the unit converter; 2dp at and above 1.
+  const primary = (n) => (n !== 0 && Math.abs(n) < 1 ? trim(n) : U.formatNumber(n, 2));
 
   function optionsMatch(el, units) {
     if (!el || !el.options) return false;
@@ -85,15 +88,29 @@
     return el && CATEGORIES[el.value] ? el.value : 'volume';
   }
 
-  // Gas Mark is approximate by convention: GM 1 = 275 °F, each mark +25 °F.
+  // Gas Mark is approximate by convention: ¼ = 225 °F, ½ = 250 °F,
+  // 1 = 275 °F, then each mark +25 °F. The fractional marks are NOT on
+  // the +25 °F line (that would put ½ at 262.5 °F), so convert
+  // piecewise through the conventional anchor points. There is no
+  // Gas Mark below ¼.
+  function gasMarkToFahrenheit(gm) {
+    if (gm < 0.5) return 225 + (gm - 0.25) * 100;
+    if (gm < 1) return 250 + (gm - 0.5) * 50;
+    return 250 + gm * 25;
+  }
+  function fahrenheitToGasMark(f) {
+    if (f < 250) return 0.25 + (f - 225) / 100;
+    if (f < 275) return 0.5 + (f - 250) / 50;
+    return (f - 250) / 25;
+  }
   function toCelsius(value, from) {
     if (from === 'fahrenheit') return ((value - 32) * 5) / 9;
-    if (from === 'gasmark') return (((value * 25 + 250) - 32) * 5) / 9;
+    if (from === 'gasmark') return ((gasMarkToFahrenheit(value) - 32) * 5) / 9;
     return value;
   }
   function fromCelsius(c, to) {
     if (to === 'fahrenheit') return (c * 9) / 5 + 32;
-    if (to === 'gasmark') return ((c * 9) / 5 + 32 - 250) / 25;
+    if (to === 'gasmark') return fahrenheitToGasMark((c * 9) / 5 + 32);
     return c;
   }
 
@@ -114,6 +131,9 @@
     if (category !== 'temperature' && value < 0) {
       return C.showError('The amount to convert must be at least 0. Only temperature can be negative.', IDS);
     }
+    if (category === 'temperature' && from.value === 'gasmark' && value < 0.25) {
+      return C.showError('Gas Mark starts at ¼ (225 °F / about 107 °C) — there is no Gas Mark below that, so enter 0.25 or more.', IDS);
+    }
     if (category === 'temperature' && toCelsius(value, from.value) < -273.15 - 1e-9) {
       return C.showError('That temperature is below absolute zero (−273.15 °C / −459.67 °F) and cannot exist.', IDS);
     }
@@ -127,17 +147,25 @@
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
+    // Below 225 °F there is no Gas Mark: say so instead of showing a
+    // negative mark (0 °C used to display "-8.72 Gas Mark").
+    const belowGasMark = category === 'temperature' && to.value === 'gasmark' && result < 0.25;
+    const primaryText = belowGasMark ? 'Below Gas Mark ¼' : `${primary(result)} ${to.short}`;
     const label = document.getElementById('resCookLabel');
     if (label) label.textContent = `${trim(value)} ${from.short} in ${to.short}`;
-    document.getElementById('resCookPrimary').textContent = `${primary(result)} ${to.short}`;
+    document.getElementById('resCookPrimary').textContent = primaryText;
     document.getElementById('resCookReverse').textContent =
-      category === 'temperature'
-        ? `1 ${to.short} step = ${trim(reverse)} ${from.short} step`
-        : `1 ${to.short} = ${trim(reverse)} ${from.short}`;
+      category === 'temperature' && (from.value === 'gasmark' || to.value === 'gasmark')
+        ? 'Gas Mark ¼ = 225 °F · ½ = 250 °F · 1 = 275 °F, then +25 °F per mark'
+        : category === 'temperature'
+          ? `1 ${to.short} step = ${trim(reverse)} ${from.short} step`
+          : `1 ${to.short} = ${trim(reverse)} ${from.short}`;
     document.getElementById('resCookFormula').textContent =
       category === 'temperature'
-        ? '°F = °C × 9/5 + 32 · Gas Mark ≈ (°F − 250) ÷ 25'
-        : `${trim(value)} ${from.short} × ${trim(from.factor / to.factor)} = ${primary(result)} ${to.short}`;
+        ? belowGasMark
+          ? 'The lowest Gas Mark is ¼ = 225 °F (about 107 °C); this temperature is below it.'
+          : '°F = °C × 9/5 + 32 · Gas Mark ¼ = 225 °F, ½ = 250 °F, 1 = 275 °F, then +25 °F per mark'
+        : `${trim(value)} ${from.short} × ${trim(from.factor / to.factor)} = ${primaryText}`;
   }
 
   const categoryEl = document.getElementById('cookCategory');

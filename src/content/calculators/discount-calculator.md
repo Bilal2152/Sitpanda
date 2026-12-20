@@ -97,4 +97,4 @@ The term in brackets is the **price multiplier**: at 20% off it is 0.80, meaning
 
 - The original price must be greater than zero and the discount must be between 0% and 100%. A 100% discount correctly returns a sale price of USD 0.
 - Sales tax, delivery charges, and cashback are not included. If tax is charged on the discounted price, apply it to the sale price shown here; if a store taxes the original price, your final bill will be higher.
-- Results are rounded for display: amounts to the nearest whole currency unit and the discount rate to two decimal places. Stores may round to the nearest whole unit or five units at the till, so the amount charged can differ by a unit or two.
+- Sale price and saving are reconciled to the cent, so they always add back up to the original price exactly — for example, 33% off USD 99.99 is a sale price of USD 66.99 plus a saving of USD 33.00. Cents are shown only when an amount has them. Stores may round at the till, so the amount charged can differ by a cent or two.
