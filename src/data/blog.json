@@ -322,7 +322,18 @@
       "ctaTool": "mortgage-calculator",
       "ctaTitle": "Calculate your mortgage payment",
       "ctaText": "Principal, interest, tax and insurance for any home price, down payment, rate and term.",
-      "featured": false
+      "featured": false,
+      "video": {
+        "src": "/media/guides/how-much-house-can-you-afford.mp4",
+        "poster": "/media/guides/how-much-house-can-you-afford-poster.png",
+        "captions": "/media/guides/how-much-house-can-you-afford-captions.vtt",
+        "name": "How Much House Can You Afford — 38-Second Walkthrough",
+        "description": "Watch the SitPanda Mortgage Calculator work a $375,000 home with 20% down at 6.5% over 30 years: $1,896.20 a month in principal and interest, about $2,390 all-in with tax and insurance, and the 28% rule income it needs.",
+        "uploadDate": "2026-12-21",
+        "duration": "PT38S",
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "slug": "bmi-and-healthy-weight-explained",
@@ -362,7 +373,18 @@
       "ctaTool": "zakat-calculator",
       "ctaTitle": "Calculate your Zakat in seconds",
       "ctaText": "Example rates prefilled — replace them with your local gold and silver rates to get your exact amount.",
-      "featured": false
+      "featured": false,
+      "video": {
+        "src": "/media/guides/zakat-on-savings-gold-and-business-assets.mp4",
+        "poster": "/media/guides/zakat-on-savings-gold-and-business-assets-poster.png",
+        "captions": "/media/guides/zakat-on-savings-gold-and-business-assets-captions.vtt",
+        "name": "Zakat on Savings, Gold & Business Assets — 44-Second Walkthrough",
+        "description": "Watch the SitPanda Zakat Calculator work the guide examples at example rates: nisab 612.36g of silver (250,455), savings 600,000 minus debts due 40,000 = 560,000 net, so Zakat at 2.5% is 14,000, plus the business-assets example of 26,250. Use your local rates and follow your scholars’ standard.",
+        "uploadDate": "2026-12-21",
+        "duration": "PT44S",
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "slug": "emi-explained",
@@ -382,7 +404,18 @@
       "ctaTool": "emi-calculator",
       "ctaTitle": "Calculate your exact EMI",
       "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
-      "featured": false
+      "featured": false,
+      "video": {
+        "src": "/media/guides/emi-explained.mp4",
+        "poster": "/media/guides/emi-explained-poster.png",
+        "captions": "/media/guides/emi-explained-captions.vtt",
+        "name": "EMI Explained — 36-Second Walkthrough",
+        "description": "Watch the SitPanda EMI Calculator work $25,000 at 11% over 60 months: an EMI of $543.56 a month and $7,614 total interest, and why stretching to 7 years drops the EMI to $428.06 but raises interest to $10,957.",
+        "uploadDate": "2026-12-21",
+        "duration": "PT36S",
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "slug": "discount-and-sale-maths-explained",
