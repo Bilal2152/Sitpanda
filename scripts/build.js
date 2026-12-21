@@ -202,7 +202,13 @@ function buildSite() {
   // generated from the actual CSS/JS shipped, so it cannot go stale.
   // Guide videos/posters: binary media embedded as base64 text (snapshot-push
   // is UTF-8 only), written to their dist paths (e.g. media/guides/*.mp4).
-  const generatedMedia = require('./generated-media');
+  // Split per guide (generated-media-<guide>.js) because one combined file
+  // exceeds the snapshot-push request size limit; add future guides there.
+  const generatedMedia = Object.assign({},
+    require('./generated-media'),
+    require('./generated-media-house'),
+    require('./generated-media-emi'),
+    require('./generated-media-zakat'));
   for (const [relPath, b64] of Object.entries(generatedMedia)) {
     const dest = path.join(DIST, relPath);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
