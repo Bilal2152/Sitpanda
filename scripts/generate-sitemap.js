@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function generateSitemap({ site, calculatorsData, blogData, legalSlugs, distDir }) {
+function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, distDir }) {
   const baseUrl = site.url.replace(/\/$/, '');
   const urls = [];
 
@@ -52,9 +52,12 @@ function generateSitemap({ site, calculatorsData, blogData, legalSlugs, distDir 
 
   // 5. Legal & E-E-A-T Pages
   legalSlugs.forEach((slug) => {
+    const page = (legalPages || []).find((p) => p.slug === slug);
     urls.push({
       loc: `${baseUrl}/${slug}/`,
-      lastmod: site.lastUpdated || '2026-12-02',
+      // Truthful per-page date from frontmatter where present (S-05);
+      // never stagger dates artificially.
+      lastmod: (page && page.lastReviewed) || site.lastUpdated || '2026-12-02',
       priority: '0.4'
     });
   });
