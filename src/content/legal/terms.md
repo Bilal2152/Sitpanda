@@ -1,7 +1,7 @@
 ---
 title: "Terms and Conditions"
 metaDescription: "Read the Terms and Conditions governing the use of SitPanda online calculators, financial estimators, and educational tools."
-lastReviewed: "2026-12-20"
+lastReviewed: "2026-12-21"
 ---
 
 ## 1. Acceptance of Terms
@@ -27,7 +27,7 @@ When using SitPanda, you agree not to:
 
 ## 5. Third-Party Links & Advertising
 
-SitPanda may display third-party advertisements (including Google AdSense) and link to external reference sources. We do not control or endorse the content, privacy policies, or practices of any third-party websites.
+SitPanda does not currently display third-party advertisements. We may display advertisements (including Google AdSense) in the future, as described in our [Privacy Policy](/privacy/), and we link to external reference sources. We do not control or endorse the content, privacy policies, or practices of any third-party websites.
 
 ## 6. Limitation of Liability
 

@@ -259,6 +259,13 @@ function buildSite() {
   }
   const baseUrl = site.url.replace(/\/$/, '');
 
+  // Prune dead shipped assets (audit R-05): unreferenced duplicates
+  // that copyDir would otherwise serve. Repo files stay (snapshot-push
+  // cannot delete upstream); they simply stop being deployed.
+  for (const dead of ['assets/favicon.svg', 'assets/img/gemini-svg.svg', 'assets/img/og-image.svg']) {
+    fs.rmSync(path.join(DIST, dead), { force: true });
+  }
+
   // Load Partials & Templates
   const headTpl = readText('partials/head.html');
   const headerTpl = readText('partials/header.html');
@@ -727,6 +734,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
   // 5. BUILD LEGAL & TRUST PAGES (dist/<slug>/index.html)
   const legalDir = path.join(SRC, 'content/legal');
   const legalSlugs = [];
+  const legalPages = [];
   if (fs.existsSync(legalDir)) {
     for (const file of fs.readdirSync(legalDir)) {
       if (!file.endsWith('.md')) continue;
@@ -736,6 +744,13 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       const title = parsed.data.title || slug;
       const shortTitle = parsed.data.shortTitle || title;
       const lastUpdated = formatDate(parsed.data.lastUpdated || parsed.data.lastReviewed || '2026-12-02');
+      const legalDate = parsed.data.lastReviewed || parsed.data.lastUpdated || null;
+      legalPages.push({
+        slug,
+        // YAML parses unquoted dates into Date objects; normalise to
+        // YYYY-MM-DD so sitemap lastmod stays valid.
+        lastReviewed: legalDate instanceof Date ? legalDate.toISOString().slice(0, 10) : legalDate
+      });
 
       const outDir = path.join(DIST, slug);
       ensureDir(outDir);
@@ -943,7 +958,40 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
   }
 
   // 7. GENERATE SITEMAP, SEARCH INDEX & LLMS.TXT
-  generateSitemap({ site, calculatorsData, blogData, legalSlugs, distDir: DIST });
+  generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, distDir: DIST });
+
+  // Canonical 301s (audit S-03): Cloudflare Workers assets redirects
+  // extensionless/.html variants with 307; explicit _redirects rules
+  // make them permanent 301s to the canonical trailing-slash URL.
+  // Generated from the same published lists as the sitemap, skipping
+  // sources already covered by hand-written rules in public/_redirects.
+  {
+    const redirectsPath = path.join(DIST, '_redirects');
+    const existing = fs.existsSync(redirectsPath) ? fs.readFileSync(redirectsPath, 'utf8') : '';
+    const covered = new Set(
+      existing.split('\n').map((l) => l.trim().split(/\s+/)[0]).filter((s) => s && !s.startsWith('#'))
+    );
+    const canonicalPaths = [
+      ...[...new Set(publishedCalcs.map((c) => c.silo))].map((s) => `/${s}/`),
+      ...publishedCalcs.map((c) => `/${c.silo}/${c.slug}/`),
+      '/guides/',
+      ...(blogData.posts || []).filter((post) => post.published).map((post) => `/guides/${post.slug}/`),
+      ...legalSlugs.map((slug) => `/${slug}/`)
+    ];
+    const rules = [];
+    for (const canonical of canonicalPaths) {
+      const bare = canonical.replace(/\/$/, '');
+      for (const source of [bare, `${bare}.html`]) {
+        if (!covered.has(source)) rules.push(`${source} ${canonical} 301`);
+      }
+    }
+    if (rules.length) {
+      fs.writeFileSync(redirectsPath,
+        `${existing.replace(/\n*$/, '\n')}\n# Generated canonical redirects (build.js, audit S-03)\n${rules.join('\n')}\n`,
+        'utf8');
+      console.log(`✓ Generated ${rules.length} canonical 301 redirects`);
+    }
+  }
   generateSearchIndex({ calculatorsData, blogData, distDir: DIST });
   generateLlmsTxt({ site, calculatorsData, blogData, distDir: DIST });
 

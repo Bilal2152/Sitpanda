@@ -1,7 +1,7 @@
 ---
 title: "Contact Us"
 metaDescription: "Get in touch with SitPanda to report a formula issue, suggest a new calculator, or inquire about partnerships."
-lastReviewed: "2026-12-20"
+lastReviewed: "2026-12-21"
 ---
 
 Have a suggestion for a new calculator, noticed a rate or formula update we should review, or want to report a bug? Send us a message below or email us directly at **support@sitpanda.com**.
