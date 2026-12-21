@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '54';
+const ASSET_VERSION = '55';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -63,7 +63,10 @@ function renderVars(template, vars) {
 function buildJsonLd(schemas) {
   if (!schemas || !schemas.length) return '';
   return schemas
-    .map((s) => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2)}\n</script>`)
+    // Escape '<' so author content containing '</script>' can never
+    // break out of the JSON-LD block (audit SEC-02); JSON parsers
+    // read \u003c back as '<', so schema values are unchanged.
+    .map((s) => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2).replace(/</g, '\\u003c')}\n</script>`)
     .join('\n');
 }
 

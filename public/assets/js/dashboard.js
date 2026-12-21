@@ -39,6 +39,17 @@
     } catch (_) {}
   }
 
+  // Catalog values come from our own DOM, but escape before innerHTML
+  // interpolation anyway so a future content source cannot inject
+  // markup through a title/icon (audit SEC-02).
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   const cards = [...document.querySelectorAll('.calc-card')];
   if (!cards.length) return;
 
@@ -100,6 +111,10 @@
     }
   });
 
+  cards.forEach((card) => {
+    card._searchHay = ((card.textContent || '') + ' ' + (card.dataset.name || '')).toLowerCase();
+  });
+
   // Populate Category Counts
   const countMap = {
     countAll: counts.all,
@@ -140,7 +155,7 @@
     listBox.innerHTML = `<div class="shelf-pills">${favUrls
       .map((u) => {
         const item = catalog[u];
-        return `<a href="${item.url}" class="shelf-tool-pill"><span>${item.icon}</span><span>${item.title}</span></a>`;
+        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.icon)}</span><span>${escapeHtml(item.title)}</span></a>`;
       })
       .join('')}</div>`;
   }
@@ -177,7 +192,7 @@
       .slice(0, 8)
       .map((u) => {
         const item = catalog[u];
-        return `<a href="${item.url}" class="shelf-tool-pill"><span>${item.icon}</span><span>${item.title}</span></a>`;
+        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.icon)}</span><span>${escapeHtml(item.title)}</span></a>`;
       })
       .join('')}</div>`;
   }
@@ -211,7 +226,9 @@
 
     cards.forEach((card) => {
       const catMatch = activeCategory === 'all' || card.dataset.silo === activeCategory;
-      const hay = (card.innerText + ' ' + (card.dataset.name || '')).toLowerCase();
+      // Haystack precomputed once after card decoration (below);
+      // reading innerText per card per keystroke forces layout.
+      const hay = card._searchHay || ((card.textContent || '') + ' ' + (card.dataset.name || '')).toLowerCase();
       const textMatch = !q || hay.includes(q);
       const show = catMatch && textMatch;
       const wrap = card.closest('.calc-card-wrap') || card;
