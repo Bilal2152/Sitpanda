@@ -1,6 +1,6 @@
 (function initCountdownCalculator() {
   const C = window.SitPandaCalc;
-  const IDS = ['resCdPrimary', 'resCdStatus', 'resCdHms', 'resCdTotalHours', 'resCdWeeks'];
+  const IDS = ['resCdLabel', 'resCdPrimary', 'resCdStatus', 'resCdHms', 'resCdTotalHours', 'resCdWeeks'];
 
   // Relative default: 30 days from when the page is opened (rounded up
   // to the next whole hour so the headline reads "30 days left"), so

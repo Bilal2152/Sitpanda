@@ -23,7 +23,15 @@
     if (el) el.textContent = text;
   }
   function applyCurrencyDefaults(curr) {
-    const p = CURR_PRESETS[curr] || CURR_PRESETS.USD;
+    const p = CURR_PRESETS[curr];
+    if (!p) {
+      // The currency select offers 36 currencies (region-aware
+      // expansion) but presets exist for only seven. Never dress the
+      // USD preset up as another currency's figures: keep the current
+      // values and say plainly that no preset exists.
+      presetNote(`No illustrative preset for ${curr} — the tariff and cost shown were kept as-is. Enter your own bill tariff and installer quote in ${curr}.`);
+      return;
+    }
     document.getElementById('solTariff').value = p.tariff;
     document.getElementById('solCostPerKw').value = p.costPerKw;
     presetNote(`Tariff and cost presets are illustrative December 2026 figures, not live rates — replace them with your bill tariff and installer quote.`);
@@ -97,14 +105,34 @@
   if (currSelect) {
     currSelect.addEventListener('change', (e) => {
       if (tariffCostEdited) {
-        const p = CURR_PRESETS[e.target.value] || CURR_PRESETS.USD;
-        presetNote(`Your tariff and cost were kept. The illustrative ${e.target.value} preset (December 2026, not a live rate) would be ${p.tariff} per kWh and ${U.formatNumber(p.costPerKw, 0)} per kW — edit the fields if you want those values.`);
+        const p = CURR_PRESETS[e.target.value];
+        presetNote(p
+          ? `Your tariff and cost were kept. The illustrative ${e.target.value} preset (December 2026, not a live rate) would be ${p.tariff} per kWh and ${U.formatNumber(p.costPerKw, 0)} per kW — edit the fields if you want those values.`
+          : `Your tariff and cost were kept. No illustrative preset exists for ${e.target.value} — enter your own bill tariff and installer quote.`);
       } else {
         applyCurrencyDefaults(e.target.value);
       }
       calculate();
     });
   }
+
+  // Region detection / shared links can pre-select a non-USD currency
+  // before this script runs, leaving USD preset values labelled in
+  // that currency. After share-link init (this handler registers
+  // last), if tariff/cost still hold the untouched USD defaults,
+  // apply the selected currency's preset; explicit shared or edited
+  // values differ from the defaults and are kept.
+  document.addEventListener('DOMContentLoaded', () => {
+    const curr = document.getElementById('solCurrency').value;
+    const tariffEl = document.getElementById('solTariff');
+    const costEl = document.getElementById('solCostPerKw');
+    if (curr && curr !== 'USD' && !tariffCostEdited &&
+        Number(tariffEl.value) === CURR_PRESETS.USD.tariff &&
+        Number(costEl.value) === CURR_PRESETS.USD.costPerKw) {
+      applyCurrencyDefaults(curr);
+      calculate();
+    }
+  });
 
   C.onAnyChange(calculate);
 

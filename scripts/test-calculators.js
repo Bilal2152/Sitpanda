@@ -1616,6 +1616,11 @@ async function main() {
     env.drive({ cdTarget: '2020-01-01T00:00' });
     check('countdown', 'elapsed label', env.text('resCdLabel'), 'Time Elapsed');
     check('countdown', 'elapsed status', env.text('resCdStatus'), 'Elapsed');
+    // Invalid target blanks the dynamic label too (audit F-10 residual:
+    // 'Time Remaining' stayed stale beside blanked values).
+    env.drive({ cdTarget: '' });
+    check('countdown', 'invalid blanks label', env.text('resCdLabel'), '—');
+    check('countdown', 'invalid blanks primary', env.text('resCdPrimary'), '—');
     env.document.getElementById('resetCdForm').dispatch('click');
     check('countdown', 'reset restores relative default', env.text('resCdPrimary'), '30 days left');
     env.drive({ cdTarget: '9999-01-01T00:00' });
@@ -1850,6 +1855,28 @@ async function main() {
     env = await runCalculator('solar-savings-calculator', null, '?solCurrency=EUR&solTariff=0.5&solCostPerKw=2000');
     check('solar', 'B6 share tariff kept', env.document.getElementById('solTariff').value, '0.5');
     check('solar', 'B6 share cost kept', env.document.getElementById('solCostPerKw').value, '2000');
+    // Region-currency expansion offers 36 currencies but presets cover
+    // seven: a non-preset currency must keep values and say so, never
+    // silently apply USD preset figures under another currency label.
+    env = await runCalculator('solar-savings-calculator');
+    env.drive({ solCurrency: 'CAD' });
+    check('solar', 'non-preset currency keeps tariff', String(env.document.getElementById('solTariff').value), '0.16');
+    check('solar', 'non-preset currency keeps cost', String(env.document.getElementById('solCostPerKw').value), '1800');
+    check('solar', 'non-preset currency note', String(env.text('solPresetNote').includes('No illustrative preset for CAD')), 'true');
+    // Pre-selected currency (detected/shared) with untouched USD
+    // defaults gets its own preset applied on init: PKR 55 / 135,000,
+    // so 900 kWh saves 900 x 55 = PKR 49,500/mo, not 900 x 0.16.
+    env = await runCalculator('solar-savings-calculator', null, '?solCurrency=PKR');
+    check('solar', 'init PKR preset tariff', String(env.document.getElementById('solTariff').value), '55');
+    check('solar', 'init PKR preset cost', String(env.document.getElementById('solCostPerKw').value), '135000');
+    check('solar', 'init PKR monthly savings', env.text('resSolMonthlySave'), 'PKR 49,500');
+    // Deepened-page worked example stays true: 8.22 kW, USD 144/mo,
+    // USD 14,795 cost, 8.6-year payback at defaults.
+    env = await runCalculator('solar-savings-calculator');
+    check('solar', 'worked example size', env.text('resSolSize'), '8.22 kW');
+    check('solar', 'worked example monthly', env.text('resSolMonthlySave'), 'USD 144');
+    check('solar', 'worked example cost', env.text('resSolTotalCost'), 'USD 14,795');
+    check('solar', 'worked example payback', env.text('resSolPayback'), '8.6 Years');
   }
   {
     // Relative date defaults + local today.

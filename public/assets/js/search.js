@@ -12,39 +12,12 @@
     return searchIndex || [];
   }
 
-  // A. Homepage Live Card Filter
-  const homeInput = document.getElementById('homeSearchInput');
-  const homeNoResults = document.getElementById('homeNoResults');
+  // Homepage live card filtering is owned by dashboard.js (category
+  // chips + search + ?q= prefill in one handler). This file handles
+  // only the global search modal below — do not re-add a second
+  // homepage input handler here (audit P-03 duplicate-handler fix).
 
-  if (homeInput) {
-    const allCards = document.querySelectorAll('.calc-card');
-    const sections = document.querySelectorAll('main .section');
-
-    homeInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      let visibleCount = 0;
-
-      allCards.forEach((card) => {
-        const hay = (card.innerText + ' ' + (card.dataset.name || '')).toLowerCase();
-        const match = !q || hay.includes(q);
-        card.classList.toggle('hidden', !match);
-        if (match) visibleCount++;
-      });
-
-      sections.forEach((sec) => {
-        const hasVisible = [...sec.querySelectorAll('.calc-card')].some(
-          (c) => !c.classList.contains('hidden')
-        );
-        sec.classList.toggle('hidden', q && !hasVisible);
-      });
-
-      if (homeNoResults) {
-        homeNoResults.style.display = q && visibleCount === 0 ? 'block' : 'none';
-      }
-    });
-  }
-
-  // B. Global Search Modal (Header Button + Ctrl/Cmd+K)
+  // Global Search Modal (Header Button + Ctrl/Cmd+K)
   const modal = document.getElementById('searchModal');
   const backdrop = document.getElementById('searchBackdrop');
   const closeBtn = document.getElementById('closeSearchModal');

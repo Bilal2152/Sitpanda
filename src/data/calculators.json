@@ -278,14 +278,14 @@
         "solar payback period",
         "kw system size calculator"
       ],
-      "answerSummary": "A 1 kW solar system typically generates about 3.5–5.0 kWh per day, depending on peak sun hours where you live. System size in kW equals daily kWh use divided by (peak sun hours × 0.80) — enter your local sun hours, electricity tariff and system cost for your own estimate.",
+      "answerSummary": "A 1 kW solar system generates about 2.8–5.2 kWh per day at 3.5–6.5 peak sun hours after losses (3.6 kWh at 4.5 hours). System size in kW equals daily kWh use divided by (peak sun hours × 0.80): 900 kWh a month at 4.5 peak sun hours needs 8.22 kW, saving USD 144 a month at USD 0.16/kWh with an 8.6-year payback at USD 1,800/kW.",
       "dataDependencies": [],
       "related": [
         "ohms-law-calculator",
         "unit-converter",
         "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-21"
     },
     {
       "slug": "petrol-cost-pakistan",
@@ -1487,7 +1487,7 @@
       "title": "Trip Fuel Cost Calculator — Cost per Trip & Person",
       "seoTitle": "Fuel Cost Calculator — Trip & Per Person",
       "shortTitle": "Fuel Cost",
-      "metaDescription": "Free trip fuel cost calculator: enter distance, km/L, L/100km or mpg and fuel price to get litres needed, total cost and cost per person instantly. No signup needed.",
+      "metaDescription": "Free trip fuel cost calculator: enter distance, km/L, L/100km or mpg and fuel price to get litres needed, total cost and cost per person. No signup needed.",
       "keywords": [
         "fuel cost calculator",
         "gas mileage trip cost"

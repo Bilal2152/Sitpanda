@@ -1,6 +1,6 @@
 ---
 title: "Contact Us"
-metaDescription: "Get in touch with the SitPanda Editorial Team to report a formula issue, suggest a new calculator, or inquire about partnerships."
+metaDescription: "Get in touch with SitPanda to report a formula issue, suggest a new calculator, or inquire about partnerships."
 lastReviewed: "2026-12-20"
 ---
 
