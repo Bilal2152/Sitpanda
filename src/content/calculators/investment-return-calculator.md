@@ -2,18 +2,32 @@
 ui: |
   <div class="calc-split">
     <div class="calc-inputs">
+      <div class="form-group">
+        <label for="roiCurrency">Currency</label>
+        <div class="input-row">
+          <select id="roiCurrency">
+            <option value="USD" selected>USD (US Dollar)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+            <option value="PKR">PKR (Pakistani Rupee)</option>
+          </select>
+        </div>
+      </div>
       <div class="form-grid-2">
         <div class="form-group">
           <label for="roiInitial">Initial Investment</label>
           <div class="input-row">
-            <span class="input-prefix">$</span>
+            <span class="input-prefix" id="roiCurr1">USD</span>
             <input type="number" id="roiInitial" value="10000" min="0" step="any">
           </div>
         </div>
         <div class="form-group">
           <label for="roiFinal">Final Value</label>
           <div class="input-row">
-            <span class="input-prefix">$</span>
+            <span class="input-prefix" id="roiCurr2">USD</span>
             <input type="number" id="roiFinal" value="15000" min="0" step="any">
           </div>
         </div>
@@ -29,7 +43,7 @@ ui: |
         <div class="form-group">
           <label for="roiContrib">Additional Contributions</label>
           <div class="input-row">
-            <span class="input-prefix">$</span>
+            <span class="input-prefix" id="roiCurr3">USD</span>
             <input type="number" id="roiContrib" value="0" min="0" step="any">
           </div>
         </div>
@@ -41,8 +55,8 @@ ui: |
       <div class="result-primary-value" id="resRoiPercent">50.00%</div>
       <div class="result-breakdown">
         <div class="breakdown-row"><span>CAGR (per year)</span><strong id="resRoiCagr">8.45%</strong></div>
-        <div class="breakdown-row"><span>Profit / Loss</span><strong id="resRoiProfit">$5,000.00</strong></div>
-        <div class="breakdown-row"><span>Total Invested</span><strong id="resRoiInvested">$10,000.00</strong></div>
+        <div class="breakdown-row"><span>Profit / Loss</span><strong id="resRoiProfit">USD 5,000.00</strong></div>
+        <div class="breakdown-row"><span>Total Invested</span><strong id="resRoiInvested">USD 10,000.00</strong></div>
       </div>
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="copyRoiResult">📋 Copy Result</button>

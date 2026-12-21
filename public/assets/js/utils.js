@@ -42,10 +42,17 @@ window.SitPandaUtils = {
     return /^-0(\.0+)?$/.test(out) ? out.slice(1) : out;
   },
 
-  // Format currency (PKR, USD, INR, etc.)
+  // Format currency (PKR, USD, INR, etc.) as "CODE amount" with the
+  // grouping convention of that currency (lakh/crore for INR/BDT/NPR
+  // via en-IN; PKR keeps western grouping — Intl en-PK/ur-PK do not
+  // lakh-group, and site copy/tests use western grouping for PKR).
   formatCurrency(amount, currency = 'USD', decimals = 0) {
     if (!Number.isFinite(amount)) return '—';
-    const formatted = Math.abs(amount).toLocaleString('en-US', {
+    const locale =
+      (window.SitPandaCurrency &&
+        window.SitPandaCurrency.localeForCurrency(currency)) ||
+      'en-US';
+    const formatted = Math.abs(amount).toLocaleString(locale, {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals
     });
@@ -167,3 +174,286 @@ window.SitPandaUtils = {
     return res.json();
   }
 };
+
+/* ------------------------------------------------------------------ */
+/* Region-aware currency                                               */
+/*                                                                     */
+/* Every money calculator has a currency <select> whose id ends in     */
+/* "Currency". This module (a) expands those selects to the full       */
+/* currency list, (b) pre-selects the visitor's currency, and          */
+/* (c) remembers an explicit user choice across calculators.          */
+/*                                                                     */
+/* Detection is client-side only — no permission prompts, no           */
+/* third-party geo trackers: the region subtag of the browser          */
+/* language (e.g. en-PK, de-DE) first, the IANA time zone as a         */
+/* secondary signal. Precedence: ?currency=XXX URL parameter >         */
+/* stored user choice (localStorage "sitpanda-currency") > detected    */
+/* > the page's own default. A shared-link field parameter (e.g.       */
+/* ?mortCurrency=PKR, applied by calculator-core initShare after       */
+/* this runs) still wins over all of these.                            */
+/*                                                                     */
+/* Changing currency changes the label/grouping only — amounts are     */
+/* never converted. Static worked examples stay labelled in their      */
+/* original currency.                                                  */
+/* ------------------------------------------------------------------ */
+window.SitPandaCurrency = (function () {
+  var STORAGE_KEY = 'sitpanda-currency';
+
+  var CURRENCIES = [
+    ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'],
+    ['PKR', 'Pakistani Rupee'], ['INR', 'Indian Rupee'],
+    ['AED', 'UAE Dirham'], ['SAR', 'Saudi Riyal'],
+    ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'],
+    ['NZD', 'New Zealand Dollar'], ['SGD', 'Singapore Dollar'],
+    ['MYR', 'Malaysian Ringgit'], ['IDR', 'Indonesian Rupiah'],
+    ['BDT', 'Bangladeshi Taka'], ['LKR', 'Sri Lankan Rupee'],
+    ['NPR', 'Nepalese Rupee'], ['QAR', 'Qatari Riyal'],
+    ['KWD', 'Kuwaiti Dinar'], ['OMR', 'Omani Rial'],
+    ['BHD', 'Bahraini Dinar'], ['TRY', 'Turkish Lira'],
+    ['ZAR', 'South African Rand'], ['NGN', 'Nigerian Naira'],
+    ['KES', 'Kenyan Shilling'], ['EGP', 'Egyptian Pound'],
+    ['JPY', 'Japanese Yen'], ['CNY', 'Chinese Yuan'],
+    ['KRW', 'South Korean Won'], ['CHF', 'Swiss Franc'],
+    ['SEK', 'Swedish Krona'], ['NOK', 'Norwegian Krone'],
+    ['DKK', 'Danish Krone'], ['PLN', 'Polish Zloty'],
+    ['BRL', 'Brazilian Real'], ['MXN', 'Mexican Peso'],
+    ['HKD', 'Hong Kong Dollar']
+  ];
+  var KNOWN = {};
+  CURRENCIES.forEach(function (pair) { KNOWN[pair[0]] = pair[1]; });
+
+  var COUNTRY_CURRENCY = {
+    US: 'USD', GB: 'GBP', PK: 'PKR', IN: 'INR', AE: 'AED', SA: 'SAR',
+    CA: 'CAD', AU: 'AUD', NZ: 'NZD', SG: 'SGD', MY: 'MYR', ID: 'IDR',
+    BD: 'BDT', LK: 'LKR', NP: 'NPR', QA: 'QAR', KW: 'KWD', OM: 'OMR',
+    BH: 'BHD', TR: 'TRY', ZA: 'ZAR', NG: 'NGN', KE: 'KES', EG: 'EGP',
+    JP: 'JPY', CN: 'CNY', KR: 'KRW', CH: 'CHF', SE: 'SEK', NO: 'NOK',
+    DK: 'DKK', PL: 'PLN', BR: 'BRL', MX: 'MXN', HK: 'HKD',
+    // Eurozone
+    DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR',
+    AT: 'EUR', IE: 'EUR', PT: 'EUR', FI: 'EUR', GR: 'EUR', LU: 'EUR',
+    MT: 'EUR', CY: 'EUR', EE: 'EUR', LV: 'EUR', LT: 'EUR', SI: 'EUR',
+    SK: 'EUR', HR: 'EUR'
+  };
+
+  var TIMEZONE_CURRENCY = {
+    'America/New_York': 'USD', 'America/Chicago': 'USD',
+    'America/Denver': 'USD', 'America/Phoenix': 'USD',
+    'America/Los_Angeles': 'USD', 'America/Anchorage': 'USD',
+    'Pacific/Honolulu': 'USD', 'America/Toronto': 'CAD',
+    'America/Vancouver': 'CAD', 'America/Winnipeg': 'CAD',
+    'America/Mexico_City': 'MXN', 'America/Sao_Paulo': 'BRL',
+    'Europe/London': 'GBP', 'Europe/Dublin': 'EUR',
+    'Europe/Berlin': 'EUR', 'Europe/Paris': 'EUR', 'Europe/Madrid': 'EUR',
+    'Europe/Rome': 'EUR', 'Europe/Amsterdam': 'EUR',
+    'Europe/Brussels': 'EUR', 'Europe/Vienna': 'EUR',
+    'Europe/Lisbon': 'EUR', 'Europe/Helsinki': 'EUR',
+    'Europe/Athens': 'EUR', 'Europe/Zurich': 'CHF',
+    'Europe/Stockholm': 'SEK', 'Europe/Oslo': 'NOK',
+    'Europe/Copenhagen': 'DKK', 'Europe/Warsaw': 'PLN',
+    'Europe/Istanbul': 'TRY', 'Africa/Lagos': 'NGN',
+    'Africa/Nairobi': 'KES', 'Africa/Cairo': 'EGP',
+    'Africa/Johannesburg': 'ZAR', 'Asia/Karachi': 'PKR',
+    'Asia/Kolkata': 'INR', 'Asia/Calcutta': 'INR', 'Asia/Dhaka': 'BDT',
+    'Asia/Colombo': 'LKR', 'Asia/Kathmandu': 'NPR', 'Asia/Dubai': 'AED',
+    'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Kuwait': 'KWD',
+    'Asia/Muscat': 'OMR', 'Asia/Bahrain': 'BHD', 'Asia/Singapore': 'SGD',
+    'Asia/Kuala_Lumpur': 'MYR', 'Asia/Jakarta': 'IDR', 'Asia/Tokyo': 'JPY',
+    'Asia/Shanghai': 'CNY', 'Asia/Seoul': 'KRW', 'Asia/Hong_Kong': 'HKD',
+    'Australia/Sydney': 'AUD', 'Australia/Melbourne': 'AUD',
+    'Australia/Brisbane': 'AUD', 'Australia/Perth': 'AUD',
+    'Australia/Adelaide': 'AUD', 'Pacific/Auckland': 'NZD'
+  };
+
+  // English locale whose grouping matches the currency. INR/BDT/NPR
+  // lakh-crore group via en-IN; EUR uses en-IE (western grouping, dot
+  // decimal) so the English site never mixes decimal commas in.
+  var CURRENCY_LOCALE = {
+    USD: 'en-US', EUR: 'en-IE', GBP: 'en-GB', PKR: 'en-PK',
+    INR: 'en-IN', BDT: 'en-IN', NPR: 'en-IN', AED: 'en-AE',
+    SAR: 'en-SA', CAD: 'en-CA', AUD: 'en-AU', NZD: 'en-NZ',
+    SGD: 'en-SG', MYR: 'en-MY', LKR: 'en-LK', ZAR: 'en-ZA',
+    NGN: 'en-NG', KES: 'en-KE', JPY: 'en-JP', CNY: 'en-CN',
+    KRW: 'en-KR', HKD: 'en-HK'
+  };
+
+  function isKnown(code) {
+    return typeof code === 'string' && KNOWN[code.toUpperCase()] !== undefined;
+  }
+
+  function currencyForCountry(country) {
+    if (!country) return null;
+    return COUNTRY_CURRENCY[String(country).toUpperCase()] || null;
+  }
+
+  function currencyForTimezone(timeZone) {
+    if (!timeZone) return null;
+    return TIMEZONE_CURRENCY[timeZone] || null;
+  }
+
+  // Region subtag of a BCP-47 tag: en-PK -> PK, zh-Hant-TW -> TW.
+  // Script subtags (4 letters) and UN M49 regions (3 digits, e.g.
+  // es-419) are skipped — they do not name a single country.
+  function regionFromLanguage(tag) {
+    if (!tag) return null;
+    var parts = String(tag).split('-');
+    for (var i = 1; i < parts.length; i++) {
+      if (/^[A-Za-z]{2}$/.test(parts[i])) return parts[i].toUpperCase();
+    }
+    return null;
+  }
+
+  function currencyFromLanguages(languages) {
+    var list = languages || [];
+    for (var i = 0; i < list.length; i++) {
+      var currency = currencyForCountry(regionFromLanguage(list[i]));
+      if (currency) return currency;
+    }
+    return null;
+  }
+
+  // Pure detection: locale region first, time zone second, else null
+  // (caller keeps the page default rather than guessing).
+  function detectCurrency(signals) {
+    signals = signals || {};
+    var fromLocale = currencyFromLanguages(signals.languages);
+    if (fromLocale) return { currency: fromLocale, source: 'locale' };
+    var fromZone = currencyForTimezone(signals.timeZone);
+    if (fromZone) return { currency: fromZone, source: 'timezone' };
+    return null;
+  }
+
+  // Pure precedence: URL > stored choice > detected > page default.
+  function resolveCurrency(opts) {
+    opts = opts || {};
+    if (isKnown(opts.urlCurrency)) {
+      return { currency: opts.urlCurrency.toUpperCase(), source: 'url' };
+    }
+    if (isKnown(opts.stored)) {
+      return { currency: opts.stored.toUpperCase(), source: 'stored' };
+    }
+    if (opts.detected && isKnown(opts.detected.currency)) {
+      return { currency: opts.detected.currency, source: opts.detected.source };
+    }
+    return { currency: opts.fallback || 'USD', source: 'default' };
+  }
+
+  function localeForCurrency(code) {
+    return CURRENCY_LOCALE[String(code || '').toUpperCase()] || 'en-US';
+  }
+
+  function storedCurrency() {
+    try {
+      var value = window.localStorage.getItem(STORAGE_KEY);
+      return isKnown(value) ? value.toUpperCase() : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function rememberCurrency(code) {
+    if (!isKnown(code)) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, code.toUpperCase());
+    } catch (_) { /* storage unavailable: choice lasts this page only */ }
+  }
+
+  function browserSignals() {
+    var languages = [];
+    try {
+      languages = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : (navigator.language ? [navigator.language] : []);
+    } catch (_) { languages = []; }
+    var timeZone = null;
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    } catch (_) { timeZone = null; }
+    return { languages: languages, timeZone: timeZone };
+  }
+
+  function urlCurrency() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var value = params.get('currency');
+      return isKnown(value) ? value.toUpperCase() : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  var initialized = false;
+
+  // Expand every currency select to the full list and pre-select the
+  // resolved currency. Applying dispatches 'input' only (recalculate,
+  // no persistence, no preset side effects); a genuine user change
+  // fires 'change' with isTrusted and is remembered.
+  function initCurrencySelectors() {
+    if (initialized) return;
+    initialized = true;
+    var app = document.getElementById('calculatorApp');
+    if (!app) return;
+    var selects = Array.from(app.querySelectorAll('select')).filter(
+      function (el) { return /Currency$/.test(el.id || ''); }
+    );
+    if (!selects.length) return;
+
+    var resolved = resolveCurrency({
+      urlCurrency: urlCurrency(),
+      stored: storedCurrency(),
+      detected: detectCurrency(browserSignals()),
+      fallback: null
+    });
+
+    selects.forEach(function (sel) {
+      var pageDefault = sel.value;
+      sel.innerHTML = '';
+      CURRENCIES.forEach(function (pair) {
+        var opt = document.createElement('option');
+        opt.value = pair[0];
+        opt.textContent = pair[0] + ' (' + pair[1] + ')';
+        sel.appendChild(opt);
+        if (Array.isArray(sel.options)) sel.options.push({ value: pair[0] });
+      });
+      var target = resolved.source === 'default' ? pageDefault : resolved.currency;
+      sel.value = isKnown(target) ? target : pageDefault;
+      sel.addEventListener('change', function (event) {
+        // Only a real user pick is remembered; shared-link params and
+        // programmatic applies dispatch untrusted events.
+        if (event && event.isTrusted) rememberCurrency(sel.value);
+      });
+      if (sel.value !== pageDefault) {
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  }
+
+  return {
+    CURRENCIES: CURRENCIES,
+    STORAGE_KEY: STORAGE_KEY,
+    isKnown: isKnown,
+    currencyForCountry: currencyForCountry,
+    currencyForTimezone: currencyForTimezone,
+    regionFromLanguage: regionFromLanguage,
+    currencyFromLanguages: currencyFromLanguages,
+    detectCurrency: detectCurrency,
+    resolveCurrency: resolveCurrency,
+    localeForCurrency: localeForCurrency,
+    storedCurrency: storedCurrency,
+    rememberCurrency: rememberCurrency,
+    browserSignals: browserSignals,
+    initCurrencySelectors: initCurrencySelectors
+  };
+})();
+
+// Runs before calculator-core's initShare (utils.js loads first, so
+// this DOMContentLoaded handler registers first): a shared-link
+// currency field parameter applied afterwards still wins.
+if (document.readyState === 'loading') {
+  document.addEventListener(
+    'DOMContentLoaded',
+    window.SitPandaCurrency.initCurrencySelectors
+  );
+} else {
+  window.SitPandaCurrency.initCurrencySelectors();
+}

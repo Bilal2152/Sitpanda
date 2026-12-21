@@ -3,9 +3,23 @@ ui: |
   <div class="calc-split">
     <div class="calc-inputs">
       <div class="form-group">
+        <label for="tipCurrency">Currency</label>
+        <div class="input-row">
+          <select id="tipCurrency">
+            <option value="USD" selected>USD (US Dollar)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+            <option value="PKR">PKR (Pakistani Rupee)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
         <label for="tipBill">Bill Amount (before tax)</label>
         <div class="input-row">
-          <span class="input-prefix">$</span>
+          <span class="input-prefix" id="tipCurr1">USD</span>
           <input type="number" id="tipBill" value="100" min="0" step="any">
         </div>
       </div>
@@ -37,7 +51,7 @@ ui: |
           <div class="input-row">
             <select id="tipRound">
               <option value="none" selected>Exact amount</option>
-              <option value="up">Round up to whole $</option>
+              <option value="up">Round up to whole unit</option>
             </select>
           </div>
         </div>
@@ -46,11 +60,11 @@ ui: |
     </div>
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Each Person Pays</div>
-      <div class="result-primary-value" id="resTipPerPerson">$28.75</div>
+      <div class="result-primary-value" id="resTipPerPerson">USD 28.75</div>
       <div class="result-breakdown">
-        <div class="breakdown-row"><span>Tip Amount</span><strong id="resTipAmount">$15.00</strong></div>
-        <div class="breakdown-row"><span>Tax Amount</span><strong id="resTipTax">$0.00</strong></div>
-        <div class="breakdown-row"><span>Total Bill</span><strong id="resTipTotal">$115.00</strong></div>
+        <div class="breakdown-row"><span>Tip Amount</span><strong id="resTipAmount">USD 15.00</strong></div>
+        <div class="breakdown-row"><span>Tax Amount</span><strong id="resTipTax">USD 0.00</strong></div>
+        <div class="breakdown-row"><span>Total Bill</span><strong id="resTipTotal">USD 115.00</strong></div>
       </div>
       <p class="data-source-note" id="tipSplitNote" hidden></p>
       <div class="calc-actions">

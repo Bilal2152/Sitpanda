@@ -3,6 +3,20 @@ ui: |
   <div class="calc-split">
     <div class="calc-inputs">
       <div class="form-group">
+        <label for="fuelCurrency">Currency</label>
+        <div class="input-row">
+          <select id="fuelCurrency">
+            <option value="USD" selected>USD (US Dollar)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+            <option value="PKR">PKR (Pakistani Rupee)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
         <label for="fuelDistance">Trip Distance (one way)</label>
         <div class="input-row">
           <input type="number" id="fuelDistance" value="300" min="0" step="any">
@@ -31,7 +45,7 @@ ui: |
         <div class="form-group">
           <label for="fuelPrice">Fuel Price per Litre</label>
           <div class="input-row">
-            <span class="input-prefix">$</span>
+            <span class="input-prefix" id="fuelCurr1">USD</span>
             <input type="number" id="fuelPrice" value="1.50" min="0" step="any">
           </div>
         </div>
@@ -55,11 +69,11 @@ ui: |
     </div>
     <div class="result-panel" aria-live="polite">
       <div class="result-primary-label">Total Fuel Cost</div>
-      <div class="result-primary-value" id="resFuelCost">$30.00</div>
+      <div class="result-primary-value" id="resFuelCost">USD 30.00</div>
       <div class="result-breakdown">
         <div class="breakdown-row"><span>Fuel Needed</span><strong id="resFuelLiters">20.00 L</strong></div>
-        <div class="breakdown-row"><span>Cost per Person</span><strong id="resFuelPerPerson">$30.00</strong></div>
-        <div class="breakdown-row"><span>Cost per km</span><strong id="resFuelPerKm">$0.10</strong></div>
+        <div class="breakdown-row"><span>Cost per Person</span><strong id="resFuelPerPerson">USD 30.00</strong></div>
+        <div class="breakdown-row"><span>Cost per km</span><strong id="resFuelPerKm">USD 0.10</strong></div>
         <div class="breakdown-row"><span>Total Distance</span><strong id="resFuelDistance">300.0 km</strong></div>
       </div>
       <div class="calc-actions">
