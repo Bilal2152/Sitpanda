@@ -986,10 +986,39 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       }
     }
     if (rules.length) {
-      fs.writeFileSync(redirectsPath,
-        `${existing.replace(/\n*$/, '\n')}\n# Generated canonical redirects (build.js, audit S-03)\n${rules.join('\n')}\n`,
-        'utf8');
-      console.log(`✓ Generated ${rules.length} canonical 301 redirects`);
+      // Cloudflare counts the first splat/placeholder rule AND every rule
+      // after it as "dynamic" (limit 100), however static the later rules
+      // look. Appending these 170 rules after the hand-written /blog/*
+      // splat made 178 dynamic rules and the deploy failed with
+      // "Maximum number of dynamic _redirects rules limit of 100
+      // exceeded" (PR #56). Insert generated static rules BEFORE the
+      // first dynamic rule instead; exact-match rules ahead of a splat
+      // change no matching result.
+      const lines = existing.split('\n');
+      const isDynamic = (line) => {
+        const source = line.trim().split(/\s+/)[0] || '';
+        return !source.startsWith('#') && /[:*]/.test(source);
+      };
+      const firstDynamic = lines.findIndex(isDynamic);
+      const block = ['# Generated canonical redirects (build.js, audit S-03)', ...rules, ''];
+      if (firstDynamic === -1) lines.push(...block);
+      else lines.splice(firstDynamic, 0, ...block);
+      const output = lines.join('\n').replace(/\n*$/, '\n');
+      // Guard the Cloudflare limits so this can never silently recur:
+      // dynamic = first splat/placeholder rule and everything after it.
+      const finalRules = output.split('\n')
+        .filter((l) => l.trim() && !l.trim().startsWith('#'));
+      const dynamicStart = finalRules.findIndex(isDynamic);
+      const dynamicCount = dynamicStart === -1 ? 0 : finalRules.length - dynamicStart;
+      if (dynamicCount > 100 || finalRules.length - dynamicCount > 2000) {
+        throw new Error(
+          `_redirects exceeds Cloudflare limits: ${finalRules.length - dynamicCount} static (max 2000), ` +
+          `${dynamicCount} dynamic (max 100). Keep static rules before the first splat/placeholder rule.`
+        );
+      }
+      fs.writeFileSync(redirectsPath, output, 'utf8');
+      console.log(`✓ Generated ${rules.length} canonical 301 redirects ` +
+        `(${finalRules.length - dynamicCount} static, ${dynamicCount} dynamic)`);
     }
   }
   generateSearchIndex({ calculatorsData, blogData, distDir: DIST });
