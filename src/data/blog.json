@@ -275,9 +275,9 @@
       "lastReviewed": "2026-12-20",
       "readTime": "6 min read",
       "relatedTools": [
+        "date-calculator",
         "date-difference-calculator",
-        "age-calculator",
-        "countdown-calculator"
+        "age-calculator"
       ],
       "ctaTool": "date-difference-calculator",
       "ctaTitle": "Count days between two dates",

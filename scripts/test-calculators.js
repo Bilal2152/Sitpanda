@@ -584,6 +584,15 @@ const CASES = [
     invalid: { set: { ddStart: '2026-12-20', ddEnd: '2026-01-01' }, primary: 'resDdDays' }
   },
   {
+    slug: 'date-calculator',
+    // 2026-12-22 + 90 days: 9 (Dec) + 31 (Jan) + 28 (Feb 2027) + 22 = 90
+    // -> Monday, 22 March 2027.
+    defaults: { resDcPrimary: 'Monday, 22 March 2027', resDcWeekday: 'Monday', resDcDetail: '+ 90 days', resDcSpan: '90 days after the start date' },
+    // Between mode, same pair: 90 days = 12w 6d = exactly 3 calendar months.
+    changed: { set: { dcMode: 'between' }, expect: { resDcPrimary: '90 days', resDcDetail: '12 weeks, 6 days', resDcSpan: '0 years, 3 months, 0 days' } },
+    invalid: { set: { dcDays: '-5' }, primary: 'resDcPrimary' }
+  },
+  {
     slug: 'average-calculator',
     // 10,20,30,40,50: sum 150, mean 30, median 30, no mode, range 40.
     defaults: { resAvgMean: '30.00', resAvgMedian: '30.00', resAvgMode: 'No mode', resAvgRange: '40.00', resAvgSum: '150.00', resAvgCount: '5' },
@@ -1189,6 +1198,36 @@ async function main() {
     check('date-difference', 'Jan31->Mar1 inclusive clamped', env.text('resDdBreakdown'), '0 years, 1 month, 2 days');
     env.drive({ ddStart: '2024-01-31', ddEnd: '2024-03-01', ddInclusive: 'no' });
     check('date-difference', 'Jan31->Mar1 leap clamped', env.text('resDdBreakdown'), '0 years, 1 month, 1 day');
+  }
+  {
+    const env = await runCalculator('date-calculator');
+    // Month-end clamping: 31 Jan 2026 + 1 month -> 28 Feb 2026 (Saturday).
+    env.drive({ dcStart: '2026-01-31', dcMonths: '1', dcDays: '0' });
+    check('date-calculator', 'Jan31 +1mo clamp', env.text('resDcPrimary'), 'Saturday, 28 February 2026');
+    // Leap day + 1 year clamps: 29 Feb 2024 -> 28 Feb 2025 (Friday).
+    env.drive({ dcStart: '2024-02-29', dcMonths: '0', dcYears: '1' });
+    check('date-calculator', 'Feb29 +1y clamp', env.text('resDcPrimary'), 'Friday, 28 February 2025');
+    // Leap year keeps 29 Feb: 28 Feb 2024 + 1 day -> 29 Feb 2024.
+    env.drive({ dcStart: '2024-02-28', dcYears: '0', dcDays: '1' });
+    check('date-calculator', 'leap day exists', env.text('resDcPrimary'), 'Thursday, 29 February 2024');
+    // Subtract reverses the default: 22 Mar 2027 - 90 days -> 22 Dec 2026.
+    env.drive({ dcStart: '2027-03-22', dcDirection: 'subtract', dcDays: '90' });
+    check('date-calculator', 'subtract 90d', env.text('resDcPrimary'), 'Tuesday, 22 December 2026');
+    check('date-calculator', 'subtract span', env.text('resDcSpan'), '90 days before the start date');
+    // Combined offset order: months first (clamped), then days.
+    // 31 Jan 2026 + 1 month -> 28 Feb, + 1 day -> 1 Mar 2026 (Sunday).
+    env.drive({ dcStart: '2026-01-31', dcDirection: 'add', dcMonths: '1', dcDays: '1' });
+    check('date-calculator', 'months-then-days order', env.text('resDcPrimary'), 'Sunday, 1 March 2026');
+    // Weeks are exact: 22 Dec 2026 + 2 weeks -> 5 Jan 2027 (Tuesday).
+    env.drive({ dcStart: '2026-12-22', dcMonths: '0', dcDays: '0', dcWeeks: '2' });
+    check('date-calculator', 'add 2 weeks', env.text('resDcPrimary'), 'Tuesday, 5 January 2027');
+    // Between mode with end before start: signed negative span.
+    env.drive({ dcMode: 'between', dcStart: '2027-03-22', dcEnd: '2026-12-22' });
+    check('date-calculator', 'between negative', env.text('resDcPrimary'), '−90 days');
+    // Zero offset returns the start date itself.
+    env.drive({ dcMode: 'add', dcStart: '2026-12-22', dcWeeks: '0' });
+    check('date-calculator', 'zero offset', env.text('resDcPrimary'), 'Tuesday, 22 December 2026');
+    check('date-calculator', 'zero offset span', env.text('resDcSpan'), 'Same date as the start');
   }
   {
     // Page copy: leading minus applies after powers; powers right-assoc.
