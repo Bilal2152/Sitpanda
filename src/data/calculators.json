@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-22",
   "silos": {
     "finance": {
       "title": "Finance Calculators",
@@ -94,7 +94,7 @@
       "seoTitle": "Date Calculators — Age, Countdown & Sleep — SitPanda",
       "meta": "{count} free date calculators: exact age, days between dates, working days, time duration, countdown, sleep cycles and a daylight-saving-aware time zone converter.",
       "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, how many working days a period contains, and how long is left until a big day. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
-      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>\n<h2>Across time zones</h2>\n<p>The <a href=\"/date/time-zone-converter/\">Time Zone Converter</a> converts wall-clock times between major world zones using the IANA database, so daylight-saving offsets are correct for the exact date you enter.</p>",
+      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. The <a href=\"/date/date-calculator/\">Date Calculator</a> goes the other way: add or subtract days, weeks, months and years from any start date — with month-end clamping, so 31 January plus one month lands on 28 February — or count the days between two dates. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>\n<h2>Across time zones</h2>\n<p>The <a href=\"/date/time-zone-converter/\">Time Zone Converter</a> converts wall-clock times between major world zones using the IANA database, so daylight-saving offsets are correct for the exact date you enter.</p>",
       "faqs": [
         {
           "q": "How is exact age calculated?",
@@ -1286,8 +1286,8 @@
       "dataDependencies": [],
       "related": [
         "date-difference-calculator",
-        "bmi-calculator",
-        "calorie-calculator"
+        "date-calculator",
+        "bmi-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -1307,11 +1307,36 @@
       "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days — 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
       "dataDependencies": [],
       "related": [
-        "countdown-calculator",
+        "date-calculator",
         "working-days-calculator",
         "age-calculator"
       ],
       "lastReviewed": "2026-12-20"
+    },
+    {
+      "slug": "date-calculator",
+      "silo": "date",
+      "published": true,
+      "featured": false,
+      "icon": "📆",
+      "title": "Date Calculator — Add Days & Days Between Dates",
+      "seoTitle": "Date Calculator — Add or Subtract Days",
+      "shortTitle": "Date Calculator",
+      "metaDescription": "Free date calculator: add or subtract days, weeks, months and years, or count days between dates. 22 Dec 2026 + 90 days = 22 Mar 2027.",
+      "keywords": [
+        "date calculator",
+        "add days to date",
+        "days between dates",
+        "date duration"
+      ],
+      "answerSummary": "Adding 90 days to 22 December 2026 gives Monday, 22 March 2027. The calculator adds or subtracts years, months, weeks and days with month-end clamping, or counts the days between two dates.",
+      "dataDependencies": [],
+      "related": [
+        "date-difference-calculator",
+        "age-calculator",
+        "working-days-calculator"
+      ],
+      "lastReviewed": "2026-12-22"
     },
     {
       "slug": "time-calculator",

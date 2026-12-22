@@ -62,7 +62,7 @@ The same applies to 31 March plus a month (30 April) and anniversaries of 29 Feb
 
 ## Choosing the right calculation
 
-Match the tool to the question: date difference for "how many days between" (plus one if both endpoints count), age when years, months and days all matter, countdown for future events (converting time zones first), and working days when a contract says so. Verify month-end overflow whenever months are added. With those distinctions clear, the calendar's irregularities become simple arithmetic.
+Match the tool to the question: the [Date Calculator](/date/date-calculator/) for adding or subtracting days, weeks, months and years from a start date (with month-end clamping) or counting days between dates, date difference for "how many days between" plus one if both endpoints count, age when years, months and days all matter, countdown for future events (converting time zones first), and working days when a contract says so. Verify month-end overflow whenever months are added. With those distinctions clear, the calendar's irregularities become simple arithmetic.
 
 ## Sources
 

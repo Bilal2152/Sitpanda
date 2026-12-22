@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '57';
+const ASSET_VERSION = '58';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -442,7 +442,7 @@ function buildSite() {
   const homeFaqs = [
     {
       q: 'Is SitPanda free to use?',
-      a: 'Yes. All 59 calculators on SitPanda are completely free, with no paywalls, trials or hidden charges.'
+      a: 'Yes. All 60 calculators on SitPanda are completely free, with no paywalls, trials or hidden charges.'
     },
     {
       q: 'Do I need an account or sign-up?',
@@ -469,7 +469,7 @@ function buildSite() {
   <div class="container">
     <div class="section-header"><div>
       <h2 class="section-title">About SitPanda</h2>
-      <p class="section-desc home-summary">SitPanda is a free collection of 59 online calculators for finance, health, math, date and everyday life — from EMI, loans, Zakat and compound interest to BMI, percentages and unit conversions. Every tool shows its formula and a worked example, runs instantly in your browser, and needs no sign-up.</p>
+      <p class="section-desc home-summary">SitPanda is a free collection of 60 online calculators for finance, health, math, date and everyday life — from EMI, loans, Zakat and compound interest to BMI, percentages and unit conversions. Every tool shows its formula and a worked example, runs instantly in your browser, and needs no sign-up.</p>
     </div></div>
     <h2 class="section-title home-faq-title">Frequently Asked Questions</h2>
     <div class="home-faq-grid">
