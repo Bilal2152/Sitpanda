@@ -256,7 +256,7 @@
         "src": "/media/guides/how-loan-payments-work.mp4",
         "poster": "/media/guides/how-loan-payments-work-poster.png",
         "captions": "/media/guides/how-loan-payments-work-captions.vtt",
-        "name": "How Loan Payments Work \u2014 36-Second Walkthrough",
+        "name": "How Loan Payments Work — 36-Second Walkthrough",
         "description": "Watch the SitPanda Loan Calculator work a $25,000 loan at 11% APR over 5 years: $543.56 a month, $7,614 total interest, and how adding $100 extra a month clears the debt 11 months early, saving $1,567 in interest.",
         "uploadDate": "2026-12-20",
         "duration": "PT36S",
@@ -343,7 +343,7 @@
       "metaDescription": "BMI and healthy weight explained: WHO categories, why muscle, age and ethnicity change the reading, waist circumference, and BMI for children and teens.",
       "category": "Health",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-22",
       "readTime": "7 min read",
       "relatedTools": [
         "bmi-calculator",
@@ -353,7 +353,18 @@
       "ctaTool": "bmi-calculator",
       "ctaTitle": "Check your BMI instantly",
       "ctaText": "Metric or imperial, with WHO category and the healthy weight range for your height.",
-      "featured": false
+      "featured": false,
+      "video": {
+        "src": "/media/guides/bmi-and-healthy-weight-explained.mp4",
+        "poster": "/media/guides/bmi-and-healthy-weight-explained-poster.png",
+        "captions": "/media/guides/bmi-and-healthy-weight-explained-captions.vtt",
+        "name": "BMI and Healthy Weight Explained — 32-Second Walkthrough",
+        "description": "Watch the SitPanda BMI Calculator work 68 kg at 170 cm: BMI 23.5, inside the healthy 18.5–24.9 band (53.5–72.0 kg at that height), why BMI cannot see muscle or waist size, and the waist-under-half-your-height second check. Educational only, not medical advice.",
+        "uploadDate": "2026-12-22",
+        "duration": "PT32S",
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "slug": "zakat-on-savings-gold-and-business-assets",

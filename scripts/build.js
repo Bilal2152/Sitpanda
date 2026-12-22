@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '55';
+const ASSET_VERSION = '56';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -211,7 +211,8 @@ function buildSite() {
     require('./generated-media'),
     require('./generated-media-house'),
     require('./generated-media-emi'),
-    require('./generated-media-zakat'));
+    require('./generated-media-zakat'),
+    require('./generated-media-bmi'));
   for (const [relPath, b64] of Object.entries(generatedMedia)) {
     const dest = path.join(DIST, relPath);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
