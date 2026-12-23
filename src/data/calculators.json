@@ -367,9 +367,9 @@
       "featured": true,
       "icon": "🏦",
       "title": "Loan Payment Calculator — Monthly Payment & Interest",
-      "seoTitle": "Loan Payment Calculator — Monthly Payment",
+      "seoTitle": "Loan Calculator: Monthly Payment & Total Interest",
       "shortTitle": "Loan Calculator",
-      "metaDescription": "Free loan payment calculator: $25,000 at 11% over 5 years is $543.56/month. See total interest, extra-payment savings and payoff time instantly.",
+      "metaDescription": "Loan calculator with example: $25,000 at 11% over 5 years = $543.56/mo and $7,614 total interest. Compare terms, extra payments and payoff time instantly.",
       "keywords": [
         "loan payment calculator",
         "personal loan calculator",
@@ -462,8 +462,9 @@
       "featured": true,
       "icon": "🏠",
       "title": "Mortgage Calculator — Payment & Amortization",
+      "seoTitle": "Mortgage Calculator: Monthly Payment & Total Interest",
       "shortTitle": "Mortgage Calculator",
-      "metaDescription": "Free mortgage calculator: $300,000 at 6.5% over 30 years is $1,896.20/month. Add down payment, taxes, insurance and see amortization.",
+      "metaDescription": "Mortgage calculator with example: $300,000 at 6.5% for 30 years = $1,896/mo; 15 years = $2,613/mo but $212,235 less interest. Taxes, insurance, amortization.",
       "keywords": [
         "mortgage calculator",
         "home loan",
@@ -761,8 +762,9 @@
       "featured": true,
       "icon": "⚖️",
       "title": "BMI Calculator — Body Mass Index in kg/cm & lb/ft",
+      "seoTitle": "BMI Calculator: Healthy Weight Range by Height",
       "shortTitle": "BMI Calculator",
-      "metaDescription": "Free BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm gives BMI 24.1, healthy range 18.5–24.9. Check your WHO category and healthy weight instantly.",
+      "metaDescription": "BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm = BMI 24.1. See your WHO category, the healthy weight range for your height and a waist check instantly.",
       "keywords": [
         "bmi calculator",
         "body mass index",

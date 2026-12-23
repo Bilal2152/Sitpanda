@@ -262,6 +262,18 @@ Refinancing only wins if you keep the new loan long enough for monthly savings t
 
 The trap is in row two: resetting to a fresh 30-year term cuts the payment most, yet total interest *rises* above keeping the old loan, because five extra years of interest outweigh the lower rate. Refinancing into the same remaining term (25 years) is the honest comparison. Rates and closing costs here are labelled assumptions for the example, not market quotes.
 
+## Quick Answers: Common Mortgage Payment Examples
+
+**How much is a $300,000 mortgage per month?** At an assumed 6.5% fixed rate over 30 years, principal and interest are **$1,896.20 a month**, with $382,633 total interest. The same loan over 15 years is $2,613.32 a month but only $170,398 interest — $212,235 less. Taxes and insurance are extra; add them above for the full PITI payment.
+
+| Loan amount (6.5%, 30 years) | Monthly principal & interest | Total interest |
+| :--- | ---: | ---: |
+| $200,000 | $1,264.14 | $255,089 |
+| $300,000 | $1,896.20 | $382,633 |
+| $400,000 | $2,528.27 | $510,178 |
+
+**How much does the rate change the payment?** On $300,000 over 30 years, 5.5% costs $1,703.37 a month and 7.5% costs $2,097.64 — each 1% of rate moves the payment by roughly $195–$200 a month at this loan size. That is why comparing offers by rate *and* fees matters; the [Refinance Calculator](/finance/refinance-calculator/) tests whether switching an existing loan pays, and our guide on [how much house you can afford](/guides/how-much-house-can-you-afford/) works backwards from income.
+
 ## Assumptions & Limitations
 
 - Models a **fixed-rate** reducing-balance mortgage. With adjustable-rate mortgages or floating-rate finance linked to a benchmark plus a lender spread, payments reset when benchmark rates change.
