@@ -111,6 +111,10 @@ faqs:
     a: "Paying off an installment loan early generally does not damage credit; it removes a monthly obligation and stops interest accruing. Check first for early-repayment penalties, which can offset part of the interest saved."
   - q: "How much can I borrow on my income?"
     a: "Lenders usually cap total monthly debt payments at a share of gross monthly income, often around 36–43% including housing. Work backwards from a payment your budget can sustain, then use this calculator to find the principal that payment supports at the quoted rate and term."
+  - q: "How do I compare two loan offers fairly?"
+    a: "Compare total cost — all monthly payments plus all fees — not the monthly payment alone. For 25,000: 11% over 5 years costs 543.56 a month and 32,614 in total, while the same loan stretched to 7 years drops the payment to 428.06 but raises the total to 35,957. A lower rate with an upfront fee can still win, but check the effective APR after fees before deciding."
+  - q: "Is a shorter loan term or a lower rate better?"
+    a: "Usually the shorter term, if the payment fits your budget. On 25,000 at 11%, shortening from 7 years to 5 saves about 3,343 in interest. By comparison, cutting the rate from 11% to 9.5% over 5 years with a 750 fee saves only about 361 in total. Shorten the term first, then negotiate the rate, and keep an emergency fund intact either way."
 ---
 
 ## How to Use the Loan Calculator
@@ -201,6 +205,24 @@ Extra principal payments cut every future month's interest. On the default loan:
 | USD 250 | 38 months | USD 4,637 | USD 2,977 |
 
 Before overpaying, confirm the lender applies extras to principal straight away and check for early-repayment penalties; also keep an emergency fund intact rather than locking every spare unit of currency into the loan. If high-interest card debt is competing for the same money, run it through the [Credit Card Payoff Calculator](/finance/debt-payoff-calculator/) first — clearing the most expensive balance usually wins.
+
+## Comparing Loan Offers: A Decision Framework
+
+Lenders compete on the monthly payment because it is the number that feels smallest. Compare offers on **total cost** instead — every payment plus every fee. Four offers for the same 25,000, computed with this calculator's formula:
+
+| Offer | Rate / term | Fee | Monthly payment | Total cost |
+| :--- | :--- | ---: | ---: | ---: |
+| A | 11% / 5 years | 0 | 543.56 | 32,614 |
+| B | 9.5% / 5 years | 750 deducted | 525.05 | 32,253 |
+| C | 11% / 7 years | 0 | 428.06 | 35,957 |
+| D | 13% / 4 years | 0 | 670.69 | 32,193 |
+
+Offer C has the friendliest payment and the worst total — 3,343 more than A for the same money. Offer B's lower rate still wins after its fee (effective APR about 10.82%), but by less than the headline rate suggests. Offer D shows the opposite trade: the highest rate, yet the second-lowest total, because the term is shortest. The rules that follow:
+
+- **Rank by total cost first**, then check the payment fits your budget with room to spare — not the other way round.
+- **Shorten the term before chasing the rate.** Moving from 7 years to 5 at the same 11% saves 3,343; a 1.5-point rate cut over 5 years saves only about 361 after fees in the example above.
+- **Ask what the APR includes.** Fees, bundled insurance and early-settlement penalties change the real price; get them itemised, as the [how loan payments work](/guides/how-loan-payments-work/) guide explains.
+- **Borrow the amount you need, not the amount offered.** Every extra 1,000 at 11% over 5 years adds about 21.74 a month and roughly 305 in interest.
 
 ## Assumptions & Limitations
 
