@@ -124,6 +124,10 @@ faqs:
     a: "Principal and interest are always included. Many payments also escrow property taxes and homeowners insurance monthly (together called PITI), and some include private mortgage insurance (PMI) or HOA fees. This calculator covers principal, interest, and optional annual tax and insurance spread over 12 months."
   - q: "What does this mortgage calculator not include?"
     a: "It does not include closing costs, stamp duty or registration fees, valuation and legal charges, HOA fees, maintenance, or rate changes on adjustable-rate loans. It models a fixed rate for the whole term, so treat the result as a planning estimate, not a lender quote."
+  - q: "When is refinancing a mortgage worth it?"
+    a: "When the monthly saving repays the closing costs well before you expect to sell or refinance again: break-even months = closing costs divided by monthly saving. On this page's example after 5 years, refinancing the roughly 280,833 balance from 6.5% to an assumed 5.5% over the remaining 25 years saves about 172 a month, so 6,000 of closing costs break even in about 35 months. Beware resetting to a fresh 30-year term: the payment falls further but total interest can end up higher than keeping the old loan."
+  - q: "Should I take a 15-year or 30-year mortgage?"
+    a: "On a 300,000 loan at 6.5%, 15 years costs about 2,613 a month and 170,398 in interest; 30 years costs about 1,896 a month and 382,633 in interest — a 717 monthly difference and 212,235 more interest. Take 15 years if the payment still leaves room for emergencies and retirement saving; take 30 years for cash-flow flexibility and pay extra voluntarily when you can, if there is no prepayment penalty."
 ---
 
 ## How to Use the Mortgage Calculator
@@ -228,15 +232,35 @@ Adding a fixed extra amount to principal each month on the example loan:
 | 200 | about 23.1 years | about 103,449 |
 | 500 | about 17.5 years | about 179,759 |
 
-Confirm with your lender that extra amounts are applied to principal immediately and that no early-settlement fee applies.
+Confirm with your lender that extra amounts are applied to principal immediately and that no early-settlement fee applies. Our guide on [extra mortgage payments](/guides/extra-mortgage-payments-save-interest/) walks through the maths in full, and the [Mortgage Payoff Calculator](/finance/mortgage-payoff-calculator/) models a target payoff date.
 
 ## How Much Mortgage Can You Afford?
 
-A widely used general rule of thumb — the **28/36 rule** — suggests keeping total housing costs (payment, taxes, insurance, HOA) at or below about **28% of gross monthly income**, and all debt payments below about **36%**. Earning 6,800 gross a month, that points to housing costs around 1,904 or less — about the example payment on this page, before taxes and insurance. This is general guidance, not financial advice: your other debts, job stability, dependants and local costs all matter, and lenders apply their own criteria.
+A widely used general rule of thumb — the **28/36 rule** — suggests keeping total housing costs (payment, taxes, insurance, HOA) at or below about **28% of gross monthly income**, and all debt payments below about **36%**. Earning 6,800 gross a month, that points to housing costs around 1,904 or less — about the example payment on this page, before taxes and insurance. This is general guidance, not financial advice: your other debts, job stability, dependants and local costs all matter, and lenders apply their own criteria. The guide [how much house can you afford](/guides/how-much-house-can-you-afford/) works backwards from income to a price range.
 
 ## What the Payment Excludes
 
 This calculator covers principal, interest, and optional annual property tax plus insurance spread monthly. It does **not** include closing costs such as stamp duty, registration, valuation and legal fees; HOA or service charges; maintenance and repairs; or private mortgage insurance where a lender requires it for small down payments. Budget those separately so the first year holds no surprises.
+
+## Choosing 15 vs 30 Years: A Decision Framework
+
+The table above shows the cost; the decision is about cash flow and flexibility:
+
+- **Choose 15 years if** the higher payment (2,613 on the example loan) still leaves room for an emergency fund and retirement saving. You pay 212,235 less interest and own the home outright in half the time.
+- **Choose 30 years if** the 15-year payment would stretch the budget. The required payment drops by 717 a month, and nothing stops you paying extra voluntarily in good months — flexibility a 15-year contract does not give back in a bad month, provided there is no prepayment penalty.
+- **The investing argument, honestly:** investing that 717-a-month difference for 15 years at an *assumed* 7% annual return (not guaranteed, before tax and fees) grows to about 227,300. But the 15-year borrower then has no payment at all for the following 15 years, while the 30-year borrower still owes. Compare total positions at the same date, not just the investment pot, and remember the mortgage saving is guaranteed while market returns are not.
+
+## Refinancing: The Break-Even Test
+
+Refinancing only wins if you keep the new loan long enough for monthly savings to repay the closing costs: **break-even months = closing costs ÷ monthly saving**. Example, using this page's loan after 5 years (balance about 280,833, payment 1,896.20, 25 years left), refinanced at an assumed 5.5% with 6,000 closing costs:
+
+| New loan | New payment | Saving / month | Break-even | Total interest from now |
+| :--- | ---: | ---: | ---: | ---: |
+| Keep current (6.5%, 25 yrs left) | 1,896 | — | — | 288,028 |
+| Refinance 5.5%, new 30 years | 1,595 | 302 | about 20 months | 293,201 |
+| Refinance 5.5%, 25 years | 1,725 | 172 | about 35 months | 236,535 |
+
+The trap is in row two: resetting to a fresh 30-year term cuts the payment most, yet total interest *rises* above keeping the old loan, because five extra years of interest outweigh the lower rate. Refinancing into the same remaining term (25 years) is the honest comparison. Rates and closing costs here are labelled assumptions for the example, not market quotes.
 
 ## Assumptions & Limitations
 

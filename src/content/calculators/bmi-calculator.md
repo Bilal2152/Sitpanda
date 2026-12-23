@@ -105,6 +105,10 @@ faqs:
     a: "WHO and South Asian health guidelines note that metabolic risk (such as type 2 diabetes) can begin at a slightly lower BMI, around 23.0 kg/m², in South Asian populations. Treat 23.0–24.9 as a zone to discuss with a doctor rather than assuming zero risk."
   - q: "How often should I check my BMI?"
     a: "Every few weeks is plenty. Weight fluctuates daily with water, food and hormones, so weigh at the same time of day and follow the trend over a month rather than reacting to single readings. Recheck BMI when your weight changes by about 2–3 kg."
+  - q: "What waist size is healthy for my height?"
+    a: "A widely used rule of thumb is to keep your waist under half your height — a waist-to-height ratio below 0.5. At 173 cm that means a waist under 86.5 cm; at 160 cm, under 80 cm. CDC guidance also flags higher risk above about 102 cm (40 in) for men and 88 cm (35 in) for women. Measure at the midpoint between the lowest rib and hip bone, breathing out normally."
+  - q: "Can my BMI be healthy but my waist still be a risk?"
+    a: "Yes. BMI does not show where fat is carried. A person at 72 kg and 173 cm has a healthy BMI of 24.1, but a 95 cm waist gives a waist-to-height ratio of 0.55, above the 0.5 rule of thumb, which signals higher metabolic risk. Check both numbers together, and discuss concerns with a doctor."
 ---
 
 ## How to Use the BMI Calculator
@@ -182,6 +186,24 @@ For every height from 150 to 190 cm with overweight and obesity thresholds, see 
 This calculator also shows **BMI Prime**, your BMI divided by 25.0, the top of the healthy range. A prime between 0.74 and 1.0 sits inside the healthy band (below 0.74 is underweight, above 1.0 is overweight or obesity); the default example (BMI 24.1) gives 0.96, close to the upper edge. A prime of 1.20 means 20% above the healthy ceiling, which some people find easier to track than the raw index because it reads like a percentage of the limit.
 
 Small changes move BMI more than most people expect. At 173 cm, every kilogram changes BMI by about 0.33 points, so losing or gaining 3 kg shifts the result by roughly a full point. That is why the healthy range for that height spans 55.4 to 74.5 kg — nearly 20 kg wide. There is no single "correct" weight inside it; where you feel and function best, supported by other health markers, matters more than landing on a particular decimal. If you are tracking progress, record weight, waist and BMI together once a month: waist shrinking while weight holds steady usually means fat loss with muscle preserved, a pattern BMI alone would miss entirely.
+
+## The Waist Check: BMI's Missing Half
+
+BMI says nothing about where weight sits, and abdominal fat carries more metabolic risk than the same weight on hips and thighs. Two simple checks complete the picture:
+
+**Waist-to-height ratio.** Divide waist circumference by height in the same units. A widely used public-health rule of thumb is to keep your waist under half your height (ratio below 0.5):
+
+| Height | Waist at ratio 0.5 | Example waist | Ratio | Reading |
+| :--- | ---: | ---: | ---: | --- |
+| 160 cm | 80 cm | 80 cm | 0.50 | At the boundary |
+| 173 cm | 86.5 cm | 95 cm | 0.55 | Above — worth attention |
+| 180 cm | 90 cm | 90 cm | 0.50 | At the boundary |
+
+So the default example person (72 kg, 173 cm, BMI 24.1) is in the healthy BMI band, but a 95 cm waist would still flag risk that BMI alone misses. Measure waist at the midpoint between the lowest rib and the hip bone, breathing out normally, tape snug but not compressing.
+
+**Waist circumference thresholds.** CDC guidance flags higher risk above about 102 cm (40 in) for men and 88 cm (35 in) for women, particularly alongside a BMI of 25 or more. These are screening cutoffs, not diagnoses, and they vary by population — the same caution about South Asian risk beginning at lower values applies here too.
+
+**Reading both together:** healthy BMI plus waist under half your height is reassuring. Healthy BMI with a large waist, or high BMI with a small waist (common in muscular builds), both deserve the fuller check — body fat estimate, blood pressure, blood sugar — rather than a verdict from either number alone. Our guide [BMI and healthy weight explained](/guides/bmi-and-healthy-weight-explained/) covers how the measures fit together.
 
 ## Assumptions & Limitations
 
