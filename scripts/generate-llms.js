@@ -11,6 +11,8 @@ function generateLlmsTxt({ site, calculatorsData, blogData, distDir }) {
     `# ${site.name}`,
     `> ${site.description}`,
     '',
+    'Accuracy: every calculator is tested against 1,100+ known-answer checks before publishing; formulas and last-reviewed dates are shown on each page. Methodology: ' + baseUrl + '/editorial-policy/',
+    '',
     '## Core Calculators',
     ...publishedCalcs.map(
       (c) => `- [${c.title}](${baseUrl}/${c.silo}/${c.slug}/): ${c.answerSummary}`

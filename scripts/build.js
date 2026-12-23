@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '58';
+const ASSET_VERSION = '59';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -655,6 +655,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
+        '@id': `${baseUrl}/${calc.silo}/${calc.slug}/#calculator`,
         name: calc.title,
         url: `${baseUrl}/${calc.silo}/${calc.slug}/`,
         applicationCategory: 'UtilityApplication',
@@ -665,6 +666,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         author: { '@type': 'Person', name: site.author.name, url: site.author.url },
         publisher: { '@id': `${baseUrl}/#organization` },
         dateModified: calc.lastReviewed,
+        isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
       },
       {
@@ -835,6 +837,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         {
           '@context': 'https://schema.org',
           '@type': 'Article',
+          '@id': `${baseUrl}/guides/${post.slug}/#article`,
           headline: post.title,
           description: post.metaDescription,
           image: `${baseUrl}/assets/img/og-image.png`,
