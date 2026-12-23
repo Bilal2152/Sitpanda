@@ -186,7 +186,7 @@ Keeping the USD 10,000 start, 8% rate and 20-year horizon, only the monthly cont
 | USD 750 | USD 491,033 | USD 190,000 | USD 301,033 |
 | USD 1,000 | USD 638,288 | USD 250,000 | USD 388,288 |
 
-Every extra USD 250 a month adds about USD 147,000 to the ending value over these two decades — more than double the USD 60,000 actually deposited. If a goal feels out of reach, the [Savings Goal Calculator](/finance/savings-goal-calculator/) works backwards from a target to the monthly amount required, and the [Retirement Calculator](/finance/retirement-calculator/) extends the same maths across a working life with inflation included.
+Every extra USD 250 a month adds about USD 147,000 to the ending value over these two decades — more than double the USD 60,000 actually deposited. If a goal feels out of reach, the [Savings Goal Calculator](/finance/savings-goal-calculator/) works backwards from a target to the monthly amount required, and the [Retirement Calculator](/finance/retirement-calculator/) extends the same maths across a working life with inflation included. Our guide [How Much Do You Need to Retire? The 25x Rule](/guides/how-much-do-you-need-to-retire/) turns that into a target pot size from your yearly spending.
 
 ## Compounding Frequency and APY
 

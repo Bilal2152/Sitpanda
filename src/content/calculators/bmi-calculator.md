@@ -205,6 +205,20 @@ So the default example person (72 kg, 173 cm, BMI 24.1) is in the healthy BMI ba
 
 **Reading both together:** healthy BMI plus waist under half your height is reassuring. Healthy BMI with a large waist, or high BMI with a small waist (common in muscular builds), both deserve the fuller check — body fat estimate, blood pressure, blood sugar — rather than a verdict from either number alone. Our guide [BMI and healthy weight explained](/guides/bmi-and-healthy-weight-explained/) covers how the measures fit together.
 
+## Quick Answers: Healthy Weight by Height
+
+**What is a healthy weight for 170 cm?** Using the WHO healthy BMI band of 18.5–24.9, a height of 170 cm gives a healthy weight range of about **53.5–72.0 kg**. The range is wide on purpose: where you feel and function best inside it, supported by waist size and other markers, matters more than one exact number.
+
+| Height | Healthy weight range (BMI 18.5–24.9) |
+| :--- | ---: |
+| 160 cm | 47.4–63.7 kg |
+| 165 cm | 50.4–67.8 kg |
+| 170 cm | 53.5–72.0 kg |
+| 175 cm | 56.7–76.3 kg |
+| 180 cm | 59.9–80.7 kg |
+
+**Is BMI accurate for children and teenagers?** No — adult cutoffs do not apply under 20. Children and teens are assessed by BMI-for-age percentile instead; use our [Kids & Teen BMI Calculator](/health/bmi-kids-calculator/), which uses CDC growth-chart parameters. For a target weight from height alone, the [Ideal Weight Calculator](/health/ideal-weight-calculator/) compares several standard formulas side by side.
+
 ## Assumptions & Limitations
 
 - The category is taken from the BMI as displayed (one decimal place), so the number and its category always agree at boundaries such as 18.5 and 25.0. Inputs outside plausible adult ranges (20–300 kg, 90–250 cm, or imperial equivalents) are rejected rather than calculated.

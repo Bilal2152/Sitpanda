@@ -215,7 +215,7 @@ Each row uses the silver Nisab of PKR 250,455.24 from the example silver rate ab
 | Cash 200,000 + trade stock 800,000 − due supplier bills 150,000 | PKR 850,000 | PKR 21,250 |
 | Cash savings PKR 100,000 only | PKR 100,000 | PKR 0 (below Nisab) |
 
-Notice the last row: below the Nisab, no Zakat is obligatory at all, however close the amount is — the 2.5% applies to the whole net wealth once the threshold is met, not only to the portion above it. Zakat is due at or above Nisab: at exactly PKR 250,455.24 of net wealth, Zakat of PKR 6,261.38 is due — while PKR 250,455 exactly is 24 paisa below Nisab, so nothing is due. The calculator compares to the cent and shows Nisab to the cent for this reason. For a step-by-step walkthrough of each asset type, see our guide [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/).
+Notice the last row: below the Nisab, no Zakat is obligatory at all, however close the amount is — the 2.5% applies to the whole net wealth once the threshold is met, not only to the portion above it. Zakat is due at or above Nisab: at exactly PKR 250,455.24 of net wealth, Zakat of PKR 6,261.38 is due — while PKR 250,455 exactly is 24 paisa below Nisab, so nothing is due. The calculator compares to the cent and shows Nisab to the cent for this reason. For a step-by-step walkthrough of each asset type, see our guide [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/). For savings, gold and business stock specifically, see [Zakat on Savings, Gold and Business Assets Explained](/guides/zakat-on-savings-gold-and-business-assets/).
 
 ## Valuing Gold and Silver You Own
 

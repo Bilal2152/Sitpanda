@@ -224,6 +224,20 @@ Offer C has the friendliest payment and the worst total — 3,343 more than A fo
 - **Ask what the APR includes.** Fees, bundled insurance and early-settlement penalties change the real price; get them itemised, as the [how loan payments work](/guides/how-loan-payments-work/) guide explains.
 - **Borrow the amount you need, not the amount offered.** Every extra 1,000 at 11% over 5 years adds about 21.74 a month and roughly 305 in interest.
 
+## Quick Answers: Common Loan Payment Examples
+
+**How much is a $25,000 loan per month?** At an assumed 11% APR over 5 years, the payment is **$543.56 a month** and total interest is $7,614. Shortening the same loan to 3 years raises the payment to $818.47 but cuts interest to $4,465; stretching it to 7 years drops the payment to $428.06 while interest climbs to $10,957.
+
+| Loan (11% APR) | Term | Monthly payment | Total interest |
+| :--- | :--- | ---: | ---: |
+| $10,000 | 5 years | $217.42 | $3,045 |
+| $25,000 | 3 years | $818.47 | $4,465 |
+| $25,000 | 5 years | $543.56 | $7,614 |
+| $25,000 | 7 years | $428.06 | $10,957 |
+| $50,000 | 5 years | $1,087.12 | $15,227 |
+
+**Is a lower monthly payment always cheaper?** No — a longer term almost always means more total interest, as the $25,000 rows above show. Rank offers by total cost first, then check the payment fits your budget. If your lender quotes an EMI or a flat rate instead of APR, our guide [EMI Explained](/guides/emi-explained/) shows how the two differ, and the [EMI Calculator](/finance/emi-calculator/) models reducing-balance installments directly.
+
 ## Assumptions & Limitations
 
 - Assumes a **fixed interest rate** compounded monthly over the full loan term. Variable-rate loans tied to SOFR, another benchmark rate, or a lender base rate will adjust when benchmark rates reset.
