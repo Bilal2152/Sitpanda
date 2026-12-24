@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '63';
+const ASSET_VERSION = '64';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -668,6 +668,15 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       if (Array.isArray(parsed.data.faqs)) faqs = parsed.data.faqs;
     }
 
+    const nextStepsHtml = (calc.nextSteps || []).length
+      ? `<section class="next-steps" aria-labelledby="nextStepsHeading-${calc.slug}"><h2 id="nextStepsHeading-${calc.slug}">Now compare — your next question</h2><div class="next-steps-grid">${calc.nextSteps.map((ns) => {
+          const t = calcMap[ns.target];
+          if (!t || !t.published) return '';
+          const carry = escapeHtml(JSON.stringify(ns.carry || {}));
+          const fixed = escapeHtml(JSON.stringify(ns.fixed || {}));
+          return `<a class="next-step-card" href="/${t.silo}/${t.slug}/" data-next-step data-carry="${carry}" data-fixed="${fixed}"><span class="next-step-q">${escapeHtml(ns.q)}</span><span class="next-step-tool">${escapeHtml(t.shortTitle || t.title)} →</span></a>`;
+        }).join('')}</div><p class="next-steps-note">Your numbers travel with you where they fit the next calculator.</p></section>`
+      : '';
     const relatedItems = (calc.related || []).map((slug) => calcMap[slug]).filter(Boolean);
     const relatedHtml = relatedItems.length
       ? renderVars(relatedTpl, {
@@ -763,6 +772,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       }),
       adCalcAfterFaq: getAdHtml('calc-after-faq'),
       calculatorUi: uiHtml,
+      nextSteps: nextStepsHtml,
       contentHtml: guideHtml + getAdHtml('calc-before-faq') + renderFaqs(faqs),
       relatedTools: relatedHtml
     });

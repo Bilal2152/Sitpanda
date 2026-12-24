@@ -6,11 +6,11 @@
       "title": "Finance Calculators",
       "shortTitle": "Finance",
       "badge": "",
-      "description": "Loans, EMI, Zakat, savings, sales tax and investments — with formulas shown.",
-      "seoTitle": "Finance Calculators — EMI, Loans, Zakat & Savings — SitPanda",
-      "meta": "{count} free finance calculators: EMI, loans, mortgage, credit cards, retirement, tax, currency, Zakat, GST/VAT and savings — formulas shown.",
-      "intro": "SitPanda's {count} finance calculators cover the money questions people ask most: what a loan or car payment really costs each month, how much Zakat is due on cash and gold, how sales tax changes a price, and how savings grow over time. Every tool is free, works instantly in your browser in your own currency, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
-      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — live gold and silver spot rates load automatically where available, or enter your local rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Paying off debt, refinancing and planning ahead</h2>\n<p>Already have a mortgage? The <a href=\"/finance/mortgage-payoff-calculator/\">Mortgage Payoff Calculator</a> shows how extra monthly or lump-sum payments cut years and interest, while the <a href=\"/finance/refinance-calculator/\">Refinance Calculator</a> finds the closing-cost break-even point of switching rates. For expensive revolving debt, the <a href=\"/finance/debt-payoff-calculator/\">Credit Card Payoff Calculator</a> gives a debt-free date and total interest — and warns when a payment does not even cover monthly interest. Longer term, the <a href=\"/finance/retirement-calculator/\">Retirement Corpus Calculator</a> projects savings in both nominal and today’s money, the <a href=\"/finance/income-tax-calculator/\">Income Tax Estimator</a> applies editable progressive brackets for any country, the <a href=\"/finance/currency-converter/\">Currency Converter</a> converts at the exact rate you enter (never a stale stored rate), and the <a href=\"/finance/break-even-calculator/\">Break-Even Calculator</a> finds the units a business must sell to cover fixed costs.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, live spot rates load where available and any prefilled example figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
+      "description": "Loans, EMI, Zakat, savings, sales tax and investments \u2014 with formulas shown.",
+      "seoTitle": "Finance Calculators \u2014 EMI, Loans, Zakat & Savings \u2014 SitPanda",
+      "meta": "{count} free finance calculators: EMI, loans, mortgage, credit cards, retirement, tax, currency, Zakat, GST/VAT and savings \u2014 formulas shown.",
+      "intro": "SitPanda's {count} finance calculators cover the money questions people ask most: what a loan or car payment really costs each month, how much Zakat is due on cash and gold, how sales tax changes a price, and how savings grow over time. Every tool is free, works instantly in your browser in your own currency, and shows its formula \u2014 no signup, no hidden charges, and shareable links for every result.",
+      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P \u00d7 R \u00d7 T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use \u2014 live gold and silver spot rates load automatically where available, or enter your local rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Paying off debt, refinancing and planning ahead</h2>\n<p>Already have a mortgage? The <a href=\"/finance/mortgage-payoff-calculator/\">Mortgage Payoff Calculator</a> shows how extra monthly or lump-sum payments cut years and interest, while the <a href=\"/finance/refinance-calculator/\">Refinance Calculator</a> finds the closing-cost break-even point of switching rates. For expensive revolving debt, the <a href=\"/finance/debt-payoff-calculator/\">Credit Card Payoff Calculator</a> gives a debt-free date and total interest \u2014 and warns when a payment does not even cover monthly interest. Longer term, the <a href=\"/finance/retirement-calculator/\">Retirement Corpus Calculator</a> projects savings in both nominal and today\u2019s money, the <a href=\"/finance/income-tax-calculator/\">Income Tax Estimator</a> applies editable progressive brackets for any country, the <a href=\"/finance/currency-converter/\">Currency Converter</a> converts at the exact rate you enter (never a stale stored rate), and the <a href=\"/finance/break-even-calculator/\">Break-Even Calculator</a> finds the units a business must sell to cover fixed costs.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs \u2014 handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, live spot rates load where available and any prefilled example figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
       "faqs": [
         {
           "q": "Are these finance calculators free to use?",
@@ -22,7 +22,7 @@
         },
         {
           "q": "Do the calculators work in my currency?",
-          "a": "Yes. The money tools accept any currency and the maths is identical whatever unit you enter. Where a rate matters — such as the gold and silver prices behind the Zakat Nisab, or your local GST/VAT percentage — enter your local figure, since prefilled values are labelled examples."
+          "a": "Yes. The money tools accept any currency and the maths is identical whatever unit you enter. Where a rate matters \u2014 such as the gold and silver prices behind the Zakat Nisab, or your local GST/VAT percentage \u2014 enter your local figure, since prefilled values are labelled examples."
         },
         {
           "q": "Can I trust the results for financial decisions?",
@@ -35,10 +35,10 @@
       "shortTitle": "Health",
       "badge": "",
       "description": "Track your body mass, calories, hydration, and wellness metrics.",
-      "seoTitle": "Health Calculators — BMI, Calories & Body Fat — SitPanda",
+      "seoTitle": "Health Calculators \u2014 BMI, Calories & Body Fat \u2014 SitPanda",
       "meta": "{count} free health calculators: BMI and kids BMI percentile, BMR, calories, macros, body fat, running pace, heart rate zones, due date and ovulation.",
-      "intro": "SitPanda's {count} health calculators turn a few body measurements into the numbers people actually plan around: body mass index, basal metabolic rate, daily calorie needs, macro targets, body fat percentage and a healthy weight range. They are free, private — everything runs in your browser — and each result comes with the formula and context needed to interpret it sensibly.",
-      "content": "<h2>Start with BMI, then go deeper</h2>\n<p>The <a href=\"/health/bmi-calculator/\">BMI Calculator</a> is the quick screening number: weight relative to height, with the standard healthy range. It cannot tell muscle from fat, so pair it with the <a href=\"/health/body-fat-calculator/\">Body Fat Calculator</a>, which uses the US Navy tape method (waist, neck and, for women, hip measurements) to estimate body fat percentage and category. The <a href=\"/health/ideal-weight-calculator/\">Ideal Weight Calculator</a> shows several established formulas side by side plus the healthy BMI weight range for your height, which is more honest than any single target number.</p>\n<h2>Calories and macros for eating plans</h2>\n<p>Energy planning starts with the <a href=\"/health/bmr-calculator/\">BMR Calculator</a>: the calories your body burns at rest, using the Mifflin-St Jeor equation. Multiply by activity and you get maintenance calories, which the <a href=\"/health/calorie-calculator/\">Calorie Calculator</a> adjusts for weight loss or gain goals. Once a calorie target is set, the <a href=\"/health/macro-calculator/\">Macro Calculator</a> splits it into protein, carbohydrate and fat grams for balanced, high-protein or low-carb approaches. Used together, these three tools take you from body measurements to a daily eating target in about a minute.</p>\n<h2>Estimates, not medical advice</h2>\n<p>Every health result here is an estimate from population formulas, not a measurement of your body and not medical advice. Tape measurements, activity guesses and formula choice can each shift results, so treat the numbers as planning guides and trends rather than verdicts. If you are pregnant, managing a medical condition, or making significant diet changes, talk to a doctor or registered dietitian. Inputs are validated, formulas are displayed, and nothing you enter leaves your device. For the money side of a fitness plan, see <a href=\"/finance/\">Finance Calculators</a>; for everyday conversions, <a href=\"/everyday/\">Everyday Tools</a>.</p><p>Track results over weeks rather than reacting to single readings: weigh and measure at the same time of day, keep the same tape positions, and let the trend — not daily fluctuation — guide adjustments to food and training.</p>\n<h2>Children, running and pregnancy</h2>\n<p>For ages 2–19 the <a href=\"/health/bmi-kids-calculator/\">Kids &amp; Teen BMI Calculator</a> reports the CDC BMI-for-age percentile instead of adult cut-offs. Runners can turn a finish time into pace per kilometre and mile with the <a href=\"/health/running-pace-calculator/\">Running Pace Calculator</a>, and the <a href=\"/health/pregnancy-due-date-calculator/\">Pregnancy Due Date Calculator</a> and <a href=\"/health/ovulation-calculator/\">Ovulation Calculator</a> estimate due dates and fertile windows from cycle length — estimates to discuss with a clinician, not medical advice.</p>",
+      "intro": "SitPanda's {count} health calculators turn a few body measurements into the numbers people actually plan around: body mass index, basal metabolic rate, daily calorie needs, macro targets, body fat percentage and a healthy weight range. They are free, private \u2014 everything runs in your browser \u2014 and each result comes with the formula and context needed to interpret it sensibly.",
+      "content": "<h2>Start with BMI, then go deeper</h2>\n<p>The <a href=\"/health/bmi-calculator/\">BMI Calculator</a> is the quick screening number: weight relative to height, with the standard healthy range. It cannot tell muscle from fat, so pair it with the <a href=\"/health/body-fat-calculator/\">Body Fat Calculator</a>, which uses the US Navy tape method (waist, neck and, for women, hip measurements) to estimate body fat percentage and category. The <a href=\"/health/ideal-weight-calculator/\">Ideal Weight Calculator</a> shows several established formulas side by side plus the healthy BMI weight range for your height, which is more honest than any single target number.</p>\n<h2>Calories and macros for eating plans</h2>\n<p>Energy planning starts with the <a href=\"/health/bmr-calculator/\">BMR Calculator</a>: the calories your body burns at rest, using the Mifflin-St Jeor equation. Multiply by activity and you get maintenance calories, which the <a href=\"/health/calorie-calculator/\">Calorie Calculator</a> adjusts for weight loss or gain goals. Once a calorie target is set, the <a href=\"/health/macro-calculator/\">Macro Calculator</a> splits it into protein, carbohydrate and fat grams for balanced, high-protein or low-carb approaches. Used together, these three tools take you from body measurements to a daily eating target in about a minute.</p>\n<h2>Estimates, not medical advice</h2>\n<p>Every health result here is an estimate from population formulas, not a measurement of your body and not medical advice. Tape measurements, activity guesses and formula choice can each shift results, so treat the numbers as planning guides and trends rather than verdicts. If you are pregnant, managing a medical condition, or making significant diet changes, talk to a doctor or registered dietitian. Inputs are validated, formulas are displayed, and nothing you enter leaves your device. For the money side of a fitness plan, see <a href=\"/finance/\">Finance Calculators</a>; for everyday conversions, <a href=\"/everyday/\">Everyday Tools</a>.</p><p>Track results over weeks rather than reacting to single readings: weigh and measure at the same time of day, keep the same tape positions, and let the trend \u2014 not daily fluctuation \u2014 guide adjustments to food and training.</p>\n<h2>Children, running and pregnancy</h2>\n<p>For ages 2\u201319 the <a href=\"/health/bmi-kids-calculator/\">Kids &amp; Teen BMI Calculator</a> reports the CDC BMI-for-age percentile instead of adult cut-offs. Runners can turn a finish time into pace per kilometre and mile with the <a href=\"/health/running-pace-calculator/\">Running Pace Calculator</a>, and the <a href=\"/health/pregnancy-due-date-calculator/\">Pregnancy Due Date Calculator</a> and <a href=\"/health/ovulation-calculator/\">Ovulation Calculator</a> estimate due dates and fertile windows from cycle length \u2014 estimates to discuss with a clinician, not medical advice.</p>",
       "faqs": [
         {
           "q": "What is a healthy BMI range?",
@@ -62,11 +62,11 @@
       "title": "Math & Science",
       "shortTitle": "Math",
       "badge": "",
-      "description": "Percentages, averages, ratios, statistics, triangles and GPA — with formulas shown.",
-      "seoTitle": "Math Calculators — Percentage, Ratio & GPA — SitPanda",
+      "description": "Percentages, averages, ratios, statistics, triangles and GPA \u2014 with formulas shown.",
+      "seoTitle": "Math Calculators \u2014 Percentage, Ratio & GPA \u2014 SitPanda",
       "meta": "{count} free math calculators: scientific calculator, percentage, average, fractions, ratio, standard deviation, quadratic solver, triangle, GPA and random numbers.",
-      "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages, fractions, ratios, statistics and geometry. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free — the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
-      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen — dividing by the new value instead of the original — so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Statistics, algebra and geometry</h2>\n<p>The <a href=\"/math/ratio-calculator/\">Ratio Calculator</a> simplifies ratios such as 12 : 18 to 2 : 3 and solves proportions, while the <a href=\"/math/standard-deviation-calculator/\">Standard Deviation Calculator</a> measures spread for both population and sample data. Students can solve any quadratic — including complex roots — with the <a href=\"/math/quadratic-equation-solver/\">Quadratic Equation Solver</a>, find a triangle's area and angles from its three sides with the <a href=\"/math/triangle-calculator/\">Triangle Calculator</a>, and check a credit-weighted result with the <a href=\"/math/gpa-calculator/\">GPA Calculator</a>. For fair draws and classroom picks, the <a href=\"/math/random-number-generator/\">Random Number Generator</a> uses cryptographic randomness with an optional no-repeats mode.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All of these tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>\n<h2>Scientific calculations</h2>\n<p>The <a href=\"/math/scientific-calculator/\">Scientific Calculator</a> evaluates full expressions — trigonometry in degrees or radians, logarithms, powers and factorials — with a safe parser and shareable expression links.</p>",
+      "intro": "These {count} math calculators handle the arithmetic that comes up in school, exams, shopping and office work: percentages, averages, fractions, ratios, statistics and geometry. Each one shows the formula and the worked result, validates your input instead of guessing, and runs instantly for free \u2014 the quickest way to check homework, a discount, or a set of marks without opening a spreadsheet.",
+      "content": "<h2>Percentages without the confusion</h2>\n<p>The <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> covers the three questions people actually ask: what is X percent of a number, one number is what percent of another, and the percentage increase or decrease between two values. It also shows the amount after adding or subtracting the percentage, which is the figure you need for prices, marks and salary changes. Percentage change is where most mistakes happen \u2014 dividing by the new value instead of the original \u2014 so the tool labels the base clearly and errors instead of returning infinity when the starting value is zero.</p>\n<h2>Averages and fractions, fully worked</h2>\n<p>Paste a list of numbers into the <a href=\"/math/average-calculator/\">Average Calculator</a> to get mean, median, mode, range, sum and count together, including honest handling of lists with no mode or several modes. That combination matters: the mean alone can mislead when one value is extreme, while the median shows the typical middle. The <a href=\"/math/fraction-calculator/\">Fraction Calculator</a> adds, subtracts, multiplies and divides fractions, simplifies the answer, and shows it as a mixed number and decimal, so students can check each stage of schoolwork rather than just the final answer.</p>\n<h2>Statistics, algebra and geometry</h2>\n<p>The <a href=\"/math/ratio-calculator/\">Ratio Calculator</a> simplifies ratios such as 12 : 18 to 2 : 3 and solves proportions, while the <a href=\"/math/standard-deviation-calculator/\">Standard Deviation Calculator</a> measures spread for both population and sample data. Students can solve any quadratic \u2014 including complex roots \u2014 with the <a href=\"/math/quadratic-equation-solver/\">Quadratic Equation Solver</a>, find a triangle's area and angles from its three sides with the <a href=\"/math/triangle-calculator/\">Triangle Calculator</a>, and check a credit-weighted result with the <a href=\"/math/gpa-calculator/\">GPA Calculator</a>. For fair draws and classroom picks, the <a href=\"/math/random-number-generator/\">Random Number Generator</a> uses cryptographic randomness with an optional no-repeats mode.</p>\n<h2>Checked answers, shareable working</h2>\n<p>All of these tools display their formulas, reject invalid input with a clear message, and are covered by automated known-answer tests. Share links restore the exact numbers you entered, which makes them easy to send to a student, teacher or colleague. For money maths such as interest and instalments, continue to <a href=\"/finance/\">Finance Calculators</a>; for measurement conversions, see <a href=\"/everyday/\">Everyday Tools</a> and its unit converter.</p><p>Teachers can share a link with the exact numbers from a class example, and students see the same working at home. Because inputs are validated, a mistyped denominator or empty list produces guidance instead of a misleading answer.</p>\n<h2>Scientific calculations</h2>\n<p>The <a href=\"/math/scientific-calculator/\">Scientific Calculator</a> evaluates full expressions \u2014 trigonometry in degrees or radians, logarithms, powers and factorials \u2014 with a safe parser and shareable expression links.</p>",
       "faqs": [
         {
           "q": "How do I calculate percentage increase?",
@@ -90,11 +90,11 @@
       "title": "Date & Time",
       "shortTitle": "Date",
       "badge": "",
-      "description": "Age, days between dates, working days, countdowns and sleep cycles — exact calendar maths.",
-      "seoTitle": "Date Calculators — Age, Countdown & Sleep — SitPanda",
+      "description": "Age, days between dates, working days, countdowns and sleep cycles \u2014 exact calendar maths.",
+      "seoTitle": "Date Calculators \u2014 Age, Countdown & Sleep \u2014 SitPanda",
       "meta": "{count} free date calculators: exact age, days between dates, working days, time duration, countdown, sleep cycles and a daylight-saving-aware time zone converter.",
       "intro": "SitPanda's {count} date calculators answer calendar questions exactly: your precise age, the number of days between two dates, how many working days a period contains, and how long is left until a big day. They handle leap years and month lengths correctly, run instantly for free, and show their breakdowns so you can see how every figure was reached.",
-      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count — the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. The <a href=\"/date/date-calculator/\">Date Calculator</a> goes the other way: add or subtract days, weeks, months and years from any start date — with month-end clamping, so 31 January plus one month lands on 28 February — or count the days between two dates. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds — and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates — a contract start, a visa expiry or a project milestone — and the counts update correctly whenever you reopen it, including across leap years.</p>\n<h2>Across time zones</h2>\n<p>The <a href=\"/date/time-zone-converter/\">Time Zone Converter</a> converts wall-clock times between major world zones using the IANA database, so daylight-saving offsets are correct for the exact date you enter.</p>",
+      "content": "<h2>Exact age, not just birth year</h2>\n<p>The <a href=\"/date/age-calculator/\">Age Calculator</a> works out age in years, months and days from a date of birth to today or any target date, along with total days lived and the day of the week you were born. That precision matters for school admissions, ID and passport applications, job eligibility cut-offs and sports age categories, where being a few days over or under a limit changes the outcome. Future birth dates and impossible dates are rejected with a clear error instead of producing a nonsense age.</p>\n<h2>Counting days between dates</h2>\n<p>The <a href=\"/date/date-difference-calculator/\">Date Difference Calculator</a> counts total days between two dates and breaks the span into weeks and years-months-days, with an inclusive option for when both the first and last day should count \u2014 the difference between a hotel stay, a notice period and a project deadline often comes down to exactly that choice. The <a href=\"/date/date-calculator/\">Date Calculator</a> goes the other way: add or subtract days, weeks, months and years from any start date \u2014 with month-end clamping, so 31 January plus one month lands on 28 February \u2014 or count the days between two dates. For office planning, the <a href=\"/date/working-days-calculator/\">Working Days Calculator</a> excludes Saturdays and Sundays and lets you subtract public holidays, giving the real number of business days for payroll, delivery estimates and leave planning.</p>\n<h2>Countdowns and sleep cycles</h2>\n<p>The <a href=\"/date/countdown-calculator/\">Countdown Calculator</a> ticks down live to any exam, wedding, holiday or launch in days, hours, minutes and seconds \u2014 and flips into elapsed mode for past dates, answering \"how long since\" just as precisely. For the daily rhythm, the <a href=\"/date/sleep-cycle-calculator/\">Sleep Cycle Calculator</a> works backwards from your wake-up time in 90-minute cycles, so waking at 07:00 after five cycles means bed at 23:15. The <a href=\"/date/time-calculator/\">Time Duration Calculator</a> covers the hours in between, including overnight spans.</p>\n<h2>Calendar maths done carefully</h2>\n<p>Date arithmetic is full of traps: February in leap years, months with 30 versus 31 days, and inclusive versus exclusive counting. These tools use UTC calendar maths so time zones and daylight saving never shift a result by a day, validate every date entered, and explain their counting method on the page. Share links restore the exact dates, which helps when confirming a deadline with a colleague. For salary and instalment planning around those dates, see <a href=\"/finance/\">Finance Calculators</a>.</p><p>For recurring planning, bookmark a share link with your key dates \u2014 a contract start, a visa expiry or a project milestone \u2014 and the counts update correctly whenever you reopen it, including across leap years.</p>\n<h2>Across time zones</h2>\n<p>The <a href=\"/date/time-zone-converter/\">Time Zone Converter</a> converts wall-clock times between major world zones using the IANA database, so daylight-saving offsets are correct for the exact date you enter.</p>",
       "faqs": [
         {
           "q": "How is exact age calculated?",
@@ -119,14 +119,14 @@
       "shortTitle": "Everyday",
       "badge": "",
       "description": "Fuel costs, tips, passwords, cooking and unit conversions, solar savings and discounts for daily life.",
-      "seoTitle": "Everyday Calculators — Fuel, Tips, Units & More — SitPanda",
-      "meta": "{count} free everyday calculators: trip fuel, tips, passwords, unit and cooking conversions, aspect ratio, solar, discounts, concrete volume and Ohm’s law.",
+      "seoTitle": "Everyday Calculators \u2014 Fuel, Tips, Units & More \u2014 SitPanda",
+      "meta": "{count} free everyday calculators: trip fuel, tips, passwords, unit and cooking conversions, aspect ratio, solar, discounts, concrete volume and Ohm\u2019s law.",
       "intro": "These {count} everyday tools solve the practical calculations of daily life: what a road trip costs in fuel and how to split it, the tip on a restaurant bill, a strong password generated privately in your browser, recipe conversions between cups and millilitres, image sizes that keep their shape, solar sizing, unit conversions and sale prices. Each one is free, instant, and works wherever you live.",
-      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>\n<h2>DIY and electrical</h2>\n<p>Planning a pour? The <a href=\"/everyday/concrete-calculator/\">Concrete Calculator</a> turns slab dimensions into cubic metres, cubic feet and premix bag counts with a waste allowance. For circuits, the <a href=\"/everyday/ohms-law-calculator/\">Ohm’s Law Calculator</a> solves volts, amps, ohms and watts from any two values.</p>",
+      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters \u2014 your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill \u2014 and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff \u2014 use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants \u2014 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm \u2014 so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original \u2014 percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark \u2014 using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 \u00d7 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness \u2014 the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand \u2014 at a shop shelf, on a roof with an installer, or mid-recipe \u2014 so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>\n<h2>DIY and electrical</h2>\n<p>Planning a pour? The <a href=\"/everyday/concrete-calculator/\">Concrete Calculator</a> turns slab dimensions into cubic metres, cubic feet and premix bag counts with a waste allowance. For circuits, the <a href=\"/everyday/ohms-law-calculator/\">Ohm\u2019s Law Calculator</a> solves volts, amps, ohms and watts from any two values.</p>",
       "faqs": [
         {
           "q": "How big a solar system do I need?",
-          "a": "Divide your daily electricity use in kWh by your local peak sun hours, then allow for system losses (the calculator uses a 0.80 factor). For example, 20 kWh a day with 5 peak sun hours needs about 20 ÷ (5 × 0.80) = 5 kW of panels. The Solar Savings Calculator does this from your monthly bill and adds generation, savings and payback."
+          "a": "Divide your daily electricity use in kWh by your local peak sun hours, then allow for system losses (the calculator uses a 0.80 factor). For example, 20 kWh a day with 5 peak sun hours needs about 20 \u00f7 (5 \u00d7 0.80) = 5 kW of panels. The Solar Savings Calculator does this from your monthly bill and adds generation, savings and payback."
         },
         {
           "q": "How long does rooftop solar take to pay for itself?",
@@ -134,11 +134,11 @@
         },
         {
           "q": "How accurate are the unit conversions?",
-          "a": "They use exact defined constants — for example 1 mile = 1.609344 km and 1 inch = 25.4 mm — and convert in both directions, showing the formula used. Temperature conversions apply the correct offset, so 0 °C is 32 °F, not zero."
+          "a": "They use exact defined constants \u2014 for example 1 mile = 1.609344 km and 1 inch = 25.4 mm \u2014 and convert in both directions, showing the formula used. Temperature conversions apply the correct offset, so 0 \u00b0C is 32 \u00b0F, not zero."
         },
         {
           "q": "Do stacked discounts simply add up?",
-          "a": "No. An extra 10% off a price already reduced by 20% gives 0.80 × 0.90 = 0.72 of the original, a 28% total discount rather than 30%. The Discount Calculator shows the final price and saving so you can check any offer."
+          "a": "No. An extra 10% off a price already reduced by 20% gives 0.80 \u00d7 0.90 = 0.72 of the original, a 28% total discount rather than 30%. The Discount Calculator shows the final price and saving so you can check any offer."
         },
         {
           "q": "How much does a road trip cost in fuel?",
@@ -163,7 +163,7 @@
       "silo": "finance",
       "published": false,
       "featured": false,
-      "icon": "🇵🇰",
+      "icon": "\ud83c\uddf5\ud83c\uddf0",
       "title": "Pakistan Salary Tax Calculator 2026-27 (FBR Slabs)",
       "shortTitle": "PK Salary Tax",
       "metaDescription": "Free Pakistan salary tax calculator for 2026-27: enter monthly pay to see FBR slab tax, annual deduction and net take-home salary instantly.",
@@ -183,14 +183,14 @@
         "emi-calculator"
       ],
       "lastReviewed": "2026-12-20",
-      "sourceNote": "Source: FBR salaried income tax slabs, Tax Year 2026-27 (Finance Act 2026) • Reviewed 20 December 2026."
+      "sourceNote": "Source: FBR salaried income tax slabs, Tax Year 2026-27 (Finance Act 2026) \u2022 Reviewed 20 December 2026."
     },
     {
       "slug": "marla-kanal-converter",
       "silo": "everyday",
       "published": false,
       "featured": true,
-      "icon": "📐",
+      "icon": "\ud83d\udcd0",
       "title": "Marla to Kanal & Square Feet Converter Pakistan",
       "shortTitle": "Marla / Kanal",
       "metaDescription": "Free Marla to Kanal converter for Pakistan: 1 Kanal = 20 Marla. Convert sq ft, gaj and acres using 272.25, 250 and 225 sq ft standards instantly.",
@@ -215,7 +215,7 @@
       "silo": "everyday",
       "published": false,
       "featured": true,
-      "icon": "🪙",
+      "icon": "\ud83e\ude99",
       "title": "Tola to Gram Gold Converter (Masha, Ratti, Ounce)",
       "shortTitle": "Tola Gold",
       "metaDescription": "Free tola to gram converter: 1 tola = 11.6638 grams, 12 masha or 96 ratti. Convert gold weight and value per tola instantly for Pakistan rates.",
@@ -239,7 +239,7 @@
       "silo": "everyday",
       "published": false,
       "featured": false,
-      "icon": "⚡",
+      "icon": "\u26a1",
       "title": "Pakistan Electricity Bill Calculator 2026 (kWh Units)",
       "shortTitle": "Electricity Bill",
       "metaDescription": "Free Pakistan electricity bill calculator 2026: enter kWh units to estimate your NEPRA slab bill with fixed charges, FPA, GST and taxes instantly.",
@@ -266,7 +266,7 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "☀️",
+      "icon": "\u2600\ufe0f",
       "title": "Solar Panel Size & Savings Calculator",
       "shortTitle": "Solar Savings",
       "metaDescription": "Free solar calculator: find the kW system size for your monthly kWh usage, estimated generation, electricity bill savings and payback period instantly.",
@@ -278,7 +278,7 @@
         "solar payback period",
         "kw system size calculator"
       ],
-      "answerSummary": "A 1 kW solar system generates about 2.8–5.2 kWh per day at 3.5–6.5 peak sun hours after losses (3.6 kWh at 4.5 hours). System size in kW equals daily kWh use divided by (peak sun hours × 0.80): 900 kWh a month at 4.5 peak sun hours needs 8.22 kW, saving USD 144 a month at USD 0.16/kWh with an 8.6-year payback at USD 1,800/kW.",
+      "answerSummary": "A 1 kW solar system generates about 2.8\u20135.2 kWh per day at 3.5\u20136.5 peak sun hours after losses (3.6 kWh at 4.5 hours). System size in kW equals daily kWh use divided by (peak sun hours \u00d7 0.80): 900 kWh a month at 4.5 peak sun hours needs 8.22 kW, saving USD 144 a month at USD 0.16/kWh with an 8.6-year payback at USD 1,800/kW.",
       "dataDependencies": [],
       "related": [
         "ohms-law-calculator",
@@ -292,8 +292,8 @@
       "silo": "everyday",
       "published": false,
       "featured": false,
-      "icon": "⛽",
-      "title": "Petrol Cost Calculator Pakistan — Trip & Monthly Fuel",
+      "icon": "\u26fd",
+      "title": "Petrol Cost Calculator Pakistan \u2014 Trip & Monthly Fuel",
       "shortTitle": "Petrol Cost PK",
       "metaDescription": "Free petrol cost calculator for Pakistan: 100 km at 14 km/l and PKR 301/litre costs PKR 2,150. Find litres, cost per km and monthly fuel spend.",
       "keywords": [
@@ -309,15 +309,15 @@
         "discount-calculator"
       ],
       "lastReviewed": "2026-12-20",
-      "sourceNote": "Reference price: OGRA petrol PKR 301/litre effective 19 December 2026 (reported by Dawn) — replace with today's pump price."
+      "sourceNote": "Reference price: OGRA petrol PKR 301/litre effective 19 December 2026 (reported by Dawn) \u2014 replace with today's pump price."
     },
     {
       "slug": "zakat-calculator",
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "🕌",
-      "title": "Zakat Calculator — Nisab, Gold, Silver & Cash",
+      "icon": "\ud83d\udd4c",
+      "title": "Zakat Calculator \u2014 Nisab, Gold, Silver & Cash",
       "shortTitle": "Zakat Calculator",
       "metaDescription": "Free Zakat calculator: check 2.5% Zakat on cash, gold, silver and investments against the silver Nisab (612.36g) or gold Nisab (87.48g), in your currency.",
       "keywords": [
@@ -327,7 +327,7 @@
         "zakat on cash",
         "2.5 percent zakat"
       ],
-      "answerSummary": "Zakat is 2.5% of net eligible wealth at or above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver — multiply by the per-gram rate (live spot loaded in the calculator where available, or your local rate) to get the threshold in your currency.",
+      "answerSummary": "Zakat is 2.5% of net eligible wealth at or above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver \u2014 multiply by the per-gram rate (live spot loaded in the calculator where available, or your local rate) to get the threshold in your currency.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
@@ -335,14 +335,38 @@
         "inflation-calculator"
       ],
       "lastReviewed": "2026-12-20",
-      "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples."
+      "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples.",
+      "nextSteps": [
+        {
+          "q": "How can the rest grow for next year?",
+          "target": "compound-interest-calculator",
+          "carry": {
+            "ciPrincipal": "zakatCash"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Set a savings goal for what remains",
+          "target": "savings-goal-calculator",
+          "carry": {
+            "saveSaved": "zakatCash"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What is your salary worth yearly?",
+          "target": "salary-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "emi-calculator",
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "📊",
+      "icon": "\ud83d\udcca",
       "title": "EMI Calculator (Home, Car & Personal Loan)",
       "shortTitle": "EMI Calculator",
       "metaDescription": "Free EMI calculator: a $25,000 loan at 11% over 60 months costs about $544/month. See total interest and the principal split for home, car and personal loans.",
@@ -358,15 +382,43 @@
         "mortgage-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "How much interest in total, with extra payments?",
+          "target": "loan-calculator",
+          "carry": {
+            "loanAmount": "emiPrincipal",
+            "loanRate": "emiRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What if this were a home loan?",
+          "target": "mortgage-calculator",
+          "carry": {
+            "mortRate": "emiRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Compare with simple interest \u2014 which is cheaper?",
+          "target": "simple-interest-calculator",
+          "carry": {
+            "siPrincipal": "emiPrincipal",
+            "siRate": "emiRate"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "loan-calculator",
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "🏦",
-      "title": "Loan Payment Calculator — Monthly Payment & Interest",
+      "icon": "\ud83c\udfe6",
+      "title": "Loan Payment Calculator \u2014 Monthly Payment & Interest",
       "seoTitle": "Loan Calculator: Monthly Payment & Total Interest",
       "shortTitle": "Loan Calculator",
       "metaDescription": "Loan calculator with example: $25,000 at 11% over 5 years = $543.56/mo and $7,614 total interest. Compare terms, extra payments and payoff time instantly.",
@@ -382,16 +434,45 @@
         "emi-calculator",
         "mortgage-calculator"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "nextSteps": [
+        {
+          "q": "What would the EMI be on this loan?",
+          "target": "emi-calculator",
+          "carry": {
+            "emiPrincipal": "loanAmount",
+            "emiRate": "loanRate",
+            "emiTenure": "loanTermYears"
+          },
+          "fixed": {
+            "emiTenureUnit": "years"
+          }
+        },
+        {
+          "q": "What if this were credit-card debt?",
+          "target": "debt-payoff-calculator",
+          "carry": {
+            "ccBalance": "loanAmount",
+            "ccApr": "loanRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Can your salary carry this payment?",
+          "target": "salary-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "compound-interest-calculator",
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "📈",
-      "title": "Compound Interest Calculator — Savings Growth & APY",
-      "seoTitle": "Compound Interest Calculator — Growth & APY",
+      "icon": "\ud83d\udcc8",
+      "title": "Compound Interest Calculator \u2014 Savings Growth & APY",
+      "seoTitle": "Compound Interest Calculator \u2014 Growth & APY",
       "shortTitle": "Compound Interest",
       "metaDescription": "Free compound interest calculator: $10,000 plus $500 a month at 8% for 20 years grows to about $343,778. Compare compounding frequency and APY.",
       "keywords": [
@@ -399,22 +480,51 @@
         "investment growth",
         "compounding calculator"
       ],
-      "answerSummary": "$10,000 invested plus $500 a month at 8% annual interest, compounded monthly for 20 years, grows to about $343,778 — $130,000 put in and about $213,778 of growth.",
+      "answerSummary": "$10,000 invested plus $500 a month at 8% annual interest, compounded monthly for 20 years, grows to about $343,778 \u2014 $130,000 put in and about $213,778 of growth.",
       "dataDependencies": [],
       "related": [
         "retirement-calculator",
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "Will this be enough for retirement?",
+          "target": "retirement-calculator",
+          "carry": {
+            "retSavings": "ciPrincipal",
+            "retMonthly": "ciMonthlyAdd",
+            "retReturn": "ciRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What will inflation do to that amount?",
+          "target": "inflation-calculator",
+          "carry": {
+            "infYears": "ciYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Working backwards: what must you save monthly?",
+          "target": "savings-goal-calculator",
+          "carry": {
+            "saveSaved": "ciPrincipal",
+            "saveReturn": "ciRate"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "savings-goal-calculator",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🎯",
-      "title": "Savings Goal Calculator — Monthly Saving Needed",
+      "icon": "\ud83c\udfaf",
+      "title": "Savings Goal Calculator \u2014 Monthly Saving Needed",
       "shortTitle": "Savings Goal",
       "metaDescription": "Free savings goal calculator: to reach $50,000 in 24 months with $10,000 already saved, set aside about $1,667 a month. Optional return included.",
       "keywords": [
@@ -429,24 +539,52 @@
         "simple-interest-calculator",
         "solar-savings-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "How fast does that money grow?",
+          "target": "compound-interest-calculator",
+          "carry": {
+            "ciPrincipal": "saveSaved",
+            "ciRate": "saveReturn"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Is it enough for retirement?",
+          "target": "retirement-calculator",
+          "carry": {
+            "retSavings": "saveSaved",
+            "retReturn": "saveReturn"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What will inflation take from the goal?",
+          "target": "inflation-calculator",
+          "carry": {
+            "infAmount": "saveTarget"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "profit-margin-calculator",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "💼",
-      "title": "Profit Margin & Markup Calculator — Margin vs Markup",
-      "seoTitle": "Profit Margin Calculator — Margin vs Markup",
+      "icon": "\ud83d\udcbc",
+      "title": "Profit Margin & Markup Calculator \u2014 Margin vs Markup",
+      "seoTitle": "Profit Margin Calculator \u2014 Margin vs Markup",
       "shortTitle": "Profit Margin",
-      "metaDescription": "Free profit margin calculator: buy at $800, sell at $1,000 and profit is $200 — a 20% margin but 25% markup. See both figures instantly, free.",
+      "metaDescription": "Free profit margin calculator: buy at $800, sell at $1,000 and profit is $200 \u2014 a 20% margin but 25% markup. See both figures instantly, free.",
       "keywords": [
         "profit margin calculator",
         "markup vs margin",
         "ecommerce pricing"
       ],
-      "answerSummary": "Buying at $800 and selling at $1,000 gives $200 profit: a 20% profit margin (profit ÷ selling price) and a 25% markup (profit ÷ cost). Margin and markup are not the same number.",
+      "answerSummary": "Buying at $800 and selling at $1,000 gives $200 profit: a 20% profit margin (profit \u00f7 selling price) and a 25% markup (profit \u00f7 cost). Margin and markup are not the same number.",
       "dataDependencies": [],
       "related": [
         "break-even-calculator",
@@ -460,8 +598,8 @@
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "🏠",
-      "title": "Mortgage Calculator — Payment & Amortization",
+      "icon": "\ud83c\udfe0",
+      "title": "Mortgage Calculator \u2014 Payment & Amortization",
       "seoTitle": "Mortgage Calculator: Monthly Payment & Total Interest",
       "shortTitle": "Mortgage Calculator",
       "metaDescription": "Mortgage calculator with example: $300,000 at 6.5% for 30 years = $1,896/mo; 15 years = $2,613/mo but $212,235 less interest. Taxes, insurance, amortization.",
@@ -477,16 +615,45 @@
         "refinance-calculator",
         "emi-calculator"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "nextSteps": [
+        {
+          "q": "What if you pay extra each month?",
+          "target": "mortgage-payoff-calculator",
+          "carry": {
+            "mpRate": "mortRate",
+            "mpYears": "mortTermYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Could refinancing later save you money?",
+          "target": "refinance-calculator",
+          "carry": {
+            "rfCurRate": "mortRate",
+            "rfCurYears": "mortTermYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "How does a plain loan compare?",
+          "target": "loan-calculator",
+          "carry": {
+            "loanRate": "mortRate",
+            "loanTermYears": "mortTermYears"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "mortgage-payoff-calculator",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🔑",
-      "title": "Mortgage Payoff Calculator — Extra Payments & Interest Saved",
-      "seoTitle": "Mortgage Payoff Calculator — Interest Saved",
+      "icon": "\ud83d\udd11",
+      "title": "Mortgage Payoff Calculator \u2014 Extra Payments & Interest Saved",
+      "seoTitle": "Mortgage Payoff Calculator \u2014 Interest Saved",
       "shortTitle": "Mortgage Payoff",
       "metaDescription": "Free mortgage payoff calculator: see how extra monthly or lump-sum payments cut interest and years off a $300,000 mortgage at 6%.",
       "keywords": [
@@ -507,15 +674,15 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🔄",
-      "title": "Mortgage Refinance Calculator — Break-Even Point",
+      "icon": "\ud83d\udd04",
+      "title": "Mortgage Refinance Calculator \u2014 Break-Even Point",
       "shortTitle": "Refinance Calculator",
       "metaDescription": "Free refinance calculator: monthly saving, closing-cost break-even months and total interest saved when switching mortgage rates.",
       "keywords": [
         "refinance mortgage",
         "refinance break even"
       ],
-      "answerSummary": "Refinancing $300,000 from 6.5% to 5.5% saves about $183 a month; with $6,000 closing costs the true break-even — counting the balance difference — is about 25 months.",
+      "answerSummary": "Refinancing $300,000 from 6.5% to 5.5% saves about $183 a month; with $6,000 closing costs the true break-even \u2014 counting the balance difference \u2014 is about 25 months.",
       "dataDependencies": [],
       "related": [
         "mortgage-calculator",
@@ -529,8 +696,8 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🚗",
-      "title": "Auto Loan Calculator — Car Payment & Down Payment",
+      "icon": "\ud83d\ude97",
+      "title": "Auto Loan Calculator \u2014 Car Payment & Down Payment",
       "shortTitle": "Auto Loan",
       "metaDescription": "Free car loan calculator: a $35,000 car with 20% down at 7% over 60 months costs about $554 a month. See loan amount, total interest and total cost.",
       "keywords": [
@@ -553,15 +720,15 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "➕",
-      "title": "Simple Interest Calculator — I = P × R × T",
+      "icon": "\u2795",
+      "title": "Simple Interest Calculator \u2014 I = P \u00d7 R \u00d7 T",
       "shortTitle": "Simple Interest",
-      "metaDescription": "Free simple interest calculator: $10,000 at 10% for 3 years earns $3,000 interest, $13,000 total. Uses I = P × R × T with no compounding.",
+      "metaDescription": "Free simple interest calculator: $10,000 at 10% for 3 years earns $3,000 interest, $13,000 total. Uses I = P \u00d7 R \u00d7 T with no compounding.",
       "keywords": [
         "simple interest",
         "interest formula"
       ],
-      "answerSummary": "$10,000 at 10% simple interest for 3 years earns $3,000, for a total of $13,000. Simple interest is principal × rate × time, with no interest on interest.",
+      "answerSummary": "$10,000 at 10% simple interest for 3 years earns $3,000, for a total of $13,000. Simple interest is principal \u00d7 rate \u00d7 time, with no interest on interest.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
@@ -575,8 +742,8 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "💹",
-      "title": "ROI & CAGR Calculator — Investment Return",
+      "icon": "\ud83d\udcb9",
+      "title": "ROI & CAGR Calculator \u2014 Investment Return",
       "shortTitle": "Investment Return",
       "metaDescription": "Free ROI and CAGR calculator: measure total investment return and the compound annual growth rate between initial and final values instantly.",
       "keywords": [
@@ -598,8 +765,8 @@
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "💵",
-      "title": "Salary Converter — Hourly, Monthly & Yearly Pay",
+      "icon": "\ud83d\udcb5",
+      "title": "Salary Converter \u2014 Hourly, Monthly & Yearly Pay",
       "shortTitle": "Salary Converter",
       "metaDescription": "Free salary converter: turn hourly wages into daily, weekly, monthly and yearly pay (and back) in USD, EUR, GBP, AED, SAR and more, instantly.",
       "keywords": [
@@ -615,22 +782,46 @@
         "percentage-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "How much tax comes off that pay?",
+          "target": "income-tax-calculator",
+          "carry": {
+            "taxIncome": "salAmount"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What should you save from it monthly?",
+          "target": "savings-goal-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What will inflation do to this salary?",
+          "target": "inflation-calculator",
+          "carry": {
+            "infAmount": "salAmount"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "income-tax-calculator",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🧾",
-      "title": "Income Tax Estimator — Editable Tax Brackets",
+      "icon": "\ud83e\uddfe",
+      "title": "Income Tax Estimator \u2014 Editable Tax Brackets",
       "shortTitle": "Income Tax",
       "metaDescription": "Free income tax estimator with editable progressive brackets: tax, effective and marginal rates and take-home pay for any country.",
       "keywords": [
         "income tax calculator",
         "effective tax rate"
       ],
-      "answerSummary": "$80,000 income with $10,000 deductions under the illustrative brackets owes $9,000 tax — 11.25% effective, 20% marginal, $71,000 take-home. Enter your own brackets.",
+      "answerSummary": "$80,000 income with $10,000 deductions under the illustrative brackets owes $9,000 tax \u2014 11.25% effective, 20% marginal, $71,000 take-home. Enter your own brackets.",
       "dataDependencies": [],
       "related": [
         "salary-calculator",
@@ -644,8 +835,8 @@
       "silo": "finance",
       "published": true,
       "featured": true,
-      "icon": "📉",
-      "title": "Inflation Calculator — Purchasing Power Over Time",
+      "icon": "\ud83d\udcc9",
+      "title": "Inflation Calculator \u2014 Purchasing Power Over Time",
       "shortTitle": "Inflation Calculator",
       "metaDescription": "Free inflation calculator: $3,000 of monthly expenses at 3% inflation becomes about $4,032 in 10 years. See future prices and purchasing power lost.",
       "keywords": [
@@ -667,30 +858,59 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🌴",
-      "title": "Retirement Corpus Calculator — Projected Savings",
+      "icon": "\ud83c\udf34",
+      "title": "Retirement Corpus Calculator \u2014 Projected Savings",
       "shortTitle": "Retirement",
-      "metaDescription": "Free retirement calculator: project your corpus from age, savings, monthly contributions and return, in nominal and today’s money.",
+      "metaDescription": "Free retirement calculator: project your corpus from age, savings, monthly contributions and return, in nominal and today\u2019s money.",
       "keywords": [
         "retirement calculator",
         "pension planning"
       ],
-      "answerSummary": "$500 a month from age 30 to 65 at 7%, with $20,000 saved, projects to about $1,130,650 — roughly $401,814 in today’s money at 3% inflation.",
+      "answerSummary": "$500 a month from age 30 to 65 at 7%, with $20,000 saved, projects to about $1,130,650 \u2014 roughly $401,814 in today\u2019s money at 3% inflation.",
       "dataDependencies": [],
       "related": [
         "compound-interest-calculator",
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "How does compound growth get you there?",
+          "target": "compound-interest-calculator",
+          "carry": {
+            "ciPrincipal": "retSavings",
+            "ciMonthlyAdd": "retMonthly",
+            "ciRate": "retReturn"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What monthly saving hits a fixed goal?",
+          "target": "savings-goal-calculator",
+          "carry": {
+            "saveSaved": "retSavings",
+            "saveReturn": "retReturn"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What will prices do before you retire?",
+          "target": "inflation-calculator",
+          "carry": {
+            "infAmount": "retSavings"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "debt-payoff-calculator",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "💳",
-      "title": "Credit Card Payoff Calculator — Debt-Free Date",
+      "icon": "\ud83d\udcb3",
+      "title": "Credit Card Payoff Calculator \u2014 Debt-Free Date",
       "shortTitle": "Debt Payoff",
       "metaDescription": "Free credit card payoff calculator: months to debt-free and total interest for a $5,000 balance at 22% APR paid at $150 a month.",
       "keywords": [
@@ -704,15 +924,44 @@
         "emi-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "What would a consolidation loan cost?",
+          "target": "loan-calculator",
+          "carry": {
+            "loanAmount": "ccBalance",
+            "loanRate": "ccApr"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What EMI clears this balance?",
+          "target": "emi-calculator",
+          "carry": {
+            "emiPrincipal": "ccBalance",
+            "emiRate": "ccApr"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Free of debt \u2014 then what? Grow the payment",
+          "target": "compound-interest-calculator",
+          "carry": {
+            "ciMonthlyAdd": "ccPayment",
+            "ciPrincipal": "ccBalance"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "currency-converter",
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "💱",
-      "title": "Currency Converter — Manual Exchange Rate",
+      "icon": "\ud83d\udcb1",
+      "title": "Currency Converter \u2014 Manual Exchange Rate",
       "shortTitle": "Currency Converter",
       "metaDescription": "Free currency converter using the exact exchange rate you enter: converted amount, inverse rate and optional fee. Example rate labelled, never stale.",
       "keywords": [
@@ -720,7 +969,7 @@
         "exchange rate calculator",
         "convert currency"
       ],
-      "answerSummary": "100 USD at an entered rate of 0.92 converts to EUR 92.00. Enter the current live rate from your bank — this tool never claims stale rates.",
+      "answerSummary": "100 USD at an entered rate of 0.92 converts to EUR 92.00. Enter the current live rate from your bank \u2014 this tool never claims stale rates.",
       "dataDependencies": [],
       "related": [
         "gst-vat-calculator",
@@ -734,10 +983,10 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "🧮",
-      "title": "GST / VAT Calculator — Add or Remove Sales Tax",
+      "icon": "\ud83e\uddee",
+      "title": "GST / VAT Calculator \u2014 Add or Remove Sales Tax",
       "shortTitle": "GST / VAT",
-      "metaDescription": "Free GST/VAT calculator: add sales tax to a price or extract tax from a tax-inclusive total at any editable rate — for example, 18% on $10,000 gives $11,800.",
+      "metaDescription": "Free GST/VAT calculator: add sales tax to a price or extract tax from a tax-inclusive total at any editable rate \u2014 for example, 18% on $10,000 gives $11,800.",
       "keywords": [
         "gst calculator",
         "vat calculator",
@@ -760,8 +1009,8 @@
       "silo": "health",
       "published": true,
       "featured": true,
-      "icon": "⚖️",
-      "title": "BMI Calculator — Body Mass Index in kg/cm & lb/ft",
+      "icon": "\u2696\ufe0f",
+      "title": "BMI Calculator \u2014 Body Mass Index in kg/cm & lb/ft",
       "seoTitle": "BMI Calculator: Healthy Weight Range by Height",
       "shortTitle": "BMI Calculator",
       "metaDescription": "BMI calculator in kg/cm or lb/ft: 72 kg at 173 cm = BMI 24.1. See your WHO category, the healthy weight range for your height and a waist check instantly.",
@@ -770,23 +1019,50 @@
         "body mass index",
         "healthy weight"
       ],
-      "answerSummary": "BMI = weight (kg) ÷ height (m)². At 72 kg and 173 cm, BMI is 24.1 (Normal Weight); the healthy range is 18.5–24.9, or 55.4–74.5 kg at that height.",
+      "answerSummary": "BMI = weight (kg) \u00f7 height (m)\u00b2. At 72 kg and 173 cm, BMI is 24.1 (Normal Weight); the healthy range is 18.5\u201324.9, or 55.4\u201374.5 kg at that height.",
       "dataDependencies": [],
       "related": [
         "bmi-kids-calculator",
         "ideal-weight-calculator",
         "body-fat-calculator"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "nextSteps": [
+        {
+          "q": "What is a healthy weight for your height?",
+          "target": "ideal-weight-calculator",
+          "carry": {
+            "iwHeight": "bmiHeightCm"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What does your waist say? Check body fat",
+          "target": "body-fat-calculator",
+          "carry": {
+            "bfHeight": "bmiHeightCm"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "How many calories do you need each day?",
+          "target": "calorie-calculator",
+          "carry": {
+            "calHeight": "bmiHeightCm",
+            "calWeight": "bmiWeightKg"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "calorie-calculator",
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🍎",
-      "title": "Calorie Calculator — Daily TDEE for Weight Loss & Gain",
-      "seoTitle": "Calorie Calculator — Daily TDEE & Weight Goals",
+      "icon": "\ud83c\udf4e",
+      "title": "Calorie Calculator \u2014 Daily TDEE for Weight Loss & Gain",
+      "seoTitle": "Calorie Calculator \u2014 Daily TDEE & Weight Goals",
       "shortTitle": "Calorie Calculator",
       "metaDescription": "Free calorie calculator: estimate daily TDEE with the Mifflin-St Jeor equation, plus calorie targets for weight loss, maintenance and muscle gain.",
       "keywords": [
@@ -801,16 +1077,44 @@
         "bmr-calculator",
         "water-intake-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "Split those calories into macros",
+          "target": "macro-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What is your BMR on its own?",
+          "target": "bmr-calculator",
+          "carry": {
+            "bmrAge": "calAge",
+            "bmrHeight": "calHeight",
+            "bmrWeight": "calWeight",
+            "bmrSex": "calGender"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Is your weight in the healthy range?",
+          "target": "bmi-calculator",
+          "carry": {
+            "bmiHeightCm": "calHeight",
+            "bmiWeightKg": "calWeight"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "bmi-kids-calculator",
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🧒",
-      "title": "Kids & Teen BMI Calculator — CDC Percentile by Age & Sex",
-      "seoTitle": "Kids BMI Calculator — CDC Percentile by Age",
+      "icon": "\ud83e\uddd2",
+      "title": "Kids & Teen BMI Calculator \u2014 CDC Percentile by Age & Sex",
+      "seoTitle": "Kids BMI Calculator \u2014 CDC Percentile by Age",
       "shortTitle": "Kids BMI",
       "metaDescription": "Free kids and teen BMI calculator: BMI-for-age percentile and CDC category for ages 2-19 using CDC LMS growth-chart parameters. Instant, no signup.",
       "keywords": [
@@ -819,7 +1123,7 @@
         "teen bmi",
         "bmi for age"
       ],
-      "answerSummary": "A 10-year-old boy at 140 cm and 35 kg has BMI 17.9, about the 71st CDC percentile — healthy weight. Enter age, sex, height and weight for the exact percentile.",
+      "answerSummary": "A 10-year-old boy at 140 cm and 35 kg has BMI 17.9, about the 71st CDC percentile \u2014 healthy weight. Enter age, sex, height and weight for the exact percentile.",
       "dataDependencies": [],
       "related": [
         "bmi-calculator",
@@ -833,9 +1137,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🥗",
-      "title": "Macro Calculator — Protein, Carbs & Fat Grams per Day",
-      "seoTitle": "Macro Calculator — Protein, Carbs & Fat",
+      "icon": "\ud83e\udd57",
+      "title": "Macro Calculator \u2014 Protein, Carbs & Fat Grams per Day",
+      "seoTitle": "Macro Calculator \u2014 Protein, Carbs & Fat",
       "shortTitle": "Macros",
       "metaDescription": "Free macro calculator: at 2,500 kcal with a balanced 30/40/30 split you need 188 g protein, 250 g carbs and 83 g fat daily. Three goal presets.",
       "keywords": [
@@ -857,9 +1161,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "💪",
-      "title": "Body Fat Calculator — US Navy Method (Men & Women)",
-      "seoTitle": "Body Fat Calculator — US Navy Method",
+      "icon": "\ud83d\udcaa",
+      "title": "Body Fat Calculator \u2014 US Navy Method (Men & Women)",
+      "seoTitle": "Body Fat Calculator \u2014 US Navy Method",
       "shortTitle": "Body Fat %",
       "metaDescription": "Free body fat percentage calculator using the US Navy tape method: a man 173 cm, waist 85 cm, neck 38 cm is about 17.3% body fat. Instant category.",
       "keywords": [
@@ -880,8 +1184,8 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🔥",
-      "title": "BMR Calculator — Basal Metabolic Rate & TDEE",
+      "icon": "\ud83d\udd25",
+      "title": "BMR Calculator \u2014 Basal Metabolic Rate & TDEE",
       "shortTitle": "BMR Calculator",
       "metaDescription": "Free BMR calculator using Mifflin-St Jeor: a 30-year-old man, 72 kg, 173 cm burns 1,656 kcal/day at rest and about 2,567 kcal/day moderately active.",
       "keywords": [
@@ -902,9 +1206,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "📏",
-      "title": "Ideal Body Weight Calculator — Healthy Weight Range",
-      "seoTitle": "Ideal Weight Calculator — Healthy Range",
+      "icon": "\ud83d\udccf",
+      "title": "Ideal Body Weight Calculator \u2014 Healthy Weight Range",
+      "seoTitle": "Ideal Weight Calculator \u2014 Healthy Range",
       "shortTitle": "Ideal Weight",
       "metaDescription": "Free ideal weight calculator: at 173 cm a healthy weight range is 55.4 to 74.5 kg (BMI 18.5-24.9), with Devine, Robinson, Miller and Hamwi estimates.",
       "keywords": [
@@ -925,8 +1229,8 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "💧",
-      "title": "Daily Water Intake Calculator — Litres & Glasses",
+      "icon": "\ud83d\udca7",
+      "title": "Daily Water Intake Calculator \u2014 Litres & Glasses",
       "shortTitle": "Water Intake",
       "metaDescription": "Free daily water intake calculator: estimate litres, millilitres and glasses per day from body weight, exercise and climate. Estimate, not medical advice.",
       "keywords": [
@@ -947,8 +1251,8 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "❤️‍🔥",
-      "title": "Heart Rate Zones Calculator — Tanaka & Karvonen",
+      "icon": "\u2764\ufe0f\u200d\ud83d\udd25",
+      "title": "Heart Rate Zones Calculator \u2014 Tanaka & Karvonen",
       "shortTitle": "Heart Rate Zones",
       "metaDescription": "Free heart rate zones calculator: estimated max heart rate (Tanaka or 220-age) and five Karvonen training zones in bpm.",
       "keywords": [
@@ -956,7 +1260,7 @@
         "fat burn heart rate",
         "max heart rate"
       ],
-      "answerSummary": "At 40 with resting heart rate 60, Tanaka max is 180 bpm and Zone 2 (60–70%) is 132–144 bpm; Zone 5 is 168–180 bpm.",
+      "answerSummary": "At 40 with resting heart rate 60, Tanaka max is 180 bpm and Zone 2 (60\u201370%) is 132\u2013144 bpm; Zone 5 is 168\u2013180 bpm.",
       "dataDependencies": [],
       "related": [
         "running-pace-calculator",
@@ -970,9 +1274,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🏃",
-      "title": "Running Pace Calculator — Pace per km & Mile, Race Predictions",
-      "seoTitle": "Running Pace Calculator — km, Mile & Races",
+      "icon": "\ud83c\udfc3",
+      "title": "Running Pace Calculator \u2014 Pace per km & Mile, Race Predictions",
+      "seoTitle": "Running Pace Calculator \u2014 km, Mile & Races",
       "shortTitle": "Running Pace",
       "metaDescription": "Free running pace calculator: 10 km in 50 minutes is 5:00/km (8:03/mile). Pace, speed and 5K, half marathon and marathon predictions instantly.",
       "keywords": [
@@ -995,9 +1299,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "👶",
-      "title": "Pregnancy Due Date Calculator — From LMP & Cycle Length",
-      "seoTitle": "Pregnancy Due Date Calculator — From LMP",
+      "icon": "\ud83d\udc76",
+      "title": "Pregnancy Due Date Calculator \u2014 From LMP & Cycle Length",
+      "seoTitle": "Pregnancy Due Date Calculator \u2014 From LMP",
       "shortTitle": "Due Date",
       "metaDescription": "Free pregnancy due date calculator: estimated due date, current week and trimester from your last period and cycle length. LMP 1 Sep 2026 gives 8 Jun 2027.",
       "keywords": [
@@ -1019,9 +1323,9 @@
       "silo": "health",
       "published": true,
       "featured": false,
-      "icon": "🌸",
-      "title": "Ovulation Calculator — Fertile Window by Cycle Length",
-      "seoTitle": "Ovulation Calculator — Fertile Window",
+      "icon": "\ud83c\udf38",
+      "title": "Ovulation Calculator \u2014 Fertile Window by Cycle Length",
+      "seoTitle": "Ovulation Calculator \u2014 Fertile Window",
       "shortTitle": "Ovulation",
       "metaDescription": "Free ovulation calculator: estimated ovulation day and 6-day fertile window from your last period and cycle length. Not a contraception method.",
       "keywords": [
@@ -1043,9 +1347,9 @@
       "silo": "math",
       "published": true,
       "featured": true,
-      "icon": "％",
+      "icon": "\uff05",
       "title": "Percentage Calculator (Change, Increase & Decrease)",
-      "seoTitle": "Percentage Calculator — Change & Increase",
+      "seoTitle": "Percentage Calculator \u2014 Change & Increase",
       "shortTitle": "Percentage",
       "metaDescription": "Free percentage calculator: 15% of 2,500 is 375. Solve X% of Y, percentage share, and percentage increase or decrease instantly with worked formulas.",
       "keywords": [
@@ -1060,15 +1364,41 @@
         "discount-calculator",
         "fraction-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "What is that as a discount?",
+          "target": "discount-calculator",
+          "carry": {
+            "discPercent": "pctValA",
+            "discPrice": "pctValB"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Margin or markup \u2014 which one is it?",
+          "target": "profit-margin-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "Add GST / VAT to that amount",
+          "target": "gst-vat-calculator",
+          "carry": {
+            "gstRate": "pctValA",
+            "gstAmount": "pctValB"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "average-calculator",
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "📐",
-      "title": "Average Calculator — Mean, Median, Mode & Range",
+      "icon": "\ud83d\udcd0",
+      "title": "Average Calculator \u2014 Mean, Median, Mode & Range",
       "shortTitle": "Average",
       "metaDescription": "Free average calculator: the mean of 10, 20, 30, 40, 50 is 30, median 30, range 40. Paste any list for mean, median, mode, sum, count and range fast.",
       "keywords": [
@@ -1090,9 +1420,9 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "🔬",
-      "title": "Scientific Calculator Online — Trig, Log, Powers & Factorial",
-      "seoTitle": "Scientific Calculator — Trig, Log & Powers",
+      "icon": "\ud83d\udd2c",
+      "title": "Scientific Calculator Online \u2014 Trig, Log, Powers & Factorial",
+      "seoTitle": "Scientific Calculator \u2014 Trig, Log & Powers",
       "shortTitle": "Scientific Calc",
       "metaDescription": "Free online scientific calculator with sin, cos, tan (degrees/radians), log, ln, sqrt, powers and factorial. Safe parser, shareable expression links.",
       "keywords": [
@@ -1114,9 +1444,9 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "➗",
-      "title": "Fraction Calculator — Add, Subtract, Multiply, Divide",
-      "seoTitle": "Fraction Calculator — All Operations",
+      "icon": "\u2797",
+      "title": "Fraction Calculator \u2014 Add, Subtract, Multiply, Divide",
+      "seoTitle": "Fraction Calculator \u2014 All Operations",
       "shortTitle": "Fractions",
       "metaDescription": "Fraction calculator with simplified answers: 3/4 + 5/6 = 19/12, or 1 7/12 as a mixed number (1.5833). Add, subtract, multiply and divide fractions.",
       "keywords": [
@@ -1137,9 +1467,9 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "⚖️",
-      "title": "Ratio Calculator — Simplify Ratios & Solve Proportions",
-      "seoTitle": "Ratio Calculator — Simplify & Proportions",
+      "icon": "\u2696\ufe0f",
+      "title": "Ratio Calculator \u2014 Simplify Ratios & Solve Proportions",
+      "seoTitle": "Ratio Calculator \u2014 Simplify & Proportions",
       "shortTitle": "Ratio Calculator",
       "metaDescription": "Simplify 12 : 18 to 2 : 3 and solve proportions like 12 : 18 = 20 : 30. Free ratio calculator with unit ratio, decimal and percentage shares.",
       "keywords": [
@@ -1160,16 +1490,16 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "📊",
-      "title": "Standard Deviation Calculator — Population & Sample",
-      "seoTitle": "Std Deviation Calculator — Population & Sample",
+      "icon": "\ud83d\udcca",
+      "title": "Standard Deviation Calculator \u2014 Population & Sample",
+      "seoTitle": "Std Deviation Calculator \u2014 Population & Sample",
       "shortTitle": "Standard Deviation",
-      "metaDescription": "Standard deviation of 2, 4, 4, 4, 5, 5, 7, 9 is σ = 2.00 (sample s = 2.14, mean 5). Free calculator with variance for population and sample data.",
+      "metaDescription": "Standard deviation of 2, 4, 4, 4, 5, 5, 7, 9 is \u03c3 = 2.00 (sample s = 2.14, mean 5). Free calculator with variance for population and sample data.",
       "keywords": [
         "standard deviation",
         "variance calculator"
       ],
-      "answerSummary": "For 2, 4, 4, 4, 5, 5, 7, 9 the mean is 5, population standard deviation σ = 2.00 and sample standard deviation s = 2.14.",
+      "answerSummary": "For 2, 4, 4, 4, 5, 5, 7, 9 the mean is 5, population standard deviation \u03c3 = 2.00 and sample standard deviation s = 2.14.",
       "dataDependencies": [],
       "related": [
         "average-calculator",
@@ -1183,16 +1513,16 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "𝑥²",
-      "title": "Quadratic Equation Solver — Roots, Discriminant & Vertex",
-      "seoTitle": "Quadratic Solver — Roots & Discriminant",
+      "icon": "\ud835\udc65\u00b2",
+      "title": "Quadratic Equation Solver \u2014 Roots, Discriminant & Vertex",
+      "seoTitle": "Quadratic Solver \u2014 Roots & Discriminant",
       "shortTitle": "Quadratic Solver",
-      "metaDescription": "Solve x² − 5x + 6 = 0: roots x = 3 or x = 2, discriminant 1, vertex (2.5, −0.25). Free quadratic solver including complex roots.",
+      "metaDescription": "Solve x\u00b2 \u2212 5x + 6 = 0: roots x = 3 or x = 2, discriminant 1, vertex (2.5, \u22120.25). Free quadratic solver including complex roots.",
       "keywords": [
         "quadratic formula calculator",
         "solve ax2+bx+c=0"
       ],
-      "answerSummary": "x² − 5x + 6 = 0 has discriminant 1 and roots x = 3 or x = 2, with vertex (2.5, −0.25).",
+      "answerSummary": "x\u00b2 \u2212 5x + 6 = 0 has discriminant 1 and roots x = 3 or x = 2, with vertex (2.5, \u22120.25).",
       "dataDependencies": [],
       "related": [
         "triangle-calculator",
@@ -1206,16 +1536,16 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "🔺",
-      "title": "Triangle Calculator — Area, Angles & Perimeter from Sides",
-      "seoTitle": "Triangle Calculator — Area, Angles, Sides",
+      "icon": "\ud83d\udd3a",
+      "title": "Triangle Calculator \u2014 Area, Angles & Perimeter from Sides",
+      "seoTitle": "Triangle Calculator \u2014 Area, Angles, Sides",
       "shortTitle": "Triangle Calculator",
-      "metaDescription": "A 3-4-5 triangle has area 6, perimeter 12 and angles 36.87°, 53.13°, 90°. Free triangle calculator using Heron's formula and the law of cosines.",
+      "metaDescription": "A 3-4-5 triangle has area 6, perimeter 12 and angles 36.87\u00b0, 53.13\u00b0, 90\u00b0. Free triangle calculator using Heron's formula and the law of cosines.",
       "keywords": [
         "triangle area calculator",
         "herons formula"
       ],
-      "answerSummary": "A triangle with sides 3, 4 and 5 has area 6.00, perimeter 12.00 and angles 36.87° / 53.13° / 90.00° — a right scalene triangle.",
+      "answerSummary": "A triangle with sides 3, 4 and 5 has area 6.00, perimeter 12.00 and angles 36.87\u00b0 / 53.13\u00b0 / 90.00\u00b0 \u2014 a right scalene triangle.",
       "dataDependencies": [],
       "related": [
         "quadratic-equation-solver",
@@ -1229,39 +1559,59 @@
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "🎓",
-      "title": "GPA Calculator — College GPA on a 4.0 Scale",
+      "icon": "\ud83c\udf93",
+      "title": "GPA Calculator \u2014 College GPA on a 4.0 Scale",
       "shortTitle": "GPA Calculator",
-      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58 on the 4.0 scale. Free credit-weighted GPA calculator — enter one course per line.",
+      "metaDescription": "A (3 credits), B (3) and A\u2212 (4) give a GPA of 3.58 on the 4.0 scale. Free credit-weighted GPA calculator \u2014 enter one course per line.",
       "keywords": [
         "gpa calculator",
         "cgpa calculator",
         "semester gpa"
       ],
-      "answerSummary": "A (3 credits), B (3) and A− (4) earn 35.80 grade points over 10 credits, a GPA of 3.58 on the 4.0 scale.",
+      "answerSummary": "A (3 credits), B (3) and A\u2212 (4) earn 35.80 grade points over 10 credits, a GPA of 3.58 on the 4.0 scale.",
       "dataDependencies": [],
       "related": [
         "average-calculator",
         "percentage-calculator",
         "standard-deviation-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "What is that as a percentage?",
+          "target": "percentage-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "Average of your marks, another way",
+          "target": "average-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "How many days until results?",
+          "target": "countdown-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "random-number-generator",
       "silo": "math",
       "published": true,
       "featured": false,
-      "icon": "🎲",
-      "title": "Random Number Generator — Fair, Cryptographic & Unique",
-      "seoTitle": "Random Number Generator — Fair & Unique",
+      "icon": "\ud83c\udfb2",
+      "title": "Random Number Generator \u2014 Fair, Cryptographic & Unique",
+      "seoTitle": "Random Number Generator \u2014 Fair & Unique",
       "shortTitle": "Random Number Generator",
       "metaDescription": "Generate fair random numbers in any range, with a unique option for raffles and lottery draws. Cryptographic randomness, no repeats when you need none.",
       "keywords": [
         "random number generator",
         "rng"
       ],
-      "answerSummary": "Pick a range such as 1–100 and generate up to 1,000 cryptographically fair random numbers, optionally with no repeats.",
+      "answerSummary": "Pick a range such as 1\u2013100 and generate up to 1,000 cryptographically fair random numbers, optionally with no repeats.",
       "dataDependencies": [],
       "related": [
         "password-generator",
@@ -1275,7 +1625,7 @@
       "silo": "date",
       "published": true,
       "featured": true,
-      "icon": "🎂",
+      "icon": "\ud83c\udf82",
       "title": "Exact Age Calculator (Years, Months & Days)",
       "shortTitle": "Age Calculator",
       "metaDescription": "Free exact age calculator: get your age in years, months and days, total days lived, day of birth and countdown to your next birthday instantly.",
@@ -1298,15 +1648,15 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "📅",
-      "title": "Date Difference Calculator — Days Between Dates",
+      "icon": "\ud83d\udcc5",
+      "title": "Date Difference Calculator \u2014 Days Between Dates",
       "shortTitle": "Date Difference",
       "metaDescription": "Free date difference calculator: 1 January 2026 to 20 December 2026 is 353 days, or 50 weeks and 3 days. Count days, weeks and months between dates.",
       "keywords": [
         "days between dates",
         "date duration calculator"
       ],
-      "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days — 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
+      "answerSummary": "From 1 January 2026 to 20 December 2026 is 353 days \u2014 50 weeks and 3 days, or 11 months and 19 days. Counting both endpoints inclusive makes it 354 days.",
       "dataDependencies": [],
       "related": [
         "date-calculator",
@@ -1320,9 +1670,9 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "📆",
-      "title": "Date Calculator — Add Days & Days Between Dates",
-      "seoTitle": "Date Calculator — Add or Subtract Days",
+      "icon": "\ud83d\udcc6",
+      "title": "Date Calculator \u2014 Add Days & Days Between Dates",
+      "seoTitle": "Date Calculator \u2014 Add or Subtract Days",
       "shortTitle": "Date Calculator",
       "metaDescription": "Free date calculator: add or subtract days, weeks, months and years, or count days between dates. 22 Dec 2026 + 90 days = 22 Mar 2027.",
       "keywords": [
@@ -1338,15 +1688,42 @@
         "age-calculator",
         "working-days-calculator"
       ],
-      "lastReviewed": "2026-12-22"
+      "lastReviewed": "2026-12-22",
+      "nextSteps": [
+        {
+          "q": "How many working days is that?",
+          "target": "working-days-calculator",
+          "carry": {
+            "wdStart": "dcStart",
+            "wdEnd": "dcEnd"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Count down to that date",
+          "target": "countdown-calculator",
+          "carry": {
+            "cdTarget": "dcEnd"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "How old will you be then?",
+          "target": "age-calculator",
+          "carry": {
+            "ageTargetDate": "dcEnd"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "time-calculator",
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "⏱️",
-      "title": "Time Duration Calculator — Hours Between Times",
+      "icon": "\u23f1\ufe0f",
+      "title": "Time Duration Calculator \u2014 Hours Between Times",
       "shortTitle": "Time Calculator",
       "metaDescription": "Free time calculator: find the duration between two times, overnight shift hours, decimal hours for payroll, or add and subtract hours and minutes.",
       "keywords": [
@@ -1354,7 +1731,7 @@
         "add time",
         "time duration"
       ],
-      "answerSummary": "09:00 to 17:30 is 8 hours 30 minutes — 510 minutes or 8.50 decimal hours. Calculate shift durations including overnight, or add and subtract time from any start.",
+      "answerSummary": "09:00 to 17:30 is 8 hours 30 minutes \u2014 510 minutes or 8.50 decimal hours. Calculate shift durations including overnight, or add and subtract time from any start.",
       "dataDependencies": [],
       "related": [
         "time-zone-converter",
@@ -1368,9 +1745,9 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "🗓️",
-      "title": "Working Days Calculator — Business Days Between Dates",
-      "seoTitle": "Working Days Calculator — Business Days",
+      "icon": "\ud83d\uddd3\ufe0f",
+      "title": "Working Days Calculator \u2014 Business Days Between Dates",
+      "seoTitle": "Working Days Calculator \u2014 Business Days",
       "shortTitle": "Working Days",
       "metaDescription": "Free working days calculator: December 2026 has 23 working days excluding weekends (31 total days, 8 weekend days). Subtract public holidays too.",
       "keywords": [
@@ -1391,8 +1768,8 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "⏳",
-      "title": "Countdown Calculator — Days, Hours & Seconds Left",
+      "icon": "\u23f3",
+      "title": "Countdown Calculator \u2014 Days, Hours & Seconds Left",
       "shortTitle": "Countdown",
       "metaDescription": "Count down to any date and time with live days, hours, minutes and seconds. The default target is 30 days from today, and the link is shareable.",
       "keywords": [
@@ -1413,9 +1790,9 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "🌍",
-      "title": "Time Zone Converter — Convert Times Between Cities & UTC",
-      "seoTitle": "Time Zone Converter — Cities & UTC",
+      "icon": "\ud83c\udf0d",
+      "title": "Time Zone Converter \u2014 Convert Times Between Cities & UTC",
+      "seoTitle": "Time Zone Converter \u2014 Cities & UTC",
       "shortTitle": "Time Zone",
       "metaDescription": "Free time zone converter with daylight-saving handled by the IANA database: 12:00 in Karachi is 07:00 UTC. Convert between major world zones instantly.",
       "keywords": [
@@ -1438,9 +1815,9 @@
       "silo": "date",
       "published": true,
       "featured": false,
-      "icon": "😴",
-      "title": "Sleep Cycle Calculator — Best Bedtime & Wake-Up Times",
-      "seoTitle": "Sleep Cycle Calculator — Bedtime & Wake-Up",
+      "icon": "\ud83d\ude34",
+      "title": "Sleep Cycle Calculator \u2014 Best Bedtime & Wake-Up Times",
+      "seoTitle": "Sleep Cycle Calculator \u2014 Bedtime & Wake-Up",
       "shortTitle": "Sleep Cycle Calculator",
       "metaDescription": "To wake at 07:00 after 5 sleep cycles, go to bed at 23:15. Free sleep cycle calculator using 90-minute cycles plus 15 minutes to fall asleep.",
       "keywords": [
@@ -1462,9 +1839,9 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🔄",
-      "title": "Unit Converter — Length, Weight, Temperature & More",
-      "seoTitle": "Unit Converter — Length, Weight & Temp",
+      "icon": "\ud83d\udd04",
+      "title": "Unit Converter \u2014 Length, Weight, Temperature & More",
+      "seoTitle": "Unit Converter \u2014 Length, Weight & Temp",
       "shortTitle": "Unit Converter",
       "metaDescription": "Free unit converter for length, weight, temperature, area, volume and speed: 100 km equals 62.1371 miles. Exact constants, instant two-way conversion.",
       "keywords": [
@@ -1487,8 +1864,8 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🏷️",
-      "title": "Discount Calculator — Sale Price & Money Saved",
+      "icon": "\ud83c\udff7\ufe0f",
+      "title": "Discount Calculator \u2014 Sale Price & Money Saved",
       "shortTitle": "Discount Calc",
       "metaDescription": "Free discount calculator: 20% off $5,000 is $4,000, saving $1,000. Enter any price and percent off for the sale price and savings instantly.",
       "keywords": [
@@ -1503,23 +1880,51 @@
         "tip-calculator",
         "gst-vat-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-20",
+      "nextSteps": [
+        {
+          "q": "What percentage are you really saving?",
+          "target": "percentage-calculator",
+          "carry": {
+            "pctValA": "discPercent",
+            "pctValB": "discPrice"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Selling it? Check your profit margin",
+          "target": "profit-margin-calculator",
+          "carry": {
+            "pmSelling": "discPrice"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Add GST / VAT on top",
+          "target": "gst-vat-calculator",
+          "carry": {
+            "gstAmount": "discPrice",
+            "gstRate": "discPercent"
+          },
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "fuel-cost-calculator",
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🛣️",
-      "title": "Trip Fuel Cost Calculator — Cost per Trip & Person",
-      "seoTitle": "Fuel Cost Calculator — Trip & Per Person",
+      "icon": "\ud83d\udee3\ufe0f",
+      "title": "Trip Fuel Cost Calculator \u2014 Cost per Trip & Person",
+      "seoTitle": "Fuel Cost Calculator \u2014 Trip & Per Person",
       "shortTitle": "Fuel Cost",
       "metaDescription": "Free trip fuel cost calculator: enter distance, km/L, L/100km or mpg and fuel price to get litres needed, total cost and cost per person. No signup needed.",
       "keywords": [
         "fuel cost calculator",
         "gas mileage trip cost"
       ],
-      "answerSummary": "A 300 km trip at 15 km/L uses 20 litres of fuel. At $1.50 per litre that is $30.00 one way, $0.10 per km — enter your distance, efficiency and local fuel price for your trip.",
+      "answerSummary": "A 300 km trip at 15 km/L uses 20 litres of fuel. At $1.50 per litre that is $30.00 one way, $0.10 per km \u2014 enter your distance, efficiency and local fuel price for your trip.",
       "dataDependencies": [],
       "related": [
         "unit-converter",
@@ -1533,15 +1938,15 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🍽️",
-      "title": "Tip Calculator — Split the Bill Fairly",
+      "icon": "\ud83c\udf7d\ufe0f",
+      "title": "Tip Calculator \u2014 Split the Bill Fairly",
       "shortTitle": "Tip Calculator",
       "metaDescription": "Free tip calculator: work out the tip, tax and total, then split the bill evenly between any number of people, with optional round-up. No signup.",
       "keywords": [
         "tip calculator",
         "split bill calculator"
       ],
-      "answerSummary": "A 15% tip on a $100 bill is $15.00, making the total $115.00. Split between 4 people, each pays $28.75 — enter your bill, tip percentage and group size.",
+      "answerSummary": "A 15% tip on a $100 bill is $15.00, making the total $115.00. Split between 4 people, each pays $28.75 \u2014 enter your bill, tip percentage and group size.",
       "dataDependencies": [],
       "related": [
         "discount-calculator",
@@ -1555,9 +1960,9 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🥄",
-      "title": "Cooking Converter — Cups, Spoons, Grams & Oven Temps",
-      "seoTitle": "Cooking Converter — Cups, Grams & Temps",
+      "icon": "\ud83e\udd44",
+      "title": "Cooking Converter \u2014 Cups, Spoons, Grams & Oven Temps",
+      "seoTitle": "Cooking Converter \u2014 Cups, Grams & Temps",
       "shortTitle": "Cooking Converter",
       "metaDescription": "Free cooking converter for cups to ml, tablespoons, teaspoons, grams to ounces and oven temperatures including Gas Mark, with exact constants.",
       "keywords": [
@@ -1579,15 +1984,15 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🔐",
-      "title": "Strong Random Password Generator — Free & Private",
+      "icon": "\ud83d\udd10",
+      "title": "Strong Random Password Generator \u2014 Free & Private",
       "shortTitle": "Password Generator",
       "metaDescription": "Generate strong random passwords locally in your browser with crypto-grade randomness. Choose length and characters; nothing is sent or stored.",
       "keywords": [
         "password generator",
         "strong random password"
       ],
-      "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy — excellent strength. It is generated in your browser and never leaves your device.",
+      "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy \u2014 excellent strength. It is generated in your browser and never leaves your device.",
       "dataDependencies": [],
       "related": [
         "random-number-generator",
@@ -1601,16 +2006,16 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🖼️",
-      "title": "Aspect Ratio Calculator — Resize Without Distortion",
-      "seoTitle": "Aspect Ratio Calculator — Resize Images",
+      "icon": "\ud83d\uddbc\ufe0f",
+      "title": "Aspect Ratio Calculator \u2014 Resize Without Distortion",
+      "seoTitle": "Aspect Ratio Calculator \u2014 Resize Images",
       "shortTitle": "Aspect Ratio",
-      "metaDescription": "Free aspect ratio calculator: simplify 1920×1080 to 16:9 and find the matching width or height for any image, video or screen size. No signup.",
+      "metaDescription": "Free aspect ratio calculator: simplify 1920\u00d71080 to 16:9 and find the matching width or height for any image, video or screen size. No signup.",
       "keywords": [
         "aspect ratio calculator",
         "16:9 dimensions"
       ],
-      "answerSummary": "1920 × 1080 simplifies to a 16:9 aspect ratio. Scaled to a 1280 width, the matching height is 720 — enter any size to resize images and video without distortion.",
+      "answerSummary": "1920 \u00d7 1080 simplifies to a 16:9 aspect ratio. Scaled to a 1280 width, the matching height is 720 \u2014 enter any size to resize images and video without distortion.",
       "dataDependencies": [],
       "related": [
         "ratio-calculator",
@@ -1624,15 +2029,15 @@
       "silo": "finance",
       "published": true,
       "featured": false,
-      "icon": "⚖️",
-      "title": "Break-Even Calculator — Units & Revenue",
+      "icon": "\u2696\ufe0f",
+      "title": "Break-Even Calculator \u2014 Units & Revenue",
       "shortTitle": "Break-Even",
       "metaDescription": "Free break-even calculator: units and revenue needed to cover fixed costs from price and variable cost per unit, with contribution margin.",
       "keywords": [
         "break even calculator",
         "break even units"
       ],
-      "answerSummary": "$50,000 fixed costs with a $50 price and $30 variable cost break even at 2,500 units — $125,000 of revenue at a $20 contribution margin.",
+      "answerSummary": "$50,000 fixed costs with a $50 price and $30 variable cost break even at 2,500 units \u2014 $125,000 of revenue at a $20 contribution margin.",
       "dataDependencies": [],
       "related": [
         "profit-margin-calculator",
@@ -1646,9 +2051,9 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🧱",
-      "title": "Concrete Calculator — Slab Volume, Cubic Feet & Bags",
-      "seoTitle": "Concrete Calculator — Volume, Feet & Bags",
+      "icon": "\ud83e\uddf1",
+      "title": "Concrete Calculator \u2014 Slab Volume, Cubic Feet & Bags",
+      "seoTitle": "Concrete Calculator \u2014 Volume, Feet & Bags",
       "shortTitle": "Concrete Calc",
       "metaDescription": "Free concrete calculator: a 5 m x 4 m slab 15 cm thick needs 3.30 cubic metres with 10% waste, about 195 premix bags. Volume and bag count instantly.",
       "keywords": [
@@ -1657,7 +2062,7 @@
         "how many bags of concrete",
         "slab calculator"
       ],
-      "answerSummary": "A 5 m × 4 m slab 15 cm thick is 3.00 m³ of concrete — 3.30 m³ with 10% waste, about 116.5 ft³ or 195 bags at 0.017 m³ yield per bag.",
+      "answerSummary": "A 5 m \u00d7 4 m slab 15 cm thick is 3.00 m\u00b3 of concrete \u2014 3.30 m\u00b3 with 10% waste, about 116.5 ft\u00b3 or 195 bags at 0.017 m\u00b3 yield per bag.",
       "dataDependencies": [],
       "related": [
         "unit-converter",
@@ -1671,8 +2076,8 @@
       "silo": "everyday",
       "published": true,
       "featured": false,
-      "icon": "🔌",
-      "title": "Ohm's Law Calculator — Volts, Amps, Ohms & Watts",
+      "icon": "\ud83d\udd0c",
+      "title": "Ohm's Law Calculator \u2014 Volts, Amps, Ohms & Watts",
       "shortTitle": "Ohm's Law",
       "metaDescription": "Free Ohm's law calculator: enter any two of voltage, current, resistance and power to solve the rest. 12 V at 2 A is 6 ohms and 24 watts.",
       "keywords": [
@@ -1680,7 +2085,7 @@
         "volts amps ohms watts",
         "power calculator electrical"
       ],
-      "answerSummary": "Enter any two values: 12 volts at 2 amps means 6 ohms resistance and 24 watts of power, from V = I × R and P = V × I.",
+      "answerSummary": "Enter any two values: 12 volts at 2 amps means 6 ohms resistance and 24 watts of power, from V = I \u00d7 R and P = V \u00d7 I.",
       "dataDependencies": [],
       "related": [
         "solar-savings-calculator",
