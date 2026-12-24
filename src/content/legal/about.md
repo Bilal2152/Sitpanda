@@ -2,7 +2,7 @@
 title: About SitPanda
 shortTitle: About Us
 metaDescription: Learn how SitPanda builds fast, accurate, privacy-first online calculators for finance, health, math, date, and everyday life.
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-24
 ---
 
 ## Our Mission
@@ -11,7 +11,7 @@ lastUpdated: 2026-12-20
 
 ## Who Runs SitPanda
 
-SitPanda is built and maintained by **Bilal Ahmad Yousafzai**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site.
+SitPanda is built and maintained by **[Bilal Ahmad](/author/bilal-ahmad/)**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site. You can reach him at **bilal@sitpanda.com**.
 
 ## What Makes SitPanda Different
 

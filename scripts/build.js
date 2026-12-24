@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '60';
+const ASSET_VERSION = '61';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -203,7 +203,7 @@ function renderTrustBlock({ title, url, category, reviewed, published }) {
     : `Last reviewed ${reviewed}`;
   return `<aside class="trust-block" aria-label="How this page is checked">
         <h2>How this page is checked</h2>
-        <p>By <a href="/about/">Bilal Ahmad Yousafzai</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,100+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
+        <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,100+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
         <p><strong>Limitations:</strong> ${limitation}</p>
         <p>Found an error or an outdated figure? See our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
         <p class="trust-cite">Cite this page: SitPanda. &ldquo;${escapeHtml(title)}.&rdquo; Last reviewed ${reviewed}. ${escapeHtml(url)}</p>
@@ -997,15 +997,87 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
       <h2>${escapeHtml(featuredPost.title)}</h2>
       <p>${escapeHtml(featuredPost.metaDescription)}</p>
-      <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal Ahmad Yousafzai</div>
+      <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal Ahmad</div>
     </a>`,
       guideCards: gridPosts.map((p) => renderGuideCard(p)).join('\n        ')
     });
     fs.writeFileSync(path.join(guidesOutDir, 'index.html'), guidesHubHtml, 'utf8');
   }
 
+  // 6b. AUTHOR PAGE (/author/bilal-ahmad/) — named-author trust page.
+  // Honest copy only: no invented credentials or external reviewers.
+  {
+    const authorDir = path.join(DIST, 'author', 'bilal-ahmad');
+    ensureDir(authorDir);
+    const authorGuides = (blogData.posts || []).filter((post) => post.published);
+    const guideList = authorGuides.map((post) =>
+      `        <li><a href="/guides/${post.slug}/">${escapeHtml(post.title)}</a> — reviewed ${formatDate(post.lastReviewed || post.date)}</li>`
+    ).join('\n');
+    const authorContent = `
+      <p><strong>Bilal Ahmad</strong> is the founder and owner of SitPanda. He builds and maintains every calculator and guide on this site, and he is personally responsible for the formulas, reference figures and corrections published here.</p>
+      <h2>Why SitPanda exists</h2>
+      <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's 60 free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
+      <h2>How the numbers are checked</h2>
+      <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,100+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
+      <h2>Guides by Bilal Ahmad</h2>
+      <ul>
+${guideList}
+      </ul>
+      <p>Browse all <a href="/guides/">SitPanda guides</a> or start from the <a href="/">calculator homepage</a>.</p>
+      <h2>Contact</h2>
+      <p>Email <a href="mailto:bilal@sitpanda.com">bilal@sitpanda.com</a> for corrections, suggestions or questions about a formula. For general support, <a href="mailto:support@sitpanda.com">support@sitpanda.com</a> works too. Follow SitPanda as <strong>@sitpandacom</strong> on Facebook, Instagram, Pinterest, YouTube and TikTok.</p>`;
+    const authorHtml = renderVars(legalTpl, {
+      head: buildHead({
+        title: `Bilal Ahmad — Founder of SitPanda`,
+        metaDescription: 'Bilal Ahmad is the founder of SitPanda, builder of its 60 free calculators and guides, tested against 1,100+ known-answer checks. Contact: bilal@sitpanda.com.',
+        canonical: `${baseUrl}/author/bilal-ahmad/`,
+        ogType: 'profile',
+        extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
+        ads: false,
+        schemas: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ProfilePage',
+            url: `${baseUrl}/author/bilal-ahmad/`,
+            mainEntity: {
+              '@type': 'Person',
+              '@id': `${baseUrl}/author/bilal-ahmad/#person`,
+              name: 'Bilal Ahmad',
+              url: `${baseUrl}/author/bilal-ahmad/`,
+              email: 'bilal@sitpanda.com',
+              jobTitle: 'Founder of SitPanda',
+              worksFor: { '@id': `${baseUrl}/#organization` },
+              sameAs: [
+                'https://www.facebook.com/sitpandacom',
+                'https://www.instagram.com/sitpandacom/',
+                'https://www.pinterest.com/sitpandacom/',
+                'https://www.youtube.com/@sitpandacom',
+                'https://www.tiktok.com/@sitpandacom'
+              ]
+            }
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Bilal Ahmad', item: `${baseUrl}/author/bilal-ahmad/` }
+            ]
+          }
+        ]
+      }),
+      header: headerHtml,
+      footer: footerHtml,
+      shortTitle: 'Bilal Ahmad',
+      h1: 'Bilal Ahmad',
+      lastUpdated: formatDate('2026-12-24'),
+      contentHtml: authorContent
+    });
+    fs.writeFileSync(path.join(authorDir, 'index.html'), authorHtml, 'utf8');
+  }
+
   // 7. GENERATE SITEMAP, SEARCH INDEX & LLMS.TXT
-  generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, distDir: DIST });
+  generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, extraUrls: [{ loc: `${baseUrl}/author/bilal-ahmad/`, lastmod: '2026-12-24', priority: '0.5' }], distDir: DIST });
 
   // Canonical 301s (audit S-03): Cloudflare Workers assets redirects
   // extensionless/.html variants with 307; explicit _redirects rules
@@ -1023,7 +1095,8 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       ...publishedCalcs.map((c) => `/${c.silo}/${c.slug}/`),
       '/guides/',
       ...(blogData.posts || []).filter((post) => post.published).map((post) => `/guides/${post.slug}/`),
-      ...legalSlugs.map((slug) => `/${slug}/`)
+      ...legalSlugs.map((slug) => `/${slug}/`),
+      '/author/bilal-ahmad/'
     ];
     const rules = [];
     for (const canonical of canonicalPaths) {
