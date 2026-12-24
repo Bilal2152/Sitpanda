@@ -388,6 +388,43 @@ window.SitPandaCalc = {
     };
   },
 
+
+  // Next-step journeys: question-framed links under the result whose
+  // hrefs carry the user's current values into the next calculator
+  // (target param -> source field id, plus fixed params). Only
+  // non-empty values travel; invalid/blank source fields are dropped
+  // so the next tool never receives a plausible-looking wrong input.
+  initNextSteps() {
+    const links = Array.from(document.querySelectorAll('[data-next-step]'));
+    if (!links.length) return;
+    const update = () => {
+      links.forEach((a) => {
+        let carry = {}; let fixed = {};
+        try { carry = JSON.parse(a.dataset.carry || '{}'); } catch (_) {}
+        try { fixed = JSON.parse(a.dataset.fixed || '{}'); } catch (_) {}
+        const base = a.getAttribute('href').split('?')[0];
+        const params = new URLSearchParams();
+        Object.entries(fixed).forEach(([k, v]) => params.set(k, String(v)));
+        Object.entries(carry).forEach(([param, sourceId]) => {
+          const el = document.getElementById(sourceId);
+          if (!el) return;
+          const value = String(el.value == null ? '' : el.value).trim();
+          if (value === '') return;
+          if (el.type === 'number' && !Number.isFinite(Number(value))) return;
+          params.set(param, value);
+        });
+        const qs = params.toString();
+        a.setAttribute('href', base + (qs ? `?${qs}` : ''));
+      });
+    };
+    update();
+    const app = document.getElementById('calculatorApp');
+    if (app) {
+      app.addEventListener('input', update);
+      app.addEventListener('change', update);
+    }
+  },
+
   // Signed delta formatting for compare tables: "+USD 717" / "-USD 212,235"
   // / "USD 0". Values that round to zero never show a misleading sign.
   formatDelta(value, formatFn) {
@@ -401,7 +438,8 @@ window.SitPandaCalc = {
 // its listeners (scripts load in order at the end of <body>), so applying
 // shared-link params triggers a recalculation with the shared values.
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => window.SitPandaCalc.initShare());
+  document.addEventListener('DOMContentLoaded', () => { window.SitPandaCalc.initShare(); window.SitPandaCalc.initNextSteps(); });
 } else {
   window.SitPandaCalc.initShare();
+  window.SitPandaCalc.initNextSteps();
 }

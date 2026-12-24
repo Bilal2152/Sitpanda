@@ -2422,6 +2422,41 @@ async function main() {
       String(env.text('zakatRateNote').includes('examples dated 2026-12-19')), 'true');
   }
 
+
+  // Next-step journeys (item 2): data integrity — every journey target
+  // is a published calculator, every carried source field exists on the
+  // source page and every target param exists on the target page, so a
+  // carried value can never land in a non-existent field.
+  console.log('\nnext-steps');
+  {
+    const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
+    const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
+    const idsOf = (slug) => {
+      const md = fs.readFileSync(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
+      return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
+    };
+    const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
+    check('next-steps', '15 calculators have journeys', String(withSteps.length), '15');
+    withSteps.forEach((c) => {
+      check('next-steps', `${c.slug} has 3 journeys`, String(c.nextSteps.length), '3');
+      const srcIds = idsOf(c.slug);
+      c.nextSteps.forEach((ns) => {
+        const t = bySlug[ns.target];
+        check('next-steps', `${c.slug} -> ${ns.target} published`, String(!!(t && t.published)), 'true');
+        check('next-steps', `${c.slug} -> ${ns.target} question`, String(!!ns.q && ns.q.length > 8), 'true');
+        if (!t) return;
+        const tgtIds = idsOf(ns.target);
+        Object.entries(ns.carry || {}).forEach(([param, sourceId]) => {
+          check('next-steps', `${c.slug} carry source ${sourceId} exists`, String(srcIds.has(sourceId)), 'true');
+          check('next-steps', `${ns.target} param ${param} exists`, String(tgtIds.has(param)), 'true');
+        });
+        Object.keys(ns.fixed || {}).forEach((param) => {
+          check('next-steps', `${ns.target} fixed param ${param} exists`, String(tgtIds.has(param)), 'true');
+        });
+      });
+    });
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');
