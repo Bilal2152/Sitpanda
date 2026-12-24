@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '61';
+const ASSET_VERSION = '62';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -382,7 +382,7 @@ function buildSite() {
       'https://www.youtube.com/@sitpandacom',
       'https://www.tiktok.com/@sitpandacom'
     ],
-    founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
+    founder: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image }
   };
   function buildHead({ title, metaDescription, canonical, robots = 'index, follow', ogType = 'website', extraCss = '', schemas = [], ads = true }) {
     // Publisher @id must resolve on every page that references it (S-04):
@@ -525,7 +525,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
             'https://www.youtube.com/@sitpandacom',
             'https://www.tiktok.com/@sitpandacom'
           ],
-          founder: { '@type': 'Person', name: site.author.name, url: site.author.url }
+          founder: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image }
         },
         {
           '@context': 'https://schema.org',
@@ -689,7 +689,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         description: calc.metaDescription,
         image: `${baseUrl}/assets/img/og-image.png`,
         inLanguage: 'en',
-        author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+        author: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image },
         publisher: { '@id': `${baseUrl}/#organization` },
         dateModified: calc.lastReviewed,
         isAccessibleForFree: true,
@@ -878,7 +878,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
           inLanguage: 'en',
           datePublished: post.date,
           dateModified: post.lastReviewed || post.date,
-          author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+          author: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image },
           publisher: { '@id': `${baseUrl}/#organization` }
         },
         {
@@ -1014,6 +1014,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       `        <li><a href="/guides/${post.slug}/">${escapeHtml(post.title)}</a> — reviewed ${formatDate(post.lastReviewed || post.date)}</li>`
     ).join('\n');
     const authorContent = `
+      <p><img class="author-photo" src="/assets/img/bilal-ahmad.webp" alt="Bilal Ahmad, founder of SitPanda" width="800" height="1070" loading="eager" fetchpriority="high"></p>
       <p><strong>Bilal Ahmad</strong> is the founder and owner of SitPanda. He builds and maintains every calculator and guide on this site, and he is personally responsible for the formulas, reference figures and corrections published here.</p>
       <h2>Why SitPanda exists</h2>
       <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's 60 free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
@@ -1044,6 +1045,7 @@ ${guideList}
               '@id': `${baseUrl}/author/bilal-ahmad/#person`,
               name: 'Bilal Ahmad',
               url: `${baseUrl}/author/bilal-ahmad/`,
+              image: `${baseUrl}/assets/img/bilal-ahmad.webp`,
               email: 'bilal@sitpanda.com',
               jobTitle: 'Founder of SitPanda',
               worksFor: { '@id': `${baseUrl}/#organization` },

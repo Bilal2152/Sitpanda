@@ -291,3 +291,6 @@ body.dark .article-body th { color: #0B1120; }
 .trust-block p { font-size: 0.92rem; color: var(--ink-secondary); margin-bottom: 8px; max-width: 78ch; }
 .trust-block a { color: var(--brand); font-weight: 600; }
 .trust-block .trust-cite { font-size: 0.82rem; color: var(--muted); margin-bottom: 0; overflow-wrap: anywhere; }
+
+.author-photo { width: min(320px, 100%); height: auto; border-radius: var(--radius); display: block; }
+.author-avatar--photo { object-fit: cover; object-position: top; }
