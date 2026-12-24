@@ -2490,6 +2490,24 @@ async function main() {
     check('embed', 'copy button wired in core', String(coreSrc.includes('initEmbedCopy')), 'true');
   }
 
+  // Accuracy brand (item 4): public claim is a floor (1,400+) that the
+  // suite itself must stay above; no stale 1,100 claim anywhere in copy.
+  {
+    console.log('\naccuracy-brand');
+    const copyFiles = [
+      'src/content/legal/editorial-policy.md', 'src/content/legal/corrections.md',
+      'src/pages/index.html', 'src/partials/answer-box.html',
+      'scripts/generate-llms.js', 'scripts/build.js',
+    ];
+    copyFiles.forEach((f) => {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      check('accuracy-brand', `${f} claims 1,400`, String(src.includes('1,400')), 'true');
+      check('accuracy-brand', `${f} no stale 1,100 claim`, String(!src.includes('1,100')), 'true');
+    });
+    // The suite count at this point must already exceed the claimed floor.
+    check('accuracy-brand', 'suite exceeds claimed 1,400 floor', String(passed > 1400), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

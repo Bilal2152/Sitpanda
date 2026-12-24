@@ -116,7 +116,7 @@ function renderEmbedPage(calc, uiHtml, baseUrl) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(name)} — SitPanda</title>
-<meta name="description" content="Free ${escapeHtml(name)} by SitPanda, tested against 1,100+ known-answer checks.">
+<meta name="description" content="Free ${escapeHtml(name)} by SitPanda, tested against 1,400+ known-answer checks.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${baseUrl}/${calc.silo}/${calc.slug}/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
@@ -130,7 +130,7 @@ function renderEmbedPage(calc, uiHtml, baseUrl) {
     <section class="calc-app-card" id="calculatorApp" data-slug="${calc.slug}" aria-label="${escapeHtml(name)} Interactive Tool">
       ${uiHtml}
     </section>
-    <p class="embed-attribution"><a href="${baseUrl}/${calc.silo}/${calc.slug}/" target="_blank" rel="noopener">${escapeHtml(name)}</a> by <a href="${baseUrl}/" target="_blank" rel="noopener">SitPanda</a> — free calculators, tested against 1,100+ known answers.</p>
+    <p class="embed-attribution"><a href="${baseUrl}/${calc.silo}/${calc.slug}/" target="_blank" rel="noopener">${escapeHtml(name)}</a> by <a href="${baseUrl}/" target="_blank" rel="noopener">SitPanda</a> — free calculators, tested against 1,400+ known answers.</p>
   </main>
   <script src="/assets/js/utils.js?v=${ASSET_VERSION}"></script>
   <script src="/assets/js/calculator-core.js?v=${ASSET_VERSION}"></script>
@@ -265,7 +265,7 @@ function renderTrustBlock({ title, url, category, reviewed, published }) {
     : `Last reviewed ${reviewed}`;
   return `<aside class="trust-block" aria-label="How this page is checked">
         <h2>How this page is checked</h2>
-        <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,100+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
+        <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,400+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
         <p><strong>Limitations:</strong> ${limitation}</p>
         <p>Found an error or an outdated figure? See our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
         <p class="trust-cite">Cite this page: SitPanda. &ldquo;${escapeHtml(title)}.&rdquo; Last reviewed ${reviewed}. ${escapeHtml(url)}</p>
@@ -1098,7 +1098,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <h2>Why SitPanda exists</h2>
       <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's 60 free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
       <h2>How the numbers are checked</h2>
-      <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,100+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
+      <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,400+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
       <h2>Guides by Bilal Ahmad</h2>
       <ul>
 ${guideList}
@@ -1109,7 +1109,7 @@ ${guideList}
     const authorHtml = renderVars(legalTpl, {
       head: buildHead({
         title: `Bilal Ahmad — Founder of SitPanda`,
-        metaDescription: 'Bilal Ahmad is the founder of SitPanda, builder of its 60 free calculators and guides, tested against 1,100+ known-answer checks. Contact: bilal@sitpanda.com.',
+        metaDescription: 'Bilal Ahmad is the founder of SitPanda, builder of its 60 free calculators and guides, tested against 1,400+ known-answer checks. Contact: bilal@sitpanda.com.',
         canonical: `${baseUrl}/author/bilal-ahmad/`,
         ogType: 'profile',
         extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,

@@ -22,7 +22,7 @@ You do not need an account, and reporting an error never costs anything.
 
 1. **Reproduce it.** We enter the same values and check the result against the formula shown on the page.
 2. **Verify against the source.** Formula, rate and threshold questions are checked against the authoritative reference named on the page (for example, WHO or CDC for health thresholds, or the standard amortization formula for loans).
-3. **Fix and re-test.** Confirmed errors are fixed in the calculator or guide, and the full known-answer test suite — more than 1,100 checks across all published tools — must pass before the fix is published.
+3. **Fix and re-test.** Confirmed errors are fixed in the calculator or guide, and the full known-answer test suite — more than 1,400 checks across all published tools — must pass before the fix is published.
 4. **Update the review date.** When a page's formula, figures or explanation change, its **Last reviewed** date is updated so readers can see when it was last checked.
 
 ## What Counts as a Correction
