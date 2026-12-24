@@ -109,6 +109,57 @@ ui: |
       </div>
     </div>
   </div>
+
+  <div class="compare-bar">
+    <label class="compare-toggle" for="cmpMortOn">
+      <input type="checkbox" id="cmpMortOn" data-compare-toggle="1" aria-controls="cmpMortPanel" aria-expanded="false">
+      <span>Compare two scenarios</span>
+    </label>
+    <span class="compare-hint">For example 15 years vs 30 years, or two different rates.</span>
+  </div>
+  <div class="compare-panel" id="cmpMortPanel" hidden>
+    <h3>Compare mortgages side by side</h3>
+    <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
+    <button type="button" class="compare-copy-btn" id="cmpMortCopyA">Copy Scenario A into B</button>
+    <div class="compare-inputs">
+        <div class="form-group">
+          <label for="cmpMortHomePrice">Scenario B — Home / Property Price</label>
+          <div class="input-row"><span class="input-prefix" id="cmpMortPfxHome">USD</span><input type="number" id="cmpMortHomePrice" data-compare-field="1" value="375000" min="0" step="5000"></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpMortDownPct">Scenario B — Down Payment (%)</label>
+          <div class="input-row"><input type="number" id="cmpMortDownPct" data-compare-field="1" value="20" min="0" step="1"><span class="input-suffix">%</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpMortRate">Scenario B — Annual Interest Rate</label>
+          <div class="input-row"><input type="number" id="cmpMortRate" data-compare-field="1" value="6.5" min="0" step="0.1"><span class="input-suffix">% / yr</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpMortTermYears">Scenario B — Term (Years)</label>
+          <div class="input-row"><input type="number" id="cmpMortTermYears" data-compare-field="1" value="15" min="0" step="1"><span class="input-suffix">Years</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpMortTaxIns">Scenario B — Annual Tax & Insurance</label>
+          <div class="input-row"><span class="input-prefix" id="cmpMortPfxTax">USD</span><input type="number" id="cmpMortTaxIns" data-compare-field="1" value="0" min="0" step="100"></div>
+        </div>
+    </div>
+    <p class="compare-error" id="cmpMortError" role="alert"></p>
+    <p class="compare-verdict" id="cmpMortVerdict" aria-live="polite"></p>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <caption>Mortgage Scenario A vs Scenario B. Total cost includes the down payment and every monthly payment including tax & insurance escrow.</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th><th scope="col">Difference (B − A)</th></tr></thead>
+        <tbody>
+            <tr><td>Total monthly payment</td><td id="cmpMortAMonthly">—</td><td id="cmpMortBMonthly">—</td><td class="compare-delta" id="cmpMortDMonthly">—</td></tr>
+            <tr><td>Principal & interest (monthly)</td><td id="cmpMortAPI">—</td><td id="cmpMortBPI">—</td><td class="compare-delta" id="cmpMortDPI">—</td></tr>
+            <tr><td>Loan amount</td><td id="cmpMortALoanAmt">—</td><td id="cmpMortBLoanAmt">—</td><td class="compare-delta" id="cmpMortDLoanAmt">—</td></tr>
+            <tr><td>Down payment</td><td id="cmpMortADownAmt">—</td><td id="cmpMortBDownAmt">—</td><td class="compare-delta" id="cmpMortDDownAmt">—</td></tr>
+            <tr><td>Total interest paid</td><td id="cmpMortAInterest">—</td><td id="cmpMortBInterest">—</td><td class="compare-delta" id="cmpMortDInterest">—</td></tr>
+            <tr><td>Total cost over the term (down payment + all monthly payments)</td><td id="cmpMortATotalCost">—</td><td id="cmpMortBTotalCost">—</td><td class="compare-delta" id="cmpMortDTotalCost">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 faqs:
   - q: "How is a monthly mortgage payment calculated?"
     a: "Your base Principal & Interest (P&I) payment is computed using M = P × [r(1 + r)^n] / [(1 + r)^n − 1], where P is the home price minus your down payment, r is the monthly interest rate, and n is total months. Annual property tax and insurance divided by 12 are then added."
@@ -128,6 +179,8 @@ faqs:
     a: "When the monthly saving repays the closing costs well before you expect to sell or refinance again: break-even months = closing costs divided by monthly saving. On this page's example after 5 years, refinancing the roughly 280,833 balance from 6.5% to an assumed 5.5% over the remaining 25 years saves about 172 a month, so 6,000 of closing costs break even in about 35 months. Beware resetting to a fresh 30-year term: the payment falls further but total interest can end up higher than keeping the old loan."
   - q: "Should I take a 15-year or 30-year mortgage?"
     a: "On a 300,000 loan at 6.5%, 15 years costs about 2,613 a month and 170,398 in interest; 30 years costs about 1,896 a month and 382,633 in interest — a 717 monthly difference and 212,235 more interest. Take 15 years if the payment still leaves room for emergencies and retirement saving; take 30 years for cash-flow flexibility and pay extra voluntarily when you can, if there is no prepayment penalty."
+  - q: "How do I compare a 15-year and 30-year mortgage with my own numbers?"
+    a: "Turn on Compare two scenarios above the calculator. Scenario A is the mortgage you entered; Scenario B starts as the same home, down payment and rate on the opposite term (15 years against 30, or 30 against 15), and you can edit any Scenario B value. The table shows both monthly payments, total interest and total cost with the signed difference, and the Share link carries both scenarios. On the default example, 15 years costs USD 717 more per month but saves USD 212,235 in interest."
 ---
 
 ## How to Use the Mortgage Calculator
