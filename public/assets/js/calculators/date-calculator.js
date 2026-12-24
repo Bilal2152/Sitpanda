@@ -113,6 +113,10 @@
         `${sign}${plural(breakdown.years, 'year')}, ${plural(breakdown.months, 'month')}, ${plural(breakdown.days, 'day')}` +
           (diffDays < 0 ? ' (end date is before start date)' : '')
       );
+      C.showWorking([
+        `${formatDate(start)} to ${formatDate(end)} is ${sign}${plural(absDays, 'day')} (counted in UTC, so daylight saving never shifts the count)`,
+        `${absDays} ÷ 7 = ${plural(weeks, 'week')} with ${plural(remDays, 'day')} remaining`
+      ]);
       return;
     }
 
@@ -162,6 +166,14 @@
         ? 'Same date as the start'
         : `${plural(Math.abs(spanDays), 'day')} ${spanDays > 0 ? 'after' : 'before'} the start date`
     );
+    C.showWorking([
+      totalMonths === 0
+        ? `Start: ${formatDate(start)} (no whole months to add or subtract)`
+        : `${formatDate(start)} ${totalMonths > 0 ? '+' : '−'} ${plural(Math.abs(totalMonths), 'calendar month')} = ${formatDate(shifted)} (month-end dates clamp, e.g. 31 January + 1 month = 28 February)`,
+      totalDays === 0
+        ? `No extra weeks or days, so the result is ${formatDate(result)}`
+        : `${formatDate(shifted)} ${totalDays > 0 ? '+' : '−'} ${plural(Math.abs(totalDays), 'day')} = ${formatDate(result)} (${WEEKDAYS[result.getUTCDay()]})`
+    ]);
   }
 
   C.onAnyChange(calculate);

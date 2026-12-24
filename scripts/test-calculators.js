@@ -2529,6 +2529,66 @@ async function main() {
       printCss.includes('.compare-panel[hidden]')), 'true');
   }
 
+  // Show-your-working (item 6): top 10 calculators render formula steps
+  // with the user's numbers substituted. Expected strings hand-computed
+  // from each calculator's defaults (see CASES comments), not copied
+  // from output. Invalid input must hide the block (blank-on-error).
+  {
+    console.log('\nshow-your-working');
+    const workingText = (env) => {
+      const box = env.app.querySelector('.show-working');
+      if (!box || box.style.display === 'none') return '';
+      const list = box.querySelector('.show-working-steps');
+      return list ? list.children.map((li) => li.textContent).join(' | ') : '';
+    };
+    const expectWorking = async (slug, setup, needles) => {
+      const env = await runCalculator(slug, setup);
+      const text = workingText(env);
+      needles.forEach((n) => check('working', `${slug} shows "${n}"`,
+        String(text.includes(n)), 'true'));
+      return env;
+    };
+    // Mortgage: 375,000 - 20% = 300,000; P&I 1,896.20; interest 382,633.
+    await expectWorking('mortgage-calculator', null,
+      ['= USD 300,000', 'USD 1,896.20', '= USD 382,633']);
+    // Loan/EMI defaults: 25,000 at 11%, 60 mo -> 543.56; interest 7,614.
+    await expectWorking('loan-calculator', null, ['USD 543.56', '= USD 7,614']);
+    await expectWorking('emi-calculator', null, ['USD 543.56', '= USD 32,614']);
+    // BMI: 72 / 2.9929 = 24.1.
+    await expectWorking('bmi-calculator', null, ['2.9929', '= 24.1']);
+    // Percentage: 15% of 2,500 = 375.
+    await expectWorking('percentage-calculator', null, ['0.1500 × 2,500.00 = 375.00']);
+    // Compound defaults: FV 343,778, invested 130,000, interest 213,778.
+    await expectWorking('compound-interest-calculator', null,
+      ['= USD 343,778', 'USD 213,778']);
+    // Zakat changed case: cash 450,000, nisab 250,455.24, due 11,250.00.
+    await expectWorking('zakat-calculator', { zakatCash: '450000' },
+      ['PKR 250,455.24', '= PKR 11,250.00']);
+    // Discount: save 1,000, sale 4,000.
+    await expectWorking('discount-calculator', null, ['= USD 1,000', '= USD 4,000']);
+    // GPA: 35.80 / 10 = 3.58.
+    await expectWorking('gpa-calculator', null, ['35.80 ÷ 10 = 3.58']);
+    // Date: 22 Dec 2026 + 90 days = Monday, 22 March 2027.
+    await expectWorking('date-calculator', null, ['90 days', '22 March 2027']);
+    // Blank-on-error: invalid BMI weight hides working entirely.
+    const bad = await runCalculator('bmi-calculator', { bmiWeightKg: '5' });
+    check('working', 'invalid input hides working', String(workingText(bad) === ''), 'true');
+    // All 10 wire showWorking; core hides it in showError.
+    const top10 = ['mortgage', 'loan', 'emi', 'bmi', 'percentage',
+      'compound-interest', 'zakat', 'discount', 'gpa', 'date'];
+    top10.forEach((s) => {
+      const src = fs.readFileSync(path.join(CALC_JS_DIR, `${s}-calculator.js`), 'utf8');
+      check('working', `${s} calls showWorking`, String(src.includes('C.showWorking(')), 'true');
+    });
+    const coreSrc = fs.readFileSync(path.join(ROOT, 'public/assets/js/calculator-core.js'), 'utf8');
+    check('working', 'core showError hides working', String(
+      coreSrc.includes("querySelector('.show-working')") &&
+      coreSrc.includes("working.style.display = 'none'")), 'true');
+    check('working', 'asset version bumped to 67', String(
+      fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
+        .includes("ASSET_VERSION = '67'")), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

@@ -97,6 +97,10 @@
       resAdded.textContent = U.formatNumber(valB + result, 2);
       resSub.textContent = U.formatNumber(valB - result, 2);
       resDec.textContent = U.formatNumber(valA / 100, 4);
+      C.showWorking([
+        `${U.formatNumber(valA, 2)}% as a decimal = ${U.formatNumber(valA, 2)} ÷ 100 = ${U.formatNumber(valA / 100, 4)}`,
+        `${U.formatNumber(valA / 100, 4)} × ${U.formatNumber(valB, 2)} = ${U.formatNumber(result, 2)}`
+      ]);
     } else if (mode === 'iswhat') {
       labelA.textContent = 'Part / Obtained Value (X)';
       suffixA.textContent = 'Part';
@@ -117,6 +121,10 @@
       resAdded.textContent = U.formatNumber(valB + valA, 2);
       resSub.textContent = U.formatNumber(valB - valA, 2);
       resDec.textContent = U.formatNumber(pct / 100, 4);
+      C.showWorking([
+        `Share = ${U.formatNumber(valA, 2)} ÷ ${U.formatNumber(valB, 2)} = ${U.formatNumber(pct / 100, 4)}`,
+        `As a percentage = ${U.formatNumber(pct / 100, 4)} × 100 = ${U.formatNumber(pct, 2)}%`
+      ]);
     } else {
       labelA.textContent = 'Initial Value (From X)';
       suffixA.textContent = 'Old';
@@ -139,6 +147,10 @@
       resAdded.textContent = `${diff >= 0 ? '+' : ''}${U.formatNumber(diff, 2)} (Net Diff)`;
       resSub.textContent = U.formatNumber(valB, 2);
       resDec.textContent = `${U.formatNumber(valA !== 0 ? valB / valA : 0, 4)}x`;
+      C.showWorking([
+        `Difference = ${U.formatNumber(valB, 2)} − ${U.formatNumber(valA, 2)} = ${U.formatNumber(diff, 2)}`,
+        `Percentage change = ${U.formatNumber(diff, 2)} ÷ |${U.formatNumber(valA, 2)}| × 100 = ${sign}${U.formatNumber(pctChange, 2)}%`
+      ]);
     }
   }
 

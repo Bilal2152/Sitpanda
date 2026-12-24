@@ -335,6 +335,7 @@
         standard === 'gold'
           ? 'Enter today’s 24K Gold price per gram to compute Nisab (87.48g)'
           : 'Enter today’s Silver price per gram to compute Nisab (612.36g)';
+      C.showWorking([]);
       return;
     }
 
@@ -350,6 +351,7 @@
     if (!anyAssetInput) {
       document.getElementById('resZakatDue').textContent = '—';
       document.getElementById('resZakatStatus').textContent = 'Enter your cash, gold, silver, or investment balances';
+      C.showWorking([]);
       return;
     }
 
@@ -369,6 +371,14 @@
         ? 'At Nisab — Zakat Obligatory (2.5%)'
         : 'Above Nisab — Zakat Obligatory (2.5%)'
       : `Below Nisab — Not Due (${curr} 0)`;
+    C.showWorking([
+      `Total assets = ${U.formatCurrency(cash, curr, 0)} cash + ${U.formatCurrency(gold, curr, 0)} gold + ${U.formatCurrency(silver, curr, 0)} silver + ${U.formatCurrency(investments, curr, 0)} investments = ${U.formatCurrency(totalAssets, curr, 0)}`,
+      `Net wealth = ${U.formatCurrency(totalAssets, curr, 0)} − ${U.formatCurrency(liabilities, curr, 0)} debts = ${U.formatCurrency(netWealth, curr, 0)}`,
+      `Nisab = ${nisabGrams}g × ${U.formatCurrency(ratePerGram, curr, 2)}/g = ${U.formatCurrency(nisab, curr, 2)}`,
+      eligible
+        ? `Net wealth is at or above Nisab, so Zakat = 2.5% × ${U.formatCurrency(netWealth, curr, 0)} = ${U.formatCurrency(zakatDue, curr, 2)}`
+        : `Net wealth is below Nisab, so no Zakat is due (${curr} 0)`
+    ]);
   }
 
   const dateInput = document.getElementById('zakatRateDate');

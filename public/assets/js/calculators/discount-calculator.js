@@ -54,6 +54,10 @@
     document.getElementById('resDiscSave').textContent = U.formatCurrency(saveCents / 100, currency, decimals);
     document.getElementById('resDiscRate').textContent = `${rateText}%`;
     document.getElementById('resDiscMultiplier').textContent = `${multiplierText}×`;
+    C.showWorking([
+      `You save = ${U.formatCurrency(price, currency, 2)} × ${rateText}% = ${U.formatCurrency(saveCents / 100, currency, decimals)}`,
+      `Sale price = ${U.formatCurrency(price, currency, 2)} − ${U.formatCurrency(saveCents / 100, currency, decimals)} = ${U.formatCurrency(saleCents / 100, currency, decimals)} (rounded to the cent so sale + saving = original price)`
+    ]);
   }
 
   C.onAnyChange(calculate);

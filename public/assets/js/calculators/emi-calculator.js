@@ -189,6 +189,15 @@
     document.getElementById('resEmiInterestShare').textContent = `${U.formatNumber(a.interestShare, 2)}%`;
     document.getElementById('resEmiMonths').textContent = `${totalMonths} ${totalMonths === 1 ? 'Month' : 'Months'}`;
 
+    const emiRate = annualRate / 100 / 12;
+    C.showWorking([
+      `Monthly rate r = ${U.formatNumber(annualRate, 2)}% ÷ 12 = ${U.formatNumber(emiRate, 6)}; installments n = ${totalMonths}`,
+      emiRate === 0
+        ? `EMI = ${U.formatCurrency(principal, currency, 0)} ÷ ${totalMonths} = ${U.formatCurrency(a.emi, currency, 2)}`
+        : `EMI = P × r(1+r)^n ÷ ((1+r)^n − 1) with P = ${U.formatCurrency(principal, currency, 0)} = ${U.formatCurrency(a.emi, currency, 2)}`,
+      `Total payable = ${U.formatCurrency(a.emi, currency, 2)} × ${totalMonths} = ${U.formatCurrency(a.totalPayable, currency, 0)}`,
+      `Total interest = ${U.formatCurrency(a.totalPayable, currency, 0)} − ${U.formatCurrency(principal, currency, 0)} = ${U.formatCurrency(a.totalInterest, currency, 0)} (${U.formatNumber(a.interestShare, 2)}% of total payable)`
+    ]);
     renderCompare(a, currency, tenureUnit);
   }
 
