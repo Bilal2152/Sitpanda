@@ -1,33 +1,37 @@
 ---
 title: "Contact Us"
 metaDescription: "Get in touch with SitPanda to report a formula issue, suggest a new calculator, or inquire about partnerships."
-lastReviewed: "2026-12-21"
+lastReviewed: "2026-12-24"
 ---
 
 Have a suggestion for a new calculator, noticed a rate or formula update we should review, or want to report a bug? Send us a message below or email us directly at **support@sitpanda.com**.
 
-<form id="spContactForm" novalidate style="max-width:600px;margin:1.5rem 0;display:grid;gap:14px;">
+<form id="spContactForm" action="https://formsubmit.co/contact@sitpanda.com" method="POST" novalidate style="max-width:600px;margin:1.5rem 0;display:grid;gap:14px;">
+  <input type="hidden" name="_subject" value="SitPanda contact form">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="_next" value="https://sitpanda.com/contact/?sent=1">
   <!-- Anti-Spam Honeypot (Hidden from humans, traps automated bots) -->
   <div style="position:absolute;left:-9999px;" aria-hidden="true">
     <label for="spWebsite">Leave this field empty</label>
-    <input type="text" id="spWebsite" name="website" tabindex="-1" autocomplete="off">
+    <input type="text" id="spWebsite" name="_honey" tabindex="-1" autocomplete="off">
   </div>
 
   <div>
     <label for="spName" style="display:block;font-weight:600;margin-bottom:4px;">Your Name *</label>
-    <input type="text" id="spName" required minlength="2" maxlength="80" placeholder="e.g., Bilal Ahmad"
+    <input type="text" id="spName" name="name" required minlength="2" maxlength="80" placeholder="e.g., Bilal Ahmad"
       style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;">
   </div>
 
   <div>
     <label for="spEmail" style="display:block;font-weight:600;margin-bottom:4px;">Email Address *</label>
-    <input type="email" id="spEmail" required placeholder="you@example.com"
+    <input type="email" id="spEmail" name="email" required placeholder="you@example.com"
       style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;">
   </div>
 
   <div>
     <label for="spTopic" style="display:block;font-weight:600;margin-bottom:4px;">Topic *</label>
-    <select id="spTopic" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;">
+    <select id="spTopic" name="topic" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;">
       <option value="Calculator Request">Request a New Calculator</option>
       <option value="Rate / Formula Correction">Report a Rate / Formula Correction</option>
       <option value="Bug Report">Report a Technical Bug</option>
@@ -37,7 +41,7 @@ Have a suggestion for a new calculator, noticed a rate or formula update we shou
 
   <div>
     <label for="spMessage" style="display:block;font-weight:600;margin-bottom:4px;">Message * (min. 15 characters)</label>
-    <textarea id="spMessage" rows="5" required minlength="15" maxlength="2000" placeholder="Describe your feedback or calculator idea..."
+    <textarea id="spMessage" name="message" rows="5" required minlength="15" maxlength="2000" placeholder="Describe your feedback or calculator idea..."
       style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:1rem;"></textarea>
   </div>
 
@@ -61,12 +65,17 @@ Have a suggestion for a new calculator, noticed a rate or formula update we shou
   const feedback = document.getElementById('spFormFeedback');
   if (!form) return;
 
+  if (new URLSearchParams(window.location.search).get('sent') === '1') {
+    feedback.style.color = '#15803D';
+    feedback.textContent = 'Thanks — your message has been sent. We usually reply within 24 to 48 business hours.';
+  }
+
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
     feedback.style.color = '#DC2626';
 
     // 1. Honeypot check
     if (document.getElementById('spWebsite').value.trim() !== '') {
+      e.preventDefault();
       return;
     }
 
@@ -78,28 +87,29 @@ Have a suggestion for a new calculator, noticed a rate or formula update we shou
 
     // 2. Field validation
     if (name.length < 2) {
+      e.preventDefault();
       feedback.textContent = 'Please enter your name (at least 2 characters).';
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.preventDefault();
       feedback.textContent = 'Please enter a valid email address.';
       return;
     }
     if (message.length < 15) {
+      e.preventDefault();
       feedback.textContent = 'Please write a message of at least 15 characters.';
       return;
     }
     if (spamAns !== 7) {
+      e.preventDefault();
       feedback.textContent = 'Incorrect anti-spam answer. Please enter 7 for 4 + 3.';
       return;
     }
 
-    // 3. Verified mailto dispatch (zero backend secrets exposed)
+    // 3. Valid: let the form POST to FormSubmit, which emails it to us.
     feedback.style.color = '#1D4ED8';
-    feedback.textContent = 'Verified! Opening your email client to send message to support@sitpanda.com...';
-    const subject = encodeURIComponent('[SitPanda ' + topic + '] from ' + name);
-    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message);
-    window.location.href = 'mailto:support@sitpanda.com?subject=' + subject + '&body=' + body;
+    feedback.textContent = 'Sending your message...';
   });
 })();
 </script>

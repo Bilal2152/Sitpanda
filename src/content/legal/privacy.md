@@ -2,7 +2,7 @@
 title: Privacy Policy
 shortTitle: Privacy Policy
 metaDescription: Read SitPanda's Privacy Policy covering browser-side calculations, local storage, and our advertising disclosures.
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-24
 ---
 
 ## Overview
@@ -13,6 +13,7 @@ Your privacy matters to us. **SitPanda.com** is designed so that all calculator 
 
 - **Calculator Inputs:** Processed strictly in your browser memory and never transmitted to our servers.
 - **Local Preferences:** We use browser `localStorage` only on your own device to remember your Day/Night theme choice, your pinned favorite calculators, your recently used calculators, and your cookie-consent choice. A service worker also caches site files on your device so SitPanda can work offline as a PWA. None of this local data is transmitted to our servers, and you can clear it anytime from your browser's site-data settings.
+- **Contact Form:** If you send us a message through the contact form, the name, email address and message you enter are processed by FormSubmit (formsubmit.co) solely to deliver your message to us by email. We use it only to reply to you.
 - **Standard Server Logs & Analytics:** Like most websites, our hosting provider (Cloudflare) may process standard technical logs (such as anonymized IP addresses, browser type, and page load metrics) to maintain security and performance.
 
 ## Advertising
