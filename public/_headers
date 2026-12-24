@@ -57,3 +57,14 @@
 
 /media/*
   Cache-Control: public, max-age=604800, must-revalidate
+
+# Embed widget pages (queue item 3): only /embed/* may be framed by
+# other sites, so their attribution iframe works. Every other page
+# keeps X-Frame-Options: DENY + frame-ancestors 'none' from /* above.
+# The ! lines detach the inherited headers before the embed CSP (no
+# AdSense origins — embeds carry no ad code) replaces them.
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors https:; object-src 'none'; base-uri 'self'; form-action 'self'
+  Cache-Control: public, max-age=0, must-revalidate
