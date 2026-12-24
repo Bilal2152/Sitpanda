@@ -11,6 +11,8 @@ lastUpdated: 2026-12-24
 
 ## Who Runs SitPanda
 
+<img class="author-photo" src="/assets/img/bilal-ahmad.webp" alt="Bilal Ahmad, founder of SitPanda" width="800" height="1070" loading="lazy">
+
 SitPanda is built and maintained by **[Bilal Ahmad](/author/bilal-ahmad/)**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site. You can reach him at **bilal@sitpanda.com**.
 
 ## What Makes SitPanda Different
