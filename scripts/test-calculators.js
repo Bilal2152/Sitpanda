@@ -2457,6 +2457,39 @@ async function main() {
     });
   }
 
+
+  // Embed widget (item 3): top 5 calculators embeddable with attribution,
+  // no ad code in embeds, framing relaxed only under /embed/*.
+  console.log('\nembed-widget');
+  {
+    const buildSrc = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
+    const headers = fs.readFileSync(path.join(__dirname, '..', 'public', '_headers'), 'utf8');
+    const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
+    const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
+    const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator'];
+    embedSlugs.forEach((slug) => {
+      check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
+      check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
+      check('embed', `${slug} calculator JS exists`,
+        String(fs.existsSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculators', `${slug}.js`))), 'true');
+    });
+    check('embed', 'snippet has iframe + attribution', String(
+      buildSrc.includes('/embed/${calc.slug}/') && buildSrc.includes('by <a href="${baseUrl}/">SitPanda</a>')), 'true');
+    check('embed', 'embed page noindex + canonical to calculator', String(
+      buildSrc.includes('noindex, follow') && buildSrc.includes('rel="canonical" href="${baseUrl}/${calc.silo}/${calc.slug}/"')), 'true');
+    check('embed', 'embed page loads same calculator JS', String(
+      buildSrc.includes('/assets/js/calculators/${calc.slug}.js?v=${ASSET_VERSION}')), 'true');
+    check('embed', 'embed page has no ad script slot', String(
+      !buildSrc.split('function renderEmbedPage')[1].split('function ')[0].includes('adScript')), 'true');
+    check('embed', 'headers relax framing only for /embed/*', String(
+      headers.includes('/embed/*') && headers.includes('! X-Frame-Options') &&
+      headers.includes('frame-ancestors https:')), 'true');
+    check('embed', 'site-wide framing still denied', String(
+      headers.includes('X-Frame-Options: DENY') && headers.includes("frame-ancestors 'none'")), 'true');
+    check('embed', 'copy button wired in core', String(coreSrc.includes('initEmbedCopy')), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

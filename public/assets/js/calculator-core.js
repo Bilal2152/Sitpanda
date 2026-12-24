@@ -427,6 +427,27 @@ window.SitPandaCalc = {
 
   // Signed delta formatting for compare tables: "+USD 717" / "-USD 212,235"
   // / "USD 0". Values that round to zero never show a misleading sign.
+  // Embed snippet copy button (queue item 3). Clipboard API with a
+  // select-and-copy fallback; feedback goes to the aria-live note.
+  initEmbedCopy() {
+    document.querySelectorAll('[data-embed-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const area = document.getElementById(btn.getAttribute('data-embed-copy'));
+        const note = btn.parentElement.querySelector('[data-embed-note]');
+        if (!area) return;
+        let ok = false;
+        try { await navigator.clipboard.writeText(area.value); ok = true; }
+        catch (e) {
+          area.focus(); area.select();
+          try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        }
+        if (note) note.textContent = ok
+          ? 'Embed code copied — paste it into your page HTML.'
+          : 'Copy failed — select the code above and copy it manually.';
+      });
+    });
+  },
+
   formatDelta(value, formatFn) {
     if (!Number.isFinite(value)) return '—';
     if (Math.abs(value) < 0.5) return formatFn(0);
@@ -438,8 +459,9 @@ window.SitPandaCalc = {
 // its listeners (scripts load in order at the end of <body>), so applying
 // shared-link params triggers a recalculation with the shared values.
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => { window.SitPandaCalc.initShare(); window.SitPandaCalc.initNextSteps(); });
+  document.addEventListener('DOMContentLoaded', () => { window.SitPandaCalc.initShare(); window.SitPandaCalc.initNextSteps(); window.SitPandaCalc.initEmbedCopy(); });
 } else {
   window.SitPandaCalc.initShare();
   window.SitPandaCalc.initNextSteps();
+  window.SitPandaCalc.initEmbedCopy();
 }

@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '64';
+const ASSET_VERSION = '65';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -76,6 +76,68 @@ function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+// Embed widget (queue item 3): top 5 calculators get a minimal,
+// ad-free /embed/<slug>/ page other sites can iframe, with attribution
+// back to the canonical calculator page. Same uiHtml + same calculator
+// JS as the main page, so embedded maths can never drift. Embed pages
+// are noindex and stay out of the sitemap; _headers relaxes framing
+// only under /embed/*.
+const EMBED_CALCULATORS = {
+  'mortgage-calculator': 820,
+  'loan-calculator': 800,
+  'emi-calculator': 740,
+  'bmi-calculator': 720,
+  'percentage-calculator': 660
+};
+function embedSnippet(calc, baseUrl) {
+  const height = EMBED_CALCULATORS[calc.slug];
+  const name = calc.shortTitle || calc.title;
+  return `<iframe src="${baseUrl}/embed/${calc.slug}/" width="100%" height="${height}" style="border:0;max-width:760px" loading="lazy" title="${name} by SitPanda"></iframe>\n<p><a href="${baseUrl}/${calc.silo}/${calc.slug}/">${name}</a> by <a href="${baseUrl}/">SitPanda</a> — free, no sign-up.</p>`;
+}
+function renderEmbedSection(calc, baseUrl) {
+  if (!EMBED_CALCULATORS[calc.slug]) return '';
+  const name = calc.shortTitle || calc.title;
+  return `<section class="embed-widget" aria-labelledby="embedHeading-${calc.slug}">
+        <h2 id="embedHeading-${calc.slug}">Embed this calculator on your site</h2>
+        <p>Add the free ${escapeHtml(name)} to your own page or article. It runs the same tested SitPanda calculator, with no ads inside the embed — just keep the attribution link under it.</p>
+        <label class="embed-code-label" for="embedCode-${calc.slug}">Copy this code</label>
+        <textarea class="embed-code" id="embedCode-${calc.slug}" rows="4" readonly spellcheck="false">${escapeHtml(embedSnippet(calc, baseUrl))}</textarea>
+        <button type="button" class="embed-copy-btn" data-embed-copy="embedCode-${calc.slug}">Copy embed code</button>
+        <p class="embed-note" data-embed-note aria-live="polite"></p>
+      </section>`;
+}
+function renderEmbedPage(calc, uiHtml, baseUrl) {
+  const name = calc.shortTitle || calc.title;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(name)} — SitPanda</title>
+<meta name="description" content="Free ${escapeHtml(name)} by SitPanda, tested against 1,100+ known-answer checks.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${baseUrl}/${calc.silo}/${calc.slug}/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/assets/css/calculator.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/assets/css/responsive-fix.css?v=${ASSET_VERSION}">
+</head>
+<body class="embed-body">
+  <main class="embed-main">
+    <h1 class="embed-title">${escapeHtml(name)}</h1>
+    <section class="calc-app-card" id="calculatorApp" data-slug="${calc.slug}" aria-label="${escapeHtml(name)} Interactive Tool">
+      ${uiHtml}
+    </section>
+    <p class="embed-attribution"><a href="${baseUrl}/${calc.silo}/${calc.slug}/" target="_blank" rel="noopener">${escapeHtml(name)}</a> by <a href="${baseUrl}/" target="_blank" rel="noopener">SitPanda</a> — free calculators, tested against 1,100+ known answers.</p>
+  </main>
+  <script src="/assets/js/utils.js?v=${ASSET_VERSION}"></script>
+  <script src="/assets/js/calculator-core.js?v=${ASSET_VERSION}"></script>
+  <script src="/assets/js/calculators/${calc.slug}.js?v=${ASSET_VERSION}"></script>
+</body>
+</html>
+`;
 }
 
 // Visible FAQ rendered from the same frontmatter faqs used for FAQPage
@@ -773,11 +835,18 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       adCalcAfterFaq: getAdHtml('calc-after-faq'),
       calculatorUi: uiHtml,
       nextSteps: nextStepsHtml,
+      embedSection: renderEmbedSection(calc, baseUrl),
       contentHtml: guideHtml + getAdHtml('calc-before-faq') + renderFaqs(faqs),
       relatedTools: relatedHtml
     });
 
     fs.writeFileSync(path.join(toolDir, 'index.html'), outHtml, 'utf8');
+
+    if (EMBED_CALCULATORS[calc.slug]) {
+      const embedDir = path.join(DIST, 'embed', calc.slug);
+      ensureDir(embedDir);
+      fs.writeFileSync(path.join(embedDir, 'index.html'), renderEmbedPage(calc, uiHtml, baseUrl), 'utf8');
+    }
   });
 
   // 5. BUILD LEGAL & TRUST PAGES (dist/<slug>/index.html)
