@@ -188,7 +188,15 @@ window.SitPandaCalc = {
 
     const buildShareUrl = () => {
       const params = new URLSearchParams();
+      // Compare-mode fields only travel in the URL while compare is on,
+      // so ordinary share links stay exactly as they were before.
+      const compareToggle = fields.find(
+        (el) => el.dataset && el.dataset.compareToggle
+      );
+      const compareOn = !!(compareToggle && compareToggle.checked);
       fields.forEach((el) => {
+        if (el.dataset && el.dataset.compareToggle && !el.checked) return;
+        if (el.dataset && el.dataset.compareField && !compareOn) return;
         if (el.type === 'checkbox') {
           // Only the setting travels in the URL (1/0), never a value.
           params.set(el.id, el.checked ? '1' : '0');
@@ -302,10 +310,90 @@ window.SitPandaCalc = {
     btn.addEventListener('click', () => {
       Object.entries(defaults).forEach(([id, val]) => {
         const el = document.getElementById(id);
-        if (el) el.value = val;
+        if (!el) return;
+        if (typeof val === 'boolean') el.checked = val;
+        else el.value = val;
       });
       if (onReset) this.guarded(onReset)();
     });
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Compare mode (Scenario A vs Scenario B)                           */
+  /*                                                                   */
+  /* One reusable pattern: a checkbox toggle reveals a Scenario B     */
+  /* panel; Scenario A is always the calculator's main inputs. The    */
+  /* first time compare is switched on, Scenario B is seeded from A   */
+  /* (with one meaningful tweak supplied by the calculator, e.g. a    */
+  /* 15-year term against a 30-year one) unless B already carries     */
+  /* values from a shared link or a previous edit — those are never   */
+  /* overwritten. Both scenarios travel in the share URL (see         */
+  /* initShare) and a shared compare link reopens in compare mode.    */
+  /* ---------------------------------------------------------------- */
+  bindCompare({ toggleId, panelId, copyButtonId, fieldIdsB, seedB, copyA }) {
+    const toggle = document.getElementById(toggleId);
+    const panel = document.getElementById(panelId);
+    if (!toggle || !panel) return { isOn: () => false };
+
+    const initialB = {};
+    fieldIdsB.forEach((id) => {
+      const el = document.getElementById(id);
+      initialB[id] = el ? String(el.value) : '';
+    });
+    const bIsPristine = () =>
+      fieldIdsB.every((id) => {
+        const el = document.getElementById(id);
+        return el && String(el.value) === initialB[id];
+      });
+
+    // A shared link carrying Scenario B (or the toggle itself) opens
+    // straight into compare mode. Values are applied by initShare.
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const shared =
+        params.get(toggleId) === '1' ||
+        fieldIdsB.some((id) => params.has(id));
+      if (shared) toggle.checked = true;
+    } catch (_) {}
+
+    const syncPanel = () => {
+      panel.hidden = !toggle.checked;
+      toggle.setAttribute('aria-expanded', toggle.checked ? 'true' : 'false');
+    };
+    syncPanel();
+
+    toggle.addEventListener('change', () => {
+      if (toggle.checked && bIsPristine() && seedB) seedB();
+      syncPanel();
+    });
+
+    const copyBtn = copyButtonId
+      ? document.getElementById(copyButtonId)
+      : null;
+    if (copyBtn && copyA) {
+      copyBtn.addEventListener('click', () => {
+        copyA();
+        // Fire input so calculation + share-URL auto-update both run.
+        const first = document.getElementById(fieldIdsB[0]);
+        if (first) {
+          first.dispatchEvent(new Event('input', { bubbles: true }));
+          first.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }
+
+    return {
+      isOn: () => !!toggle.checked,
+      syncPanel
+    };
+  },
+
+  // Signed delta formatting for compare tables: "+USD 717" / "-USD 212,235"
+  // / "USD 0". Values that round to zero never show a misleading sign.
+  formatDelta(value, formatFn) {
+    if (!Number.isFinite(value)) return '—';
+    if (Math.abs(value) < 0.5) return formatFn(0);
+    return (value > 0 ? '+' : '') + formatFn(value);
   }
 };
 

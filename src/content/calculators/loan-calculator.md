@@ -96,6 +96,51 @@ ui: |
       </div>
     </div>
   </div>
+
+  <div class="compare-bar">
+    <label class="compare-toggle" for="cmpLoanOn">
+      <input type="checkbox" id="cmpLoanOn" data-compare-toggle="1" aria-controls="cmpLoanPanel" aria-expanded="false">
+      <span>Compare two scenarios</span>
+    </label>
+    <span class="compare-hint">For example two APRs, two terms, or paying extra each month.</span>
+  </div>
+  <div class="compare-panel" id="cmpLoanPanel" hidden>
+    <h3>Compare loan offers side by side</h3>
+    <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
+    <button type="button" class="compare-copy-btn" id="cmpLoanCopyA">Copy Scenario A into B</button>
+    <div class="compare-inputs">
+        <div class="form-group">
+          <label for="cmpLoanAmount">Scenario B — Loan Principal Amount</label>
+          <div class="input-row"><span class="input-prefix" id="cmpLoanPfxAmt">USD</span><input type="number" id="cmpLoanAmount" data-compare-field="1" value="25000" min="0" step="500"></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpLoanRate">Scenario B — Annual Interest Rate (APR)</label>
+          <div class="input-row"><input type="number" id="cmpLoanRate" data-compare-field="1" value="9" min="0" step="0.1"><span class="input-suffix">% / yr</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpLoanTermYears">Scenario B — Term (Years)</label>
+          <div class="input-row"><input type="number" id="cmpLoanTermYears" data-compare-field="1" value="5" min="0" step="0.5"><span class="input-suffix">Years</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpLoanExtra">Scenario B — Extra Monthly Payment</label>
+          <div class="input-row"><span class="input-prefix" id="cmpLoanPfxExtra">USD</span><input type="number" id="cmpLoanExtra" data-compare-field="1" value="0" min="0" step="25"></div>
+        </div>
+    </div>
+    <p class="compare-error" id="cmpLoanError" role="alert"></p>
+    <p class="compare-verdict" id="cmpLoanVerdict" aria-live="polite"></p>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <caption>Loan Scenario A vs Scenario B, using the same reducing-balance schedule as the calculator above.</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th><th scope="col">Difference (B − A)</th></tr></thead>
+        <tbody>
+            <tr><td>Monthly payment (including extra)</td><td id="cmpLoanAMonthly">—</td><td id="cmpLoanBMonthly">—</td><td class="compare-delta" id="cmpLoanDMonthly">—</td></tr>
+            <tr><td>Total interest payable</td><td id="cmpLoanAInterest">—</td><td id="cmpLoanBInterest">—</td><td class="compare-delta" id="cmpLoanDInterest">—</td></tr>
+            <tr><td>Total amount repaid</td><td id="cmpLoanATotalPaid">—</td><td id="cmpLoanBTotalPaid">—</td><td class="compare-delta" id="cmpLoanDTotalPaid">—</td></tr>
+            <tr><td>Payoff duration (months)</td><td id="cmpLoanAMonths">—</td><td id="cmpLoanBMonths">—</td><td class="compare-delta" id="cmpLoanDMonths">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 faqs:
   - q: "How is a monthly loan payment calculated?"
     a: "Monthly loan payments use the standard reducing-balance amortization formula: M = P × [r(1 + r)^n] / [(1 + r)^n − 1], where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12), and n is the total number of monthly installments."
@@ -115,6 +160,8 @@ faqs:
     a: "Compare total cost — all monthly payments plus all fees — not the monthly payment alone. For 25,000: 11% over 5 years costs 543.56 a month and 32,614 in total, while the same loan stretched to 7 years drops the payment to 428.06 but raises the total to 35,957. A lower rate with an upfront fee can still win, but check the effective APR after fees before deciding."
   - q: "Is a shorter loan term or a lower rate better?"
     a: "Usually the shorter term, if the payment fits your budget. On 25,000 at 11%, shortening from 7 years to 5 saves about 3,343 in interest. By comparison, cutting the rate from 11% to 9.5% over 5 years with a 750 fee saves only about 361 in total. Shorten the term first, then negotiate the rate, and keep an emergency fund intact either way."
+  - q: "How do I compare two loan offers side by side?"
+    a: "Turn on Compare two scenarios above the calculator. Scenario A is the loan you entered; Scenario B starts as the same loan at a 2-point lower APR, and you can edit its amount, rate, term and extra payment. The table compares monthly payment, total interest, total repaid and payoff time with the signed difference, and the Share link carries both scenarios. Judge offers by total interest and total repaid, not the monthly payment alone."
 ---
 
 ## How to Use the Loan Calculator

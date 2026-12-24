@@ -171,6 +171,8 @@ function parseDefaults(slug) {
       type: typeMatch ? typeMatch[1] : kind === 'select' ? 'select-one' : 'text',
       value: valueMatch ? valueMatch[1] : '',
       checked,
+      compareField: /\bdata-compare-field\b/.test(tag),
+      compareToggle: /\bdata-compare-toggle\b/.test(tag),
       min: minMatch ? minMatch[1] : '',
       max: maxMatch ? maxMatch[1] : '',
       options: []
@@ -230,6 +232,8 @@ function createEnvironment(slug) {
     el.type = f.type;
     el.value = f.value;
     el.checked = !!f.checked;
+    if (f.compareField) el.dataset.compareField = '1';
+    if (f.compareToggle) el.dataset.compareToggle = '1';
     el.min = f.min;
     el.max = f.max;
     el.options = f.options;
@@ -1030,6 +1034,137 @@ async function main() {
     check('share', 'share button injected', shareBtn ? shareBtn.textContent : '(none)', '🔗 Share');
   }
 
+
+
+  // Compare mode (mortgage / loan / EMI): Scenario B known answers,
+  // signed deltas (B - A), verdicts, invalid-B blanking with Scenario A
+  // intact, share-link restore, and share-URL inclusion only while on.
+  // Expected values hand-computed from the amortization formula.
+  console.log('\\ncompare-mode');
+  {
+    // Mortgage defaults A: 300,000 loan 6.5% 30y = 1,896.20/mo,
+    // interest 382,633. B (seeded/default): same at 15y = 2,613.32/mo,
+    // interest 170,398. Delta monthly +717, interest -212,235.
+    let env = await runCalculator('mortgage-calculator');
+    env.drive({ cmpMortOn: true });
+    check('compare-mortgage', 'A monthly', env.text('cmpMortAMonthly'), 'USD 1,896');
+    check('compare-mortgage', 'B monthly 15y', env.text('cmpMortBMonthly'), 'USD 2,613');
+    check('compare-mortgage', 'delta monthly', env.text('cmpMortDMonthly'), '+USD 717');
+    check('compare-mortgage', 'A interest', env.text('cmpMortAInterest'), 'USD 382,633');
+    check('compare-mortgage', 'B interest', env.text('cmpMortBInterest'), 'USD 170,398');
+    check('compare-mortgage', 'delta interest', env.text('cmpMortDInterest'), '-USD 212,235');
+    check('compare-mortgage', 'A total cost', env.text('cmpMortATotalCost'), 'USD 757,633');
+    check('compare-mortgage', 'B total cost', env.text('cmpMortBTotalCost'), 'USD 545,398');
+    check('compare-mortgage', 'verdict', env.text('cmpMortVerdict'),
+      'Scenario B costs USD 717 more per month but saves USD 212,235 in total interest.');
+    check('compare-mortgage', 'panel visible', String(env.document.getElementById('cmpMortPanel').hidden), 'false');
+    // Share URL carries both scenarios while compare is on.
+    await new Promise((r) => setTimeout(r, 500));
+    check('compare-mortgage', 'share URL has toggle', String(env.sandbox.location.href.includes('cmpMortOn=1')), 'true');
+    check('compare-mortgage', 'share URL has B term', String(env.sandbox.location.href.includes('cmpMortTermYears=15')), 'true');
+    check('compare-mortgage', 'share URL has A price', String(env.sandbox.location.href.includes('homePrice=375000')), 'true');
+
+    // Copy A into B -> every delta is exactly zero, verdict says so.
+    env.document.getElementById('cmpMortCopyA').click();
+    check('compare-mortgage', 'copy A delta monthly zero', env.text('cmpMortDMonthly'), 'USD 0');
+    check('compare-mortgage', 'copy A verdict', env.text('cmpMortVerdict'),
+      'Scenario B has the same monthly payment as Scenario A and the same total interest.');
+
+    // Invalid Scenario B blanks only the comparison; A stays live.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ cmpMortOn: true, cmpMortRate: '60' });
+    check('compare-mortgage', 'invalid B blanks B monthly', env.text('cmpMortBMonthly'), '—');
+    check('compare-mortgage', 'invalid B keeps A result', env.text('resMortTotalMonthly'), 'USD 1,896');
+    check('compare-mortgage', 'invalid B error names B',
+      String(env.text('cmpMortError').includes('Scenario B')), 'true');
+
+    // Invalid Scenario A blanks main result and comparison together.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ cmpMortOn: true, homePrice: '0' });
+    check('compare-mortgage', 'invalid A blanks main', env.text('resMortTotalMonthly'), '—');
+    check('compare-mortgage', 'invalid A blanks compare', env.text('cmpMortAMonthly'), '—');
+
+    // Seeding: A at 15 years seeds B at 30 years on first open.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ mortTermYears: '15' });
+    env.drive({ cmpMortOn: true });
+    check('compare-mortgage', 'seed flips term to 30',
+      String(env.document.getElementById('cmpMortTermYears').value), '30');
+
+    // Shared compare link restores both scenarios and reopens panel.
+    env = await runCalculator('mortgage-calculator', null,
+      '?homePrice=375000&downPaymentPercent=20&mortRate=6.5&mortTermYears=30&cmpMortOn=1&cmpMortHomePrice=375000&cmpMortDownPct=20&cmpMortRate=6.5&cmpMortTermYears=15&cmpMortTaxIns=0');
+    check('compare-mortgage', 'shared link B monthly', env.text('cmpMortBMonthly'), 'USD 2,613');
+    check('compare-mortgage', 'shared link panel open',
+      String(env.document.getElementById('cmpMortPanel').hidden), 'false');
+
+    // Compare off: share URL stays clean of compare params.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ homePrice: '400000' });
+    await new Promise((r) => setTimeout(r, 500));
+    check('compare-mortgage', 'share URL clean when off',
+      String(!env.sandbox.location.href.includes('cmpMort')), 'true');
+
+    // Reset turns compare off and restores B defaults.
+    env = await runCalculator('mortgage-calculator');
+    env.drive({ cmpMortOn: true, cmpMortTermYears: '20' });
+    env.document.getElementById('resetMortForm').click();
+    check('compare-mortgage', 'reset toggle off',
+      String(env.document.getElementById('cmpMortOn').checked), 'false');
+    check('compare-mortgage', 'reset panel hidden',
+      String(env.document.getElementById('cmpMortPanel').hidden), 'true');
+    check('compare-mortgage', 'reset B term default',
+      String(env.document.getElementById('cmpMortTermYears').value), '15');
+  }
+  {
+    // Loan A: 25,000 at 11% 5y = 543.56/mo, interest 7,614.
+    // B default 9% = 518.96/mo, interest 6,138. Deltas -25 / -1,476.
+    let env = await runCalculator('loan-calculator');
+    env.drive({ cmpLoanOn: true });
+    check('compare-loan', 'A monthly', env.text('cmpLoanAMonthly'), 'USD 544');
+    check('compare-loan', 'B monthly 9pct', env.text('cmpLoanBMonthly'), 'USD 519');
+    check('compare-loan', 'delta monthly', env.text('cmpLoanDMonthly'), '-USD 25');
+    check('compare-loan', 'delta interest', env.text('cmpLoanDInterest'), '-USD 1,476');
+    check('compare-loan', 'delta months zero', env.text('cmpLoanDMonths'), '0 months');
+    check('compare-loan', 'verdict', env.text('cmpLoanVerdict'),
+      'Scenario B costs USD 25 less per month and saves USD 1,476 in total interest.');
+    // B with +100 extra at same 11%: 644/mo, interest 6,047, 49 months.
+    env.drive({ cmpLoanRate: '11', cmpLoanExtra: '100' });
+    check('compare-loan', 'B extra monthly', env.text('cmpLoanBMonthly'), 'USD 644');
+    check('compare-loan', 'B extra interest', env.text('cmpLoanBInterest'), 'USD 6,047');
+    check('compare-loan', 'B extra months delta', env.text('cmpLoanDMonths'), '-11 months');
+    check('compare-loan', 'B extra verdict', env.text('cmpLoanVerdict'),
+      'Scenario B costs USD 100 more per month and saves USD 1,567 in total interest, finishing 11 months earlier.');
+    // Invalid B (term not whole months) blanks compare only.
+    env.drive({ cmpLoanTermYears: '0.1' });
+    check('compare-loan', 'invalid B blanks compare', env.text('cmpLoanBMonthly'), '—');
+    check('compare-loan', 'invalid B keeps A', env.text('resLoanMonthly'), 'USD 544');
+  }
+  {
+    // EMI A: 25,000 at 11% 60mo = 543.56, share 23.34%.
+    // B default 9% = 518.96, share 19.71% (-3.63 pts).
+    let env = await runCalculator('emi-calculator');
+    env.drive({ cmpEmiOn: true });
+    check('compare-emi', 'B monthly 9pct', env.text('cmpEmiBMonthly'), 'USD 519');
+    check('compare-emi', 'delta monthly', env.text('cmpEmiDMonthly'), '-USD 25');
+    check('compare-emi', 'A share', env.text('cmpEmiAShare'), '23.34%');
+    check('compare-emi', 'B share', env.text('cmpEmiBShare'), '19.71%');
+    check('compare-emi', 'delta share pts', env.text('cmpEmiDShare'), '-3.63 pts');
+    // B at 36 months, 11%: 818.47/mo, interest 4,465 (delta -3,149).
+    env.drive({ cmpEmiRate: '11', cmpEmiTenure: '36' });
+    check('compare-emi', 'B 36mo monthly', env.text('cmpEmiBMonthly'), 'USD 818');
+    check('compare-emi', 'B 36mo delta monthly', env.text('cmpEmiDMonthly'), '+USD 275');
+    check('compare-emi', 'B 36mo delta interest', env.text('cmpEmiDInterest'), '-USD 3,149');
+    check('compare-emi', 'B 36mo delta months', env.text('cmpEmiDMonths'), '-24 months');
+    // Decimal-months B tenure is invalid, exactly like Scenario A.
+    env.drive({ cmpEmiTenure: '36.5' });
+    check('compare-emi', 'invalid B tenure blanks', env.text('cmpEmiBMonthly'), '—');
+    check('compare-emi', 'invalid B keeps A', env.text('resEmiMonthly'), 'USD 544');
+    // Shared EMI compare link restores B.
+    env = await runCalculator('emi-calculator', null,
+      '?emiPrincipal=25000&emiRate=11&emiTenure=60&cmpEmiOn=1&cmpEmiPrincipal=25000&cmpEmiRate=9&cmpEmiTenure=60');
+    check('compare-emi', 'shared link B monthly', env.text('cmpEmiBMonthly'), 'USD 519');
+  }
 
   // Password generator: share URL carries settings only, never the password.
   {

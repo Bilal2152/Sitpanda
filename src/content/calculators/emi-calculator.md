@@ -98,6 +98,48 @@ ui: |
       </div>
     </div>
   </div>
+
+  <div class="compare-bar">
+    <label class="compare-toggle" for="cmpEmiOn">
+      <input type="checkbox" id="cmpEmiOn" data-compare-toggle="1" aria-controls="cmpEmiPanel" aria-expanded="false">
+      <span>Compare two scenarios</span>
+    </label>
+    <span class="compare-hint">For example two rates or two tenures. Scenario B uses the same tenure unit as above.</span>
+  </div>
+  <div class="compare-panel" id="cmpEmiPanel" hidden>
+    <h3>Compare EMI offers side by side</h3>
+    <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
+    <button type="button" class="compare-copy-btn" id="cmpEmiCopyA">Copy Scenario A into B</button>
+    <div class="compare-inputs">
+        <div class="form-group">
+          <label for="cmpEmiPrincipal">Scenario B — Financed Amount (Principal)</label>
+          <div class="input-row"><span class="input-prefix" id="cmpEmiPfxPrincipal">USD</span><input type="number" id="cmpEmiPrincipal" data-compare-field="1" value="25000" min="0" step="1000"></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpEmiRate">Scenario B — Annual Interest / Markup Rate</label>
+          <div class="input-row"><input type="number" id="cmpEmiRate" data-compare-field="1" value="9" min="0" step="0.1"><span class="input-suffix">% / yr</span></div>
+        </div>
+        <div class="form-group">
+          <label for="cmpEmiTenure">Scenario B — Loan Tenure</label>
+          <div class="input-row"><input type="number" id="cmpEmiTenure" data-compare-field="1" value="60" min="0" step="1"><span class="input-suffix" id="cmpEmiTenureSuffix">Months</span></div>
+        </div>
+    </div>
+    <p class="compare-error" id="cmpEmiError" role="alert"></p>
+    <p class="compare-verdict" id="cmpEmiVerdict" aria-live="polite"></p>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <caption>EMI Scenario A vs Scenario B on a reducing-balance basis.</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th><th scope="col">Difference (B − A)</th></tr></thead>
+        <tbody>
+            <tr><td>Monthly EMI</td><td id="cmpEmiAMonthly">—</td><td id="cmpEmiBMonthly">—</td><td class="compare-delta" id="cmpEmiDMonthly">—</td></tr>
+            <tr><td>Total interest payable</td><td id="cmpEmiAInterest">—</td><td id="cmpEmiBInterest">—</td><td class="compare-delta" id="cmpEmiDInterest">—</td></tr>
+            <tr><td>Total amount payable</td><td id="cmpEmiATotal">—</td><td id="cmpEmiBTotal">—</td><td class="compare-delta" id="cmpEmiDTotal">—</td></tr>
+            <tr><td>Interest share of total</td><td id="cmpEmiAShare">—</td><td id="cmpEmiBShare">—</td><td class="compare-delta" id="cmpEmiDShare">—</td></tr>
+            <tr><td>Total installments</td><td id="cmpEmiAMonths">—</td><td id="cmpEmiBMonths">—</td><td class="compare-delta" id="cmpEmiDMonths">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 faqs:
   - q: "What does EMI stand for and how is it calculated?"
     a: "EMI stands for Equated Monthly Installment—a fixed payment amount made by a borrower to a lender each month. It is calculated using EMI = P × r × (1 + r)^n / [(1 + r)^n − 1], where P is the loan principal, r is the monthly interest rate, and n is the tenure in months."
@@ -113,6 +155,8 @@ faqs:
     a: "Yes. The EMI is calculated on the financed amount, so every extra unit paid upfront reduces the principal, the monthly EMI and total interest. On the default loan, financing USD 20,000 instead of USD 25,000 at 11% over 60 months cuts the EMI from USD 544 to about USD 435."
   - q: "Is a zero-percent EMI really free?"
     a: "Not always. Zero-percent installment plans sometimes carry processing fees, a higher product price than the cash price, or interest that applies retroactively if a payment is missed. Compare the total payable under the plan with the cash price before signing."
+  - q: "How do I compare two EMI offers side by side?"
+    a: "Turn on Compare two scenarios above the calculator. Scenario A is the EMI you entered; Scenario B starts as the same financed amount and tenure at a 2-point lower rate, and you can edit its amount, rate and tenure (using the same tenure unit as Scenario A). The table compares monthly EMI, total interest, total payable and interest share with the signed difference, and the Share link carries both scenarios."
 ---
 
 ## How to Use the EMI Calculator
