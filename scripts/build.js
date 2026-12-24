@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '59';
+const ASSET_VERSION = '60';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -182,6 +182,32 @@ function guideVideoSchema(post, baseUrl) {
     contentUrl: `${baseUrl}${v.src}`,
     embedUrl: `${baseUrl}/guides/${post.slug}/`
   };
+}
+
+// Trust block (benchmark adopt #2/#6/#12): identical named-author /
+// review-date / verification / limitations / corrections / citation
+// block on every calculator and guide, rendered from build data so it
+// can never drift between pages. Honest wording only: SitPanda has no
+// external reviewers, so none are claimed.
+const LIMITATIONS_BY_CATEGORY = {
+  finance: 'Results are planning estimates. Unless a page says otherwise, taxes, fees, insurance and lender-specific charges are excluded, and rates can change — this is not financial advice.',
+  health: 'Results are screening estimates based on population formulas, not a diagnosis. They cannot capture individual medical history — this is not medical advice.',
+  math: 'Results are exact for the values entered; displayed figures may be rounded, so re-entering a rounded result can differ slightly from the full-precision answer.',
+  date: 'Results follow standard calendar conventions (including leap years and month-end clamping where a page explains it); legal or contractual deadlines may count days differently.',
+  everyday: 'Results are estimates based on the values entered and the assumptions stated on the page; real-world figures can vary with local prices, materials and conditions.'
+};
+function renderTrustBlock({ title, url, category, reviewed, published }) {
+  const limitation = LIMITATIONS_BY_CATEGORY[String(category || '').toLowerCase()] || LIMITATIONS_BY_CATEGORY.everyday;
+  const dates = published
+    ? `Published ${published} · Last reviewed ${reviewed}`
+    : `Last reviewed ${reviewed}`;
+  return `<aside class="trust-block" aria-label="How this page is checked">
+        <h2>How this page is checked</h2>
+        <p>By <a href="/about/">Bilal Ahmad Yousafzai</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,100+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
+        <p><strong>Limitations:</strong> ${limitation}</p>
+        <p>Found an error or an outdated figure? See our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
+        <p class="trust-cite">Cite this page: SitPanda. &ldquo;${escapeHtml(title)}.&rdquo; Last reviewed ${reviewed}. ${escapeHtml(url)}</p>
+      </aside>`;
 }
 
 function buildSite() {
@@ -729,6 +755,12 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
           ? `<div class="guide-link-card"><span aria-hidden="true">📖</span><p><strong>Want the full explanation?</strong> Read our guide: ${escapeHtml(guide.title)}</p><a href="/guides/${guide.slug}/">Read the full guide →</a></div>`
           : '';
       })(),
+      trustBlock: renderTrustBlock({
+        title: calc.title,
+        url: `${baseUrl}/${calc.silo}/${calc.slug}/`,
+        category: calc.silo,
+        reviewed: formatDate(calc.lastReviewed)
+      }),
       adCalcAfterFaq: getAdHtml('calc-after-faq'),
       calculatorUi: uiHtml,
       contentHtml: guideHtml + getAdHtml('calc-before-faq') + renderFaqs(faqs),
@@ -898,6 +930,13 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         guideVideo: renderGuideVideo(post),
         toc: tocHtml,
         contentHtml: bodyHtml + getAdHtml('guide-before-faq') + renderFaqs(faqs),
+        trustBlock: renderTrustBlock({
+          title: post.title,
+          url: `${baseUrl}/guides/${post.slug}/`,
+          category: post.category,
+          reviewed: formatDate(post.lastReviewed || post.date),
+          published: formatDate(post.date)
+        }),
         guideCta: guideCtaHtml,
         relatedGuides: relatedGuidesHtml,
         relatedTools: relatedHtml
@@ -958,7 +997,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
       <h2>${escapeHtml(featuredPost.title)}</h2>
       <p>${escapeHtml(featuredPost.metaDescription)}</p>
-      <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal</div>
+      <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal Ahmad Yousafzai</div>
     </a>`,
       guideCards: gridPosts.map((p) => renderGuideCard(p)).join('\n        ')
     });
