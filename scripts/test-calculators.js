@@ -2490,6 +2490,45 @@ async function main() {
     check('embed', 'copy button wired in core', String(coreSrc.includes('initEmbedCopy')), 'true');
   }
 
+  // Accuracy brand (item 4): public claim is a floor (1,400+) that the
+  // suite itself must stay above; no stale 1,100 claim anywhere in copy.
+  {
+    console.log('\naccuracy-brand');
+    const copyFiles = [
+      'src/content/legal/editorial-policy.md', 'src/content/legal/corrections.md',
+      'src/pages/index.html', 'src/partials/answer-box.html',
+      'scripts/generate-llms.js', 'scripts/build.js',
+    ];
+    copyFiles.forEach((f) => {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      check('accuracy-brand', `${f} claims 1,400`, String(src.includes('1,400')), 'true');
+      check('accuracy-brand', `${f} no stale 1,100 claim`, String(!src.includes('1,100')), 'true');
+    });
+    // The suite count at this point must already exceed the claimed floor.
+    check('accuracy-brand', 'suite exceeds claimed 1,400 floor', String(passed > 1400), 'true');
+  }
+
+  // Print/PDF export (item 5): button wired in core, print stylesheet
+  // hides ads/nav/content, footer carries title/URL/date/claim.
+  {
+    console.log('\nprint-export');
+    const coreSrc = fs.readFileSync(path.join(ROOT, 'public/assets/js/calculator-core.js'), 'utf8');
+    const css = fs.readFileSync(path.join(ROOT, 'public/assets/css/calculator.css'), 'utf8');
+    check('print', 'initPrint defined + called', String(
+      coreSrc.includes('initPrint()') && (coreSrc.match(/initPrint\(\)/g) || []).length >= 3), 'true');
+    check('print', 'button injected into calc-actions, duplicate-guarded', String(
+      coreSrc.includes("querySelector('.calc-actions')") && coreSrc.includes("querySelector('.btn-print')")), 'true');
+    check('print', 'footer has URL + date + claim', String(
+      coreSrc.includes('print-footer') && coreSrc.includes('1,400+ known-answer')), 'true');
+    const printCss = css.split('@media print')[1] || '';
+    check('print', 'print css hides ads + nav + actions', String(
+      printCss.includes('.ad-slot') && printCss.includes('header') &&
+      printCss.includes('.calc-actions') && printCss.includes('display: none !important')), 'true');
+    check('print', 'print css shows footer, hidden compare stays hidden', String(
+      printCss.includes('.print-footer { display: block') &&
+      printCss.includes('.compare-panel[hidden]')), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

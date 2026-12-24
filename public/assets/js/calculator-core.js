@@ -448,6 +448,35 @@ window.SitPandaCalc = {
     });
   },
 
+  // Print / save-as-PDF (queue item 5): button injected into the
+  // calculator actions; print stylesheet shows inputs + result +
+  // compare verdict only, with a dated SitPanda footer. No ads print.
+  initPrint() {
+    const app = document.getElementById('calculatorApp');
+    if (!app || app.querySelector('.btn-print')) return;
+    const actions = app.querySelector('.calc-actions');
+    if (!actions) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-print';
+    btn.textContent = '🖨 Print / PDF';
+    btn.setAttribute('aria-label', 'Print this result or save it as PDF');
+    btn.addEventListener('click', () => {
+      let foot = document.querySelector('.print-footer');
+      if (!foot) {
+        foot = document.createElement('p');
+        foot.className = 'print-footer';
+        app.appendChild(foot);
+      }
+      const title = (document.querySelector('h1') || {}).textContent || 'SitPanda calculator';
+      foot.textContent = title.trim() + ' — SitPanda · ' + window.location.href.split('?')[0] +
+        ' · Printed ' + new Date().toISOString().slice(0, 10) +
+        ' · Tested against 1,400+ known-answer checks';
+      window.print();
+    });
+    actions.appendChild(btn);
+  },
+
   formatDelta(value, formatFn) {
     if (!Number.isFinite(value)) return '—';
     if (Math.abs(value) < 0.5) return formatFn(0);
@@ -459,9 +488,10 @@ window.SitPandaCalc = {
 // its listeners (scripts load in order at the end of <body>), so applying
 // shared-link params triggers a recalculation with the shared values.
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => { window.SitPandaCalc.initShare(); window.SitPandaCalc.initNextSteps(); window.SitPandaCalc.initEmbedCopy(); });
+  document.addEventListener('DOMContentLoaded', () => { window.SitPandaCalc.initShare(); window.SitPandaCalc.initNextSteps(); window.SitPandaCalc.initEmbedCopy(); window.SitPandaCalc.initPrint(); });
 } else {
   window.SitPandaCalc.initShare();
   window.SitPandaCalc.initNextSteps();
   window.SitPandaCalc.initEmbedCopy();
+  window.SitPandaCalc.initPrint();
 }
