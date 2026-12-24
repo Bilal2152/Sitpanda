@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, distDir }) {
+function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, extraUrls, distDir }) {
   const baseUrl = site.url.replace(/\/$/, '');
   const urls = [];
 
@@ -61,6 +61,9 @@ function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPag
       priority: '0.4'
     });
   });
+
+  // 6. Extra standalone pages (e.g. author profile)
+  (extraUrls || []).forEach((u) => urls.push(u));
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
