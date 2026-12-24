@@ -281,3 +281,13 @@ body.dark .article-body th { color: #0B1120; }
 .guide-video figcaption {
   margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;
 }
+
+/* Trust block (benchmark adopt): how checked / limitations / cite */
+.trust-block {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; margin: 24px 0;
+}
+.trust-block h2 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.trust-block p { font-size: 0.92rem; color: var(--ink-secondary); margin-bottom: 8px; max-width: 78ch; }
+.trust-block a { color: var(--brand); font-weight: 600; }
+.trust-block .trust-cite { font-size: 0.82rem; color: var(--muted); margin-bottom: 0; overflow-wrap: anywhere; }

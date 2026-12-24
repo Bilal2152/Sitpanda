@@ -11,7 +11,7 @@ lastUpdated: 2026-12-20
 
 ## Who Runs SitPanda
 
-SitPanda is built and maintained by **Bilal**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site.
+SitPanda is built and maintained by **Bilal Ahmad Yousafzai**, its owner and founder, who is responsible for the calculators, formulas, reference datasets, and editorial corrections published on this site.
 
 ## What Makes SitPanda Different
 

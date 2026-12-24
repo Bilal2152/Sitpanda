@@ -18,4 +18,4 @@ Every tool published on **SitPanda.com** goes through a structured verification 
 
 ## Corrections & Updates
 
-Tax rates, gold and silver prices, and other reference figures change periodically. When they do, we update the affected calculator and its revision timestamp. To report an outdated rate or suggest a clarification, please email **support@sitpanda.com**.
+Tax rates, gold and silver prices, and other reference figures change periodically. When they do, we update the affected calculator and its revision timestamp. To report an outdated rate or suggest a clarification, please email **support@sitpanda.com** or follow the steps in our [Corrections Policy](/corrections/).
