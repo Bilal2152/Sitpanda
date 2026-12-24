@@ -6,15 +6,13 @@ lastReviewed: "2026-12-24"
 
 Have a suggestion for a new calculator, noticed a rate or formula update we should review, or want to report a bug? Send us a message below or email us directly at **support@sitpanda.com**.
 
-<form id="spContactForm" action="https://formsubmit.co/contact@sitpanda.com" method="POST" novalidate style="max-width:600px;margin:1.5rem 0;display:grid;gap:14px;">
+<form id="spContactForm" action="https://formspree.io/f/xoeebzvj" method="POST" novalidate style="max-width:600px;margin:1.5rem 0;display:grid;gap:14px;">
   <input type="hidden" name="_subject" value="SitPanda contact form">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="true">
   <input type="hidden" name="_next" value="https://sitpanda.com/contact/?sent=1">
   <!-- Anti-Spam Honeypot (Hidden from humans, traps automated bots) -->
   <div style="position:absolute;left:-9999px;" aria-hidden="true">
     <label for="spWebsite">Leave this field empty</label>
-    <input type="text" id="spWebsite" name="_honey" tabindex="-1" autocomplete="off">
+    <input type="text" id="spWebsite" name="_gotcha" tabindex="-1" autocomplete="off">
   </div>
 
   <div>
@@ -107,7 +105,7 @@ Have a suggestion for a new calculator, noticed a rate or formula update we shou
       return;
     }
 
-    // 3. Valid: let the form POST to FormSubmit, which emails it to us.
+    // 3. Valid: let the form POST to Formspree, which emails it to us.
     feedback.style.color = '#1D4ED8';
     feedback.textContent = 'Sending your message...';
   });
