@@ -77,6 +77,11 @@
     document.getElementById('resBmiCategory').textContent = getCategory(Math.round(bmi * 10) / 10);
     document.getElementById('resBmiHealthyRange').textContent = healthyRangeText;
     document.getElementById('resBmiPrime').textContent = U.formatNumber(bmiPrime, 2);
+    C.showWorking([
+      `Height = ${U.formatNumber(heightM, 2)} m, so height² = ${U.formatNumber(heightM, 2)} × ${U.formatNumber(heightM, 2)} = ${U.formatNumber(heightM * heightM, 4)}`,
+      `BMI = weight ÷ height² = ${U.formatNumber(weightKg, 1)} kg ÷ ${U.formatNumber(heightM * heightM, 4)} = ${U.formatNumber(bmi, 1)}`,
+      `Healthy range for this height = 18.5 × ${U.formatNumber(heightM * heightM, 4)} to 24.9 × ${U.formatNumber(heightM * heightM, 4)} = ${healthyRangeText}`
+    ]);
   }
 
   C.bindSlider('bmiWeightKg', 'bmiWeightKgSlider', calculate);

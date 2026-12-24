@@ -207,6 +207,15 @@
     document.getElementById('resLoanPayoffTime').textContent = `${a.actual.actualMonths} ${a.actual.actualMonths === 1 ? 'Month' : 'Months'} (${U.formatNumber(a.actual.actualMonths / 12, 1)} yrs)`;
     document.getElementById('resLoanSaved').textContent = U.formatCurrency(a.interestSaved, currency, 0);
 
+    const loanRate = annualRate / 100 / 12;
+    C.showWorking([
+      `Monthly rate r = ${U.formatNumber(annualRate, 2)}% ÷ 12 = ${U.formatNumber(loanRate, 6)}; payments n = ${term.months}`,
+      loanRate === 0
+        ? `Monthly payment = ${U.formatCurrency(principal, currency, 0)} ÷ ${term.months} = ${U.formatCurrency(a.baseline.basePayment, currency, 2)}`
+        : `Monthly payment = P × r(1+r)^n ÷ ((1+r)^n − 1) with P = ${U.formatCurrency(principal, currency, 0)} = ${U.formatCurrency(a.baseline.basePayment, currency, 2)}`,
+      ...(extraPayment > 0 ? [`With ${U.formatCurrency(extraPayment, currency, 0)} extra each month you pay ${U.formatCurrency(a.effectiveMonthly, currency, 2)} and finish in ${a.actual.actualMonths} months, saving ${U.formatCurrency(a.interestSaved, currency, 0)} interest`] : []),
+      `Total interest = ${U.formatCurrency(a.actual.totalPaid, currency, 0)} repaid − ${U.formatCurrency(principal, currency, 0)} borrowed = ${U.formatCurrency(a.actual.totalInterest, currency, 0)}`
+    ]);
     renderCompare(a, currency);
   }
 

@@ -174,6 +174,16 @@
     document.getElementById('resMortDownAmt').textContent = U.formatCurrency(a.downPaymentAmt, currency, 0);
     document.getElementById('resMortTotalInterest').textContent = U.formatCurrency(a.totalInterest, currency, 0);
 
+    const mortRate = annualRate / 100 / 12;
+    C.showWorking([
+      `Loan amount = ${U.formatCurrency(homePrice, currency, 0)} − ${U.formatNumber(downPct, 2)}% down (${U.formatCurrency(a.downPaymentAmt, currency, 0)}) = ${U.formatCurrency(a.loanAmount, currency, 0)}`,
+      `Monthly rate r = ${U.formatNumber(annualRate, 2)}% ÷ 12 = ${U.formatNumber(mortRate, 6)}; payments n = ${term.months}`,
+      mortRate === 0
+        ? `Monthly P&I = loan ÷ n = ${U.formatCurrency(a.loanAmount, currency, 0)} ÷ ${term.months} = ${U.formatCurrency(a.monthlyPI, currency, 2)}`
+        : `Monthly P&I = L × r(1+r)^n ÷ ((1+r)^n − 1) with L = ${U.formatCurrency(a.loanAmount, currency, 0)} = ${U.formatCurrency(a.monthlyPI, currency, 2)}`,
+      `Total interest = ${U.formatCurrency(a.monthlyPI, currency, 2)} × ${term.months} − ${U.formatCurrency(a.loanAmount, currency, 0)} = ${U.formatCurrency(a.totalInterest, currency, 0)}`,
+      ...(a.monthlyEscrow > 0 ? [`Monthly tax & insurance = ${U.formatCurrency(annualTaxIns, currency, 0)} ÷ 12 = ${U.formatCurrency(a.monthlyEscrow, currency, 2)}; total monthly = ${U.formatCurrency(a.totalMonthly, currency, 2)}`] : [])
+    ]);
     renderCompare(a, currency);
   }
 

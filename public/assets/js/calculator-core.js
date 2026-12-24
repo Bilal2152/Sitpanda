@@ -106,6 +106,10 @@ window.SitPandaCalc = {
       }
       box.textContent = message.charAt(0).toUpperCase() + message.slice(1);
       box.style.display = 'block';
+      // Blank-on-error covers the worked steps too: stale working for
+      // invalid input would look like a confident wrong answer.
+      const working = app.querySelector('.show-working');
+      if (working) working.style.display = 'none';
     }
     this._blankedIds = resultIds.slice();
     resultIds.forEach((id) => {
@@ -130,6 +134,45 @@ window.SitPandaCalc = {
       box.textContent = '';
       box.style.display = 'none';
     }
+  },
+
+  // Show-your-working (queue item 6): formula with the user's own
+  // numbers substituted, rendered under the result. Lines are set via
+  // textContent only. Empty lines hide the block. showError hides it
+  // too, so invalid input never leaves stale working on screen.
+  showWorking(lines) {
+    const app = document.getElementById('calculatorApp');
+    if (!app) return;
+    let box = app.querySelector('.show-working');
+    if (!lines || !lines.length) {
+      if (box) box.style.display = 'none';
+      return;
+    }
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'show-working';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Show your working';
+      box.appendChild(heading);
+      const list = document.createElement('ol');
+      list.className = 'show-working-steps';
+      box.appendChild(list);
+      const panel = app.querySelector('.result-panel');
+      const actions = panel ? panel.querySelector('.calc-actions') : null;
+      if (panel && actions && panel.insertBefore) panel.insertBefore(box, actions);
+      else if (panel) panel.appendChild(box);
+      else app.appendChild(box);
+    }
+    const list = box.querySelector('.show-working-steps');
+    if (list) {
+      list.children = [];
+      lines.forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        list.appendChild(li);
+      });
+    }
+    box.style.display = 'block';
   },
 
   // Attach live calculation listener to all inputs/selects inside #calculatorApp

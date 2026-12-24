@@ -76,6 +76,12 @@
     document.getElementById('resCiTotalPrincipal').textContent = U.formatCurrency(totalPrincipal, currency, 0);
     document.getElementById('resCiInterestEarned').textContent = U.formatCurrency(interestEarned, currency, 0);
     document.getElementById('resCiApy').textContent = `${U.formatNumber(apy, 2)}%`;
+    C.showWorking([
+      `Monthly growth rate = (1 + ${U.formatNumber(r, 4)} ÷ ${compFreq})^(${compFreq} ÷ 12) − 1 = ${U.formatNumber(effectiveMonthlyRate, 6)}; months = ${totalMonths}`,
+      `Initial deposit grows to ${U.formatCurrency(principal, currency, 0)} × (1 + ${U.formatNumber(effectiveMonthlyRate, 6)})^${totalMonths} = ${U.formatCurrency(fvPrincipal, currency, 0)}`,
+      `Monthly contributions of ${U.formatCurrency(monthlyAdd, currency, 0)} grow to ${U.formatCurrency(fvContributions, currency, 0)}`,
+      `Future value = ${U.formatCurrency(fvPrincipal, currency, 0)} + ${U.formatCurrency(fvContributions, currency, 0)} = ${U.formatCurrency(futureValue, currency, 0)}; interest earned = ${U.formatCurrency(futureValue, currency, 0)} − ${U.formatCurrency(totalPrincipal, currency, 0)} invested = ${U.formatCurrency(interestEarned, currency, 0)}`
+    ]);
   }
 
   C.bindSlider('ciPrincipal', 'ciPrincipalSlider', calculate);

@@ -24,6 +24,7 @@
     const lines = raw.split(/\n+/).map((l) => l.trim()).filter(Boolean);
     let points = 0;
     let credits = 0;
+    const terms = [];
     for (const line of lines) {
       const m = line.match(/^([A-Fa-f][+-]?)\s*[, ]\s*(\d+(?:\.\d+)?)$/);
       if (!m) {
@@ -40,6 +41,7 @@
       if (!Number.isFinite(cr)) {
         return C.showError(U.OVERFLOW_ERROR, IDS);
       }
+      terms.push(`${grade} (${POINTS[grade].toFixed(1)}) × ${cr} = ${(POINTS[grade] * cr).toFixed(2)}`);
       points += POINTS[grade] * cr;
       credits += cr;
     }
@@ -54,6 +56,11 @@
     document.getElementById('resGpaPoints').textContent = points.toFixed(2);
     document.getElementById('resGpaCourses').textContent = String(lines.length);
     document.getElementById('resGpaStanding').textContent = standing(gpa);
+    C.showWorking([
+      ...terms,
+      `Total grade points = ${points.toFixed(2)}; total credits = ${String(Number(credits.toFixed(2)))}`,
+      `GPA = ${points.toFixed(2)} ÷ ${String(Number(credits.toFixed(2)))} = ${gpa.toFixed(2)}`
+    ]);
   }
   C.onAnyChange(calculate);
   C.bindCopy('copyGpaResult', () =>
