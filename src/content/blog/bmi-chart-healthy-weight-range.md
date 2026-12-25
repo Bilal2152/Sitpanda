@@ -11,7 +11,7 @@ faqs:
     a: "The WHO cut-offs are the same worldwide, but research noted in SitPanda's BMI calculator indicates metabolic risk can begin at a lower BMI — around 23.0 — in South Asian populations. If your BMI is in the upper-normal range and you have other risk factors, it is worth discussing waist size, blood pressure, and blood sugar with a doctor."
 ---
 
-Body Mass Index is the quickest health number there is: one division, no equipment, and a category that health systems worldwide use to screen populations. It is also widely misunderstood — treated as a verdict on fitness when it is really a height-adjusted weight range. This guide gives you the WHO categories, a ready-made chart of healthy weight by height, and an honest account of where BMI misleads, using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/).
+Body Mass Index is the quickest health number there is: one division, no equipment, and a category that health systems worldwide use to screen populations. It is also widely misunderstood — treated as a verdict on fitness when it is really a height-adjusted weight range. This guide is the lookup: a ready-made chart of healthy weight by height, using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/). For why the number can mislead — muscle, age, waist size — see the companion guide, [why BMI can mislead: the waist check](/guides/bmi-and-healthy-weight-explained/).
 
 ## How BMI is calculated
 
@@ -19,20 +19,9 @@ Body Mass Index is the quickest health number there is: one division, no equipme
 
 For example, a person who is 173 cm tall and weighs 72 kg: height squared is 1.73 × 1.73 = 2.9929, so BMI = 72 ÷ 2.9929 = **24.1**, inside the healthy range. In imperial units the same formula carries a conversion factor: BMI = 703 × weight (lb) ÷ [height (in)]². Notice what is *not* in the formula: age, sex, muscle, bone density, or where fat is stored. That simplicity is both BMI's strength as a screening tool and the source of every limitation discussed below.
 
-## The WHO adult BMI categories
+## The WHO adult BMI categories, in brief
 
-The World Health Organization classifies adult BMI as follows — the same categories SitPanda's calculator reports:
-
-| BMI range (kg/m²) | WHO adult classification |
-| :--- | :--- |
-| Below 18.5 | Underweight |
-| 18.5 – 24.9 | Normal / healthy weight |
-| 25.0 – 29.9 | Overweight |
-| 30.0 – 34.9 | Obesity Class I |
-| 35.0 – 39.9 | Obesity Class II |
-| 40.0 and above | Obesity Class III |
-
-These are population screening thresholds, not personal targets. A BMI of 24.8 is not meaningfully worse than 24.2, and crossing from 24.9 to 25.0 does not change your body overnight — the categories exist so doctors and researchers can talk about risk consistently. What matters for an individual is the trend over time and the measures BMI cannot see.
+The World Health Organization classifies adult BMI 18.5–24.9 as normal or healthy weight, below 18.5 as underweight, 25.0–29.9 as overweight and 30.0 or above as obesity — the same categories SitPanda's calculator reports. These are population screening thresholds, not personal targets: crossing from 24.9 to 25.0 does not change your body overnight. The full category table and what each band does and does not mean are in [BMI and healthy weight explained](/guides/bmi-and-healthy-weight-explained/); this guide turns the healthy band into kilograms for your height.
 
 ## Healthy weight range by height: the chart
 
@@ -52,14 +41,9 @@ Because BMI is weight divided by height squared, the healthy range can be turned
 
 Two things stand out. First, the healthy band is wide — at 170 cm it spans more than 18 kg — so there is no single "ideal" number to chase; anywhere inside the band is classified the same. Second, taller people get more kg per BMI point, which is why comparing weights without heights is meaningless. For a height between rows, or to see the clinical ideal-weight formulas (Devine, Robinson, Miller, Hamwi) alongside the BMI range, use the [Ideal Weight Calculator](/health/ideal-weight-calculator/) — at 173 cm it gives the 55.4–74.5 kg BMI range from the worked example above.
 
-## Where BMI misleads
+## Where BMI misleads — the short version
 
-- **Muscle vs fat.** BMI cannot distinguish them. A strength athlete at 173 cm and 82 kg has a BMI of 27.4 — "overweight" — even with low body fat. Conversely, a sedentary person inside the healthy band can carry high body fat and low muscle, sometimes called normal-weight obesity.
-- **Age.** Older adults naturally lose muscle and may carry slightly more fat at the same BMI; a BMI at the low end in an elderly person can signal frailty rather than fitness.
-- **Ethnicity and body build.** As noted in SitPanda's BMI calculator, metabolic risk can begin at a lower BMI — around 23.0 — in South Asian populations, so the upper part of the "normal" band deserves more attention if other risk factors are present. Frame size and bone density shift the number too.
-- **Pregnancy and childhood.** BMI categories here are for adults. Pregnancy weight is assessed differently, and children and teenagers are plotted on age- and sex-specific percentile charts, not adult cut-offs.
-
-None of this makes BMI useless — at population level it tracks risk well, and for most adults it is a reasonable first check. It means BMI should start a conversation, not end one. A practical approach is to treat the chart above as a range to stay broadly inside, watch the direction your weight moves over months rather than reacting to daily fluctuations from water and meals, and bring in the extra measures below whenever the single number and how you actually look and feel seem to disagree.
+BMI cannot tell muscle from fat, does not adjust for age, and says nothing about where fat is stored; pregnancy and childhood use different assessments entirely. None of that makes the chart useless — at population level BMI tracks risk well — but a single number should start a conversation, not end one. The detailed account, including the waist-circumference second check, is in [why BMI can mislead: waist, muscle and age](/guides/bmi-and-healthy-weight-explained/).
 
 ## Better next steps than BMI alone
 

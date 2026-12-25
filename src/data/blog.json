@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-25",
   "posts": [
     {
       "slug": "pakistan-salary-tax-slabs-guide",
@@ -105,7 +105,7 @@
       "metaDescription": "BMI chart with healthy weight range by height from 150 to 190 cm, WHO categories, worked examples, and where BMI misleads for muscle and age.",
       "category": "Health",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-25",
       "readTime": "6 min read",
       "relatedTools": [
         "bmi-calculator",
@@ -241,7 +241,7 @@
       "metaDescription": "How loan payments work: $25,000 at 11% over 5 years costs $543.56 a month and $7,614 interest. Amortization, APR vs rate, fees and extra payments.",
       "category": "Finance",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-25",
       "readTime": "6 min read",
       "relatedTools": [
         "loan-calculator",
@@ -343,7 +343,7 @@
       "metaDescription": "BMI and healthy weight explained: WHO categories, why muscle, age and ethnicity change the reading, waist circumference, and BMI for children and teens.",
       "category": "Health",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-22",
+      "lastReviewed": "2026-12-25",
       "readTime": "7 min read",
       "relatedTools": [
         "bmi-calculator",
@@ -405,7 +405,7 @@
       "metaDescription": "EMI explained with the reducing-balance formula: $25,000 at 11% over 5 years is $543.56 a month. Tenure vs rate trade-offs and prepayment savings.",
       "category": "Finance",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-25",
       "readTime": "7 min read",
       "relatedTools": [
         "emi-calculator",
