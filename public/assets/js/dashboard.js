@@ -111,8 +111,21 @@
     }
   });
 
+  // Same haystack fields as the header overlay (shared matcher in
+  // search.js, loaded before this file): title, category, description
+  // and keywords (data-name) — one query, same calculator set.
+  const sharedSearch = window.SitPandaSearch || null;
   cards.forEach((card) => {
-    card._searchHay = ((card.textContent || '') + ' ' + (card.dataset.name || '')).toLowerCase();
+    const item = {
+      title: (card.querySelector('h3') || {}).textContent || '',
+      silo: card.dataset.silo || '',
+      description: (card.querySelector('p') || {}).textContent || '',
+      keywords: (card.dataset.name || '').split(' ')
+    };
+    card._searchItem = item;
+    card._searchHay = sharedSearch
+      ? sharedSearch.haystack(item)
+      : ((card.textContent || '') + ' ' + (card.dataset.name || '')).toLowerCase();
   });
 
   // Populate Category Counts
@@ -228,8 +241,9 @@
       const catMatch = activeCategory === 'all' || card.dataset.silo === activeCategory;
       // Haystack precomputed once after card decoration (below);
       // reading innerText per card per keystroke forces layout.
-      const hay = card._searchHay || ((card.textContent || '') + ' ' + (card.dataset.name || '')).toLowerCase();
-      const textMatch = !q || hay.includes(q);
+      const textMatch = sharedSearch && card._searchItem
+        ? sharedSearch.matches(card._searchItem, q)
+        : !q || (card._searchHay || '').includes(q);
       const show = catMatch && textMatch;
       const wrap = card.closest('.calc-card-wrap') || card;
       wrap.classList.toggle('hidden', !show);

@@ -353,7 +353,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   border-radius: var(--radius-sm); transition: background var(--transition);
 }
-.search-result-item:hover { background: var(--brand-glow); }
+.search-result-item:hover, .search-result-item.active { background: var(--brand-glow); }
 .search-result-title { font-weight: 700; font-size: 0.92rem; }
 .search-result-meta { font-size: 0.78rem; color: var(--muted); }
 
