@@ -1,5 +1,5 @@
 ---
-quickAnswer: "A standard loan payment is fixed, but its split changes monthly: early payments are mostly interest, later ones mostly principal. Borrowing $25,000 at 11% over 5 years costs $543.56 a month, $7,614 in total interest and $32,614 repaid overall; in month 1 only $314.39 of the payment reduces the balance. A longer term lowers the payment but raises total interest, while adding $100 a month clears that loan in 49 months and saves about $1,567. Compare loans by APR, which includes fees, not the headline rate alone."
+quickAnswer: "Compare loans by APR and total cost, not the monthly payment alone. Borrowing $25,000 at 11% over 5 years costs $543.56 a month and $7,614 in interest; a $500 origination fee lifts the APR to about 11.88% and the true cost of credit to about $8,114, even though the headline rate stays 11%. A rival at 11.5% with no fee is cheaper. Always ask for the APR, total repayable and full fee list before signing."
 faqs:
   - q: "Why is so much of my first loan payment interest?"
     a: "Interest is charged monthly on the balance still owed, which is highest at the start. On $25,000 at 11%, month 1 interest is $25,000 × 11% ÷ 12 = $229.17, leaving $314.39 of the $543.56 payment to reduce principal. As the balance falls, the interest share shrinks and the principal share grows."
@@ -11,66 +11,34 @@ faqs:
     a: "Yes, because every extra dollar reduces the balance that future interest is charged on. Adding $100 a month to a $25,000 loan at 11% over 5 years clears the debt in 49 months instead of 60, cuts total interest from $7,614 to $6,047 and saves about $1,567. Check first that your lender allows overpayments without a prepayment penalty, and that extra money is applied to principal."
 ---
 
-Borrow $25,000 and the lender quotes a single monthly payment. Behind that number sits a schedule — amortization — that decides how much of each payment is interest, how much reduces what you owe, and what the loan costs in total. Understanding it is the difference between comparing loans sensibly and being misled by a low monthly payment. This guide works through one loan in full, using the same maths as SitPanda's [Loan Calculator](/finance/loan-calculator/).
+Borrow $25,000 and the lender quotes a single monthly payment. Behind that number sits a schedule — amortization — that decides how much of each payment is interest, how much reduces what you owe, and what the loan costs in total. Understanding it is the difference between comparing loans sensibly and being misled by a low monthly payment. This guide focuses on what a loan really costs — APR, fees and total repayable — using the same maths as SitPanda's [Loan Calculator](/finance/loan-calculator/). For the instalment formula and prepayment maths in depth, see [EMI explained](/guides/emi-explained/).
 
-## The payment formula
+## The payment in one paragraph
 
-For a fixed-rate loan repaid in equal monthly instalments, the payment is:
-
-<p class="formula-block">Monthly payment = P × r ÷ (1 − (1 + r)^−n), where P is the amount borrowed, r the monthly interest rate (annual rate ÷ 12), and n the number of monthly payments</p>
-
-Take $25,000 borrowed at 11% a year over 5 years. The monthly rate is 11% ÷ 12 ≈ 0.9167%, and there are 60 payments. The formula gives **$543.56 a month**. Over the full term you repay $543.56 × 60 ≈ **$32,614**, of which $25,000 is the money you borrowed and **$7,614 is interest** — the true price of the loan. Whenever you use a personal loan calculator, those three outputs — payment, total interest and total repaid — are the ones that matter. The payment alone tells you almost nothing.
-
-## Amortization: why the split changes every month
-
-The payment stays fixed, but what it consists of does not. Each month, interest is charged on the balance still outstanding, and whatever is left of the payment reduces that balance:
-
-- **Month 1:** interest is $25,000 × 11% ÷ 12 = **$229.17**, so only $543.56 − $229.17 = **$314.39** comes off the principal. The balance falls to **$24,685.61**.
-- **Month 12:** after a year of payments totalling about $6,523, the balance is still **$21,031.13**. You have repaid $3,968.87 of principal; the rest was interest.
-- **Final months:** with the balance down to a few thousand, interest is only a few dollars, so almost the entire $543.56 clears principal.
-
-This front-loading is not a trick — it follows from charging interest on a shrinking balance. But it means the balance falls slowly at first, then faster, and repaying early still leaves you having paid a disproportionate share of the total interest. The [EMI Calculator](/finance/emi-calculator/) shows this schedule for any loan, and our guide to [EMI vs flat interest rate](/guides/emi-vs-flat-interest-rate/) explains why a "flat" rate, charged on the original amount throughout, costs far more than the same percentage on a reducing balance.
-
-## Term length: smaller payment, bigger bill
-
-Extending the term is the easiest way to make a loan look affordable, and the most expensive. The same $25,000 at 11%:
-
-| Term | Monthly payment | Total interest | Total repaid |
-| :--- | :--- | :--- | :--- |
-| 3 years | $818.47 | $4,465 | $29,465 |
-| 5 years | $543.56 | $7,614 | $32,614 |
-| 7 years | $428.06 | $10,957 | $35,957 |
-
-Going from 3 to 7 years cuts the payment by about $390 a month but more than doubles the interest, adding roughly $6,492. Neither choice is automatically wrong — an unsustainable payment helps no one — but make the trade knowingly: pick the shortest term whose payment leaves room for essentials and an emergency buffer.
-
-## The interest rate matters more than it looks
-
-Small rate differences compound into large sums because they apply to the whole balance for the whole term. Holding the loan at $25,000 over 5 years and varying only the rate:
-
-| Interest rate | Monthly payment | Total interest |
-| :--- | :--- | :--- |
-| 7% | $495.03 | $4,702 |
-| 11% | $543.56 | $7,614 |
-| 15% | $594.75 | $10,685 |
-| 20% | $662.35 | $14,741 |
-
-Moving from 7% to 20% raises the payment by about $167 a month and triples the interest. Improving a credit score or shopping across lenders can therefore be worth far more than negotiating small fees — and the same maths at credit-card rates, explored in [how long it takes to pay off a credit card](/guides/how-long-to-pay-off-credit-card/), is why revolving debt is so damaging.
+For a fixed-rate loan repaid in equal monthly instalments, the payment follows the standard amortization formula — worked through step by step in [EMI explained](/guides/emi-explained/). Our example throughout this guide: **$25,000 at 11% over 5 years = $543.56 a month, $7,614 total interest, $32,614 repaid**. Early payments are mostly interest (month 1: $229.17 interest, only $314.39 principal) because interest is charged on the balance still owed; later payments are mostly principal. A longer term lowers the payment but raises total interest — the same loan over 7 years is $428.06 a month but $10,957 in interest. Those mechanics matter, but they are not where lenders hide the cost. Fees are.
 
 ## APR vs interest rate: where fees hide
 
 The interest rate covers only the cost of borrowing the principal. Many loans also charge an **origination fee** (often a percentage of the amount borrowed), arrangement fees, or insurance add-ons. **APR — annual percentage rate — folds those upfront costs into a single yearly figure**, which makes it the honest basis for comparing offers.
 
-Suppose our loan carries a $500 origination fee deducted from the payout. You still repay $543.56 a month for 60 months but receive only $24,500, which works out to an **APR of about 11.88%** — nearly a point above the headline rate. A rival quoting 11.5% with no fee would be cheaper, something interest rates alone never reveal. Always ask for the APR, total repayable and full fee list, including late and prepayment charges.
+Suppose our loan carries a $500 origination fee deducted from the payout. You still repay $543.56 a month for 60 months but receive only $24,500, which works out to an **APR of about 11.88%** — nearly a point above the headline rate. A rival quoting 11.5% with no fee would be cheaper — $549.82 a month, $7,989 total interest, no fee — something interest rates alone never reveal. The fee ladder on our example loan shows how quickly upfront charges move the real price:
 
-## Extra payments: the cheapest way to shorten a loan
+| Origination fee | APR | True cost of credit (interest + fee) |
+| :--- | :--- | :--- |
+| $0 | 11.00% | $7,614 |
+| $250 | about 11.44% | $7,864 |
+| $500 | about 11.88% | $8,114 |
+| $750 | about 12.34% | $8,364 |
 
-Because interest is charged on the outstanding balance, paying extra principal early saves interest every month for the rest of the term. Add **$100 a month** to our example loan, applied to principal:
+Two quotes with the same headline rate can therefore differ by hundreds of dollars, and a higher rate with no fee can beat a lower rate with one. Always ask for the APR, total repayable and full fee list, including late and prepayment charges.
 
-- The loan clears in **49 months** instead of 60 — almost a year early.
-- Total interest falls from $7,614 to **$6,047**, saving about **$1,567**.
-- The $1,200 of extra payments in year one alone cuts the balance on which all later interest is charged, so starting early saves most.
+## Extra payments and total cost
 
-Two checks before overpaying: confirm there is no prepayment penalty, and ensure extra money reduces principal rather than advancing the next due date. With several debts, the [Debt Payoff Calculator](/finance/debt-payoff-calculator/) compares strategies — clearing the highest-rate balance first usually saves most.
+Extra principal payments cut total interest because they shrink the balance future interest is charged on: adding $100 a month to our example clears it in 49 months and saves about $1,567. The full prepayment maths — lump sums, tenure-vs-EMI reduction, when charges eat the saving — is in [EMI explained](/guides/emi-explained/). Before overpaying, confirm there is no prepayment penalty and that extra money reduces principal rather than advancing the next due date. With several debts, the [Debt Payoff Calculator](/finance/debt-payoff-calculator/) compares strategies — clearing the highest-rate balance first usually saves most.
+
+## Reading a lender quote
+
+A quote is only comparable when you can answer five questions from it: What is the APR? What is the total repayable over the full term? Which fees are charged upfront, monthly, and on late or early payment? Is the rate fixed or variable, and if variable, what benchmark moves it? And is insurance or another add-on bundled in, and can it be declined? If a lender will only quote the monthly payment, that is the answer to a different question — affordability this month, not cost over the loan. Run every quote through the [Loan Calculator](/finance/loan-calculator/) with its fees included, then compare total cost of credit side by side.
 
 ## Before you sign
 

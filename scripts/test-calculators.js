@@ -2770,6 +2770,51 @@ async function main() {
       read('src/data/site.json').includes('"/how-we-verify/"')), 'true');
   }
 
+
+  // Last-reviewed honesty + guide differentiation (2026-12-25):
+  // pages substantively changed in PR #65-#80 carry a date at least
+  // as new as the change; untouched pages are never bulk-bumped.
+  {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const calcs = JSON.parse(read('src/data/calculators.json')).calculators;
+    const bySlug = Object.fromEntries(calcs.map((c) => [c.slug, c]));
+    const minDate = {
+      'emi-calculator': '2026-12-24', 'loan-calculator': '2026-12-24',
+      'mortgage-calculator': '2026-12-24', 'bmi-calculator': '2026-12-24',
+      'percentage-calculator': '2026-12-24', 'compound-interest-calculator': '2026-12-24',
+      'discount-calculator': '2026-12-24', 'gpa-calculator': '2026-12-24',
+      'date-calculator': '2026-12-24', 'zakat-calculator': '2026-12-25',
+      'income-tax-calculator': '2026-12-25', 'concrete-calculator': '2026-12-25',
+      'rent-vs-buy-calculator': '2026-12-25'
+    };
+    Object.entries(minDate).forEach(([slug, min]) => {
+      check('last-reviewed', `${slug} reviewed >= ${min}`, String(
+        bySlug[slug] && bySlug[slug].lastReviewed >= min), 'true');
+    });
+    const posts = JSON.parse(read('src/data/blog.json')).posts;
+    const postBySlug = Object.fromEntries(posts.map((x) => [x.slug, x]));
+    ['emi-explained', 'how-loan-payments-work', 'bmi-chart-healthy-weight-range',
+     'bmi-and-healthy-weight-explained'].forEach((slug) => {
+      check('last-reviewed', `${slug} guide reviewed >= 2026-12-25`, String(
+        postBySlug[slug] && postBySlug[slug].lastReviewed >= '2026-12-25'), 'true');
+    });
+    // Differentiation: EMI guide owns formula/prepayment with its own
+    // example; loan guide owns APR/fees/total cost. No shared example.
+    const emiGuide = read('src/content/blog/emi-explained.md');
+    const loanGuide = read('src/content/blog/how-loan-payments-work.md');
+    check('guides', 'EMI guide example is $12,000 at 9% = $298.62', String(
+      emiGuide.includes('$298.62') && emiGuide.includes('$2,334') &&
+      !emiGuide.includes('$543.56')), 'true');
+    check('guides', 'loan guide owns APR fee ladder', String(
+      loanGuide.includes('11.88%') && loanGuide.includes('True cost of credit') &&
+      loanGuide.includes('/guides/emi-explained/')), 'true');
+    const bmiChart = read('src/content/blog/bmi-chart-healthy-weight-range.md');
+    const bmiExplained = read('src/content/blog/bmi-and-healthy-weight-explained.md');
+    check('guides', 'BMI guides cross-link with intent labels', String(
+      bmiChart.includes('/guides/bmi-and-healthy-weight-explained/') &&
+      bmiExplained.includes('See the height chart')), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

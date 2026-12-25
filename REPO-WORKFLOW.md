@@ -157,3 +157,19 @@ what is live:
   build + validate + test green.
 - Deletions and binaries need a real git/API/UI path — snapshot-push
   silently cannot do them.
+
+## Release checklist: last-reviewed dates
+
+`lastReviewed` (calculators.json / blog.json / legal frontmatter) drives both
+the visible "Last reviewed" trust date and the sitemap `lastmod`. It must stay
+honest in both directions:
+
+- Bump `lastReviewed` to the ship date for every page whose content or
+  features substantively changed in the PR (new sections, corrected figures,
+  new tool features on that page).
+- Never bulk-bump untouched pages, and never stagger dates artificially —
+  Google discounts `lastmod` it cannot trust.
+- Template-only changes (trust block, print button) do not by themselves
+  require a bump; page-specific feature/content changes do.
+- The accuracy suite guards minimum dates for pages changed in PR #65–#80;
+  extend that guard when a later batch changes more pages.

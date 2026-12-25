@@ -334,7 +334,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-25",
       "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples.",
       "nextSteps": [
         {
@@ -382,7 +382,7 @@
         "mortgage-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "How much interest in total, with extra payments?",
@@ -434,7 +434,7 @@
         "emi-calculator",
         "mortgage-calculator"
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What would the EMI be on this loan?",
@@ -487,7 +487,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "Will this be enough for retirement?",
@@ -539,7 +539,7 @@
         "simple-interest-calculator",
         "solar-savings-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "How fast does that money grow?",
@@ -615,7 +615,7 @@
         "refinance-calculator",
         "emi-calculator"
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What if you pay extra each month?",
@@ -837,7 +837,7 @@
         "percentage-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "How much tax comes off that pay?",
@@ -883,7 +883,7 @@
         "zakat-calculator",
         "retirement-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-25"
     },
     {
       "slug": "inflation-calculator",
@@ -928,7 +928,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "How does compound growth get you there?",
@@ -979,7 +979,7 @@
         "emi-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What would a consolidation loan cost?",
@@ -1081,7 +1081,7 @@
         "ideal-weight-calculator",
         "body-fat-calculator"
       ],
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What is a healthy weight for your height?",
@@ -1132,7 +1132,7 @@
         "bmr-calculator",
         "water-intake-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "Split those calories into macros",
@@ -1419,7 +1419,7 @@
         "discount-calculator",
         "fraction-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What is that as a discount?",
@@ -1630,7 +1630,7 @@
         "percentage-calculator",
         "standard-deviation-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What is that as a percentage?",
@@ -1743,7 +1743,7 @@
         "age-calculator",
         "working-days-calculator"
       ],
-      "lastReviewed": "2026-12-22",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "How many working days is that?",
@@ -1935,7 +1935,7 @@
         "tip-calculator",
         "gst-vat-calculator"
       ],
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-24",
       "nextSteps": [
         {
           "q": "What percentage are you really saving?",
@@ -2124,7 +2124,7 @@
         "triangle-calculator",
         "solar-savings-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-25"
     },
     {
       "slug": "ohms-law-calculator",
