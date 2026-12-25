@@ -1,13 +1,13 @@
 ---
 slug: zakat-calculator
 silo: finance
-title: "Zakat Calculator — Nisab, Gold, Silver & Cash"
+title: "Zakat Calculator 2026 — Nisab, Gold, Silver, Salary & Cash"
 shortTitle: "Zakat Calculator"
-h1: "Zakat Calculator — Nisab, Gold, Silver & Cash"
-metaDescription: "Calculate 2.5% annual Zakat on cash, gold, silver, and investments using your local per-gram gold (87.48g) or silver (612.36g) Nisab thresholds."
+h1: "Zakat Calculator 2026 — Nisab, Gold, Silver, Salary & Cash"
+metaDescription: "Zakat calculator for 2026: work out 2.5% Zakat on cash, savings, salary, gold and silver against the gold (87.48g) or silver (612.36g) Nisab, with live spot rates."
 answerBox: "Zakat is 2.5% (1/40th) of net zakatable wealth held for one full lunar year (Hawl) once it meets or exceeds the Nisab threshold—87.48 grams of pure gold or 612.36 grams of pure silver."
-lastReviewed: "2026-12-20"
-keywords: ["zakat calculator", "zakat nisab calculator", "gold silver nisab", "2.5 percent zakat", "zakat on cash and gold"]
+lastReviewed: "2026-12-25"
+keywords: ["zakat calculator", "zakat calculator 2026", "how to calculate zakat", "zakat on gold", "zakat on money", "zakat on salary", "zakat on savings", "nisab calculator"]
 ui: |
   <form class="calc-form" id="zakatForm" onsubmit="return false;">
     <div class="calc-split">
@@ -158,6 +158,14 @@ faqs:
     a: "Trade goods held for sale are valued at their current market (selling) value on the Zakat date, added to cash and receivables, and debts currently due are deducted. If the net reaches the Nisab, 2.5% is due on the total."
   - q: "Can I pay Zakat in instalments or in advance?"
     a: "Many scholars permit paying Zakat in advance or in instalments during the year, provided the full amount due is paid by the end of the Hawl and the intention is made. Practices differ, so follow the guidance you trust."
+  - q: "How much is the Nisab in 2026?"
+    a: "There is no single fixed cash Nisab for 2026, because the Nisab is a weight of metal: 87.48g of gold or 612.36g of silver, priced on the day you calculate. As a dated snapshot, at the USD spot rates on 25 December 2026 (gold $3,638.10 and silver $42.75 per troy ounce via Gold-API.com) the silver Nisab was about $841.65 and the gold Nisab about $10,232.33. Use the live rate loaded in the calculator, or your local per-gram rate, for your own date and currency."
+  - q: "Is Zakat due on salary?"
+    a: "Salary itself is not taxed monthly for Zakat. What counts is the money you still hold on your Zakat date: if your total net zakatable wealth (saved salary, cash, gold and other assets minus due debts) is at or above the Nisab and has been for a lunar year, 2.5% is due on that total. For example, net savings of 600,000 on your Zakat date owe 15,000, whether the money came from salary or elsewhere. Some people instead pay 2.5% of each salary payment as an advance; practices differ, so follow the guidance you trust."
+  - q: "How do I calculate Zakat on savings and cash in the bank?"
+    a: "Add cash at home, bank and savings-account balances, and money owed to you that you expect to recover, then deduct debts currently due. If the net is at or above the Nisab, Zakat is 2.5% of the whole net amount: net savings of 300,000 owe 7,500, and 1,000,000 owes 25,000. Profit or interest credited to the account is part of the balance on your Zakat date; how interest itself should be treated is a question for a qualified scholar."
+  - q: "How is Zakat calculated on gold jewellery, tolas and karats?"
+    a: "Value the pure-gold content at today's rate. One tola is 11.6638 grams, so the gold Nisab of 87.48g is 7.5 tolas, and the silver Nisab of 612.36g is 52.5 tolas. For karats, multiply the weight by karat/24: 20g of 22K gold contains 18.333g of pure gold. At an example 24K rate of PKR 33,285/g that is PKR 610,225, and 2.5% of it is PKR 15,255.62 if your total net wealth reaches the Nisab. Whether personal-use jewellery is zakatable differs between schools; include it according to the guidance you follow."
 ---
 
 ## How Zakat Is Calculated
@@ -235,6 +243,56 @@ The last column assumes the silver Nisab and no other zakatable wealth: 500 g of
 ## Hawl: The One-Lunar-Year Rule
 
 Zakat is assessed once per Hawl — one complete Islamic lunar year of about 354 days — on wealth that has remained at or above the Nisab. Many people fix a personal Zakat date, often in Ramadan, and value everything they own on that same date each year; income received during the year is then simply included in the balance on that date rather than tracked coin by coin. If wealth dips below the Nisab mid-year, schools differ on whether the Hawl restarts, so treat the calculator's snapshot as the amount due on your chosen date and confirm edge cases with a qualified scholar. Planning the payment alongside other annual obligations is easier with the [Savings Goal Calculator](/finance/savings-goal-calculator/), and if you hold wealth in several currencies, convert each balance at the day's rate before totalling — the [Currency Converter](/finance/currency-converter/) handles the arithmetic with a rate you enter.
+
+## Zakat in 2026: What the Nisab Is Worth
+
+Searches for a "2026 Zakat calculator" usually mean one thing: *what is the Nisab in money right now?* The honest answer is that the Nisab is a weight, not a fixed cash figure — 87.48g of gold or 612.36g of silver — so its cash value moves with metal prices and differs by currency. Any page quoting one fixed 2026 Nisab amount without a date and a rate is quoting a stale number.
+
+As a dated snapshot, at the USD spot prices on **25 December 2026** (gold $3,638.10 and silver $42.75 per troy ounce, via Gold-API.com; one troy ounce is 31.1035g):
+
+| Standard | Nisab weight | Spot rate (25 Dec 2026) | Nisab in USD | Zakat due exactly at Nisab |
+| --- | ---: | ---: | ---: | ---: |
+| Silver | 612.36 g | $1.37444/g | $841.65 | $21.04 |
+| Gold | 87.48 g | $116.96763/g | $10,232.33 | $255.81 |
+
+These are wholesale spot values before dealer premiums, shown to fix the scale — for your own calculation use the live rate the calculator loads, or better, your local market's per-gram rate in your own currency on your Zakat date. The method is identical in every currency: Nisab weight × your per-gram rate. That is also how the PKR example above works (612.36 × PKR 409 = PKR 250,455.24 at the example rate dated 20 December 2026), and the same arithmetic serves GBP, EUR, AED, SAR, INR or any other currency once you enter its per-gram rate — no separate country page is needed, because only the rate changes.
+
+Timing note: many people fix their Zakat date in Ramadan. Ramadan 2026 fell in February–March 2026; the next Ramadan is expected in February 2027, subject to moon sighting. Your obligation runs on your own Hawl date, not the calendar year, so a December calculation like this snapshot is for planning or for a Hawl ending now.
+
+## Zakat on Salary, Savings and Money in the Bank
+
+Zakat is not a monthly tax on salary. It is assessed on the wealth you **hold** on your Zakat date, after a full lunar year at or above the Nisab. Saved salary, cash at home, bank and savings-account balances, and recoverable money owed to you all count together; debts currently due come off. The source of the money does not change the rate:
+
+| Net zakatable wealth on your Zakat date | Zakat due (2.5%) |
+| ---: | ---: |
+| 250,455.24 (exactly the example silver Nisab above) | 6,261.38 |
+| 300,000 | 7,500 |
+| 600,000 | 15,000 |
+| 1,000,000 | 25,000 |
+
+So if you saved from salary through the year and hold net savings of 600,000 on your Zakat date, the Zakat is 15,000 — the same as if the 600,000 came from a business or a gift held for the year. Two practical points follow. First, money received during the year does not need its own separate anniversary under the common fixed-date method: it is simply part of the balance on your date. Second, if paying in one amount is difficult, many scholars permit advance or instalment payments during the year provided the full amount is paid by the end of the Hawl — 15,000 spread over twelve months is 1,250 a month — but practices differ, so confirm with the scholar you follow. Profit credited to a savings account is part of the balance on the date; the separate question of how interest income itself should be treated needs qualified guidance.
+
+For the step-by-step method with each asset type, see [How to Calculate Zakat on Cash, Gold, Silver & Investments](/guides/zakat-calculation-complete-guide/); to plan saving the amount through the year, the [Savings Goal Calculator](/finance/savings-goal-calculator/) works backwards from a target.
+
+## Zakat on Gold: Tolas, Troy Ounces and Karats
+
+Gold is quoted in different units in different markets, and mixing them up moves the Nisab by large factors. The conversions that matter:
+
+| Unit | Grams | Gold Nisab (87.48g) | Silver Nisab (612.36g) |
+| --- | ---: | ---: | ---: |
+| 1 tola | 11.6638 g | 7.5 tolas | 52.5 tolas |
+| 1 troy ounce | 31.1035 g | 2.81 troy oz | 19.69 troy oz |
+
+Purity matters as much as weight. Karat is parts of pure gold out of 24, so pure-gold weight = total weight × karat/24. For a 20g piece at the example 24K rate of PKR 33,285/g used above:
+
+| 20g piece | Pure gold content | Value at example rate | 2.5% of that value |
+| --- | ---: | ---: | ---: |
+| 24K | 20.000 g | PKR 665,700 | PKR 16,642.50 |
+| 22K | 18.333 g | PKR 610,225 | PKR 15,255.62 |
+| 21K | 17.500 g | PKR 582,487.50 | PKR 14,562.19 |
+| 18K | 15.000 g | PKR 499,275 | PKR 12,481.88 |
+
+The last column is what that piece contributes **if** your total net wealth reaches the Nisab; below the Nisab nothing is due on any single item. Whether gold jewellery worn for personal use is zakatable at all differs between schools of jurisprudence — some exempt it, others zakat it like bullion — so include or exclude it according to the guidance you follow, and value it by pure-gold content rather than the jeweller's invoice total, which includes making charges and tax. The [Unit Converter](/everyday/unit-converter/) converts tolas, ounces and grams if your scale reports a different unit.
 
 ## Important Limitations & Guidance
 

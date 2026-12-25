@@ -317,15 +317,18 @@
       "published": true,
       "featured": true,
       "icon": "\ud83d\udd4c",
-      "title": "Zakat Calculator \u2014 Nisab, Gold, Silver & Cash",
+      "title": "Zakat Calculator 2026 \u2014 Nisab, Gold, Silver, Salary & Cash",
       "shortTitle": "Zakat Calculator",
-      "metaDescription": "Free Zakat calculator: check 2.5% Zakat on cash, gold, silver and investments against the silver Nisab (612.36g) or gold Nisab (87.48g), in your currency.",
+      "metaDescription": "Free Zakat calculator for 2026: 2.5% Zakat on cash, savings, salary, gold and silver against the silver Nisab (612.36g) or gold Nisab (87.48g), in your currency, with live spot rates.",
       "keywords": [
         "zakat calculator",
-        "nisab calculator",
+        "zakat calculator 2026",
+        "how to calculate zakat",
         "zakat on gold",
-        "zakat on cash",
-        "2.5 percent zakat"
+        "zakat on money",
+        "zakat on salary",
+        "zakat on savings",
+        "nisab calculator"
       ],
       "answerSummary": "Zakat is 2.5% of net eligible wealth at or above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver \u2014 multiply by the per-gram rate (live spot loaded in the calculator where available, or your local rate) to get the threshold in your currency.",
       "dataDependencies": [],

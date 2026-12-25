@@ -2813,6 +2813,27 @@ async function main() {
     check('guides', 'BMI guides cross-link with intent labels', String(
       bmiChart.includes('/guides/bmi-and-healthy-weight-explained/') &&
       bmiExplained.includes('See the height chart')), 'true');
+    // Zakat deepening (2026-12-25): pin the computed content numbers.
+    // USD spot snapshot 25 Dec 2026: silver 612.36 x $1.37444 = $841.65,
+    // gold 87.48 x $116.96763 = $10,232.33; karat table at PKR 33,285/g:
+    // 20g 22K = 18.333g pure = PKR 610,225, 2.5% = PKR 15,255.62.
+    check('last-reviewed', 'zakat guide reviewed >= 2026-12-25', String(
+      postBySlug['zakat-calculation-complete-guide'] &&
+      postBySlug['zakat-calculation-complete-guide'].lastReviewed >= '2026-12-25'), 'true');
+    const zakatPage = read('src/content/calculators/zakat-calculator.md');
+    check('zakat', '2026 nisab snapshot numbers', String(
+      zakatPage.includes('$841.65') && zakatPage.includes('$10,232.33') &&
+      zakatPage.includes('25 December 2026')), 'true');
+    check('zakat', 'karat/tola table numbers', String(
+      zakatPage.includes('PKR 610,225') && zakatPage.includes('PKR 15,255.62') &&
+      zakatPage.includes('7.5 tolas') && zakatPage.includes('52.5 tolas')), 'true');
+    check('zakat', 'salary/savings examples', String(
+      zakatPage.includes('600,000') && zakatPage.includes('15,000') &&
+      zakatPage.includes('1,250 a month')), 'true');
+    const zakatGuide = read('src/content/blog/zakat-calculation-complete-guide.md');
+    check('zakat', 'guide salary pattern + attribution', String(
+      zakatGuide.includes('630,000') && zakatGuide.includes('Standard No. 35') &&
+      !zakatGuide.includes('Most scholars recommend')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

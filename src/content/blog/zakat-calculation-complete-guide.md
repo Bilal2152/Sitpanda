@@ -6,7 +6,11 @@ faqs:
   - q: "What happens if my savings are below the Nisab threshold?"
     a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (0 due). For example, at an example silver rate of 409 per gram the silver Nisab is 250,455.24, so someone with savings of 100,000 owes zero Zakat — Zakat becomes due at or above 250,455.24, and 250,455 exactly is still just below Nisab. Replace the example rate with your local rate for your own threshold."
   - q: "Should I use the silver Nisab or gold Nisab for cash savings?"
-    a: "Most scholars recommend using the silver Nisab (612.36g) when calculating Zakat on cash and mixed assets, because its lower threshold ensures more eligible wealth is shared with those in need."
+    a: "Many contemporary scholars and Zakat bodies recommend the silver Nisab (612.36g) for cash and mixed assets, because its lower threshold means more eligible wealth is shared with those in need — AAOIFI Shari'ah Standard No. 35 (Zakah) is the institutional reference, and the Zakat Foundation of America gives the same silver-standard guidance for cash. Schools differ, so follow the scholar or school you trust."
+  - q: "How do I calculate Zakat on salary and savings?"
+    a: "Zakat is assessed on what you hold on your Zakat date, not taxed monthly on salary. Add saved salary, cash, bank balances, gold and other zakatable assets, deduct debts currently due, and if the net is at or above the Nisab after a full lunar year, pay 2.5% of the whole net: net savings of 600,000 owe 15,000. Money received during the year is simply part of the balance on your date under the common fixed-date method."
+  - q: "What is the Nisab amount in 2026?"
+    a: "The Nisab is a weight — 87.48g of gold or 612.36g of silver — so its cash value depends on the metal price and currency on your calculation date; there is no single fixed 2026 amount. At the USD spot rates on 25 December 2026 (gold $3,638.10, silver $42.75 per troy ounce via Gold-API.com) the silver Nisab was about $841.65 and the gold Nisab about $10,232.33. Multiply the weight by your local per-gram rate for your own figure."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
     a: "No. Personal residences, everyday clothing, household appliances, and vehicles used for personal transport are exempt from Zakat unless held specifically for commercial resale."
 ---
@@ -31,7 +35,7 @@ Using **example rates** — gold 33,285 per gram and silver 409 per gram, in cur
 | Silver | 612.36 g | 409/g | **250,455.24** |
 | Gold | 87.48 g | 33,285/g | **2,911,771.80** |
 
-The gap between the two is large, which is why the choice of standard matters. For cash and mixed assets, most scholars recommend the **silver Nisab**, because its lower threshold means Zakat is paid by more people and reaches more of those in need. Whichever standard you follow, use the rate on your Zakat due date rather than a remembered figure from months earlier — the calculator loads the live spot rate where available and lets you overwrite it with today's local rate before you pay.
+The gap between the two is large, which is why the choice of standard matters. For cash and mixed assets, many contemporary scholars and Zakat bodies apply the **silver Nisab** (AAOIFI Shari'ah Standard No. 35 (Zakah) is the institutional reference; the Zakat Foundation of America gives the same guidance for cash), because its lower threshold means Zakat is paid by more people and reaches more of those in need. Schools differ, so follow the guidance you trust. Whichever standard you follow, use the rate on your Zakat due date rather than a remembered figure from months earlier — the calculator loads the live spot rate where available and lets you overwrite it with today's local rate before you pay.
 
 ## Step 2: Add up your zakatable assets
 
@@ -76,6 +80,17 @@ Now suppose you hold cash and bank savings of **450,000**, gold jewellery worth 
 
 And the opposite case: if your net wealth were **100,000** at the same example silver rate, it would fall below the 250,455.24 Nisab and **0** Zakat would be due, however long you had held it.
 
+## Zakat on salary and savings: a worked pattern
+
+The most common question behind "how to calculate Zakat" is about salary. Zakat is not deducted from each pay cheque; it is assessed once a year on the wealth you hold on your Zakat date. Suppose you save from salary through the year and, on that date, hold bank savings of **520,000**, cash at home of **30,000**, and gold worth **80,000**, with a credit-card balance of **30,000** due now:
+
+1. **Total zakatable assets:** 520,000 + 30,000 + 80,000 = 630,000
+2. **Net zakatable wealth:** 630,000 − 30,000 = **600,000**
+3. **Compare with Nisab:** 600,000 ≥ 250,455.24 (the example silver Nisab above), so Zakat is obligatory.
+4. **Zakat due:** 600,000 × 2.5% = **15,000**
+
+Under the common fixed-date method, salary received during the year does not need its own anniversary — it is part of the balance on your date. If paying 15,000 at once is difficult, many scholars permit advance or monthly instalments during the year (15,000 ÷ 12 = 1,250 a month) provided the full amount is paid by the end of the Hawl; practices differ, so confirm with the scholar you follow. The [Zakat Calculator](/finance/zakat-calculator/) runs this exact pattern with live metal rates and your currency, and its 2026 Nisab snapshot shows what the threshold was worth in USD on 25 December 2026.
+
 ## The Hawl: one full lunar year
 
 Zakat is not triggered the moment your balance crosses the Nisab. The wealth must remain at or above the threshold across one complete Hijri year (*Hawl*, 354 days). Many people fix a personal Zakat date — often in Ramadan — and calculate on whatever they hold that day each year, which keeps the cycle consistent. Temporary dips below the Nisab during the year may reset the lunar cycle depending on your school of jurisprudence (*fiqh*), so if your balance fluctuates around the threshold, that detail is worth checking with a qualified scholar rather than assuming either way.
@@ -90,9 +105,9 @@ Zakat is not triggered the moment your balance crosses the Nisab. The wealth mus
 
 ## Sources, limits, and your own calculation
 
-The Nisab weights (87.48g gold, 612.36g silver) and the 2.5% rate are the standard benchmarks recorded in SitPanda's Zakat dataset, and the cash thresholds in this guide use **example rates** (gold PKR 33,285/g, silver PKR 409/g — the calculator itself loads live spot rates where available and pre-selects your currency from your browser region), reviewed 20 December 2026. They are illustrations of the arithmetic, not live prices — replace them with today's local market rate before paying. For complex cases — business inventory valuation, agricultural produce (*Ushr*), or retirement and provident fund rules — consult a qualified Islamic scholar. When you are ready to run your own figures, the [Zakat Calculator](/finance/zakat-calculator/) applies exactly the steps above; if you are also comparing borrowing costs, our [EMI vs flat interest rate guide](/guides/emi-vs-flat-interest-rate/) explains why two loans quoted at the same percentage can cost very different amounts, and the [Compound Interest Calculator](/finance/compound-interest-calculator/) models how savings you keep can grow over time.
+The Nisab weights (87.48g gold, 612.36g silver) and the 2.5% rate are the standard benchmarks recorded in SitPanda's Zakat dataset, and the cash thresholds in this guide use **example rates** (gold PKR 33,285/g, silver PKR 409/g — the calculator itself loads live spot rates where available and pre-selects your currency from your browser region), reviewed 25 December 2026. They are illustrations of the arithmetic, not live prices — replace them with today's local market rate before paying. For complex cases — business inventory valuation, agricultural produce (*Ushr*), or retirement and provident fund rules — consult a qualified Islamic scholar. When you are ready to run your own figures, the [Zakat Calculator](/finance/zakat-calculator/) applies exactly the steps above; if you are also comparing borrowing costs, our [EMI vs flat interest rate guide](/guides/emi-vs-flat-interest-rate/) explains why two loans quoted at the same percentage can cost very different amounts, and the [Compound Interest Calculator](/finance/compound-interest-calculator/) models how savings you keep can grow over time.
 
 **Linked sources:**
 
-- [AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions)](https://aaoifi.com/) — Shari'ah standards body whose Zakat standard covers Nisab and zakatable assets.
+- [AAOIFI Shari'ah Standards (1–61), including Standard No. 35 (Zakah)](https://aaoifi.com/announcement/draft-english-translation-of-aaoifi-shariah-standards-1-61/?lang=en) — AAOIFI's Zakah standard covers Nisab and zakatable assets; AAOIFI describes this English translation as a draft, with the Arabic text official.
 - [Zakat Foundation of America](https://www.zakat.org/) — Zakat guidance on the 2.5% rate, Nisab thresholds and Hawl.
