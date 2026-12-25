@@ -9,7 +9,7 @@ SitPanda's first rule is simple: **a calculator that gives a wrong value is wors
 
 ## The count, honestly stated
 
-As of 25 December 2026, SitPanda's automated test suite contains **1,544 known-answer checks** across all 61 published calculators, and every one of them must pass before a change is published. The public claim is worded as a floor — "1,400+" — because the suite grows whenever a calculator is added or changed, and a floor can never overstate the count. An automated guard also fails the build if the suite ever drops to or below the claimed floor.
+As of 26 December 2026, SitPanda's automated test suite contains **1,662 known-answer checks** across all 62 published calculators, and every one of them must pass before a change is published. The public claim is worded as a floor — "1,400+" — because the suite grows whenever a calculator is added or changed, and a floor can never overstate the count. An automated guard also fails the build if the suite ever drops to or below the claimed floor.
 
 ## What a known-answer check is
 

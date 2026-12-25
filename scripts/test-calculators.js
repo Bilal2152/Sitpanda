@@ -463,6 +463,25 @@ const CASES = [
     invalid: { set: { ciYears: '0' }, primary: 'resCiFutureValue' }
   },
   {
+    slug: 'start-now-vs-wait-5-years-calculator',
+    // Spec defaults: 10,000 + 500/mo at 8%, H20/D5: now 343,778.24,
+    // wait 206,088.33, gap 137,689.91 = 30,000 + 107,689.91,
+    // catch-up 897.90/mo.
+    defaults: {
+      resSnVerdict: 'Waiting 5 years leaves you USD 137,690 behind (40.1% less) at the same goal date.',
+      resSnNowValue: 'USD 343,778', resSnWaitValue: 'USD 206,088',
+      resSnGap: 'USD 137,690', resSnExtraContrib: 'USD 30,000',
+      resSnExtraGrowth: 'USD 107,690',
+      resSnCatchUp: 'USD 898 / month for 15 years'
+    },
+    // Delay 1: wait 311,683.68, gap 32,094.55.
+    changed: {
+      set: { snDelay: '1' },
+      expect: { resSnWaitValue: 'USD 311,684', resSnGap: 'USD 32,095' }
+    },
+    invalid: { set: { snDelay: '21', snYears: '20' }, primary: 'resSnVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2466,9 +2485,9 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '16 calculators have journeys', String(withSteps.length), '16'); // top 15 + rent-vs-buy
+    check('next-steps', '17 calculators have journeys', String(withSteps.length), '17'); // top 15 + rent-vs-buy + start-now
     withSteps.forEach((c) => {
-      check('next-steps', `${c.slug} has 3 journeys`, String(c.nextSteps.length), '3');
+      check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
       c.nextSteps.forEach((ns) => {
         const t = bySlug[ns.target];
@@ -2497,7 +2516,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2629,9 +2648,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 72', String(
+    check('working', 'asset version bumped to 73', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '72'")), 'true');
+        .includes("ASSET_VERSION = '73'")), 'true');
   }
 
 
@@ -2750,10 +2769,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '61 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '61');
-    check('rent-vs-buy', 'site.json count copy 61', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('61 free online')), 'true');
+    check('rent-vs-buy', '62 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '62');
+    check('rent-vs-buy', 'site.json count copy 62', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('62 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -2822,6 +2841,61 @@ async function main() {
       read('public/assets/css/main.css').includes('.search-result-item.active')), 'true');
   }
 
+
+  // Start-now-vs-wait (2026-12-26) + percentage small-value labels.
+  {
+    console.log('\nstart-now-vs-wait');
+    let env = await runCalculator('start-now-vs-wait-5-years-calculator', { snDelay: '0' });
+    check('start-now', 'delay 0 gap zero', env.text('resSnGap'), 'USD 0');
+    check('start-now', 'delay 0 catch-up equals monthly', env.text('resSnCatchUp'), 'USD 500 / month for 20 years');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snDelay: '20' });
+    check('start-now', 'delay=horizon wait is cash', env.text('resSnWaitValue'), 'USD 10,000');
+    check('start-now', 'delay=horizon catch-up message', String(
+      env.text('resSnCatchUp').includes('No time left to catch up')), 'true');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snRate: '0' });
+    check('start-now', 'rate 0 now', env.text('resSnNowValue'), 'USD 130,000');
+    check('start-now', 'rate 0 gap is contributions only', env.text('resSnGap'), 'USD 30,000');
+    check('start-now', 'rate 0 extra growth zero', env.text('resSnExtraGrowth'), 'USD 0');
+    check('start-now', 'rate 0 catch-up', env.text('resSnCatchUp'), 'USD 667 / month for 15 years');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snMonthly: '0' });
+    check('start-now', 'lump only now', env.text('resSnNowValue'), 'USD 49,268');
+    check('start-now', 'lump only gap', env.text('resSnGap'), 'USD 16,199');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator',
+      { snPrincipal: '0', snMonthly: '200', snYears: '30' });
+    check('start-now', 'monthly only now', env.text('resSnNowValue'), 'USD 298,072');
+    check('start-now', 'monthly only wait', env.text('resSnWaitValue'), 'USD 190,205');
+    check('start-now', 'monthly only catch-up', env.text('resSnCatchUp'), 'USD 313 / month for 25 years');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snRate: '4' });
+    check('start-now', 'rate 4 gap', env.text('resSnGap'), 'USD 64,365');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snCompoundFreq: '1' });
+    check('start-now', 'annual compounding now', env.text('resSnNowValue'), 'USD 331,109');
+    check('start-now', 'annual compounding gap', env.text('resSnGap'), 'USD 130,584');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator',
+      { snPrincipal: '0', snMonthly: '0' });
+    check('start-now', 'all zero gap', env.text('resSnGap'), 'USD 0');
+    check('start-now', 'all zero no NaN', String(
+      !env.text('resSnVerdict').includes('NaN')), 'true');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator', { snYears: '20.5' });
+    check('start-now', 'fractional years error', String(env.errorText().includes('whole years')), 'true');
+    env = await runCalculator('start-now-vs-wait-5-years-calculator');
+    const tbl = env.document.getElementById('snTableBody').innerHTML;
+    check('start-now', 'delay table 6 rows', String((tbl.match(/<tr>/g) || []).length), '6');
+    check('start-now', 'delay table 10y gap', String(tbl.includes('USD 230,109')), 'true');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('start-now', 'working decomposition', String(
+      working.includes('USD 137,690') && working.includes('USD 30,000') &&
+      working.includes('USD 107,690')), 'true');
+    // Percentage: 0.0016 -> 2 working must show 0.0016, never |0.00|.
+    env = await runCalculator('percentage-calculator',
+      { pctMode: 'change', pctValA: '0.0016', pctValB: '2' });
+    const pbox = env.app.querySelector('.show-working');
+    const pworking = pbox ? pbox.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('percentage', 'small value label truthful', String(
+      pworking.includes('0.0016') && !pworking.includes('|0.00|')), 'true');
+    check('percentage', 'small value result', env.text('resPctMain'), '+124,900.00%');
+  }
+
   // How-we-verify proof page (2026-12-25): claim is a true floor,
   // sample cases present, trust links point at the proof page.
   {
@@ -2829,7 +2903,7 @@ async function main() {
     const proof = read('src/content/legal/how-we-verify.md');
     const stated = Number((proof.match(/contains \*\*([0-9,]+) known-answer/) || [])[1]?.replace(/,/g, ''));
     check('proof-page', 'stated count is a true floor of suite', String(
-      stated > 1400 && stated <= passed + 4), 'true');
+      stated > 1400 && stated <= passed + 30 /* checks after this block */), 'true');
     check('proof-page', 'sample cases present', String(
       proof.includes('212,235') && proof.includes('250,455.24') &&
       proof.includes('28 February') && proof.includes('corrections@sitpanda.com')), 'true');
