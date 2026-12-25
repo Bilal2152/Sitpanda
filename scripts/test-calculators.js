@@ -34,8 +34,16 @@ class El {
     this.tagName = (tagName || 'div').toUpperCase();
     this.id = id || '';
     this.value = '';
-    this.textContent = '';
-    this.innerHTML = '';
+    this._textContent = '';
+    this._innerHTML = '';
+    Object.defineProperty(this, 'textContent', {
+      get() { return this._textContent; },
+      set(v) { this._textContent = v == null ? '' : String(v); this.children = []; }
+    });
+    Object.defineProperty(this, 'innerHTML', {
+      get() { return this._innerHTML; },
+      set(v) { this._innerHTML = v == null ? '' : String(v); this.children = []; }
+    });
     this.className = '';
     this.type = '';
     this.min = '';
@@ -2595,6 +2603,21 @@ async function main() {
     // Blank-on-error: invalid BMI weight hides working entirely.
     const bad = await runCalculator('bmi-calculator', { bmiWeightKg: '5' });
     check('working', 'invalid input hides working', String(workingText(bad) === ''), 'true');
+    // Regression (Indie Hackers @dickenslabs, 2026-12-25): recalculating
+    // must REPLACE working steps, not append. list.children = [] is a
+    // no-op in real browsers (read-only HTMLCollection), so stale steps
+    // accumulated beside the correct result. Change 2 -> 3 = +50.00%.
+    {
+      const env = await runCalculator('percentage-calculator',
+        { pctMode: 'change', pctValA: '0.0016', pctValB: '2' });
+      env.drive({ pctValA: '2', pctValB: '3' });
+      const box = env.app.querySelector('.show-working');
+      const steps = box ? box.querySelector('.show-working-steps').children : [];
+      check('working', 'recalculate keeps exact step count', String(steps.length), '2');
+      check('working', 'recalculate shows only latest steps', String(
+        workingText(env).includes('+50.00%') &&
+        !workingText(env).includes('124,900')), 'true');
+    }
     // All 10 wire showWorking; core hides it in showError.
     const top10 = ['mortgage', 'loan', 'emi', 'bmi', 'percentage',
       'compound-interest', 'zakat', 'discount', 'gpa', 'date'];
@@ -2606,9 +2629,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 70', String(
+    check('working', 'asset version bumped to 71', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '70'")), 'true');
+        .includes("ASSET_VERSION = '71'")), 'true');
   }
 
 

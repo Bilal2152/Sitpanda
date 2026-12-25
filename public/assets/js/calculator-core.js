@@ -165,7 +165,7 @@ window.SitPandaCalc = {
     }
     const list = box.querySelector('.show-working-steps');
     if (list) {
-      list.children = [];
+      list.textContent = ''; // children is read-only in browsers; this clears prior steps
       lines.forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
