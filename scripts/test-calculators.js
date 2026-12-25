@@ -2727,6 +2727,25 @@ async function main() {
       concrete.includes('60 lb / 27 kg')), 'true');
   }
 
+  // How-we-verify proof page (2026-12-25): claim is a true floor,
+  // sample cases present, trust links point at the proof page.
+  {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const proof = read('src/content/legal/how-we-verify.md');
+    const stated = Number((proof.match(/contains \*\*([0-9,]+) known-answer/) || [])[1]?.replace(/,/g, ''));
+    check('proof-page', 'stated count is a true floor of suite', String(
+      stated > 1400 && stated <= passed + 4), 'true');
+    check('proof-page', 'sample cases present', String(
+      proof.includes('212,235') && proof.includes('250,455.24') &&
+      proof.includes('28 February') && proof.includes('corrections@sitpanda.com')), 'true');
+    check('proof-page', 'trust links point to proof page', String(
+      read('src/pages/index.html').includes('href="/how-we-verify/"') &&
+      read('src/partials/answer-box.html').includes('href="/how-we-verify/"') &&
+      read('scripts/build.js').includes('href="/how-we-verify/">how we verify')), 'true');
+    check('proof-page', 'footer links proof page', String(
+      read('src/data/site.json').includes('"/how-we-verify/"')), 'true');
+  }
+
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
     console.log('\nFAILURES:');

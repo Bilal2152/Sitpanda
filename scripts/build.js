@@ -266,7 +266,7 @@ function renderTrustBlock({ title, url, category, reviewed, published }) {
     : `Last reviewed ${reviewed}`;
   return `<aside class="trust-block" aria-label="How this page is checked">
         <h2>How this page is checked</h2>
-        <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,400+ known-answer checks before publishing — <a href="/editorial-policy/">how we verify</a>.</p>
+        <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,400+ known-answer checks before publishing — <a href="/how-we-verify/">how we verify</a>.</p>
         <p><strong>Limitations:</strong> ${limitation}</p>
         <p>Found an error or an outdated figure? See our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
         <p class="trust-cite">Cite this page: SitPanda. &ldquo;${escapeHtml(title)}.&rdquo; Last reviewed ${reviewed}. ${escapeHtml(url)}</p>
@@ -1105,7 +1105,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <h2>Why SitPanda exists</h2>
       <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's ${publishedCalcs.length} free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
       <h2>How the numbers are checked</h2>
-      <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,400+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
+      <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,400+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The proof is on the <a href="/how-we-verify/">how-we-verify page</a> and the full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
       <h2>Guides by Bilal Ahmad</h2>
       <ul>
 ${guideList}
