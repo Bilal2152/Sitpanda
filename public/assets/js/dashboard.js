@@ -244,7 +244,12 @@
     });
 
     if (noResults) {
-      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      const showEmpty = visibleCount === 0;
+      noResults.hidden = !showEmpty;
+      noResults.style.display = showEmpty ? 'block' : 'none';
+      noResults.textContent = showEmpty
+        ? 'No calculators found matching your search. Try another keyword or switch category filter!'
+        : '';
     }
   }
 

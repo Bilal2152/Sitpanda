@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '68';
+const ASSET_VERSION = '69';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -621,6 +621,12 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
     footer: footerHtml,
     adHomeTop: getAdHtml('home-top'),
     adHomeBottom: getAdHtml('home-bottom'),
+    countAll: publishedCalcs.length,
+    countFinance: publishedCalcs.filter((c) => c.silo === 'finance').length,
+    countEveryday: publishedCalcs.filter((c) => c.silo === 'everyday').length,
+    countHealth: publishedCalcs.filter((c) => c.silo === 'health').length,
+    countMath: publishedCalcs.filter((c) => c.silo === 'math').length,
+    countDate: publishedCalcs.filter((c) => c.silo === 'date').length,
     mostUsedCards: mostUsedCardsHtml,
     siloSections: siloSectionsHtml,
     homeGuides: homeGuidesHtml,

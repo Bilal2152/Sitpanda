@@ -43,8 +43,8 @@ Find your country's current income-tax thresholds from its official tax authorit
 
 ## Sources
 
-The formulas, thresholds and methods above follow these references:
+Background references only: the prefilled brackets on this page are an illustrative example and do **not** come from these sources or any country's law. Use references like these to find your own official brackets, then enter them above:
 
-- [OECD](https://www.oecd.org/) — comparative tax-policy data, including personal income-tax brackets by country.
-- [Internal Revenue Service (IRS)](https://www.irs.gov/) — U.S. federal tax brackets and filing guidance (example of an official source for your own brackets).
+- [OECD Taxing Wages](https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en.html) — comparative data on how personal income tax and social contributions apply to wages across OECD countries.
+- [IRS — Federal income tax rates and brackets](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets) — an example of an official source: current U.S. federal brackets, if those are the brackets you want to enter.
 

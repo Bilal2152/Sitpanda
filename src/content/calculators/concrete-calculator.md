@@ -5,7 +5,7 @@ faqs:
   - q: "How much concrete for a 5 m by 4 m slab 15 cm thick?"
     a: "5 × 4 × 0.15 = 3.00 cubic metres. With 10% waste allowance, order 3.30 cubic metres, about 116.5 cubic feet."
   - q: "How many bags of concrete is 3.3 cubic metres?"
-    a: "At a typical premix yield of 0.017 cubic metres per bag, 3.3 divided by 0.017 is about 194, so 195 bags rounded up. Check your bag label — yields vary."
+    a: "At a typical premix yield of 0.017 cubic metres per 80 lb / 36 kg bag, 3.3 divided by 0.017 is about 194, so 195 bags rounded up. Check your bag label — yields vary by bag size and mix."
   - q: "How much waste allowance should I add?"
     a: "Around 10% is common for slabs to cover spillage, uneven subgrade and over-excavation. Small, well-formed pours can use 5%; rough ground may need more."
   - q: "When is ready-mix better than bags?"
@@ -26,12 +26,12 @@ Thickness is converted from centimetres to metres before multiplying. Cubic feet
 
 ### Worked Example
 
-A **5 m × 4 m slab, 15 cm thick** is 5 × 4 × 0.15 = **3.00 m³** of concrete. With 10% waste, order **3.30 m³** (about **116.5 ft³**). At a typical premix yield of 0.017 m³ per bag that is 3.30 ÷ 0.017 ≈ 194.1, so buy **195 bags** — a number that usually makes ready-mix delivery the sensible choice for a slab this size. For footings or several pours, calculate each rectangular section separately and add the volumes before applying waste.
+A **5 m × 4 m slab, 15 cm thick** is 5 × 4 × 0.15 = **3.00 m³** of concrete. With 10% waste, order **3.30 m³** (about **116.5 ft³**). At a typical premix yield of 0.017 m³ per 80 lb / 36 kg bag that is 3.30 ÷ 0.017 ≈ 194.1, so buy **195 bags** — a number that usually makes ready-mix delivery the sensible choice for a slab this size. For footings or several pours, calculate each rectangular section separately and add the volumes before applying waste.
 
 ## Assumptions & Limitations
 
 - The slab is assumed rectangular with uniform thickness; slopes, thickened edges, rebar displacement and uneven subgrade change the true volume.
-- Bag yield depends on bag size and mix design — the prefilled 0.017 m³ is an editable assumption, not a universal constant.
+- Bag yield depends on bag size and mix design — the prefilled 0.017 m³ assumes a typical 80 lb / 36 kg premix bag and is an editable assumption, not a universal constant. Smaller bags (for example 60 lb / 27 kg or 40 lb / 18 kg) yield proportionally less; enter the yield printed on your bag.
 - Structural thickness, reinforcement and mix strength are engineering decisions; this calculator only estimates quantity. Related: [Unit Converter](/everyday/unit-converter/), [Triangle Calculator](/math/triangle-calculator/), [Solar Savings Calculator](/everyday/solar-savings-calculator/).
 
 ## Ordering and Pouring Tips

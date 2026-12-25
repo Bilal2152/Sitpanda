@@ -28,22 +28,22 @@
         <!-- Category Filter Pills with Live Counts -->
         <nav class="dash-cat-bar" id="dashCategoryBar" aria-label="Filter tools by category">
           <button type="button" class="cat-chip active" data-filter="all" aria-pressed="true">
-            All <span class="cat-count" id="countAll">0</span>
+            All <span class="cat-count" id="countAll">{{countAll}}</span>
           </button>
           <button type="button" class="cat-chip" data-filter="finance" aria-pressed="false">
-            💰 Finance <span class="cat-count" id="countFinance">0</span>
+            💰 Finance <span class="cat-count" id="countFinance">{{countFinance}}</span>
           </button>
           <button type="button" class="cat-chip" data-filter="everyday" aria-pressed="false">
-            🛠️ Everyday <span class="cat-count" id="countEveryday">0</span>
+            🛠️ Everyday <span class="cat-count" id="countEveryday">{{countEveryday}}</span>
           </button>
           <button type="button" class="cat-chip" data-filter="health" aria-pressed="false">
-            ❤️ Health <span class="cat-count" id="countHealth">0</span>
+            ❤️ Health <span class="cat-count" id="countHealth">{{countHealth}}</span>
           </button>
           <button type="button" class="cat-chip" data-filter="math" aria-pressed="false">
-            🔢 Math <span class="cat-count" id="countMath">0</span>
+            🔢 Math <span class="cat-count" id="countMath">{{countMath}}</span>
           </button>
           <button type="button" class="cat-chip" data-filter="date" aria-pressed="false">
-            📅 Date <span class="cat-count" id="countDate">0</span>
+            📅 Date <span class="cat-count" id="countDate">{{countDate}}</span>
           </button>
         </nav>
 
@@ -100,9 +100,7 @@
 
       {{adHomeTop}}
 
-      <div class="no-results" id="homeNoResults">
-        No calculators found matching your search. Try another keyword or switch category filter!
-      </div>
+      <div class="no-results" id="homeNoResults" hidden></div>
     </div>
 
     <!-- ===== DYNAMIC 4-COLUMN COMPACT SILO SECTIONS ===== -->
