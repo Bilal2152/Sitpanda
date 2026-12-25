@@ -2606,9 +2606,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 68', String(
+    check('working', 'asset version bumped to 69', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '68'")), 'true');
+        .includes("ASSET_VERSION = '69'")), 'true');
   }
 
 
@@ -2687,6 +2687,44 @@ async function main() {
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 online')), 'true');
+  }
+
+  // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
+  // build-time, empty-state text is JS-only, citations deep-linked.
+  {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const indexTpl = read('src/pages/index.html');
+    const buildSrc = read('scripts/build.js');
+    const dashSrc = read('public/assets/js/dashboard.js');
+    check('audit-fix', 'homepage counts are build-time placeholders', String(
+      indexTpl.includes('id="countAll">{{countAll}}') &&
+      indexTpl.includes('id="countFinance">{{countFinance}}') &&
+      !indexTpl.includes('id="countAll">0')), 'true');
+    check('audit-fix', 'build supplies real category counts', String(
+      buildSrc.includes('countAll: publishedCalcs.length') &&
+      buildSrc.includes("c.silo === 'finance'")), 'true');
+    check('audit-fix', 'empty-state text absent from homepage HTML', String(
+      !indexTpl.includes('No calculators found') &&
+      indexTpl.includes('id="homeNoResults" hidden')), 'true');
+    check('audit-fix', 'empty-state text set by JS only when empty', String(
+      dashSrc.includes('No calculators found matching your search') &&
+      dashSrc.includes('noResults.hidden = !showEmpty')), 'true');
+    const zakat = read('src/content/calculators/zakat-calculator.md');
+    check('audit-fix', 'zakat AAOIFI deep link + dated example', String(
+      zakat.includes('draft-english-translation-of-aaoifi-shariah-standards-1-61') &&
+      zakat.includes('Standard No. 35') &&
+      zakat.includes('dated 20 December 2026') &&
+      !zakat.includes('Most scholars recommend')), 'true');
+    const tax = read('src/content/calculators/income-tax-calculator.md');
+    check('audit-fix', 'income-tax sources are background only', String(
+      tax.includes('Background references only') &&
+      tax.includes('irs.gov/filing/federal-income-tax-rates-and-brackets') &&
+      tax.includes('taxing-wages-2026') &&
+      !tax.includes('thresholds and methods above follow')), 'true');
+    const concrete = read('src/content/calculators/concrete-calculator.md');
+    check('audit-fix', 'concrete bag size stated', String(
+      concrete.includes('80 lb / 36 kg bag') &&
+      concrete.includes('60 lb / 27 kg')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

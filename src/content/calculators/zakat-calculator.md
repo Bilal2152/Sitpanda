@@ -56,7 +56,7 @@ ui: |
           <input type="date" id="zakatRateDate" value="2026-12-19">
         </div>
 
-        <p class="data-source-note" id="zakatRateNote" aria-live="polite">Loading live gold and silver spot rates… If they cannot load, example rates are prefilled in PKR (gold PKR 33,285/g, silver PKR 409/g, silver Nisab = PKR 250,455.24) — replace them with your local per-gram rate before paying Zakat.</p>
+        <p class="data-source-note" id="zakatRateNote" aria-live="polite">Loading live gold and silver spot rates… If they cannot load, example rates dated 20 December 2026 are prefilled in PKR (gold PKR 33,285/g, silver PKR 409/g, silver Nisab = PKR 250,455.24) — replace them with your local per-gram rate before paying Zakat.</p>
         <div class="calc-actions">
           <button type="button" class="btn-reset" id="zakatRefreshRates">↻ Refresh live rates</button>
         </div>
@@ -149,7 +149,7 @@ faqs:
   - q: "What happens if my savings are below the Nisab threshold?"
     a: "If your net zakatable wealth after subtracting immediate due debts is less than the applicable Nisab threshold, no Zakat is obligatory (PKR 0 due). For example, at an example silver rate of PKR 409/gram, the Silver Nisab is PKR 250,455.24 — someone with PKR 100,000 in savings owes zero Zakat, and even PKR 250,455 exactly is still just below Nisab; Zakat becomes due at PKR 250,455.24, where 2.5% is PKR 6,261.38."
   - q: "Should I use the Silver Nisab or Gold Nisab for cash savings?"
-    a: "Most scholars recommend using the Silver Nisab (612.36g) when calculating Zakat on cash and mixed assets because its lower threshold ensures more eligible wealth is shared with those in need."
+    a: "Many contemporary scholars and Zakat bodies recommend using the Silver Nisab (612.36g) for cash and mixed assets because its lower threshold means more eligible wealth is shared with those in need — AAOIFI Shari'ah Standard No. 35 (Zakah) is the institutional reference for Nisab and zakatable assets, and the Zakat Foundation of America gives the same silver-standard guidance for cash. Schools differ, so follow the scholar or school you trust; this calculator lets you switch standards."
   - q: "Are personal homes, daily-use vehicles, and household furniture subject to Zakat?"
     a: "No. Personal residences, everyday clothing, household appliances, and vehicles used for personal transport are exempt from Zakat unless held specifically for commercial resale."
   - q: "Is Zakat due on rental income and property?"
@@ -176,7 +176,7 @@ Zakat is an annual obligation of **2.5% (1/40th)** on net zakatable wealth that 
 
 ## Illustrative Worked Example (PKR)
 
-Using an **example silver rate of PKR 409 per gram** (replace it with your local rate) under the **Silver Nisab (612.36g)** standard:
+Using an **example silver rate of PKR 409 per gram, dated 20 December 2026** (an illustration only — replace it with your local rate on the day you calculate) under the **Silver Nisab (612.36g)** standard:
 
 1. **Calculate Silver Nisab:** 612.36 g × PKR 409 = PKR 250,455.24
 2. **Sum Zakatable Assets:**
@@ -194,14 +194,14 @@ Using an **example silver rate of PKR 409 per gram** (replace it with your local
 
 ## Gold Nisab vs Silver Nisab at the Example Rates
 
-The Nisab can be measured against either metal, and the two thresholds are far apart at today's relative prices. Using this page's prefilled **example rates** — gold PKR 33,285 per gram and silver PKR 409 per gram, both of which you should replace with your local rate:
+The Nisab can be measured against either metal, and the two thresholds are far apart at today's relative prices. Using this page's prefilled **example rates, dated 20 December 2026** — gold PKR 33,285 per gram and silver PKR 409 per gram, both illustrations only which you should replace with your local rate:
 
 | Standard | Nisab weight | Example rate | Nisab in PKR | Zakat due exactly at Nisab |
 | --- | ---: | ---: | ---: | ---: |
 | Silver | 612.36 g | PKR 409/g | PKR 250,455.24 | PKR 6,261.38 |
 | Gold | 87.48 g | PKR 33,285/g | PKR 2,911,771.80 | PKR 72,794.30 |
 
-The gold threshold is more than eleven times the silver one at these example rates, which is why the choice of standard changes the answer for many households: net wealth of PKR 1,000,000 is well above the silver Nisab (Zakat PKR 25,000) but below the gold Nisab. Most contemporary guidance applies the silver standard to cash and mixed assets, as the lower threshold means more wealth reaches eligible recipients; if you follow a scholar or school that uses the gold standard for cash, compare your net wealth against PKR 2,911,771.80 at these example rates instead. Either way, update the per-gram rates on the day you calculate — a stale rate moves the threshold and can flip the result near the boundary.
+The gold threshold is more than eleven times the silver one at these example rates, which is why the choice of standard changes the answer for many households: net wealth of PKR 1,000,000 is well above the silver Nisab (Zakat PKR 25,000) but below the gold Nisab. Many contemporary scholars and Zakat bodies apply the silver standard to cash and mixed assets, as the lower threshold means more wealth reaches eligible recipients (see Sources below); if you follow a scholar or school that uses the gold standard for cash, compare your net wealth against PKR 2,911,771.80 at these example rates instead. Either way, update the per-gram rates on the day you calculate — a stale rate moves the threshold and can flip the result near the boundary.
 
 ## Worked Examples by Asset Mix
 
@@ -244,7 +244,7 @@ Zakat is assessed once per Hawl — one complete Islamic lunar year of about 354
 
 ## Sources
 
-The formulas, thresholds and methods above follow these references:
+The Nisab weights, 2.5% rate and Hawl method above follow these references. The PKR example rates on this page are dated 20 December 2026 and are illustrations only, not live prices:
 
-- [AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions)](https://aaoifi.com/) — Shari'ah standards body whose Zakat standard covers Nisab and zakatable assets.
+- [AAOIFI Shari'ah Standards (1–61), including Standard No. 35 (Zakah)](https://aaoifi.com/announcement/draft-english-translation-of-aaoifi-shariah-standards-1-61/?lang=en) — AAOIFI's Zakah standard covers Nisab and zakatable assets; note AAOIFI describes this English translation as a draft, with the Arabic text official.
 - [Zakat Foundation of America](https://www.zakat.org/) — Zakat guidance on the 2.5% rate, Nisab thresholds and Hawl.
