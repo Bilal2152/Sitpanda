@@ -80,15 +80,15 @@
 }
 .guide-chip:hover { border-color: var(--border-hover); color: var(--brand); }
 .guide-chip.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
-body.dark .guide-chip.active { color: #0B1120; }
+html.dark body .guide-chip.active { color: #0B1120; }
 .guide-badge {
   display: inline-block; background: var(--brand); color: #FFFFFF;
   font-size: 0.68rem; font-weight: 800; letter-spacing: 0.4px;
   padding: 3px 10px; border-radius: 999px; text-transform: uppercase;
 }
-body.dark .guide-badge { color: #0B1120; }
+html.dark body .guide-badge { color: #0B1120; }
 .guide-badge-amber { background: #F59E0B; color: #1A1205; }
-body.dark .guide-badge-amber { color: #1A1205; }
+html.dark body .guide-badge-amber { color: #1A1205; }
 .guide-featured {
   display: block; border: 1.5px solid var(--brand); border-radius: var(--radius);
   padding: 22px 24px; margin-bottom: 18px;
@@ -152,7 +152,7 @@ body.dark .guide-badge-amber { color: #1A1205; }
 .guide-toc a:hover { color: var(--brand); }
 .guide-body h2 { scroll-margin-top: 90px; }
 .article-body th { background: var(--brand); color: #FFFFFF; }
-body.dark .article-body th { color: #0B1120; }
+html.dark body .article-body th { color: #0B1120; }
 .guide-cta {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   border: 1.5px solid #F59E0B; border-radius: var(--radius);

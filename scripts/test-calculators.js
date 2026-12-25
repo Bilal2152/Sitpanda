@@ -2629,11 +2629,59 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 71', String(
+    check('working', 'asset version bumped to 72', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '71'")), 'true');
+        .includes("ASSET_VERSION = '72'")), 'true');
   }
 
+
+  // Theme auto logic (Bilal, 2026-12-25): manual > device dark >
+  // local-time window 19:00-05:59. Run the real early inline script
+  // from head.html in a vm with stubbed storage/media/clock.
+  {
+    console.log('\ntheme');
+    const headSrc = fs.readFileSync(path.join(ROOT, 'src/partials/head.html'), 'utf8');
+    const m = headSrc.match(/<script>\n\/\* Theme auto logic[\s\S]*?<\/script>/);
+    check('theme', 'early inline script present in head', String(Boolean(m)), 'true');
+    check('theme', 'early script runs before core CSS', String(
+      headSrc.indexOf('Theme auto logic') < headSrc.indexOf('/assets/css/main.css')), 'true');
+    const buildSrc = fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8');
+    check('theme', 'embed pages carry same early script', String(
+      buildSrc.includes('Theme auto logic')), 'true');
+    const mainSrc = fs.readFileSync(path.join(ROOT, 'public/assets/js/main.js'), 'utf8');
+    check('theme', 'toggle syncs html.dark and persists', String(
+      mainSrc.includes("root.classList.toggle('dark'") &&
+      mainSrc.includes("localStorage.setItem('sitpanda-theme'")), 'true');
+    const cssSrc = fs.readFileSync(path.join(ROOT, 'public/assets/css/main.css'), 'utf8');
+    check('theme', 'dark tokens keyed on html.dark body', String(
+      cssSrc.includes('html.dark body {') && !cssSrc.includes('body.dark')), 'true');
+    const code = m[0].replace(/<\/?script>/g, '');
+    function runTheme(saved, deviceDark, hour) {
+      const classes = new Set();
+      const sandbox = {
+        localStorage: { getItem: () => saved },
+        window: { matchMedia: () => ({ matches: deviceDark }) },
+        matchMedia: () => ({ matches: deviceDark }),
+        Date: class extends Date { getHours() { return hour; } },
+        document: { documentElement: {
+          classList: { add: (c) => classes.add(c) }, style: {} } }
+      };
+      vm.runInNewContext(code, sandbox);
+      return classes.has('dark');
+    }
+    const cases = [
+      ['manual dark wins at noon', 'dark', false, 12, true],
+      ['manual light wins at midnight', 'light', true, 0, false],
+      ['device dark wins at noon', null, true, 12, true],
+      ['device light + 20:00 local -> dark', null, false, 20, true],
+      ['device light + 05:00 local -> dark', null, false, 5, true],
+      ['device light + 12:00 local -> light', null, false, 12, false],
+      ['device light + 18:59 boundary -> light', null, false, 18, false],
+      ['device light + 06:00 boundary -> light', null, false, 6, false]
+    ];
+    cases.forEach(([name, saved, dev, hour, want]) =>
+      check('theme', name, String(runTheme(saved, dev, hour)), String(want)));
+  }
 
   // Rent vs Buy (61st calculator, 2026-12-25): edge known answers,
   // independently computed from the spec formula (see CASES comment).

@@ -1,25 +1,35 @@
-// 1. Day/Night Theme Toggle with LocalStorage & System Preference
+// 1. Day/Night Theme: manual choice > device dark > local-time window.
+// The early inline script in <head> (src/partials/head.html) already set
+// html.dark before first paint; this only syncs the toggle and handles
+// clicks + live device-theme changes for visitors with no manual choice.
 (function initTheme() {
   const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('sitpanda-theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    document.body.classList.add('dark');
-    if (themeToggle) themeToggle.textContent = '☀️';
-  }
-  if (themeToggle) {
-    themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark')));
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      const isDark = document.body.classList.contains('dark');
+  const root = document.documentElement;
+  function apply(isDark) {
+    root.classList.toggle('dark', isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    if (themeToggle) {
       themeToggle.textContent = isDark ? '☀️' : '🌙';
       themeToggle.setAttribute('aria-pressed', String(isDark));
-      localStorage.setItem('sitpanda-theme', isDark ? 'dark' : 'light');
+    }
+  }
+  apply(root.classList.contains('dark'));
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = !root.classList.contains('dark');
+      apply(isDark);
+      try { localStorage.setItem('sitpanda-theme', isDark ? 'dark' : 'light'); } catch (e) {}
     });
+  }
+  // No manual choice yet: follow the device if it switches live.
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('sitpanda-theme'); } catch (err) {}
+      if (!saved) apply(e.matches || (new Date().getHours() >= 19 || new Date().getHours() < 6));
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
   }
 })();
 

@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '71';
+const ASSET_VERSION = '72';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -121,6 +121,24 @@ function renderEmbedPage(calc, uiHtml, baseUrl) {
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${baseUrl}/${calc.silo}/${calc.slug}/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<script>
+/* Theme auto logic (Bilal, 2026-12-25), runs before CSS paint: no flash.
+   1. Manual toggle choice (localStorage) always wins and persists.
+   2. Device dark mode (prefers-color-scheme: dark) -> dark.
+   3. Otherwise local time in the visitor's own timezone decides:
+      19:00-05:59 (approx. sunset to sunrise) -> dark, else light.
+      No geolocation permission is requested; timezone local time is
+      enough for an approximate day/night window. Browsers cannot
+      distinguish an explicit light setting from the default light,
+      so rule 3 also covers device-light visitors at night on first
+      visit; one tap on the toggle overrides it permanently. */
+(function(){try{var s=localStorage.getItem('sitpanda-theme');var d;
+if(s==='dark'||s==='light'){d=s==='dark';}
+else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){d=true;}
+else{var h=new Date().getHours();d=h>=19||h<6;}
+if(d)document.documentElement.classList.add('dark');
+document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();
+</script>
 <link rel="stylesheet" href="/assets/css/main.css?v=${ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/calculator.css?v=${ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/responsive-fix.css?v=${ASSET_VERSION}">

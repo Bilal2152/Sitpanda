@@ -389,17 +389,17 @@ main.dash-main {
 .fav-pin-btn.pinned {
   color: #b45309;
 }
-body.dark .fav-pin-btn {
+html.dark body .fav-pin-btn {
   color: #94a3b8;
 }
-body.dark .fav-pin-btn.pinned {
+html.dark body .fav-pin-btn.pinned {
   color: #eab308;
 }
 
 /* =========================================================
    Dark Mode Support (Midnight Ink & Cobalt)
    ========================================================= */
-body.dark {
+html.dark body {
   --sp-canvas: #0b1120;
   --sp-card: #111827;
   --sp-border: #1e293b;
