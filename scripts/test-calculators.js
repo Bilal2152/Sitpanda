@@ -2606,9 +2606,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 69', String(
+    check('working', 'asset version bumped to 70', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '69'")), 'true');
+        .includes("ASSET_VERSION = '70'")), 'true');
   }
 
 
@@ -2725,6 +2725,30 @@ async function main() {
     check('audit-fix', 'concrete bag size stated', String(
       concrete.includes('80 lb / 36 kg bag') &&
       concrete.includes('60 lb / 27 kg')), 'true');
+  }
+
+  // Search fixes (2026-12-25): Ctrl+K crash, shared matching,
+  // filter placeholder, overlay arrow/Enter navigation.
+  {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const searchSrc = read('public/assets/js/search.js');
+    const dashSrc2 = read('public/assets/js/dashboard.js');
+    check('search-fix', 'homeInput defined before Ctrl+K handler', String(
+      searchSrc.includes("const homeInput = document.getElementById('homeSearchInput')") &&
+      searchSrc.indexOf('const homeInput') < searchSrc.indexOf("e.key.toLowerCase() === 'k'")), 'true');
+    check('search-fix', 'shared matcher exposed and used by both', String(
+      searchSrc.includes('window.SitPandaSearch') &&
+      searchSrc.includes('searchMatches(item, q)') &&
+      dashSrc2.includes('window.SitPandaSearch') &&
+      dashSrc2.includes('sharedSearch.matches(card._searchItem, q)')), 'true');
+    check('search-fix', 'homepage placeholder is dynamic filter label', String(
+      read('src/pages/index.html').includes('placeholder="Filter {{countAll}} calculators')), 'true');
+    check('search-fix', 'overlay arrow keys + Enter', String(
+      searchSrc.includes("'ArrowDown'") && searchSrc.includes("'ArrowUp'") &&
+      searchSrc.includes("e.key === 'Enter'") &&
+      searchSrc.includes('activeResult')), 'true');
+    check('search-fix', 'active result styled', String(
+      read('public/assets/css/main.css').includes('.search-result-item.active')), 'true');
   }
 
   // How-we-verify proof page (2026-12-25): claim is a true floor,
