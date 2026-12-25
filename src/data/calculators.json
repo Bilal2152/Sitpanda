@@ -490,7 +490,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-26",
       "nextSteps": [
         {
           "q": "Will this be enough for retirement?",
@@ -516,6 +516,73 @@
           "carry": {
             "saveSaved": "ciPrincipal",
             "saveReturn": "ciRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What does waiting 5 years cost you?",
+          "target": "start-now-vs-wait-5-years-calculator",
+          "carry": {
+            "snPrincipal": "ciPrincipal",
+            "snMonthly": "ciMonthlyAdd",
+            "snRate": "ciRate",
+            "snYears": "ciYears"
+          },
+          "fixed": {}
+        }
+      ]
+    },
+    {
+      "slug": "start-now-vs-wait-5-years-calculator",
+      "silo": "finance",
+      "published": true,
+      "featured": false,
+      "icon": "\u23f3",
+      "title": "Start Now vs Wait 5 Years Calculator \u2014 Cost of Waiting",
+      "seoTitle": "Start Now vs Wait 5 Years Calculator \u2014 Cost of Waiting",
+      "shortTitle": "Start Now vs Wait 5 Years",
+      "metaDescription": "$10,000 + $500/month at 8% for 20 years: $343,778 starting now vs $206,088 waiting 5 years. See the $137,690 cost of waiting and catch-up amount.",
+      "keywords": [
+        "cost of waiting calculator",
+        "start investing now vs later",
+        "compound interest start early vs late",
+        "how much does waiting 5 years cost"
+      ],
+      "answerSummary": "Starting now with 10,000 plus 500 a month at an assumed 8% a year for 20 years grows to about 343,778. Waiting 5 years and investing for 15 reaches about 206,088 \u2014 137,690 less, of which 30,000 is contributions never made and 107,690 is growth never earned. Catching up after the wait takes about 898 a month.",
+      "dataDependencies": [],
+      "related": [
+        "compound-interest-calculator",
+        "retirement-calculator",
+        "savings-goal-calculator"
+      ],
+      "lastReviewed": "2026-12-26",
+      "nextSteps": [
+        {
+          "q": "Want the general growth tool?",
+          "target": "compound-interest-calculator",
+          "carry": {
+            "ciPrincipal": "snPrincipal",
+            "ciMonthlyAdd": "snMonthly",
+            "ciRate": "snRate",
+            "ciYears": "snYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Will starting now be enough for retirement?",
+          "target": "retirement-calculator",
+          "carry": {
+            "retSavings": "snPrincipal",
+            "retMonthly": "snMonthly",
+            "retReturn": "snRate"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "What is that worth in today's money?",
+          "target": "inflation-calculator",
+          "carry": {
+            "infYears": "snYears"
           },
           "fixed": {}
         }

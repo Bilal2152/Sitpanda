@@ -2,6 +2,16 @@
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
 
+  // Small non-zero values keep enough decimals to stay truthful in
+  // labels and working steps (0.0016 must never display as 0.00,
+  // which reads as division by zero).
+  function fmt(value, decimals = 2) {
+    if (value !== 0 && Math.abs(value) < 0.01) {
+      return String(parseFloat(value.toPrecision(4)));
+    }
+    return U.formatNumber(value, decimals);
+  }
+
   function calculate() {
     const mode = document.getElementById('pctMode').value;
 
@@ -92,14 +102,14 @@
         return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
       }
       C.clearError();
-      resLabel.textContent = `${U.formatNumber(valA, 2)}% of ${U.formatNumber(valB, 2)}`;
+      resLabel.textContent = `${fmt(valA)}% of ${fmt(valB)}`;
       resMain.textContent = U.formatNumber(result, 2);
       resAdded.textContent = U.formatNumber(valB + result, 2);
       resSub.textContent = U.formatNumber(valB - result, 2);
       resDec.textContent = U.formatNumber(valA / 100, 4);
       C.showWorking([
-        `${U.formatNumber(valA, 2)}% as a decimal = ${U.formatNumber(valA, 2)} ÷ 100 = ${U.formatNumber(valA / 100, 4)}`,
-        `${U.formatNumber(valA / 100, 4)} × ${U.formatNumber(valB, 2)} = ${U.formatNumber(result, 2)}`
+        `${fmt(valA)}% as a decimal = ${fmt(valA)} ÷ 100 = ${U.formatNumber(valA / 100, 4)}`,
+        `${U.formatNumber(valA / 100, 4)} × ${fmt(valB)} = ${fmt(result)}`
       ]);
     } else if (mode === 'iswhat') {
       labelA.textContent = 'Part / Obtained Value (X)';
@@ -116,13 +126,13 @@
         return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
       }
       C.clearError();
-      resLabel.textContent = `${U.formatNumber(valA, 2)} out of ${U.formatNumber(valB, 2)}`;
+      resLabel.textContent = `${fmt(valA)} out of ${fmt(valB)}`;
       resMain.textContent = `${U.formatNumber(pct, 2)}%`;
       resAdded.textContent = U.formatNumber(valB + valA, 2);
       resSub.textContent = U.formatNumber(valB - valA, 2);
       resDec.textContent = U.formatNumber(pct / 100, 4);
       C.showWorking([
-        `Share = ${U.formatNumber(valA, 2)} ÷ ${U.formatNumber(valB, 2)} = ${U.formatNumber(pct / 100, 4)}`,
+        `Share = ${fmt(valA)} ÷ ${fmt(valB)} = ${U.formatNumber(pct / 100, 4)}`,
         `As a percentage = ${U.formatNumber(pct / 100, 4)} × 100 = ${U.formatNumber(pct, 2)}%`
       ]);
     } else {
@@ -142,14 +152,14 @@
         return C.showError(U.OVERFLOW_ERROR, RESULT_IDS);
       }
       C.clearError();
-      resLabel.textContent = `Change from ${U.formatNumber(valA, 2)} to ${U.formatNumber(valB, 2)}`;
+      resLabel.textContent = `Change from ${fmt(valA)} to ${fmt(valB)}`;
       resMain.textContent = `${sign}${U.formatNumber(pctChange, 2)}%`;
-      resAdded.textContent = `${diff >= 0 ? '+' : ''}${U.formatNumber(diff, 2)} (Net Diff)`;
-      resSub.textContent = U.formatNumber(valB, 2);
+      resAdded.textContent = `${diff >= 0 ? '+' : ''}${fmt(diff)} (Net Diff)`;
+      resSub.textContent = fmt(valB);
       resDec.textContent = `${U.formatNumber(valA !== 0 ? valB / valA : 0, 4)}x`;
       C.showWorking([
-        `Difference = ${U.formatNumber(valB, 2)} − ${U.formatNumber(valA, 2)} = ${U.formatNumber(diff, 2)}`,
-        `Percentage change = ${U.formatNumber(diff, 2)} ÷ |${U.formatNumber(valA, 2)}| × 100 = ${sign}${U.formatNumber(pctChange, 2)}%`
+        `Difference = ${fmt(valB)} − ${fmt(valA)} = ${fmt(diff)}`,
+        `Percentage change = ${fmt(diff)} ÷ |${fmt(valA)}| × 100 = ${sign}${U.formatNumber(pctChange, 2)}%`
       ]);
     }
   }
