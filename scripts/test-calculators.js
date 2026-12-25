@@ -513,6 +513,28 @@ const CASES = [
     invalid: { set: { homePrice: '0' }, primary: 'resMortTotalMonthly' }
   },
   {
+    slug: 'rent-vs-buy-calculator',
+    // Spec worked example, independently computed: 400,000, 20% down,
+    // 6.5%/30yr (P&I 2,022.62), rent 1,800 +3%/yr, closing 2%,
+    // selling 6%, appreciation 3%, maintenance 1%, tax/ins 1.5%.
+    // 7y rent = 165,509.18; buy net = 161,423.92; balance 289,331.98.
+    defaults: {
+      resRvbVerdict: 'Buying costs about USD 4,085 less than renting over 7 years, under these assumptions.',
+      resRvbRentTotal: 'USD 165,509', resRvbBuyNet: 'USD 161,424',
+      resRvbDifference: 'USD 4,085 (buying cheaper)', resRvbBreakEven: 'Year 7',
+      resRvbMonthlyPI: 'USD 2,022.62', resRvbBalance: 'USD 289,332', resRvbSale: 'USD 491,950'
+    },
+    // 5y stay: rent 114,677.33 vs buy 126,116.49 -> renting 11,439 cheaper.
+    changed: {
+      set: { rvbStayYears: '5' },
+      expect: {
+        resRvbVerdict: 'Renting costs about USD 11,439 less than buying over 5 years, under these assumptions.',
+        resRvbRentTotal: 'USD 114,677', resRvbBuyNet: 'USD 126,116', resRvbBreakEven: 'Year 7'
+      }
+    },
+    invalid: { set: { rvbHomePrice: '0' }, primary: 'resRvbVerdict' }
+  },
+  {
     slug: 'salary-calculator',
     // 5,000/mo = 60,000/yr; hourly = 60,000/(40×52) = 28.85.
     defaults: { resSalYearly: 'USD 60,000', resSalMonthly: 'USD 5,000', resSalHourly: 'USD 28.85' },
@@ -2436,7 +2458,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '15 calculators have journeys', String(withSteps.length), '15');
+    check('next-steps', '16 calculators have journeys', String(withSteps.length), '16'); // top 15 + rent-vs-buy
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has 3 journeys`, String(c.nextSteps.length), '3');
       const srcIds = idsOf(c.slug);
@@ -2467,7 +2489,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2584,9 +2606,87 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 67', String(
+    check('working', 'asset version bumped to 68', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '67'")), 'true');
+        .includes("ASSET_VERSION = '68'")), 'true');
+  }
+
+
+  // Rent vs Buy (61st calculator, 2026-12-25): edge known answers,
+  // independently computed from the spec formula (see CASES comment).
+  {
+    console.log('\nrent-vs-buy');
+    // 1-year stay: rent 21,600 vs buy 51,414.69 -> renting 29,815 cheaper.
+    let env = await runCalculator('rent-vs-buy-calculator', { rvbStayYears: '1' });
+    check('rent-vs-buy', '1y rent', env.text('resRvbRentTotal'), 'USD 21,600');
+    check('rent-vs-buy', '1y buy net', env.text('resRvbBuyNet'), 'USD 51,415');
+    check('rent-vs-buy', '1y verdict', env.text('resRvbVerdict'),
+      'Renting costs about USD 29,815 less than buying over 1 year, under these assumptions.');
+    // Year-by-year table: 30 rows, break-even + stay markers, year 6
+    // renting cheaper by 4,240 (spec: 139,717.65 vs 143,958.08).
+    const tableHtml = env.document.getElementById('rvbTableBody').innerHTML;
+    check('rent-vs-buy', 'table has 30 rows', String((tableHtml.match(/<tr>/g) || []).length), '30');
+    check('rent-vs-buy', 'table year 6 renting cheaper', String(
+      tableHtml.includes('USD 4,240 \u2014 Renting cheaper')), 'true');
+    check('rent-vs-buy', 'table break-even marker', String(
+      tableHtml.includes('(break-even)') || tableHtml.includes('(your stay \u00b7 break-even)')), 'true');
+    // 100% down: no mortgage; buy net 22,192.05, break-even year 2.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbDownPct: '100' });
+    check('rent-vs-buy', '100% down P&I zero', env.text('resRvbMonthlyPI'), 'USD 0.00');
+    check('rent-vs-buy', '100% down buy net', env.text('resRvbBuyNet'), 'USD 22,192');
+    check('rent-vs-buy', '100% down break-even', env.text('resRvbBreakEven'), 'Year 2');
+    // 0% rate: P&I = 320,000/360 = 888.89; same net cost identity
+    // (principal repaid becomes equity): buy net 22,192, balance 245,333.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbRate: '0' });
+    check('rent-vs-buy', '0% rate P&I', env.text('resRvbMonthlyPI'), 'USD 888.89');
+    check('rent-vs-buy', '0% rate buy net', env.text('resRvbBuyNet'), 'USD 22,192');
+    check('rent-vs-buy', '0% rate balance', env.text('resRvbBalance'), 'USD 245,333');
+    // 0% appreciation + 0% rent growth: rent 151,200, buy 241,231.87,
+    // no break-even within 30 years.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbAppreciation: '0', rvbRentIncrease: '0' });
+    check('rent-vs-buy', 'flat market rent', env.text('resRvbRentTotal'), 'USD 151,200');
+    check('rent-vs-buy', 'flat market buy net', env.text('resRvbBuyNet'), 'USD 241,232');
+    check('rent-vs-buy', 'flat market no break-even', env.text('resRvbBreakEven'),
+      'No break-even within 30 years under these assumptions');
+    // Cheap rent 500/mo: no break-even; 7y rent 45,974.77.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbRent: '500' });
+    check('rent-vs-buy', 'cheap rent total', env.text('resRvbRentTotal'), 'USD 45,975');
+    check('rent-vs-buy', 'cheap rent no break-even', env.text('resRvbBreakEven'),
+      'No break-even within 30 years under these assumptions');
+    // Negative appreciation -5%, 3y: sale 342,950, buy net 175,501.41,
+    // proceeds not clamped; break-even pushed to year 27.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbAppreciation: '-5', rvbStayYears: '3' });
+    check('rent-vs-buy', 'falling market sale', env.text('resRvbSale'), 'USD 342,950');
+    check('rent-vs-buy', 'falling market buy net', env.text('resRvbBuyNet'), 'USD 175,501');
+    check('rent-vs-buy', 'falling market break-even', env.text('resRvbBreakEven'), 'Year 27');
+    // Stay beyond mortgage term (10y term, 15y stay): balance 0,
+    // payments stop at term; buy net 124,217.62, break-even year 5.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbTermYears: '10', rvbStayYears: '15' });
+    check('rent-vs-buy', 'past-term balance zero', env.text('resRvbBalance'), 'USD 0');
+    check('rent-vs-buy', 'past-term buy net', env.text('resRvbBuyNet'), 'USD 124,218');
+    check('rent-vs-buy', 'past-term break-even', env.text('resRvbBreakEven'), 'Year 5');
+    // Invalid stay (31 > horizon) blanks verdict + table, shows error.
+    env = await runCalculator('rent-vs-buy-calculator', { rvbStayYears: '31' });
+    check('rent-vs-buy', 'invalid stay blanks verdict', env.text('resRvbVerdict'), '\u2014');
+    check('rent-vs-buy', 'invalid stay clears table',
+      String(env.document.getElementById('rvbTableBody').innerHTML === ''), 'true');
+    check('rent-vs-buy', 'invalid stay error shown', String(env.errorText().length > 0), 'true');
+    // Show-your-working carries the user's numbers; count copy is 61.
+    env = await runCalculator('rent-vs-buy-calculator');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('rent-vs-buy', 'working shows P&I', String(working.includes('USD 2,022.62')), 'true');
+    check('rent-vs-buy', 'working shows net vs rent', String(
+      working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
+    const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
+    check('rent-vs-buy', '61 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '61');
+    check('rent-vs-buy', 'site.json count copy 61', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('61 free online')), 'true');
+    check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
+      !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
+      !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
+      !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 online')), 'true');
   }
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);

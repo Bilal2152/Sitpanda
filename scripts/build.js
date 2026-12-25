@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '67';
+const ASSET_VERSION = '68';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -78,7 +78,7 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-// Embed widget (queue item 3): top 5 calculators get a minimal,
+// Embed widget (queue item 3, + rent-vs-buy 2026-12-25): top calculators get a minimal,
 // ad-free /embed/<slug>/ page other sites can iframe, with attribution
 // back to the canonical calculator page. Same uiHtml + same calculator
 // JS as the main page, so embedded maths can never drift. Embed pages
@@ -89,7 +89,8 @@ const EMBED_CALCULATORS = {
   'loan-calculator': 800,
   'emi-calculator': 740,
   'bmi-calculator': 720,
-  'percentage-calculator': 660
+  'percentage-calculator': 660,
+  'rent-vs-buy-calculator': 1500
 };
 function embedSnippet(calc, baseUrl) {
   const height = EMBED_CALCULATORS[calc.slug];
@@ -530,7 +531,7 @@ function buildSite() {
   const homeFaqs = [
     {
       q: 'Is SitPanda free to use?',
-      a: 'Yes. All 60 calculators on SitPanda are completely free, with no paywalls, trials or hidden charges.'
+      a: `Yes. All ${publishedCalcs.length} calculators on SitPanda are completely free, with no paywalls, trials or hidden charges.`
     },
     {
       q: 'Do I need an account or sign-up?',
@@ -557,7 +558,7 @@ function buildSite() {
   <div class="container">
     <div class="section-header"><div>
       <h2 class="section-title">About SitPanda</h2>
-      <p class="section-desc home-summary">SitPanda is a free collection of 60 online calculators for finance, health, math, date and everyday life — from EMI, loans, Zakat and compound interest to BMI, percentages and unit conversions. Every tool shows its formula and a worked example, runs instantly in your browser, and needs no sign-up.</p>
+      <p class="section-desc home-summary">SitPanda is a free collection of ${publishedCalcs.length} online calculators for finance, health, math, date and everyday life — from EMI, loans, Zakat and compound interest to BMI, percentages and unit conversions. Every tool shows its formula and a worked example, runs instantly in your browser, and needs no sign-up.</p>
     </div></div>
     <h2 class="section-title home-faq-title">Frequently Asked Questions</h2>
     <div class="home-faq-grid">
@@ -1096,7 +1097,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <p><img class="author-photo" src="/assets/img/bilal-ahmad.webp" alt="Bilal Ahmad, founder of SitPanda" width="800" height="1070" loading="eager" fetchpriority="high"></p>
       <p><strong>Bilal Ahmad</strong> is the founder and owner of SitPanda. He builds and maintains every calculator and guide on this site, and he is personally responsible for the formulas, reference figures and corrections published here.</p>
       <h2>Why SitPanda exists</h2>
-      <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's 60 free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
+      <p>Everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. SitPanda's ${publishedCalcs.length} free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
       <h2>How the numbers are checked</h2>
       <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,400+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
       <h2>Guides by Bilal Ahmad</h2>
@@ -1109,7 +1110,7 @@ ${guideList}
     const authorHtml = renderVars(legalTpl, {
       head: buildHead({
         title: `Bilal Ahmad — Founder of SitPanda`,
-        metaDescription: 'Bilal Ahmad is the founder of SitPanda, builder of its 60 free calculators and guides, tested against 1,400+ known-answer checks. Contact: bilal@sitpanda.com.',
+        metaDescription: `Bilal Ahmad is the founder of SitPanda, builder of its ${publishedCalcs.length} free calculators and guides, tested against 1,400+ known-answer checks. Contact: bilal@sitpanda.com.`,
         canonical: `${baseUrl}/author/bilal-ahmad/`,
         ogType: 'profile',
         extraCss: `<link rel="stylesheet" href="/assets/css/blog.css?v=${ASSET_VERSION}">`,
