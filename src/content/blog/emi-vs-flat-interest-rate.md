@@ -89,3 +89,9 @@ The formulas, thresholds and methods above follow these references:
 
 - [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/) — US consumer-finance regulator; guidance on loans, mortgages and the cost of credit.
 - [U.S. Federal Trade Commission (FTC)](https://www.ftc.gov/) — consumer-protection guidance on financing offers and total cost.
+
+## Convert any flat quote in seconds
+
+The worked example above used 16%, but the trap works at every rate. At a quoted **10% on 500,000 over 36 months**, flat interest is 150,000 (18,056 a month) while reducing-balance interest is about 80,809 (16,134 a month) — so **10% flat is really about 17.92% on a reducing balance**, and a flat quote would need to be about 5.39% to genuinely cost the same as 10% reducing.
+
+Use the [Flat vs Reducing Balance Calculator](/finance/flat-vs-reducing-balance-calculator/) with your own amount, quoted rate, and term: it shows both monthly payments, both total interest figures, the equivalent reducing rate for the flat quote, and the break-even flat rate — the four numbers that settle which offer is actually cheaper.

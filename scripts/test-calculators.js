@@ -482,6 +482,25 @@ const CASES = [
     invalid: { set: { snDelay: '21', snYears: '20' }, primary: 'resSnVerdict' }
   },
   {
+    slug: 'flat-vs-reducing-balance-calculator',
+    // 500,000 / 36mo at quoted 10%: flat interest 150,000, monthly 18,056;
+    // reducing EMI 16,134, interest 80,809; diff 69,191; equiv 17.92%;
+    // break-even flat 5.39%.
+    defaults: {
+      resFrVerdict: '10.00% flat is really about 17.92% on a reducing balance — it costs USD 69,191 more in interest over 36 months.',
+      resFrFlatMonthly: 'USD 18,056', resFrFlatInterest: 'USD 150,000',
+      resFrRedMonthly: 'USD 16,134', resFrRedInterest: 'USD 80,809',
+      resFrDiff: 'USD 69,191', resFrEquiv: '17.92% / yr reducing',
+      resFrBreakEven: '5.39% flat'
+    },
+    // 16% / 36mo matches guide: flat 240,000, reducing 132,827, equiv 27.53%.
+    changed: {
+      set: { frRate: '16' },
+      expect: { resFrFlatInterest: 'USD 240,000', resFrRedInterest: 'USD 132,827', resFrEquiv: '27.53% / yr reducing' }
+    },
+    invalid: { set: { frPrincipal: '0' }, primary: 'resFrVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2485,7 +2504,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '17 calculators have journeys', String(withSteps.length), '17'); // top 15 + rent-vs-buy + start-now
+    check('next-steps', '18 calculators have journeys', String(withSteps.length), '18'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2516,7 +2535,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2648,9 +2667,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 73', String(
+    check('working', 'asset version bumped to 74', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '73'")), 'true');
+        .includes("ASSET_VERSION = '74'")), 'true');
   }
 
 
@@ -2769,10 +2788,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '62 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '62');
-    check('rent-vs-buy', 'site.json count copy 62', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('62 free online')), 'true');
+    check('rent-vs-buy', '63 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '63');
+    check('rent-vs-buy', 'site.json count copy 63', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('63 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&

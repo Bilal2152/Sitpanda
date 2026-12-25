@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "posts": [
     {
       "slug": "pakistan-salary-tax-slabs-guide",
@@ -86,16 +86,16 @@
       "metaDescription": "EMI vs flat interest rate compared on a 500,000 loan: 16% reducing costs 132,827 in interest, 16% flat costs 240,000. See which is cheaper.",
       "category": "Finance",
       "date": "2026-12-20",
-      "lastReviewed": "2026-12-20",
+      "lastReviewed": "2026-12-26",
       "readTime": "6 min read",
       "relatedTools": [
+        "flat-vs-reducing-balance-calculator",
         "emi-calculator",
-        "loan-calculator",
-        "auto-loan-calculator"
+        "loan-calculator"
       ],
-      "ctaTool": "emi-calculator",
-      "ctaTitle": "Calculate your exact EMI",
-      "ctaText": "Reducing-balance instalment for any amount, rate and tenure — check a quoted EMI in seconds.",
+      "ctaTool": "flat-vs-reducing-balance-calculator",
+      "ctaTitle": "Compare flat vs reducing on your loan",
+      "ctaText": "Enter the quoted rate once and see both methods, the true EMI, and the equivalent reducing rate.",
       "featured": false
     },
     {
