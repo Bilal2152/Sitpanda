@@ -30,6 +30,26 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1D4ED8">
+<meta name="color-scheme" content="light dark">
+
+<script>
+/* Theme auto logic (Bilal, 2026-12-25), runs before CSS paint: no flash.
+   1. Manual toggle choice (localStorage) always wins and persists.
+   2. Device dark mode (prefers-color-scheme: dark) -> dark.
+   3. Otherwise local time in the visitor's own timezone decides:
+      19:00-05:59 (approx. sunset to sunrise) -> dark, else light.
+      No geolocation permission is requested; timezone local time is
+      enough for an approximate day/night window. Browsers cannot
+      distinguish an explicit light setting from the default light,
+      so rule 3 also covers device-light visitors at night on first
+      visit; one tap on the toggle overrides it permanently. */
+(function(){try{var s=localStorage.getItem('sitpanda-theme');var d;
+if(s==='dark'||s==='light'){d=s==='dark';}
+else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){d=true;}
+else{var h=new Date().getHours();d=h>=19||h<6;}
+if(d)document.documentElement.classList.add('dark');
+document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();
+</script>
 
 <!-- Core Styles -->
 <link rel="stylesheet" href="/assets/css/main.css?v={{assetVersion}}">

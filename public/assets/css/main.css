@@ -20,7 +20,7 @@
 }
 
 /* ===== DARK MODE ===== */
-body.dark {
+html.dark body {
   --bg: #0B1120;
   --bg-elevated: #111827;
   --card: #1E293B;
@@ -68,7 +68,7 @@ input, select { font-family: inherit; }
   transform: translateY(-300%);
   transition: transform var(--transition);
 }
-body.dark .skip-link { color: #0B1120; }
+html.dark body .skip-link { color: #0B1120; }
 .skip-link:focus {
   transform: translateY(0);
   outline: 3px solid var(--brand-hover); outline-offset: 2px;
@@ -378,7 +378,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   font-size: 0.92rem; font-weight: 700; transition: all var(--transition);
 }
 .btn-primary { background: var(--brand); color: #FFFFFF; }
-body.dark .btn-primary { color: #0B1120; }
+html.dark body .btn-primary { color: #0B1120; }
 .btn-primary:hover { background: var(--brand-hover); }
 .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
 .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
@@ -442,7 +442,7 @@ body.dark .btn-primary { color: #0B1120; }
 }
 .fav-pin-btn:hover { color: var(--brand); background: var(--brand-glow); }
 .fav-pin-btn.pinned { color: #B45309; }
-body.dark .fav-pin-btn.pinned { color: #EAB308; }
+html.dark body .fav-pin-btn.pinned { color: #EAB308; }
 
 /* ===== CATEGORY COLOR ACCENTS ===== */
 .cat-finance { --cat: #1D4ED8; }
@@ -450,11 +450,11 @@ body.dark .fav-pin-btn.pinned { color: #EAB308; }
 .cat-everyday { --cat: #985304; }
 .cat-math { --cat: #7C3AED; }
 .cat-date { --cat: #BE123C; }
-body.dark .cat-finance { --cat: #60A5FA; }
-body.dark .cat-health { --cat: #34D399; }
-body.dark .cat-everyday { --cat: #FBBF24; }
-body.dark .cat-math { --cat: #A78BFA; }
-body.dark .cat-date { --cat: #FB7185; }
+html.dark body .cat-finance { --cat: #60A5FA; }
+html.dark body .cat-health { --cat: #34D399; }
+html.dark body .cat-everyday { --cat: #FBBF24; }
+html.dark body .cat-math { --cat: #A78BFA; }
+html.dark body .cat-date { --cat: #FB7185; }
 
 /* 3px top accent + tinted icon chip + tinted formula pill; cards otherwise identical */
 .calc-card::after { background: var(--cat, linear-gradient(90deg, var(--brand), var(--brand-hover))); opacity: 1; }
