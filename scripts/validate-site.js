@@ -49,6 +49,37 @@ htmlFiles.forEach((file) => {
   }
 });
 
+// Redirect guard (GSC 2026-12-26): every bare legacy source must also
+// cover its trailing-slash form, or /salary-calculator/ 404s while
+// /salary-calculator 301s. No duplicate sources, no self-redirects.
+{
+  const redirectsFile = path.join(DIST, '_redirects');
+  if (fs.existsSync(redirectsFile)) {
+    const rules = fs.readFileSync(redirectsFile, 'utf8').split('\n')
+      .map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+      .map((l) => l.split(/\s+/));
+    const sources = new Set();
+    for (const [source, target] of rules) {
+      if (sources.has(source)) {
+        console.error(`❌ Duplicate redirect source ${source}`);
+        errors++;
+      }
+      sources.add(source);
+      if (source === target) {
+        console.error(`❌ Self-redirect ${source}`);
+        errors++;
+      }
+    }
+    for (const [source, target] of rules) {
+      if (!source.endsWith('/') && !source.endsWith('.html') && !source.includes('*')
+          && `${source}/` !== target && !sources.has(`${source}/`)) {
+        console.error(`❌ Redirect ${source} lacks trailing-slash variant ${source}/`);
+        errors++;
+      }
+    }
+  }
+}
+
 if (errors > 0) {
   console.error(`\n🚨 Validation failed with ${errors} error(s).`);
   process.exit(1);

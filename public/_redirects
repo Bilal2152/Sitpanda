@@ -202,6 +202,47 @@
 /blog/electricity-bill-pakistan-explained /guides/ 301
 /blog/electricity-bill-pakistan-explained/ /guides/ 301
 
+# Trailing-slash variants of legacy root URLs (GSC 404/redirect-error fix 2026-12-26)
+# Bare /salary-calculator 301s but /salary-calculator/ 404ed; cover both forms.
+/pages/about/ /about/ 301
+/pages/contact/ /contact/ 301
+/pages/request/ /contact/ 301
+/pages/privacy/ /privacy/ 301
+/pages/disclaimer/ /disclaimer/ 301
+/request/ /contact/ 301
+/mortgage-calculator/ /finance/mortgage-calculator/ 301
+/loan-calculator/ /finance/loan-calculator/ 301
+/compound-interest-calculator/ /finance/compound-interest-calculator/ 301
+/salary-calculator/ /finance/salary-calculator/ 301
+/inflation-calculator/ /finance/inflation-calculator/ 301
+/zakat-calculator/ /finance/zakat-calculator/ 301
+/emi-calculator/ /finance/emi-calculator/ 301
+/tax-calculator/ /finance/ 301
+/savings-goal-calculator/ /finance/savings-goal-calculator/ 301
+/retirement-calculator/ /finance/compound-interest-calculator/ 301
+/bmi-calculator/ /health/bmi-calculator/ 301
+/calorie-calculator/ /health/calorie-calculator/ 301
+/bmr-calculator/ /health/bmr-calculator/ 301
+/body-fat-calculator/ /health/body-fat-calculator/ 301
+/ideal-weight-calculator/ /health/ideal-weight-calculator/ 301
+/water-intake-calculator/ /health/water-intake-calculator/ 301
+/heart-rate-calculator/ /health/ 301
+/pregnancy-calculator/ /health/ 301
+/percentage-calculator/ /math/percentage-calculator/ 301
+/average-calculator/ /math/average-calculator/ 301
+/fraction-calculator/ /math/fraction-calculator/ 301
+/ratio-calculator/ /math/ratio-calculator/ 301
+/standard-deviation-calculator/ /math/standard-deviation-calculator/ 301
+/triangle-calculator/ /math/triangle-calculator/ 301
+/gpa-calculator/ /math/gpa-calculator/ 301
+/age-calculator/ /date/age-calculator/ 301
+/countdown-calculator/ /date/countdown-calculator/ 301
+/date-difference-calculator/ /date/date-difference-calculator/ 301
+/time-calculator/ /date/time-calculator/ 301
+/discount-calculator/ /everyday/discount-calculator/ 301
+/fuel-cost-calculator/ /everyday/fuel-cost-calculator/ 301
+/unit-converter/ /everyday/unit-converter/ 301
+
 # Guides (formerly Blog) — keep old /blog/ URLs working
 /blog/ /guides/ 301
 /blog /guides/ 301
