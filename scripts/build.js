@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '76';
+const ASSET_VERSION = '77';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -213,13 +213,8 @@ function addHeadingIdsAndToc(html) {
   return { html: withIds, tocHtml };
 }
 
-function guideCoverHtml(post, extraClass = '') {
-  const key = String(post.category || '').toLowerCase().replace(/[^a-z]/g, '') || 'default';
-  return `<span class="guide-cover guide-cover--${key}${extraClass}" aria-hidden="true"></span>`;
-}
 function renderGuideCard(post) {
   return `<a href="/guides/${post.slug}/" class="guide-card" data-guide-category="${escapeHtml(post.category)}">
-  ${guideCoverHtml(post)}
   <span class="guide-badge">${escapeHtml(post.category)}</span>
   <h3>${escapeHtml(post.title)}</h3>
   <p>${escapeHtml(post.cardDescription || '')}</p>
@@ -1096,7 +1091,6 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
         )
         .join('\n      '),
       featuredGuide: `<a href="/guides/${featuredPost.slug}/" class="guide-featured" data-guide-category="${escapeHtml(featuredPost.category)}">
-      ${guideCoverHtml(featuredPost, ' guide-cover--featured')}
       <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
       <h2>${escapeHtml(featuredPost.title)}</h2>
       <p>${escapeHtml(featuredPost.cardDescription || '')}</p>
