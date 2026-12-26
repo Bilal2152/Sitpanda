@@ -2667,9 +2667,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 75', String(
+    check('working', 'asset version bumped to 76', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '75'")), 'true');
+        .includes("ASSET_VERSION = '76'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2682,6 +2682,12 @@ async function main() {
     const buildSrc = fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8');
     check('design', 'card rendering has no icon markup', String(
       !buildSrc.includes('calc-icon') && !buildSrc.includes('guide-cover-icon')), 'true');
+    const mainCss = fs.readFileSync(path.join(ROOT, 'public/assets/css/main.css'), 'utf8');
+    check('design', 'no coloured top line on cards', String(
+      !mainCss.includes('.calc-card::after')), 'true');
+    check('design', 'category tint panel rule present', String(
+      mainCss.includes('.category-panel') &&
+      buildSrc.includes('container category-panel')), 'true');
   }
 
 

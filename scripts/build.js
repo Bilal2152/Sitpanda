@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '75';
+const ASSET_VERSION = '76';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -502,7 +502,7 @@ function buildSite() {
       const badgeHtml = siloInfo.badge ? `<span class="badge">${siloInfo.badge}</span>` : '';
       const cardsHtml = tools.map((c) => renderCard(c, siloInfo.shortTitle)).join('\n');
       return `<section class="section cat-${siloKey}" id="${siloKey}">
-  <div class="container">
+  <div class="container category-panel">
     <div class="section-header">
       <div>
         <h2 class="section-title"><a href="/${siloKey}/">${siloInfo.title}</a> ${badgeHtml}</h2>

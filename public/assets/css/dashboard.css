@@ -249,6 +249,18 @@ main.dash-main {
   padding: 18px 0 8px;
 }
 
+/* Category panels sit inset from the screen edge like one big card. */
+.dash-main .section[class*="cat-"] {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+@media (max-width: 560px) {
+  .dash-main .section[class*="cat-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
 .dash-main .section-header {
   margin-bottom: 12px;
 }
@@ -363,10 +375,10 @@ main.dash-main {
 /* Minimal Star Pin Icon */
 .fav-pin-btn {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 40px;
-  height: 40px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
