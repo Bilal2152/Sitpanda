@@ -236,3 +236,6 @@ pre, code {
 .trust-block a,.guide-toc a,.blog-meta a{text-decoration:underline;text-underline-offset:3px}
 .mobile-nav a{min-height:44px;display:flex;align-items:center}
 @media(max-width:640px){.hero{padding:32px 0 24px}}
+.next-step-card,.embed-widget{background:var(--card)}
+.shelf-clear-btn,.search-modal-close,.cat-chip,.task-pill,.guide-chip{min-height:44px}
+.input-group>input:focus-visible,.input-row input:focus-visible{outline:3px solid var(--brand-hover);outline-offset:1px}
