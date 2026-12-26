@@ -60,7 +60,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySiResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copySiResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetSiForm">↺ Reset</button>
       </div>
     </div>

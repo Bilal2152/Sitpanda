@@ -1099,7 +1099,7 @@ async function main() {
     check('share', 'invalid select value ignored', env.document.getElementById('emiCurrency').value, 'USD');
     check('share', 'recalculated resEmiMonthly', env.text('resEmiMonthly'), 'USD 88,849');
     const shareBtn = env.app.querySelector('.btn-share');
-    check('share', 'share button injected', shareBtn ? shareBtn.textContent : '(none)', '🔗 Share');
+    check('share', 'share button injected', shareBtn ? shareBtn.textContent : '(none)', 'Share');
   }
 
 
@@ -2667,9 +2667,21 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 74', String(
+    check('working', 'asset version bumped to 75', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '74'")), 'true');
+        .includes("ASSET_VERSION = '75'")), 'true');
+    // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
+    const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
+    const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
+    const allEntries = [...calcData.calculators, ...blogData.posts];
+    check('design', 'no emoji icon field on any entry', String(
+      allEntries.every((e) => !('icon' in e))), 'true');
+    check('design', 'every cardDescription is 1-6 words', String(
+      allEntries.every((e) => e.cardDescription &&
+        e.cardDescription.trim().split(/\s+/).length <= 6)), 'true');
+    const buildSrc = fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8');
+    check('design', 'card rendering has no icon markup', String(
+      !buildSrc.includes('calc-icon') && !buildSrc.includes('guide-cover-icon')), 'true');
   }
 
 

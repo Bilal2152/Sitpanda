@@ -68,7 +68,7 @@ ui: |
       </div>
       <p class="data-source-note" id="tipSplitNote" hidden></p>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyTipResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyTipResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetTipForm">↺ Reset</button>
       </div>
     </div>

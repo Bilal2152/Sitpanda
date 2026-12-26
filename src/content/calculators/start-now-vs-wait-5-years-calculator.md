@@ -68,7 +68,7 @@ ui: |
         <div class="breakdown-row"><span>Catch-Up Monthly Amount After Waiting</span><strong id="resSnCatchUp">USD 898 / month for 15 years</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySnResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copySnResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetSnForm">↺ Reset</button>
       </div>
     </div>

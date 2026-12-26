@@ -107,7 +107,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyCiResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyCiResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetCiForm">↺ Reset</button>
       </div>
     </div>

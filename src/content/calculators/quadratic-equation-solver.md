@@ -17,7 +17,7 @@ ui: |
         <div class="breakdown-row"><span>Axis of Symmetry</span><strong id="resQuadAxis">x = 2.5</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyQuadResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyQuadResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetQuadForm">↺ Reset</button>
       </div>
     </div>

@@ -63,7 +63,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyTaxResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyTaxResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetTaxForm">↺ Reset</button>
       </div>
     </div>

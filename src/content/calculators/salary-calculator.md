@@ -78,7 +78,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySalResult">📋 Copy Breakdown</button>
+        <button type="button" class="btn-copy" id="copySalResult">Copy Breakdown</button>
         <button type="button" class="btn-reset" id="resetSalForm">↺ Reset</button>
       </div>
     </div>

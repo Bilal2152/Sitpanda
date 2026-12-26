@@ -59,7 +59,7 @@ ui: |
         <div class="breakdown-row"><span>Total Invested</span><strong id="resRoiInvested">USD 10,000.00</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyRoiResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyRoiResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetRoiForm">↺ Reset</button>
       </div>
     </div>

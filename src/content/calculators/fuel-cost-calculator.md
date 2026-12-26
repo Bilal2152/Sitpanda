@@ -77,7 +77,7 @@ ui: |
         <div class="breakdown-row"><span>Total Distance</span><strong id="resFuelDistance">300.0 km</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyFuelResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyFuelResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetFuelForm">↺ Reset</button>
       </div>
     </div>

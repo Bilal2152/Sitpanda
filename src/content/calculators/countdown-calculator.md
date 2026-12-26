@@ -15,7 +15,7 @@ ui: |
         <div class="breakdown-row"><span>Weeks &amp; Days</span><strong id="resCdWeeks">—</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyCdResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyCdResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetCdForm">↺ Reset</button>
       </div>
     </div>

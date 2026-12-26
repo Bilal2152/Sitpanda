@@ -76,7 +76,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyAutoResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyAutoResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetAutoForm">↺ Reset</button>
       </div>
     </div>

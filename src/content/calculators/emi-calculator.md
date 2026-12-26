@@ -93,7 +93,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyEmiResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyEmiResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetEmiForm">↺ Reset</button>
       </div>
     </div>

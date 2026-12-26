@@ -90,7 +90,7 @@ ui: |
 
       <p class="data-source-note" id="solPaybackNote" hidden></p>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySolResult">📋 Copy Estimate</button>
+        <button type="button" class="btn-copy" id="copySolResult">Copy Estimate</button>
         <button type="button" class="btn-reset" id="resetSolForm">↺ Reset</button>
       </div>
     </div>

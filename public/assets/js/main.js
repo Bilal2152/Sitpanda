@@ -9,7 +9,7 @@
     root.classList.toggle('dark', isDark);
     root.style.colorScheme = isDark ? 'dark' : 'light';
     if (themeToggle) {
-      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      themeToggle.textContent = isDark ? '◑' : '◐';
       themeToggle.setAttribute('aria-pressed', String(isDark));
     }
   }

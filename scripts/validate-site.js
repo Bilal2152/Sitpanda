@@ -80,6 +80,49 @@ htmlFiles.forEach((file) => {
   }
 }
 
+// Design guard (2026-12-26, Bilal-approved micro-fix): no emoji icons in
+// rendered pages and card descriptions stay at six words or fewer, so the
+// catalogue cannot quietly regrow an icon-per-tool template look. The
+// panda logo and functional text glyphs (check, pin star, menu, theme)
+// are the only allowlisted symbols; meta descriptions keep the long text.
+{
+  const wordCount = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+  for (const [file, key] of [['calculators.json', 'calculators'], ['blog.json', 'posts']]) {
+    const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data', file), 'utf8'));
+    for (const entry of data[key] || []) {
+      if ('icon' in entry) {
+        console.error(`❌ ${file}: ${entry.slug} still carries an emoji icon field`);
+        errors++;
+      }
+      if (!entry.cardDescription || wordCount(entry.cardDescription) > 6) {
+        console.error(`❌ ${file}: ${entry.slug} cardDescription must be 1-6 words`);
+        errors++;
+      }
+    }
+  }
+  const emojiRe = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/u;
+  htmlFiles.forEach((file) => {
+    const rel = path.relative(DIST, file);
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('calc-icon') || html.includes('guide-cover-icon')) {
+      console.error(`❌ Emoji icon markup rendered in ${rel}`);
+      errors++;
+    }
+    const stripped = html.replace(/[🐼✓★☆☰✕]/g, '');
+    const hit = stripped.match(emojiRe);
+    if (hit) {
+      console.error(`❌ Emoji icon "${hit[0]}" rendered in ${rel}`);
+      errors++;
+    }
+    for (const m of html.matchAll(/class="(?:calc-card|guide-card)(?:\s[^"]*)?"[\s\S]*?<p>([^<]*)<\/p>/g)) {
+      if (wordCount(m[1]) > 6) {
+        console.error(`❌ Card description over 6 words in ${rel}: "${m[1]}"`);
+        errors++;
+      }
+    }
+  });
+}
+
 if (errors > 0) {
   console.error(`\n🚨 Validation failed with ${errors} error(s).`);
   process.exit(1);

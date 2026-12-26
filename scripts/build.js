@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '74';
+const ASSET_VERSION = '75';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -175,9 +175,8 @@ function renderCard(calc, siloShortTitle, headingLevel = 3) {
   const featuredClass = calc.featured ? ' featured' : '';
   const keywords = [calc.slug, ...(calc.keywords || [])].join(' ');
   return `<div class="calc-card-wrap"><a href="/${calc.silo}/${calc.slug}/" class="calc-card cat-${calc.silo}${featuredClass}" data-category="${calc.silo}" data-name="${keywords}">
-  <div class="calc-icon">${calc.icon || '🧮'}</div>
   <h${headingLevel}>${calc.shortTitle}</h${headingLevel}>
-  <p>${calc.metaDescription}</p>
+  <p>${escapeHtml(calc.cardDescription || '')}</p>
   <span class="calc-tag">${siloShortTitle}</span>
 </a></div>`;
 }
@@ -214,18 +213,16 @@ function addHeadingIdsAndToc(html) {
   return { html: withIds, tocHtml };
 }
 
-const GUIDE_CATEGORY_ICONS = { Finance: '💰', Health: '❤️', Math: '🧮', Everyday: '🧰', Date: '📅' };
 function guideCoverHtml(post, extraClass = '') {
   const key = String(post.category || '').toLowerCase().replace(/[^a-z]/g, '') || 'default';
-  const icon = GUIDE_CATEGORY_ICONS[post.category] || '📖';
-  return `<span class="guide-cover guide-cover--${key}${extraClass}" aria-hidden="true"><span class="guide-cover-icon">${icon}</span></span>`;
+  return `<span class="guide-cover guide-cover--${key}${extraClass}" aria-hidden="true"></span>`;
 }
 function renderGuideCard(post) {
   return `<a href="/guides/${post.slug}/" class="guide-card" data-guide-category="${escapeHtml(post.category)}">
   ${guideCoverHtml(post)}
   <span class="guide-badge">${escapeHtml(post.category)}</span>
   <h3>${escapeHtml(post.title)}</h3>
-  <p>${escapeHtml(post.metaDescription)}</p>
+  <p>${escapeHtml(post.cardDescription || '')}</p>
   <span class="guide-card-meta">${escapeHtml(post.readTime || '5 min read')} · Reviewed ${formatDate(post.lastReviewed || post.date)}</span>
 </a>`;
 }
@@ -537,7 +534,7 @@ function buildSite() {
     ? `<section class="section" id="guides" aria-label="Guides">
   <div class="container">
     <div class="section-header"><div>
-      <h2 class="section-title"><a href="/guides/">📖 Guides</a></h2>
+      <h2 class="section-title"><a href="/guides/">Guides</a></h2>
       <p class="section-desc">Clear explanations behind the calculators — worked examples, tables and sources.</p>
     </div></div>
     <div class="guide-grid">
@@ -850,7 +847,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
           (p) => p.published && p.ctaTool === calc.slug
         );
         return guide
-          ? `<div class="guide-link-card"><span aria-hidden="true">📖</span><p><strong>Want the full explanation?</strong> Read our guide: ${escapeHtml(guide.title)}</p><a href="/guides/${guide.slug}/">Read the full guide →</a></div>`
+          ? `<div class="guide-link-card"><p><strong>Want the full explanation?</strong> Read our guide: ${escapeHtml(guide.title)}</p><a href="/guides/${guide.slug}/">Read the full guide →</a></div>`
           : '';
       })(),
       trustBlock: renderTrustBlock({
@@ -957,7 +954,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       const siblingGuides = publishedPosts.filter((p) => p.slug !== post.slug);
       const relatedGuidesHtml = siblingGuides.length
         ? `<section class="related-guides" aria-labelledby="relatedGuidesHeading">
-        <h2 id="relatedGuidesHeading">📖 Related Guides</h2>
+        <h2 id="relatedGuidesHeading">Related Guides</h2>
         <div class="guide-grid">
           ${siblingGuides.map((p) => renderGuideCard(p)).join('\n          ')}
         </div>
@@ -966,7 +963,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
 
       const quickAnswerHtml = parsed.data.quickAnswer
         ? `<div class="guide-qa" role="region" aria-label="Quick Answer">
-          <span class="answer-badge">⚡ Quick Answer</span>
+          <span class="answer-badge">Quick Answer</span>
           <p>${escapeHtml(parsed.data.quickAnswer)}</p>
         </div>`
         : '';
@@ -1102,7 +1099,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       ${guideCoverHtml(featuredPost, ' guide-cover--featured')}
       <span class="guide-badge guide-badge-amber">Featured · ${escapeHtml(featuredPost.category)}</span>
       <h2>${escapeHtml(featuredPost.title)}</h2>
-      <p>${escapeHtml(featuredPost.metaDescription)}</p>
+      <p>${escapeHtml(featuredPost.cardDescription || '')}</p>
       <div class="guide-card-meta">${escapeHtml(featuredPost.readTime || '5 min read')} · Reviewed ${formatDate(featuredPost.lastReviewed || featuredPost.date)} · by Bilal Ahmad</div>
     </a>`,
       guideCards: gridPosts.map((p) => renderGuideCard(p)).join('\n        ')

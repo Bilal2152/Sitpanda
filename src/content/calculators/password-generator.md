@@ -28,7 +28,7 @@ ui: |
       </div>
       <div class="calc-actions">
         <button type="button" class="btn-copy" id="regenPw">↻ Regenerate</button>
-        <button type="button" class="btn-copy" id="copyPwResult">📋 Copy Password</button>
+        <button type="button" class="btn-copy" id="copyPwResult">Copy Password</button>
         <button type="button" class="btn-reset" id="resetPwForm">↺ Reset</button>
       </div>
     </div>

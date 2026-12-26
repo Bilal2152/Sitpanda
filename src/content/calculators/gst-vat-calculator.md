@@ -66,7 +66,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyGstResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyGstResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetGstForm">↺ Reset</button>
       </div>
     </div>

@@ -74,7 +74,7 @@ ui: |
       <p class="data-source-note" id="saveOnTrackNote" style="display:none;">You are already on track — your current savings are projected to reach this goal without any extra monthly deposits.</p>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySaveResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copySaveResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetSaveForm">↺ Reset</button>
       </div>
     </div>

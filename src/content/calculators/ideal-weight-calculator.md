@@ -49,7 +49,7 @@ ui: |
       <p class="data-source-note" id="iwExtrapolationNote" hidden></p>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyIwResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyIwResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetIwForm">↺ Reset</button>
       </div>
     </div>

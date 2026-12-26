@@ -287,7 +287,7 @@ window.SitPandaCalc = {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-share';
-      btn.textContent = '🔗 Share';
+      btn.textContent = 'Share';
       btn.setAttribute('aria-label', 'Share — copy a link to this calculation');
       btn.addEventListener('click', async () => {
         const url = buildShareUrl();
@@ -502,7 +502,7 @@ window.SitPandaCalc = {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn-print';
-    btn.textContent = '🖨 Print / PDF';
+    btn.textContent = 'Print / PDF';
     btn.setAttribute('aria-label', 'Print this result or save it as PDF');
     btn.addEventListener('click', () => {
       let foot = document.querySelector('.print-footer');

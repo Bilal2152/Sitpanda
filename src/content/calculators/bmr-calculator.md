@@ -73,7 +73,7 @@ ui: |
       <p class="data-source-note" id="bmrLossNote" hidden></p>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyBmrResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyBmrResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetBmrForm">↺ Reset</button>
       </div>
     </div>

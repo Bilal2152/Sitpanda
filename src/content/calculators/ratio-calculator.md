@@ -17,7 +17,7 @@ ui: |
         <div class="breakdown-row"><span>Share of Total</span><strong id="resRatioShare">40% : 60%</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyRatioResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyRatioResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetRatioForm">↺ Reset</button>
       </div>
     </div>

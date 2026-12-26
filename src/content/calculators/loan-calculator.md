@@ -91,7 +91,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyLoanResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyLoanResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetLoanForm">↺ Reset</button>
       </div>
     </div>
