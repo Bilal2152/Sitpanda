@@ -287,16 +287,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   transition: all var(--transition); position: relative; overflow: hidden;
 }
-.calc-card::after {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--brand), var(--brand-hover));
-  opacity: 0; transition: opacity var(--transition);
-}
 .calc-card:hover {
   transform: translateY(-1px); border-color: var(--border-hover);
   box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
 }
-.calc-card:hover::after { opacity: 1; }
 .calc-icon {
   width: 44px; height: 44px; border-radius: 12px;
   display: grid; place-items: center; font-size: 1.25rem;
@@ -434,7 +428,7 @@ html.dark body .btn-primary { color: #0B1120; }
   white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
 }
 .fav-pin-btn {
-  position: absolute; top: 6px; right: 6px; width: 40px; height: 40px;
+  position: absolute; top: 4px; right: 4px; width: 44px; height: 44px;
   border-radius: 6px; border: 1px solid transparent; background: transparent;
   color: var(--muted); font-size: 1rem; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
@@ -456,8 +450,8 @@ html.dark body .cat-everyday { --cat: #FBBF24; }
 html.dark body .cat-math { --cat: #A78BFA; }
 html.dark body .cat-date { --cat: #FB7185; }
 
-/* 3px top accent + tinted icon chip + tinted formula pill; cards otherwise identical */
-.calc-card::after { background: var(--cat, linear-gradient(90deg, var(--brand), var(--brand-hover))); opacity: 1; }
+/* Category identity lives on the section panel (below), not a coloured
+   top line on every card (Bilal, mobile feedback 2026-12-26). */
 .calc-card:hover { border-color: color-mix(in srgb, var(--cat, var(--brand)) 55%, var(--border)); }
 .calc-card .calc-icon { background: color-mix(in srgb, var(--cat, var(--brand)) 14%, transparent); }
 .calc-card .calc-tag { color: var(--cat, var(--brand)); }
@@ -484,6 +478,27 @@ html.dark body .cat-date { --cat: #FB7185; }
 .hub-hero .badge {
   background: color-mix(in srgb, var(--cat, var(--brand)) 12%, transparent);
   color: var(--cat, var(--brand));
+}
+
+/* Category panel: one lightly tinted big card per category containing all
+   its tools, so the category colour is read once per section instead of
+   repeated on every card. Tint is 6% category colour over the elevated
+   background (8% in dark mode); cards keep their own solid background, so
+   ink/muted text contrast stays AA in both modes (checked 2026-12-26:
+   muted >= 5.98:1, ink >= 14:1 across all five categories). */
+.category-panel {
+  background: color-mix(in srgb, var(--cat, var(--brand)) 6%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--cat, var(--brand)) 22%, transparent);
+  border-radius: 16px;
+  padding: 20px;
+}
+html.dark body .category-panel {
+  background: color-mix(in srgb, var(--cat, var(--brand)) 8%, var(--bg-elevated));
+}
+section.category-panel { padding: 20px; margin-bottom: 28px; }
+.container.category-panel { padding: 20px; }
+@media (max-width: 560px) {
+  .category-panel, section.category-panel, .container.category-panel { padding: 14px; border-radius: 14px; }
 }
 
 /* ===== AD SLOTS (AdSense-ready, Phase 3) =====
