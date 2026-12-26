@@ -188,33 +188,8 @@ html.dark body .article-body th { color: #0B1120; }
 .guide-link-card p { color: var(--ink-secondary); font-size: 0.95rem; }
 .guide-link-card a { color: var(--brand); font-weight: 700; margin-left: auto; white-space: nowrap; }
 .guide-link-card a:hover { text-decoration: underline; }
-@media (max-width: 640px) { .guide-link-card a { margin-left: 0; } }
-
-/* ===== GUIDES POLISH: covers, progress, sticky TOC, tables, share ===== */
-.guide-cover {
-  display: flex; align-items: center; justify-content: center;
-  align-self: stretch; height: 76px; margin: -16px -16px 8px;
-  border-radius: 11px 11px 0 0; overflow: hidden; position: relative;
-  background: linear-gradient(135deg, #1D4ED8, #2563EB);
-}
-.guide-cover::after {
-  content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.22) 1.5px, transparent 1.6px);
-  background-size: 18px 18px;
-}
-.guide-cover-icon { font-size: 2.1rem; line-height: 1; position: relative; z-index: 1;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
-.guide-cover--finance { background: linear-gradient(135deg, #1E40AF, #2563EB); }
-.guide-cover--health { background: linear-gradient(135deg, #065F46, #059669); }
-.guide-cover--math { background: linear-gradient(135deg, #5B21B6, #7C3AED); }
-.guide-cover--everyday { background: linear-gradient(135deg, #92400E, #D97706); }
-.guide-cover--date { background: linear-gradient(135deg, #9D174D, #DB2777); }
-.guide-card { overflow: hidden; }
-.guide-featured { overflow: hidden; }
-.guide-cover--featured { height: 110px; margin: -22px -24px 16px; border-radius: var(--radius) var(--radius) 0 0; }
-.guide-cover--featured .guide-cover-icon { font-size: 3rem; }
-
-.reading-progress {
+@media (max-width: 640px) { .guide-link-card a { margin-left: 0; } }.guide-card { overflow: hidden; }
+.guide-featured { overflow: hidden; }.reading-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 3px;
   z-index: 300; background: transparent; pointer-events: none;
 }

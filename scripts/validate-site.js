@@ -104,7 +104,7 @@ htmlFiles.forEach((file) => {
   htmlFiles.forEach((file) => {
     const rel = path.relative(DIST, file);
     const html = fs.readFileSync(file, 'utf8');
-    if (html.includes('calc-icon') || html.includes('guide-cover-icon')) {
+    if (html.includes('calc-icon') || html.includes('guide-cover')) {
       console.error(`❌ Emoji icon markup rendered in ${rel}`);
       errors++;
     }
