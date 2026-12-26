@@ -40,7 +40,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyAvgResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyAvgResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetAvgForm">↺ Reset</button>
       </div>
     </div>

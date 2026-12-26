@@ -112,7 +112,7 @@
       daysEl.textContent = `${U.formatNumber(totalDays, 0)} Days`;
     }
     if (nextBdayEl) {
-      nextBdayEl.textContent = daysToNextBday === 0 ? 'Today! 🎉' : `${U.formatNumber(daysToNextBday, 0)} Days`;
+      nextBdayEl.textContent = daysToNextBday === 0 ? 'Today!' : `${U.formatNumber(daysToNextBday, 0)} Days`;
     }
   }
 

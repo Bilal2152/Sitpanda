@@ -59,7 +59,7 @@ ui: |
         <div class="breakdown-row"><span>Formula</span><strong id="resCookFormula">1 cup × 236.588237 = 236.59 ml</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyCookResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyCookResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetCookForm">↺ Reset</button>
       </div>
     </div>

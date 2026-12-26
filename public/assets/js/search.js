@@ -65,10 +65,9 @@
       .map(
         (item, i) => `
         <a href="${escapeHtml(item.url)}" class="search-result-item${i === activeResult ? ' active' : ''}"${i === activeResult ? ' aria-current="true"' : ''}>
-          <span style="font-size:1.35rem;">${escapeHtml(item.icon || '🧮')}</span>
           <div>
             <div class="search-result-title">${escapeHtml(item.title)}</div>
-            <div class="search-result-meta">${escapeHtml(item.siloTitle)} • ${escapeHtml(item.description)}</div>
+            <div class="search-result-meta">${escapeHtml(item.siloTitle)} • ${escapeHtml(item.cardDescription || item.description)}</div>
           </div>
         </a>`
       )

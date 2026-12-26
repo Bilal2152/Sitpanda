@@ -52,7 +52,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyPctResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyPctResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetPctForm">↺ Reset</button>
       </div>
     </div>

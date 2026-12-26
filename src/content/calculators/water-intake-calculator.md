@@ -41,7 +41,7 @@ ui: |
         <div class="breakdown-row"><span>Fluid Ounces</span><strong id="resWaterOz">82.8 fl oz</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyWaterResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyWaterResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetWaterForm">↺ Reset</button>
       </div>
     </div>

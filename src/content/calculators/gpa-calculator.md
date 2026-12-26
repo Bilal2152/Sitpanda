@@ -17,7 +17,7 @@ ui: |
         <div class="breakdown-row"><span>Standing</span><strong id="resGpaStanding">Excellent</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyGpaResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyGpaResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetGpaForm">↺ Reset</button>
       </div>
     </div>

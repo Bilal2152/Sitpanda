@@ -17,7 +17,7 @@ ui: |
         <div class="breakdown-row"><span>Semi-Perimeter (s)</span><strong id="resTriSemi">6.00</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyTriResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyTriResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetTriForm">↺ Reset</button>
       </div>
     </div>

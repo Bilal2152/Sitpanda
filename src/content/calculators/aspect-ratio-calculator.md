@@ -47,7 +47,7 @@ ui: |
         <div class="breakdown-row"><span>Orientation</span><strong id="resArOrientation">Landscape</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyArResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyArResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetArForm">↺ Reset</button>
       </div>
     </div>

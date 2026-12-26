@@ -59,13 +59,11 @@
   cards.forEach((card) => {
     const href = card.getAttribute('href') || '';
     const silo = href.split('/').filter(Boolean)[0] || 'everyday';
-    const iconEl = card.querySelector('.calc-icon');
     const titleEl = card.querySelector('h3');
     const title = titleEl ? titleEl.textContent.trim() : href;
-    const icon = iconEl ? iconEl.textContent.trim() : '🧮';
 
     card.dataset.silo = silo;
-    catalog[href] = { url: href, title, icon, silo };
+    catalog[href] = { url: href, title, silo };
 
     // "Most used" cards duplicate main-grid cards: pin/formula behavior is
     // shared, but they must not inflate the category counts.
@@ -74,12 +72,12 @@
       if (counts[silo] !== undefined) counts[silo]++;
     }
 
-    // Compact horizontal header inside each card: [Icon + Title]
-    if (iconEl && titleEl && !card.querySelector('.dash-card-top')) {
+    // Compact horizontal header inside each card: title row (keeps the
+    // pin-button clearance the icon row used to provide).
+    if (titleEl && !card.querySelector('.dash-card-top')) {
       const topRow = document.createElement('div');
       topRow.className = 'dash-card-top';
-      card.insertBefore(topRow, iconEl);
-      topRow.appendChild(iconEl);
+      card.insertBefore(topRow, titleEl);
       topRow.appendChild(titleEl);
     }
 
@@ -168,7 +166,7 @@
     listBox.innerHTML = `<div class="shelf-pills">${favUrls
       .map((u) => {
         const item = catalog[u];
-        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.icon)}</span><span>${escapeHtml(item.title)}</span></a>`;
+        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.title)}</span></a>`;
       })
       .join('')}</div>`;
   }
@@ -205,7 +203,7 @@
       .slice(0, 8)
       .map((u) => {
         const item = catalog[u];
-        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.icon)}</span><span>${escapeHtml(item.title)}</span></a>`;
+        return `<a href="${escapeHtml(item.url)}" class="shelf-tool-pill"><span>${escapeHtml(item.title)}</span></a>`;
       })
       .join('')}</div>`;
   }

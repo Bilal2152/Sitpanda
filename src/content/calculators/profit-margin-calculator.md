@@ -56,7 +56,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyPmResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyPmResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetPmForm">↺ Reset</button>
       </div>
     </div>

@@ -17,8 +17,8 @@ ui: |
         <div class="breakdown-row"><span>Unique</span><strong id="resRngUnique">No</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="regenRng">🎲 Generate Again</button>
-        <button type="button" class="btn-copy" id="copyRngResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="regenRng">Generate Again</button>
+        <button type="button" class="btn-copy" id="copyRngResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetRngForm">↺ Reset</button>
       </div>
     </div>

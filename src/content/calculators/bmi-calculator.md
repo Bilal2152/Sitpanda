@@ -85,7 +85,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyBmiResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyBmiResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetBmiForm">↺ Reset</button>
       </div>
     </div>

@@ -89,7 +89,7 @@ ui: |
       <p class="data-source-note" id="calLossNote" hidden></p>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyCalResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyCalResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetCalForm">↺ Reset</button>
       </div>
     </div>

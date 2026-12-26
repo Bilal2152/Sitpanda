@@ -47,7 +47,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyWdResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyWdResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetWdForm">↺ Reset</button>
       </div>
     </div>

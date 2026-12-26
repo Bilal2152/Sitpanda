@@ -87,7 +87,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyDcResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyDcResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetDcForm">↺ Reset</button>
       </div>
     </div>

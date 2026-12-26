@@ -117,7 +117,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyElecResult">📋 Copy Bill</button>
+        <button type="button" class="btn-copy" id="copyElecResult">Copy Bill</button>
         <button type="button" class="btn-reset" id="resetElecForm">↺ Reset</button>
       </div>
     </div>

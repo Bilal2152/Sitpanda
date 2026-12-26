@@ -104,7 +104,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyMortResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyMortResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetMortForm">↺ Reset</button>
       </div>
     </div>

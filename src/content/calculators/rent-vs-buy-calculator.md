@@ -80,7 +80,7 @@ ui: |
         <div class="breakdown-row"><span>Home Value When You Sell</span><strong id="resRvbSale">USD 491,950</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyRvbResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyRvbResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetRvbForm">↺ Reset</button>
       </div>
     </div>

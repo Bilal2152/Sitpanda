@@ -66,7 +66,7 @@ ui: |
       </div>
 
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyMarlaResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyMarlaResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetMarlaForm">↺ Reset</button>
       </div>
     </div>

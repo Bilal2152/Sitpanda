@@ -16,7 +16,7 @@ ui: |
         <div class="breakdown-row"><span>Mode</span><strong id="resSleepMode">Wake up at 07:00</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySleepResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copySleepResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetSleepForm">↺ Reset</button>
       </div>
     </div>

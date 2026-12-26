@@ -48,7 +48,7 @@ ui: |
         <div class="breakdown-row"><span>Flat Rate That Would Cost the Same</span><strong id="resFrBreakEven">5.39% flat</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copyFrResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copyFrResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetFrForm">↺ Reset</button>
       </div>
     </div>

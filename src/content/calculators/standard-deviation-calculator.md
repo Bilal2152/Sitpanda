@@ -16,7 +16,7 @@ ui: |
         <div class="breakdown-row"><span>Count</span><strong id="resSdCount">8</strong></div>
       </div>
       <div class="calc-actions">
-        <button type="button" class="btn-copy" id="copySdResult">📋 Copy Result</button>
+        <button type="button" class="btn-copy" id="copySdResult">Copy Result</button>
         <button type="button" class="btn-reset" id="resetSdForm">↺ Reset</button>
       </div>
     </div>
