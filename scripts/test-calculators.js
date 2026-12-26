@@ -2656,6 +2656,28 @@ async function main() {
         workingText(env).includes('+50.00%') &&
         !workingText(env).includes('124,900')), 'true');
     }
+    // Regression (@dickenslabs follow-up, 2026-12-26): valid result ->
+    // zero starting value must blank the answer AND hide the steps
+    // (nothing stale on screen), then restoring the value brings both
+    // back. Change 2 -> 3 = +50.00%; from 0 is undefined.
+    {
+      const env = await runCalculator('percentage-calculator',
+        { pctMode: 'change', pctValA: '2', pctValB: '3' });
+      check('working', 'zero-case setup result', env.text('resPctMain'), '+50.00%');
+      check('working', 'zero-case setup steps visible', String(
+        workingText(env).includes('+50.00%')), 'true');
+      env.drive({ pctValA: '0' });
+      check('working', 'zero start blanks answer', env.text('resPctMain'), '—');
+      check('working', 'zero start shows undefined error', String(
+        env.errorText().includes('percentage change from zero is undefined')), 'true');
+      check('working', 'zero start hides steps', String(
+        workingText(env) === ''), 'true');
+      env.drive({ pctValA: '2' });
+      check('working', 'restore value brings answer back',
+        env.text('resPctMain'), '+50.00%');
+      check('working', 'restore value brings steps back', String(
+        workingText(env).includes('+50.00%')), 'true');
+    }
     // All 10 wire showWorking; core hides it in showError.
     const top10 = ['mortgage', 'loan', 'emi', 'bmi', 'percentage',
       'compound-interest', 'zakat', 'discount', 'gpa', 'date'];
@@ -2667,9 +2689,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 76', String(
+    check('working', 'asset version bumped to 78', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '76'")), 'true');
+        .includes("ASSET_VERSION = '78'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
