@@ -196,3 +196,20 @@ if ('serviceWorker' in navigator) {
     });
   }
 })();
+
+// Category panels: show first 8, See more expands. All links stay in HTML (SEO-safe, JS visual only).
+document.querySelectorAll('.category-panel').forEach(function(panel){
+  var grid=panel.querySelector('.calc-grid'); if(!grid) return;
+  var cards=grid.querySelectorAll(':scope > .calc-card-wrap');
+  if(cards.length<=8) return;
+  panel.classList.add('collapsed');
+  var btn=document.createElement('button'); btn.type='button'; btn.className='see-more-btn';
+  btn.setAttribute('aria-expanded','false');
+  btn.textContent='See all '+cards.length+' calculators';
+  btn.addEventListener('click',function(){
+    var open=panel.classList.toggle('collapsed')===false;
+    btn.setAttribute('aria-expanded',String(open));
+    btn.textContent=open?'Show less':'See all '+cards.length+' calculators';
+  });
+  panel.appendChild(btn);
+});

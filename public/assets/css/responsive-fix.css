@@ -239,3 +239,5 @@ pre, code {
 .next-step-card,.embed-widget{background:var(--card)}
 .shelf-clear-btn,.search-modal-close,.cat-chip,.task-pill,.guide-chip{min-height:44px}
 .input-group>input:focus-visible,.input-row input:focus-visible{outline:3px solid var(--brand-hover);outline-offset:1px}
+.category-panel.collapsed .calc-grid>.calc-card-wrap:nth-child(n+9){display:none}
+.see-more-btn{display:block;margin:14px auto 4px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--brand);font-weight:700;cursor:pointer}
