@@ -67,6 +67,29 @@ Weighted GPA rewards course difficulty: typically +0.5 points for honours and +1
 
 There is no official universal conversion between GPA and percentage, because the mapping from percentages to letters is set by each school. A crude linear estimate multiplies GPA by 25 — 3.35 becomes roughly 84% — but an A might begin at 90% in one school and 93% in another, and international systems (UK honours classes, Indian CGPA, German grades where 1 is best) do not map cleanly at all. For applications, use the conversion your institution publishes; for a quick sense-check, the [Percentage Calculator](/math/percentage-calculator/) handles the arithmetic. When in doubt, present the GPA as issued rather than a converted figure that implies precision you do not have.
 
+
+## Worked weighted example, course by course
+
+The same four courses, with weighting switched on in the [GPA Calculator](/math/gpa-calculator/) by adding `AP` or `H` after the credits:
+
+| Course | Credits | Unweighted points | Weighted points |
+| :--- | :--- | :--- | :--- |
+| A (AP) | 3 | 12.00 | 15.00 |
+| B+ (Honours) | 3 | 9.90 | 11.40 |
+| A- | 4 | 14.80 | 14.80 |
+| B | 3 | 9.00 | 9.00 |
+| **Total** | **13** | **45.70 → 3.52** | **50.20 → 3.86** |
+
+The 0.34 gap is entirely the AP and Honours bonuses. An F earns no bonus at any level, which is why a failed AP course hurts a weighted GPA exactly as much as a failed regular course.
+
+## How far one term can move a cumulative GPA
+
+Starting from 90 credits at 3.20, a 15-credit term moves the cumulative figure only within a narrow band — 4.00 gives 3.31, 3.50 gives 3.24, 3.00 gives 3.17 and 2.50 gives 3.10. That is the arithmetic behind a hard truth: late in a degree, protecting the average matters more than chasing a large jump, while early terms are when recovery is cheapest.
+
+## Target-GPA planning table
+
+From 60 credits at 3.00, reaching 3.20 requires a 4.00 average over the next 15 credits, 3.60 over 30, 3.47 over 45 or 3.40 over 60. Run your own numbers with the required-average formula above, then test the grades in the calculator before the term starts — and if you are counting down to results day, the [Countdown Calculator](/date/countdown-calculator/) tracks the wait.
+
 ## Common GPA mistakes
 
 Three errors account for most wrong GPAs. First, averaging letter grades without credit weights when course sizes differ — the worked example shows a 2-credit C+ and a 4-credit A- do not cancel out. Second, averaging term GPAs directly to get cumulative GPA: terms with more credits must count more, so go back to total points over total credits. Third, using the wrong point table — forgetting that your school may award 4.3 for an A+, omit plus/minus grades, or weight honours courses — which quietly shifts every result. A related trap is rounding too early: keep full precision through the division and round only the final GPA, usually to two decimals. If your computed figure disagrees with your transcript, check in that order — weights, cumulative method, point table — before assuming an error by the school, and keep the course list you used so the calculation can be audited line by line.
