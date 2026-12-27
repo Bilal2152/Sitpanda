@@ -1740,13 +1740,17 @@
       "published": true,
       "featured": false,
       "cardDescription": "Credit-weighted GPA on 4.0 scale",
-      "title": "GPA Calculator — College GPA on a 4.0 Scale",
+      "title": "GPA Calculator — Weighted, Unweighted & Cumulative GPA",
       "shortTitle": "GPA Calculator",
-      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58 on the 4.0 scale. Free credit-weighted GPA calculator — enter one course per line.",
+      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58. Free GPA calculator for college and high school — weighted (AP/Honours), unweighted and cumulative, one course per line.",
       "keywords": [
         "gpa calculator",
+        "weighted gpa calculator",
+        "cumulative gpa calculator",
+        "college gpa calculator",
+        "high school gpa calculator",
         "cgpa calculator",
-        "semester gpa"
+        "how to calculate gpa"
       ],
       "answerSummary": "A (3 credits), B (3) and A− (4) earn 35.80 grade points over 10 credits, a GPA of 3.58 on the 4.0 scale.",
       "dataDependencies": [],
@@ -1755,7 +1759,7 @@
         "percentage-calculator",
         "standard-deviation-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-27",
       "nextSteps": [
         {
           "q": "What is that as a percentage?",

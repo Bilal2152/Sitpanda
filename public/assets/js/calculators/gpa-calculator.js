@@ -1,7 +1,7 @@
 (function initGpaCalculator() {
   const U = window.SitPandaUtils;
   const C = window.SitPandaCalc;
-  const IDS = ['resGpaPrimary', 'resGpaCredits', 'resGpaPoints', 'resGpaCourses', 'resGpaStanding'];
+  const IDS = ['resGpaPrimary', 'resGpaCredits', 'resGpaPoints', 'resGpaCourses', 'resGpaStanding', 'resGpaWeighted'];
   // Exact documented grade set: A+ counts as 4.0 (same as A), D- as 0.7,
   // and F+, F and F- are all fails worth 0. There is no E grade.
   const POINTS = {
@@ -23,12 +23,13 @@
     if (!raw) return C.showError('Please enter at least one course, like "A 3".', IDS);
     const lines = raw.split(/\n+/).map((l) => l.trim()).filter(Boolean);
     let points = 0;
+    let weightedPoints = 0;
     let credits = 0;
     const terms = [];
     for (const line of lines) {
-      const m = line.match(/^([A-Fa-f][+-]?)\s*[, ]\s*(\d+(?:\.\d+)?)$/);
+      const m = line.match(/^([A-Fa-f][+-]?)\s*[, ]\s*(\d+(?:\.\d+)?)(?:\s+(AP|IB|HONORS|H))?$/i);
       if (!m) {
-        return C.showError(`"${line}" is not in the format "grade credits" (for example "B+ 3").`, IDS);
+        return C.showError(`"${line}" is not in the format "grade credits" (for example "B+ 3", or "A 3 AP" for weighted).`, IDS);
       }
       const grade = m[1].toUpperCase();
       if (!(grade in POINTS)) {
@@ -41,12 +42,16 @@
       if (!Number.isFinite(cr)) {
         return C.showError(U.OVERFLOW_ERROR, IDS);
       }
-      terms.push(`${grade} (${POINTS[grade].toFixed(1)}) × ${cr} = ${(POINTS[grade] * cr).toFixed(2)}`);
+      const level = m[3] ? m[3].toUpperCase() : '';
+      const bonus = POINTS[grade] === 0 ? 0 : (level === 'AP' || level === 'IB' ? 1.0 : (level ? 0.5 : 0));
+      terms.push(`${grade}${level ? ' ' + level : ''} (${POINTS[grade].toFixed(1)}${bonus ? ' + ' + bonus.toFixed(1) + ' weighted' : ''}) × ${cr} = ${(POINTS[grade] * cr).toFixed(2)}`);
       points += POINTS[grade] * cr;
+      weightedPoints += (POINTS[grade] + bonus) * cr;
       credits += cr;
     }
     const gpa = points / credits;
-    if (!U.isFiniteResult(gpa, points, credits)) {
+    const weightedGpa = weightedPoints / credits;
+    if (!U.isFiniteResult(gpa, weightedGpa, points, credits)) {
       return C.showError(U.OVERFLOW_ERROR, IDS);
     }
     C.clearError();
@@ -56,10 +61,12 @@
     document.getElementById('resGpaPoints').textContent = points.toFixed(2);
     document.getElementById('resGpaCourses').textContent = String(lines.length);
     document.getElementById('resGpaStanding').textContent = standing(gpa);
+    document.getElementById('resGpaWeighted').textContent = weightedGpa.toFixed(2);
     C.showWorking([
       ...terms,
       `Total grade points = ${points.toFixed(2)}; total credits = ${String(Number(credits.toFixed(2)))}`,
-      `GPA = ${points.toFixed(2)} ÷ ${String(Number(credits.toFixed(2)))} = ${gpa.toFixed(2)}`
+      `GPA = ${points.toFixed(2)} ÷ ${String(Number(credits.toFixed(2)))} = ${gpa.toFixed(2)}`,
+      `Weighted GPA = ${weightedPoints.toFixed(2)} ÷ ${String(Number(credits.toFixed(2)))} = ${weightedGpa.toFixed(2)} (Honours +0.5, AP/IB +1.0; F earns no bonus)`
     ]);
   }
   C.onAnyChange(calculate);

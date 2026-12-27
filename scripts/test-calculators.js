@@ -1889,6 +1889,16 @@ async function main() {
     check('gpa', 'E grade blanks', env.text('resGpaPrimary'), '—');
     check('gpa', 'E grade error lists set', String(env.errorText().includes('F+, F or F-')), 'true');
     check('gpa', 'E grade error says no E', String(env.errorText().includes('no E grade')), 'true');
+    // Weighted: A AP 3 + B+ H 3 + A- 4 + B 3 = 45.70 unweighted / 50.20 weighted over 13.
+    env.drive({ gpaInput: 'A 3 AP\nB+ 3 H\nA- 4\nB 3' });
+    check('gpa', 'weighted example unweighted', env.text('resGpaPrimary'), '3.52');
+    check('gpa', 'weighted example weighted', env.text('resGpaWeighted'), '3.86');
+    check('gpa', 'weighted example points', env.text('resGpaPoints'), '45.70');
+    // F earns no AP bonus: F AP 3 + A 3 -> both 2.00.
+    env.drive({ gpaInput: 'F 3 AP\nA 3' });
+    check('gpa', 'F no weighted bonus', env.text('resGpaWeighted'), '2.00');
+    env.drive({ gpaInput: 'A 3\nB 3\nA- 4' });
+    check('gpa', 'default weighted equals unweighted', env.text('resGpaWeighted'), '3.58');
   }
   {
     // Countdown: relative 30-day default (never expires), shared-link
@@ -2737,9 +2747,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 82', String(
+    check('working', 'asset version bumped to 83', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '82'")), 'true');
+        .includes("ASSET_VERSION = '83'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
