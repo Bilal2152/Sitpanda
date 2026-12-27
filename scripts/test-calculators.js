@@ -2762,9 +2762,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 84', String(
+    check('working', 'asset version bumped to 85', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '84'")), 'true');
+        .includes("ASSET_VERSION = '85'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2978,15 +2978,28 @@ async function main() {
 
 
   // Salary increment region modes (2026-12-27): Pakistan BPS, US COLA, Asia.
+  // Pakistan mode takes current basic pay from the payslip (competitor
+  // pattern + Bilal's own check), stage is a verification, not an input.
   {
     console.log('\nsalary-increment');
-    let env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '14', incStage: '10' });
-    check('increment', 'BPS-14 stage10 new basic', env.text('resIncNew'), 'Rs 50,050.00');
+    // BPS-14 basic 47,960 (stage 10) + 2,090 = 50,050.
+    let env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '14', incBasic: '47960' });
+    check('increment', 'BPS-14 basic 47960 new basic', env.text('resIncNew'), 'Rs 50,050.00');
+    check('increment', 'exact stage match noted', String(env.text('resIncNote').includes('stage 10 exactly')), 'true');
     check('increment', 'Pakistan table labelled', env.text('incTableTitle'), 'Pakistan — annual increment chart 2026 (Federal BPS)');
+    // Bilal case: BPS-16 basic 39,520 + 2,720 = 42,240; ARA 7% new basic
+    // 2,956.80 (before 2,766.40); gain 2,910.40. 39,520 is between stages
+    // 2 (39,160) and 3 (41,880) so it must warn, not blank or guess.
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '16', incBasic: '39520' });
+    check('increment', 'BPS-16 basic 39520 new basic', env.text('resIncNew'), 'Rs 42,240.00');
+    check('increment', 'ARA before-after on new basic', env.text('resIncAra'), 'Rs 2,766.40 → Rs 2,956.80');
+    check('increment', 'monthly gain incl ARA gain', env.text('resIncGainMonthly'), 'Rs 2,910.40');
+    check('increment', 'non-stage basic warns', String(env.text('resIncNote').includes('Not an exact BPS-16 stage')), 'true');
     env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incStageStart: '2026-07-15' });
     check('increment', 'July start waits to Dec 2027', String(env.text('resIncNote').includes('1 December 2027')), 'true');
-    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '1', incStage: '0' });
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '1', incBasic: '16280' });
     check('increment', 'BPS-1 gain with ARA', env.text('resIncGainMonthly'), 'Rs 556.40');
+    check('increment', 'BPS-1 new basic', env.text('resIncNew'), 'Rs 16,800.00');
     env = await runCalculator('salary-increment-calculator', { incRegion: 'us' });
     check('increment', 'US COLA 2.8% new', env.text('resIncNew'), 'USD 5,140.00');
     check('increment', 'US real raise negative', String(env.text('resIncNote').includes('-0.19%')), 'true');
@@ -2994,8 +3007,8 @@ async function main() {
     env = await runCalculator('salary-increment-calculator', { incRegion: 'asia', incPercent: '20' });
     check('increment', 'Asia hike 20% new', env.text('resIncNew'), '72,000');
     check('increment', 'Asia table labelled', env.text('incTableTitle'), 'Asia — salary hike percentage table');
-    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incStage: '31' });
-    check('increment', 'stage beyond scale blanks', env.text('resIncVerdict'), '—');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incBasic: '0' });
+    check('increment', 'zero basic blanks', env.text('resIncVerdict'), '—');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
