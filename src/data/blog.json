@@ -3,6 +3,27 @@
   "lastUpdated": "2026-12-27",
   "posts": [
     {
+          "slug": "overtime-pay-explained",
+          "published": true,
+          "featured": false,
+          "title": "How Overtime Pay Is Calculated: Time and a Half, Double Time and the Double Rate",
+          "seoTitle": "How Overtime Pay Is Calculated — Time and a Half & Double Rate",
+          "metaDescription": "Overtime pay explained: 20 an hour with 5 hours at time and a half pays 950 a week. US FLSA 1.5x, Pakistan and India double rate, UAE 1.25x, Saudi 1.5x — which multiplier applies to you.",
+          "cardDescription": "Overtime multipliers by country, explained",
+          "category": "Finance",
+          "date": "2026-12-27",
+          "lastReviewed": "2026-12-27",
+          "readTime": "6 min read",
+          "relatedTools": [
+                "overtime-pay-calculator",
+                "salary-calculator",
+                "income-tax-calculator"
+          ],
+          "ctaTool": "overtime-pay-calculator",
+          "ctaTitle": "Calculate your overtime pay",
+          "ctaText": "Select your region first, then payslip pay and hours — rate, premium and total gross in one answer."
+    },
+    {
       "slug": "annual-increment-december-who-gets-it",
       "published": true,
       "featured": false,
