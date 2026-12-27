@@ -501,6 +501,25 @@ const CASES = [
     invalid: { set: { frPrincipal: '0' }, primary: 'resFrVerdict' }
   },
   {
+    slug: 'youtube-watch-hours-calculator',
+    // 1,200h, 650 subs, 20,000 views/mo, 4:00 AVD: 1,333.3 h/mo,
+    // 2,800 to 4,000 = 2.1 mo, 6,800 to 8,000 = 5.1 mo, 350 subs.
+    defaults: {
+      resYtVerdict: '2,800 hours to go — about 2.1 months at your current pace.',
+      resYtMonthlyHours: '1,333.3 hours', resYtTo4000: '2,800 hours',
+      resYtMonths4000: '2.1 months', resYtTo8000: '6,800 hours',
+      resYtMonths8000: '5.1 months', resYtSubsToGo: '350 subscribers'
+    },
+    // 4,500h already past 4,000; 10,000 views at 6:00 = 1,000 h/mo,
+    // 3,500 to 8,000 = 3.5 mo.
+    changed: {
+      set: { ytHours: '4500', ytViews: '10000', ytAvdMin: '6' },
+      expect: { resYtMonthlyHours: '1,000.0 hours', resYtTo4000: 'Already there',
+        resYtMonths8000: '3.5 months' }
+    },
+    invalid: { set: { ytAvdSec: '75' }, primary: 'resYtVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2504,7 +2523,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '18 calculators have journeys', String(withSteps.length), '18'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing
+    check('next-steps', '19 calculators have journeys', String(withSteps.length), '19'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2535,7 +2554,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2689,9 +2708,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 78', String(
+    check('working', 'asset version bumped to 79', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '78'")), 'true');
+        .includes("ASSET_VERSION = '79'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2828,14 +2847,38 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '63 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '63');
-    check('rent-vs-buy', 'site.json count copy 63', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('63 free online')), 'true');
+    check('rent-vs-buy', '64 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '64');
+    check('rent-vs-buy', 'site.json count copy 64', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('64 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 online')), 'true');
+  }
+
+  // YouTube watch hours edge cases (2026-12-27).
+  {
+    console.log('\nyoutube-watch-hours');
+    let env = await runCalculator('youtube-watch-hours-calculator', { ytViews: '0' });
+    check('yt-watch', 'zero views monthly zero', env.text('resYtMonthlyHours'), '0.0 hours');
+    check('yt-watch', 'zero views no pace', env.text('resYtMonths4000'), '— no pace yet');
+    check('yt-watch', 'zero views verdict honest', String(env.text('resYtVerdict').includes('add monthly views')), 'true');
+    env = await runCalculator('youtube-watch-hours-calculator', { ytHours: '8500', ytSubs: '1200' });
+    check('yt-watch', 'past 8000 verdict', String(env.text('resYtVerdict').includes('Already past 8,000')), 'true');
+    check('yt-watch', 'past 8000 subs done', env.text('resYtSubsToGo'), 'Already there');
+    env = await runCalculator('youtube-watch-hours-calculator', { ytAvdMin: '0', ytAvdSec: '30' });
+    check('yt-watch', '30s AVD monthly', env.text('resYtMonthlyHours'), '166.7 hours');
+    env = await runCalculator('youtube-watch-hours-calculator', { ytHours: '-5' });
+    check('yt-watch', 'negative hours blanks', env.text('resYtVerdict'), '—');
+    env = await runCalculator('youtube-watch-hours-calculator');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('yt-watch', 'working shows monthly maths', String(working.includes('1,333.3 hours')), 'true');
+    check('yt-watch', 'working warns rolling window', String(working.includes('12 months stop counting')), 'true');
+    const table = env.document.getElementById('ytTableBody').innerHTML;
+    check('yt-watch', 'AVD table 2min row', String(table.includes('84,000')), 'true');
+    check('yt-watch', 'AVD table 10min row', String(table.includes('16,800')), 'true');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are

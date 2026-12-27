@@ -135,6 +135,10 @@ htmlFiles.forEach((file) => {
   for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/']) {
     if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
   }
+  const everydayHub = fs.readFileSync(path.join(DIST, 'everyday/index.html'), 'utf8');
+  for (const href of ['/everyday/youtube-watch-hours-calculator/', '/guides/how-to-get-4000-youtube-watch-hours/']) {
+    if (!everydayHub.includes(`href="${href}"`)) { console.error(`❌ Everyday hub prose missing ${href}`); errors++; }
+  }
   const healthHub = fs.readFileSync(path.join(DIST, 'health/index.html'), 'utf8');
   for (const href of ['/health/water-intake-calculator/', '/health/heart-rate-zones-calculator/']) {
     if (!healthHub.includes(`href="${href}"`)) { console.error(`❌ Health hub prose missing ${href}`); errors++; }
