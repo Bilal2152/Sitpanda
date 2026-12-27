@@ -509,6 +509,27 @@
       "ctaTool": "engagement-rate-calculator",
       "ctaTitle": "Check your engagement rate",
       "ctaText": "Rate by followers and by reach, with the likes/comments/shares/saves mix."
+    },
+    {
+      "slug": "rpm-vs-cpm-explained",
+      "published": true,
+      "featured": false,
+      "title": "RPM vs CPM Explained: What You Keep vs What Advertisers Pay",
+      "seoTitle": "RPM vs CPM Explained",
+      "metaDescription": "USD 120 from 50,000 views = USD 2.40 RPM; USD 90 for 30,000 impressions = USD 3.00 CPM. Why RPM and CPM differ and how to plan with your real rate.",
+      "cardDescription": "Creator revenue maths, explained plainly",
+      "category": "Everyday",
+      "date": "2026-12-27",
+      "lastReviewed": "2026-12-27",
+      "readTime": "5 min read",
+      "relatedTools": [
+        "rpm-cpm-calculator",
+        "engagement-rate-calculator",
+        "youtube-watch-hours-calculator"
+      ],
+      "ctaTool": "rpm-cpm-calculator",
+      "ctaTitle": "Check your RPM",
+      "ctaText": "Revenue per 1,000 views and views needed for your target income."
     }
   ]
 }

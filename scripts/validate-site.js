@@ -136,7 +136,7 @@ htmlFiles.forEach((file) => {
     if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
   }
   const everydayHub = fs.readFileSync(path.join(DIST, 'everyday/index.html'), 'utf8');
-  for (const href of ['/everyday/youtube-watch-hours-calculator/', '/guides/how-to-get-4000-youtube-watch-hours/', '/everyday/engagement-rate-calculator/', '/guides/what-is-a-good-engagement-rate/']) {
+  for (const href of ['/everyday/youtube-watch-hours-calculator/', '/guides/how-to-get-4000-youtube-watch-hours/', '/everyday/engagement-rate-calculator/', '/guides/what-is-a-good-engagement-rate/', '/everyday/rpm-cpm-calculator/', '/guides/rpm-vs-cpm-explained/']) {
     if (!everydayHub.includes(`href="${href}"`)) { console.error(`❌ Everyday hub prose missing ${href}`); errors++; }
   }
   const healthHub = fs.readFileSync(path.join(DIST, 'health/index.html'), 'utf8');
