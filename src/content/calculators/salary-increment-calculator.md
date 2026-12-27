@@ -18,7 +18,7 @@ ui: |
       </div>
       <div id="incBpsFields" hidden>
         <div class="form-group"><label for="incGrade">Pakistan BPS Grade (Federal)</label><select id="incGrade"><option value="1">BPS-1</option><option value="2">BPS-2</option><option value="3">BPS-3</option><option value="4">BPS-4</option><option value="5">BPS-5</option><option value="6">BPS-6</option><option value="7">BPS-7</option><option value="8">BPS-8</option><option value="9">BPS-9</option><option value="10">BPS-10</option><option value="11">BPS-11</option><option value="12">BPS-12</option><option value="13">BPS-13</option><option value="14">BPS-14</option><option value="15">BPS-15</option><option value="16" selected>BPS-16</option><option value="17">BPS-17</option><option value="18">BPS-18</option><option value="19">BPS-19</option><option value="20">BPS-20</option><option value="21">BPS-21</option><option value="22">BPS-22</option></select></div>
-        <div class="form-group"><label for="incStage">Stage (0 = scale minimum)</label><div class="input-row"><input type="number" id="incStage" value="0" min="0" step="1"></div></div>
+        <div class="form-group"><label for="incBasic">Your Current Basic Pay (Rs, from payslip)</label><div class="input-row"><span class="input-suffix">Rs</span><input type="number" id="incBasic" value="33720" min="1" step="10"></div><p class="data-source-note">Enter the basic pay on your payslip — not gross pay. Example: basic Rs 39,520 in BPS-16 becomes Rs 42,240 after the Rs 2,720 December increment. If your basic is not an exact stage, the result warns and still calculates from your entered figure.</p></div>
         <div class="form-group"><label for="incScheme">Pay Scale Scheme</label><select id="incScheme"><option value="2026" selected>BPS-2026 (from 1 July 2026)</option><option value="2022">Retained BPS-2022</option></select></div>
         <div class="form-group"><label for="incStageStart">Stage Start Date (joining / promotion)</label><div class="input-row"><input type="date" id="incStageStart" value="2026-01-01"></div><p class="data-source-note">Six-month rule: at your stage on or before 1 June to get that year's 1 December increment.</p></div>
       </div>
@@ -33,6 +33,9 @@ ui: |
       <div class="result-primary-label">Your New Salary</div>
       <div class="result-primary-value" id="resIncVerdict">A 10% increment on 60,000 is 66,000 — 6,000 more a month.</div>
       <div class="result-breakdown">
+        <div class="breakdown-row"><span>Current Salary / Basic Pay</span><strong id="resIncCurrent">60,000</strong></div>
+        <div class="breakdown-row"><span>Increment Amount</span><strong id="resIncAmount">6,000</strong></div>
+        <div class="breakdown-row"><span>ARA-2026 Before → After (Pakistan)</span><strong id="resIncAra">—</strong></div>
         <div class="breakdown-row"><span>New Monthly Salary / Basic</span><strong id="resIncNew">66,000</strong></div>
         <div class="breakdown-row"><span>Monthly Gain</span><strong id="resIncGainMonthly">6,000</strong></div>
         <div class="breakdown-row"><span>Annual Gain</span><strong id="resIncGainAnnual">72,000</strong></div>
@@ -52,6 +55,8 @@ faqs:
     a: "Increment amount = current salary x increment percentage / 100. A 10% increment on 60,000 is 6,000 more a month, so the new salary is 66,000. To reverse it, divide the increase by the old salary and multiply by 100."
   - q: "How much is the Pakistan BPS-16 December increment?"
     a: "Under BPS-2026, BPS-16 gets Rs 2,720 added to basic pay on 1 December, plus 7% Ad-hoc Relief Allowance-2026 on that increment (Rs 190.40), a total monthly gain of Rs 2,910.40 before tax. Source: Finance Division OM F.1(2)IMP/2026 dated 21 July 2026."
+  - q: "My basic pay is Rs 39,520 — what will it become after the increment?"
+    a: "Add your grade's December increment to your current basic pay. In BPS-16 under BPS-2026 that is Rs 39,520 + Rs 2,720 = Rs 42,240 new basic pay. ARA-2026 is 7% of basic pay, so it rises from Rs 2,766.40 to Rs 2,956.80 a month. Enter your own payslip basic pay in Pakistan mode — you do not need to know your stage."
   - q: "Who gets the December annual increment in Pakistan?"
     a: "Federal employees who have completed at least six months at their stage by 1 December — in practice, joined, promoted or fixed at the stage on or before 1 June. Start after 1 June and your first increment is the following 1 December."
   - q: "What is the 2026 COLA percentage?"
@@ -105,7 +110,7 @@ Federal Basic Pay Scales 2026 replaced BPS-2022 from 1 July 2026 (Finance Divisi
 | BPS-21 | Rs 136,680 | Rs 8,920 | Rs 261,560 |
 | BPS-22 | Rs 146,770 | Rs 10,470 | Rs 293,350 |
 
-Worked example: **BPS-16, stage 0** — basic Rs 33,720, December increment Rs 2,720, new basic Rs 36,440. With 7% ARA-2026 on the increment, the monthly gain is **Rs 2,910.40** before tax. Provincial and autonomous-body figures can differ; this page shows Federal scales only, plainly labelled. Read [who gets the December increment and who waits](/guides/annual-increment-december-who-gets-it/).
+Worked examples: **BPS-16 at the minimum** — basic Rs 33,720 + Rs 2,720 = new basic Rs 36,440. **Your own payslip basic works the same way: Rs 39,520 + Rs 2,720 = Rs 42,240 new basic**, and ARA-2026 at 7% of the new basic is Rs 2,956.80 a month (Rs 2,766.40 before, so Rs 190.40 more). Total monthly gain either way is **Rs 2,910.40** before tax. If an entered basic does not sit exactly on a stage — Rs 39,520 is between BPS-16 stage 2 (Rs 39,160) and stage 3 (Rs 41,880), which can happen with personal pay or a different scheme — the calculator says so and still calculates from your entered basic, never from a guessed stage. Provincial and autonomous-body figures can differ; this page shows Federal scales only, plainly labelled. Read [who gets the December increment and who waits](/guides/annual-increment-december-who-gets-it/).
 
 ## December increment eligibility: the six-month rule
 
