@@ -123,6 +123,24 @@ htmlFiles.forEach((file) => {
   });
 }
 
+// Trust/hub guard (2026-12-27): every calculator/guide trust block carries
+// a prefilled report-error mailto, and hub prose links the newest tools.
+{
+  const calcPage = fs.readFileSync(path.join(DIST, 'finance/mortgage-calculator/index.html'), 'utf8');
+  if (!calcPage.includes('mailto:corrections@sitpanda.com?subject=') || !calcPage.includes(encodeURIComponent('https://sitpanda.com/finance/mortgage-calculator/')) || !calcPage.includes('Report an error on this page')) {
+    console.error('❌ Report-error mailto missing/prefill broken on mortgage calculator');
+    errors++;
+  }
+  const financeHub = fs.readFileSync(path.join(DIST, 'finance/index.html'), 'utf8');
+  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/']) {
+    if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
+  }
+  const healthHub = fs.readFileSync(path.join(DIST, 'health/index.html'), 'utf8');
+  for (const href of ['/health/water-intake-calculator/', '/health/heart-rate-zones-calculator/']) {
+    if (!healthHub.includes(`href="${href}"`)) { console.error(`❌ Health hub prose missing ${href}`); errors++; }
+  }
+}
+
 if (errors > 0) {
   console.error(`\n🚨 Validation failed with ${errors} error(s).`);
   process.exit(1);
