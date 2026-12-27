@@ -84,6 +84,10 @@ ui: |
     </div>
   </div>
 faqs:
+  - q: "How to calculate hourly rate from monthly salary?"
+    a: "Multiply the monthly salary by 12, then divide by your annual working hours (hours per week x 52). At 40 hours a week that is 2,080 hours a year: a monthly salary of USD 5,000 is USD 60,000 a year, and 60,000 / 2,080 = USD 28.85 an hour before tax."
+  - q: "$24 an hour is how much a month?"
+    a: "At 40 hours a week, USD 24 an hour is USD 960 a week, USD 49,920 a year, and 49,920 / 12 = USD 4,160 a month before tax. It is not 24 x 40 x 4, because an average month has about 4.33 weeks, not 4."
   - q: "How do I calculate per-day salary from monthly salary?"
     a: "Multiply your monthly salary by 12 to get your annual salary, then divide by total annual working days (260 days for a 5-day workweek, or 312 days for a 6-day workweek). For a 30-day calendar month, divide monthly pay by 30."
   - q: "How much is 30 or 33.03 an hour per year?"

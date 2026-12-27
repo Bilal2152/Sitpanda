@@ -1,6 +1,10 @@
 ---
 quickAnswer: "On a $5,000 credit-card balance at 22% APR, paying only the minimum (interest plus 1% of the balance) takes about 230 months — over 19 years — and costs roughly $8,100 in interest. A fixed $150 a month clears it in 52 months with $2,798 of interest, and $250 a month clears it in 26 months with $1,286. The minimum is designed to keep the account current, not to get you out of debt: as the balance falls, the minimum falls with it, stretching the debt for years."
 faqs:
+  - q: "How long to pay off my credit card?"
+    a: "It depends on the balance, APR and payment. On a $5,000 balance at 22% APR, minimum-only payments take about 230 months (over 19 years); a fixed $150 a month clears it in 52 months, and $250 a month in 26 months. Enter your own balance, APR and payment in the Credit Card Payoff Calculator for your exact debt-free date."
+  - q: "How long does it typically take to pay off multiple credit cards?"
+    a: "With several cards, keep minimums on all of them and aim spare cash at one target card. In our worked example — $500 at 10%, $1,500 at 18% and $3,000 at 24%, with $400 a month total — both avalanche and snowball finished in 15 months; avalanche cost $636 of interest against $763 for snowball."
   - q: "How is a credit-card minimum payment calculated?"
     a: "It varies by issuer, but a common formula is the month's interest plus 1% of the balance, subject to a floor such as $25. On $5,000 at 22% APR the first minimum is about $142 — $92 of interest and $50 of principal. Because the payment shrinks as the balance shrinks, minimum-only repayment on that balance stretches to about 230 months and roughly $8,100 of interest."
   - q: "Is $150 a month enough for a $5,000 balance at 22%?"
