@@ -549,6 +549,21 @@ const CASES = [
     invalid: { set: { rpmViews: '0' }, primary: 'resRpmVerdict' }
   },
   {
+    slug: 'salary-increment-calculator',
+    // Global default: 10% on 60,000 = 66,000, gain 6,000/mo, 72,000/yr.
+    defaults: {
+      resIncVerdict: 'A 10% increment on 60,000 is 66,000 — 6,000 more a month.',
+      resIncNew: '66,000', resIncGainMonthly: '6,000', resIncGainAnnual: '72,000', resIncPercent: '10.00%'
+    },
+    // Pakistan BPS-16 stage 0 BPS-2026: basic 33,720 + 2,720 = 36,440;
+    // ARA 7% of 2,720 = 190.40; gain 2,910.40/mo, 34,924.80/yr.
+    changed: {
+      set: { incRegion: 'pakistan' },
+      expect: { resIncNew: 'Rs 36,440.00', resIncGainMonthly: 'Rs 2,910.40', resIncGainAnnual: 'Rs 34,924.80' }
+    },
+    invalid: { set: { incSalary: '0' }, primary: 'resIncVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2562,7 +2577,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '21 calculators have journeys', String(withSteps.length), '21'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
+    check('next-steps', '22 calculators have journeys', String(withSteps.length), '22'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2593,7 +2608,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator', 'engagement-rate-calculator', 'rpm-cpm-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator', 'engagement-rate-calculator', 'rpm-cpm-calculator', 'salary-increment-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2747,9 +2762,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 83', String(
+    check('working', 'asset version bumped to 84', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '83'")), 'true');
+        .includes("ASSET_VERSION = '84'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2886,10 +2901,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '66 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '66');
-    check('rent-vs-buy', 'site.json count copy 66', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('66 free online')), 'true');
+    check('rent-vs-buy', '67 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '67');
+    check('rent-vs-buy', 'site.json count copy 67', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('67 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -2959,6 +2974,28 @@ async function main() {
     check('rpm', 'working separates CPM', String(working.includes('never the same number')), 'true');
     const table = env.document.getElementById('rpmTableBody').innerHTML;
     check('rpm', 'table 1M row', String(table.includes('USD 2,400.00')), 'true');
+  }
+
+
+  // Salary increment region modes (2026-12-27): Pakistan BPS, US COLA, Asia.
+  {
+    console.log('\nsalary-increment');
+    let env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '14', incStage: '10' });
+    check('increment', 'BPS-14 stage10 new basic', env.text('resIncNew'), 'Rs 50,050.00');
+    check('increment', 'Pakistan table labelled', env.text('incTableTitle'), 'Pakistan — annual increment chart 2026 (Federal BPS)');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incStageStart: '2026-07-15' });
+    check('increment', 'July start waits to Dec 2027', String(env.text('resIncNote').includes('1 December 2027')), 'true');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incGrade: '1', incStage: '0' });
+    check('increment', 'BPS-1 gain with ARA', env.text('resIncGainMonthly'), 'Rs 556.40');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'us' });
+    check('increment', 'US COLA 2.8% new', env.text('resIncNew'), 'USD 5,140.00');
+    check('increment', 'US real raise negative', String(env.text('resIncNote').includes('-0.19%')), 'true');
+    check('increment', 'US table labelled', env.text('incTableTitle'), 'United States — COLA raise table');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'asia', incPercent: '20' });
+    check('increment', 'Asia hike 20% new', env.text('resIncNew'), '72,000');
+    check('increment', 'Asia table labelled', env.text('incTableTitle'), 'Asia — salary hike percentage table');
+    env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incStage: '31' });
+    check('increment', 'stage beyond scale blanks', env.text('resIncVerdict'), '—');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
