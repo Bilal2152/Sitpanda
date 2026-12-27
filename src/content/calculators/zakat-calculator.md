@@ -142,6 +142,8 @@ ui: |
     </div>
   </form>
 faqs:
+  - q: "How much Zakat on 1 lakh rupees in Pakistan?"
+    a: "2.5% of 1 lakh (PKR 100,000) is PKR 2,500 — but only if your total net zakatable wealth reaches the Nisab. At the example silver rate of PKR 409/gram, the silver Nisab is about PKR 250,455, so PKR 100,000 on its own is below Nisab and no Zakat is due on it alone. If that 1 lakh is part of larger savings, gold or other zakatable wealth that together reaches Nisab, then 2.5% applies to the whole net total, including PKR 2,500 for that 1 lakh. Enter your local silver or gold rate in the calculator for today's Nisab."
   - q: "What is the exact Nisab weight for Gold and Silver?"
     a: "The Gold Nisab is 87.48 grams of pure 24K gold, and the Silver Nisab is 612.36 grams of pure silver. Multiply these gram weights by the per-gram rate — the calculator prefills the live spot rate where available, or you can enter your local market rate — to get the cash Nisab in your currency."
   - q: "Where do the gold and silver rates come from?"

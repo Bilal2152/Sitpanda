@@ -96,6 +96,8 @@ ui: |
     </div>
   </div>
 faqs:
+  - q: "How much can you save with solar panels?"
+    a: "Roughly your monthly electricity use multiplied by your tariff, for the share solar offsets. In this calculator's default example — 900 kWh a month at USD 0.16/kWh with 100% offset — savings are USD 144 a month, or USD 1,728 a year, against an estimated USD 14,795 system cost, a payback of about 8.6 years. Your saving depends on usage, tariff, peak sun hours, export credit and installed cost per kW; enter your bill figures above for your own estimate."
   - q: "How do I calculate what size solar system I need?"
     a: "Convert monthly use to daily use (Monthly kWh × 12 ÷ 365), apply your target offset, then divide by peak sun hours × 0.80. For example, 900 kWh a month at 100% offset and 4.5 peak sun hours needs 29.6 ÷ 3.6 = 8.22 kW."
   - q: "How many kWh units does a 1kW solar system generate per day?"

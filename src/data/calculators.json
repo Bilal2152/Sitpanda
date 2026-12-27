@@ -276,7 +276,9 @@
         "solar panel sizing",
         "solar savings calculator",
         "solar payback period",
-        "kw system size calculator"
+        "kw system size calculator",
+        "how much can you save with solar panels",
+        "solar panel savings"
       ],
       "answerSummary": "A 1 kW solar system generates about 2.8–5.2 kWh per day at 3.5–6.5 peak sun hours after losses (3.6 kWh at 4.5 hours). System size in kW equals daily kWh use divided by (peak sun hours × 0.80): 900 kWh a month at 4.5 peak sun hours needs 8.22 kW, saving USD 144 a month at USD 0.16/kWh with an 8.6-year payback at USD 1,800/kW.",
       "dataDependencies": [],
@@ -285,7 +287,7 @@
         "unit-converter",
         "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-21"
+      "lastReviewed": "2026-12-27"
     },
     {
       "slug": "petrol-cost-pakistan",
@@ -328,7 +330,9 @@
         "zakat on money",
         "zakat on salary",
         "zakat on savings",
-        "nisab calculator"
+        "nisab calculator",
+        "how much zakat on 1 lakh rupees in pakistan",
+        "zakat on 1 lakh"
       ],
       "answerSummary": "Zakat is 2.5% of net eligible wealth at or above Nisab. The Nisab threshold is 87.48g of gold or 612.36g of silver — multiply by the per-gram rate (live spot loaded in the calculator where available, or your local rate) to get the threshold in your currency.",
       "dataDependencies": [],
@@ -337,7 +341,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-25",
+      "lastReviewed": "2026-12-27",
       "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples.",
       "nextSteps": [
         {
@@ -953,7 +957,10 @@
         "wage calculator",
         "hourly wage calculator",
         "daily salary calculator",
-        "yearly salary calculator"
+        "yearly salary calculator",
+        "how to calculate hourly rate from monthly salary",
+        "24 an hour is how much a month",
+        "monthly salary to hourly rate"
       ],
       "answerSummary": "A $5,000 monthly salary equals $60,000 per year; hourly, daily and weekly equivalents depend on your working hours and days per week.",
       "dataDependencies": [],
@@ -962,7 +969,7 @@
         "percentage-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-27",
       "nextSteps": [
         {
           "q": "How much tax comes off that pay?",
@@ -1095,7 +1102,9 @@
       "metaDescription": "Free credit card payoff calculator: months to debt-free and total interest for a $5,000 balance at 22% APR paid at $150 a month.",
       "keywords": [
         "debt payoff",
-        "credit card interest"
+        "credit card interest",
+        "how long to pay off my credit card",
+        "how long to pay off credit card debt"
       ],
       "answerSummary": "$5,000 at 22% APR paid at $150 a month takes 52 months and about $2,798 in interest; $300 a month clears it in about 21 months.",
       "dataDependencies": [],
@@ -1104,7 +1113,7 @@
         "emi-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-27",
       "nextSteps": [
         {
           "q": "What would a consolidation loan cost?",
@@ -1197,7 +1206,9 @@
       "keywords": [
         "bmi calculator",
         "body mass index",
-        "healthy weight"
+        "healthy weight",
+        "body mass index calculator in kg and cm",
+        "bmi calculator kg cm"
       ],
       "answerSummary": "BMI = weight (kg) ÷ height (m)². At 72 kg and 173 cm, BMI is 24.1 (Normal Weight); the healthy range is 18.5–24.9, or 55.4–74.5 kg at that height.",
       "dataDependencies": [],
@@ -1206,7 +1217,7 @@
         "ideal-weight-calculator",
         "body-fat-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-27",
       "nextSteps": [
         {
           "q": "What is a healthy weight for your height?",
