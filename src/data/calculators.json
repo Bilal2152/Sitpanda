@@ -2182,6 +2182,52 @@
       "lastReviewed": "2026-12-20"
     },
     {
+      "slug": "youtube-watch-hours-calculator",
+      "silo": "everyday",
+      "published": true,
+      "featured": false,
+      "cardDescription": "Hours to YouTube monetization",
+      "title": "YouTube Watch Hours Calculator — 4,000 & 8,000 Hours",
+      "seoTitle": "YouTube Watch Hours Calculator — 4,000 & 8,000 Hours",
+      "shortTitle": "YouTube Watch Hours",
+      "metaDescription": "1,200 hours, 20,000 views/month at 4:00 average duration = 1,333 hours/month, 2.1 months to 4,000. Check your pace to 4,000 and the 8,000 bar from Feb 2027.",
+      "keywords": [
+        "youtube watch hours calculator",
+        "4000 watch hours",
+        "youtube monetization calculator",
+        "watch time calculator",
+        "8000 watch hours 2027"
+      ],
+      "answerSummary": "Watch hours per month = long-form views × average view duration in minutes ÷ 60. At 20,000 views a month and 4:00 average duration you add 1,333.3 hours a month; from 1,200 hours that is about 2.1 months to 4,000 and 5.1 months to the 8,000-hour bar new applicants face from 1 February 2027.",
+      "dataDependencies": [],
+      "related": [
+        "aspect-ratio-calculator",
+        "time-calculator",
+        "percentage-calculator"
+      ],
+      "lastReviewed": "2026-12-27",
+      "nextSteps": [
+        {
+          "q": "What size should my video be?",
+          "target": "aspect-ratio-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "How long is that in hours and minutes?",
+          "target": "time-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What percentage of 4,000 am I at?",
+          "target": "percentage-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
+    },
+    {
       "slug": "aspect-ratio-calculator",
       "silo": "everyday",
       "published": true,
@@ -2273,52 +2319,6 @@
         "unit-converter"
       ],
       "lastReviewed": "2026-12-20"
-    },
-    {
-      "slug": "youtube-watch-hours-calculator",
-      "silo": "everyday",
-      "published": true,
-      "featured": false,
-      "cardDescription": "Hours to YouTube monetization",
-      "title": "YouTube Watch Hours Calculator — 4,000 & 8,000 Hours",
-      "seoTitle": "YouTube Watch Hours Calculator — 4,000 & 8,000 Hours",
-      "shortTitle": "YouTube Watch Hours",
-      "metaDescription": "1,200 hours, 20,000 views/month at 4:00 average duration = 1,333 hours/month, 2.1 months to 4,000. Check your pace to 4,000 and the 8,000 bar from Feb 2027.",
-      "keywords": [
-        "youtube watch hours calculator",
-        "4000 watch hours",
-        "youtube monetization calculator",
-        "watch time calculator",
-        "8000 watch hours 2027"
-      ],
-      "answerSummary": "Watch hours per month = long-form views × average view duration in minutes ÷ 60. At 20,000 views a month and 4:00 average duration you add 1,333.3 hours a month; from 1,200 hours that is about 2.1 months to 4,000 and 5.1 months to the 8,000-hour bar new applicants face from 1 February 2027.",
-      "dataDependencies": [],
-      "related": [
-        "aspect-ratio-calculator",
-        "time-calculator",
-        "percentage-calculator"
-      ],
-      "lastReviewed": "2026-12-27",
-      "nextSteps": [
-        {
-          "q": "What size should my video be?",
-          "target": "aspect-ratio-calculator",
-          "carry": {},
-          "fixed": {}
-        },
-        {
-          "q": "How long is that in hours and minutes?",
-          "target": "time-calculator",
-          "carry": {},
-          "fixed": {}
-        },
-        {
-          "q": "What percentage of 4,000 am I at?",
-          "target": "percentage-calculator",
-          "carry": {},
-          "fixed": {}
-        }
-      ]
     }
   ]
 }
