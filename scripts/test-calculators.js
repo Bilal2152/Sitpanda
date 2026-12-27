@@ -520,6 +520,20 @@ const CASES = [
     invalid: { set: { ytAvdSec: '75' }, primary: 'resYtVerdict' }
   },
   {
+    slug: 'engagement-rate-calculator',
+    // 450+35+15+20=520; 520/10000=5.20%; 520/8000=6.50%.
+    defaults: {
+      resEngVerdict: '5.20% engagement rate by followers — 520 engagements on 10,000 followers.',
+      resEngTotal: '520 engagements', resEngByFollowers: '5.20%', resEngByReach: '6.50%'
+    },
+    // 1000 followers, 100 likes only: 10.00%; reach unknown.
+    changed: {
+      set: { engFollowers: '1000', engLikes: '100', engComments: '0', engShares: '0', engSaves: '0', engReach: '0' },
+      expect: { resEngTotal: '100 engagements', resEngByFollowers: '10.00%', resEngByReach: 'Enter reach to see this' }
+    },
+    invalid: { set: { engFollowers: '0' }, primary: 'resEngVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2523,7 +2537,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '19 calculators have journeys', String(withSteps.length), '19'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
+    check('next-steps', '20 calculators have journeys', String(withSteps.length), '20'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2554,7 +2568,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator', 'engagement-rate-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2708,9 +2722,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 79', String(
+    check('working', 'asset version bumped to 81', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '79'")), 'true');
+        .includes("ASSET_VERSION = '81'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2847,10 +2861,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '64 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '64');
-    check('rent-vs-buy', 'site.json count copy 64', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('64 free online')), 'true');
+    check('rent-vs-buy', '65 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '65');
+    check('rent-vs-buy', 'site.json count copy 65', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('65 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -2879,6 +2893,27 @@ async function main() {
     const table = env.document.getElementById('ytTableBody').innerHTML;
     check('yt-watch', 'AVD table 2min row', String(table.includes('84,000')), 'true');
     check('yt-watch', 'AVD table 10min row', String(table.includes('16,800')), 'true');
+  }
+
+
+  // Engagement rate edge cases (2026-12-27).
+  {
+    console.log('\nengagement-rate');
+    let env = await runCalculator('engagement-rate-calculator', { engLikes: '0', engComments: '0', engShares: '0', engSaves: '0' });
+    check('engagement', 'zero engagements rate', env.text('resEngByFollowers'), '0.00%');
+    check('engagement', 'zero engagements mix blank', env.text('resEngLikesShare'), '—');
+    env = await runCalculator('engagement-rate-calculator', { engFollowers: '500', engLikes: '75', engComments: '0', engShares: '0', engSaves: '0', engReach: '300' });
+    check('engagement', 'small account rate', env.text('resEngByFollowers'), '15.00%');
+    check('engagement', 'small account reach rate', env.text('resEngByReach'), '25.00%');
+    env = await runCalculator('engagement-rate-calculator', { engLikes: '-1' });
+    check('engagement', 'negative likes blanks', env.text('resEngVerdict'), '—');
+    env = await runCalculator('engagement-rate-calculator');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('engagement', 'working shows 5.20', String(working.includes('5.20%')), 'true');
+    check('engagement', 'working shows 6.50', String(working.includes('6.50%')), 'true');
+    const table = env.document.getElementById('engTableBody').innerHTML;
+    check('engagement', 'table likes row', String(table.includes('86.5%')), 'true');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
