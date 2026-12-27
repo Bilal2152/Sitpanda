@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '78';
+const ASSET_VERSION = '79';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -92,7 +92,8 @@ const EMBED_CALCULATORS = {
   'percentage-calculator': 660,
   'rent-vs-buy-calculator': 1500,
   'start-now-vs-wait-5-years-calculator': 1500,
-  'flat-vs-reducing-balance-calculator': 1100
+  'flat-vs-reducing-balance-calculator': 1100,
+  'youtube-watch-hours-calculator': 1100
 };
 function embedSnippet(calc, baseUrl) {
   const height = EMBED_CALCULATORS[calc.slug];
