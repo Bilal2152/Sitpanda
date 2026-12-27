@@ -132,7 +132,7 @@ htmlFiles.forEach((file) => {
     errors++;
   }
   const financeHub = fs.readFileSync(path.join(DIST, 'finance/index.html'), 'utf8');
-  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/']) {
+  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/', '/finance/salary-increment-calculator/']) {
     if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
   }
   const everydayHub = fs.readFileSync(path.join(DIST, 'everyday/index.html'), 'utf8');
