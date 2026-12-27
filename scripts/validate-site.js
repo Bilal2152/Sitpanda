@@ -132,7 +132,7 @@ htmlFiles.forEach((file) => {
     errors++;
   }
   const financeHub = fs.readFileSync(path.join(DIST, 'finance/index.html'), 'utf8');
-  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/', '/finance/salary-increment-calculator/']) {
+  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/', '/finance/salary-increment-calculator/', '/finance/overtime-pay-calculator/', '/guides/overtime-pay-explained/']) {
     if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
   }
   const everydayHub = fs.readFileSync(path.join(DIST, 'everyday/index.html'), 'utf8');
@@ -166,6 +166,14 @@ htmlFiles.forEach((file) => {
     errors++;
   }
   const index = JSON.parse(fs.readFileSync(path.join(DIST, 'search-index.json'), 'utf8'));
+  if (!home.includes('href="/finance/overtime-pay-calculator/"')) {
+    console.error('❌ Homepage missing Overtime Pay card link');
+    errors++;
+  }
+  if (!index.some((item) => item.slug === 'overtime-pay-calculator')) {
+    console.error('❌ search-index.json missing overtime-pay-calculator');
+    errors++;
+  }
   if (!index.some((item) => item.slug === 'youtube-watch-hours-calculator')) {
     console.error('❌ search-index.json missing youtube-watch-hours-calculator');
     errors++;

@@ -564,6 +564,22 @@ const CASES = [
     invalid: { set: { incSalary: '0' }, primary: 'resIncVerdict' }
   },
   {
+    slug: 'overtime-pay-calculator',
+    // Global default: 20/h, 40 regular (800) + 5 OT at 1.5x=30 (150) = 950;
+    // premium = 5 x 10 = 50; effective 950/45 = 21.11.
+    defaults: {
+      resOtVerdict: '40 regular hours + 5 overtime hours at 1.5x pays 950.00 for the week — overtime rate 30.00 an hour.',
+      resOtRate: '30.00 / hour', resOtTotal: '950.00', resOtPremium: '50.00', resOtEffective: '21.11 / hour'
+    },
+    // Pakistan monthly: 52,000 x 12/(52 x 48) = 250/h; double rate 500;
+    // 208 regular = 52,000; 20 OT = 10,000; total 62,000; premium 5,000.
+    changed: {
+      set: { otRegion: 'pakistan', otPay: '52000', otBasis: 'monthly', otNormalHours: '48', otPeriod: 'month', otRegularHours: '208', otOvertimeHours: '20', otMultiplier: '2' },
+      expect: { resOtRate: 'Rs 500.00 / hour', resOtTotal: 'Rs 62,000.00', resOtPremium: 'Rs 5,000.00' }
+    },
+    invalid: { set: { otPay: '0' }, primary: 'resOtVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2577,7 +2593,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '22 calculators have journeys', String(withSteps.length), '22'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
+    check('next-steps', '23 calculators have journeys', String(withSteps.length), '23'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2762,9 +2778,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 85', String(
+    check('working', 'asset version bumped to 86', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '85'")), 'true');
+        .includes("ASSET_VERSION = '86'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2901,10 +2917,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '67 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '67');
-    check('rent-vs-buy', 'site.json count copy 67', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('67 free online')), 'true');
+    check('rent-vs-buy', '68 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '68');
+    check('rent-vs-buy', 'site.json count copy 68', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('68 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -3009,6 +3025,80 @@ async function main() {
     check('increment', 'Asia table labelled', env.text('incTableTitle'), 'Asia — salary hike percentage table');
     env = await runCalculator('salary-increment-calculator', { incRegion: 'pakistan', incBasic: '0' });
     check('increment', 'zero basic blanks', env.text('resIncVerdict'), '—');
+  }
+
+
+  // Overtime region modes (2026-12-27): US FLSA + double time, Pakistan
+  // and India double rate, UAE 1.25x, Saudi 1.5x, custom, monthly basis.
+  {
+    console.log('\novertime-pay');
+    // Region switch presets multiplier/normal hours (drive = user edit).
+    let env = await runCalculator('overtime-pay-calculator');
+    env.drive({ otRegion: 'pakistan' });
+    check('overtime', 'Pakistan preset multiplier 2', String(env.elements.get('otMultiplier').value), '2');
+    check('overtime', 'Pakistan preset normal 48', String(env.elements.get('otNormalHours').value), '48');
+    check('overtime', 'Pakistan table labelled', env.text('otTableTitle'), 'Pakistan — double-rate overtime table');
+    check('overtime', 'Pakistan note double rate', String(env.text('otRegionNote').includes('twice the ordinary rate')), 'true');
+    // US: 40x20 + 4x30 + 2x40 = 800+120+80 = 1,000; premium 40+40=80;
+    // effective 1000/46 = 21.74.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'us', otOvertimeHours: '4', otDoubleHours: '2' });
+    check('overtime', 'US double-time total', env.text('resOtTotal'), 'USD 1,000.00');
+    check('overtime', 'US premium split', env.text('resOtPremium'), 'USD 80.00');
+    check('overtime', 'US effective rate', env.text('resOtEffective'), 'USD 21.74 / hour');
+    // US regular hours over 40 warn (FLSA classification), still calculate.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'us', otRegularHours: '45', otOvertimeHours: '0' });
+    check('overtime', 'US over-40 regular warns', String(env.text('resOtNote').includes('over 40 in a workweek are overtime under the FLSA')), 'true');
+    check('overtime', 'US over-40 total as entered', env.text('resOtTotal'), 'USD 900.00');
+    // Pakistan monthly payslip case (see CASES): effective 62000/228=271.93;
+    // weekly equiv 62000x12/52=14,307.69; annual 744,000.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'pakistan', otPay: '52000', otBasis: 'monthly', otNormalHours: '48', otPeriod: 'month', otRegularHours: '208', otOvertimeHours: '20', otMultiplier: '2' });
+    check('overtime', 'Pakistan effective rate', env.text('resOtEffective'), 'Rs 271.93 / hour');
+    check('overtime', 'Pakistan equivalents', env.text('resOtEquiv'), 'Rs 14,307.69 / week · Rs 62,000.00 / month · Rs 744,000.00 / year');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('overtime', 'working shows 208 divisor', String(working.includes('208')), 'true');
+    check('overtime', 'working shows premium split', String(working.includes('Premium above straight time = Rs 5,000.00')), 'true');
+    // India: 26,000/208 = 125/h; double 250; 208 regular + 10 OT = 28,500.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'asia', otAsiaPreset: 'india', otPay: '26000', otBasis: 'monthly', otNormalHours: '48', otPeriod: 'month', otRegularHours: '208', otOvertimeHours: '10', otMultiplier: '2' });
+    check('overtime', 'India double-rate total', env.text('resOtTotal'), 'INR 28,500.00');
+    check('overtime', 'Asia table labelled', env.text('otTableTitle'), 'Asia — overtime rates by country preset');
+    // UAE: 48x40 + 4x50 (1.25x) = 1,920+200 = 2,120; premium 4x10=40.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'asia', otAsiaPreset: 'uae', otPay: '40', otNormalHours: '48', otRegularHours: '48', otOvertimeHours: '4', otMultiplier: '1.25' });
+    check('overtime', 'UAE 1.25x total', env.text('resOtTotal'), 'AED 2,120.00');
+    check('overtime', 'UAE premium', env.text('resOtPremium'), 'AED 40.00');
+    // Saudi: 48x30 + 6x45 = 1,440+270 = 1,710.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'asia', otAsiaPreset: 'saudi', otPay: '30', otNormalHours: '48', otRegularHours: '48', otOvertimeHours: '6', otMultiplier: '1.5' });
+    check('overtime', 'Saudi 1.5x total', env.text('resOtTotal'), 'SAR 1,710.00');
+    // Custom global 1.25x: 40x20 + 8x25 = 1,000; premium 8x5=40.
+    env = await runCalculator('overtime-pay-calculator', { otMultiplier: '1.25', otOvertimeHours: '8' });
+    check('overtime', 'custom 1.25x total', env.text('resOtTotal'), '1,000.00');
+    check('overtime', 'custom premium', env.text('resOtPremium'), '40.00');
+    // US monthly salary: 5,200x12/(52x40)=30/h; 40x30+5x45=1,425.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'us', otPay: '5200', otBasis: 'monthly' });
+    check('overtime', 'US monthly salary total', env.text('resOtTotal'), 'USD 1,425.00');
+    // Exact rounding: 15.33x1.5=22.995 shown 23.00, 10 OT hours = 229.95.
+    env = await runCalculator('overtime-pay-calculator', { otPay: '15.33', otOvertimeHours: '10' });
+    check('overtime', 'exact rate displayed rounded', env.text('resOtRate'), '23.00 / hour');
+    check('overtime', 'exact overtime pay not rounded rate', env.text('resOtOvertimePay'), '229.95');
+    // Zero overtime: plain week, no premium.
+    env = await runCalculator('overtime-pay-calculator', { otOvertimeHours: '0' });
+    check('overtime', 'zero overtime total', env.text('resOtTotal'), '800.00');
+    check('overtime', 'zero overtime premium', env.text('resOtPremium'), '0.00');
+    // Below Pakistan floor warns, calculates as entered: 48x250+10x375=15,750.
+    env = await runCalculator('overtime-pay-calculator', { otRegion: 'pakistan', otPay: '250', otNormalHours: '48', otRegularHours: '48', otOvertimeHours: '10', otMultiplier: '1.5' });
+    check('overtime', 'below double floor warns', String(env.text('resOtNote').includes('below the 2x floor')), 'true');
+    check('overtime', 'below floor total as entered', env.text('resOtTotal'), 'Rs 15,750.00');
+    // Invalid: more hours than a week, zero multiplier, negative hours.
+    env = await runCalculator('overtime-pay-calculator', { otRegularHours: '160', otOvertimeHours: '20' });
+    check('overtime', 'over-168h week blanks', env.text('resOtVerdict'), '—');
+    env = await runCalculator('overtime-pay-calculator', { otMultiplier: '0' });
+    check('overtime', 'zero multiplier blanks', env.text('resOtVerdict'), '—');
+    env = await runCalculator('overtime-pay-calculator', { otOvertimeHours: '-1' });
+    check('overtime', 'negative hours blank', env.text('resOtVerdict'), '—');
+    // Global table carries the 45-hour 950 row.
+    env = await runCalculator('overtime-pay-calculator');
+    const table = env.document.getElementById('otTableBody').innerHTML;
+    check('overtime', 'table 45h row at 20', String(table.includes('950.00')), 'true');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
