@@ -276,11 +276,13 @@ function renderTrustBlock({ title, url, category, reviewed, published }) {
   const dates = published
     ? `Published ${published} · Last reviewed ${reviewed}`
     : `Last reviewed ${reviewed}`;
+  const reportSubject = encodeURIComponent(`Error report: ${title}`);
+  const reportBody = encodeURIComponent(`Page: ${url}\n\nWhat looks wrong:\n`);
   return `<aside class="trust-block" aria-label="How this page is checked">
         <h2>How this page is checked</h2>
         <p>By <a href="/author/bilal-ahmad/">Bilal Ahmad</a>, founder of SitPanda · ${dates}. The formula and assumptions are shown on this page, and SitPanda calculators are tested against 1,400+ known-answer checks before publishing — <a href="/how-we-verify/">how we verify</a>.</p>
         <p><strong>Limitations:</strong> ${limitation}</p>
-        <p>Found an error or an outdated figure? See our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
+        <p>Found an error or an outdated figure? <a href="mailto:corrections@sitpanda.com?subject=${reportSubject}&amp;body=${reportBody}">Report an error on this page</a> or see our <a href="/corrections/">corrections policy</a> — accuracy reports are fixed and the review date above is updated.</p>
         <p class="trust-cite">Cite this page: SitPanda. &ldquo;${escapeHtml(title)}.&rdquo; Last reviewed ${reviewed}. ${escapeHtml(url)}</p>
       </aside>`;
 }
