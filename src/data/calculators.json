@@ -122,7 +122,7 @@
       "seoTitle": "Everyday Calculators — Fuel, Tips, Units & More — SitPanda",
       "meta": "{count} free everyday calculators: trip fuel, tips, passwords, unit and cooking conversions, aspect ratio, solar, discounts, concrete volume and Ohm’s law.",
       "intro": "These {count} everyday tools solve the practical calculations of daily life: what a road trip costs in fuel and how to split it, the tip on a restaurant bill, a strong password generated privately in your browser, recipe conversions between cups and millilitres, image sizes that keep their shape, solar sizing, unit conversions and sale prices. Each one is free, instant, and works wherever you live.",
-      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>\n<h2>DIY and electrical</h2>\n<p>Planning a pour? The <a href=\"/everyday/concrete-calculator/\">Concrete Calculator</a> turns slab dimensions into cubic metres, cubic feet and premix bag counts with a waste allowance. For circuits, the <a href=\"/everyday/ohms-law-calculator/\">Ohm’s Law Calculator</a> solves volts, amps, ohms and watts from any two values.</p>\n<h2>For creators: YouTube watch hours</h2>\n<p>The <a href=\"/everyday/youtube-watch-hours-calculator/\">YouTube Watch Hours Calculator</a> turns your Studio numbers — current qualified hours, subscribers, monthly long-form views and average view duration — into months and estimated dates for the 4,000-hour monetization bar and the 8,000-hour bar new applicants face from 1 February 2027, with the rolling 12-month window explained honestly. Pair it with the <a href=\"/guides/how-to-get-4000-youtube-watch-hours/\">watch hours guide</a> for what counts, what does not, and why average view duration is often the cheaper lever than views.</p>",
+      "content": "<h2>Solar panels: size, generation and payback</h2>\n<p>The <a href=\"/everyday/solar-savings-calculator/\">Solar Savings Calculator</a> starts from the number that matters — your monthly electricity use in kilowatt-hours (kWh), printed on every utility bill — and works out the system size in kilowatts (kW) that would cover it. The core relationship is simple: a 1 kW array generates roughly its peak-sun-hours in kWh each day, adjusted for real-world losses from heat, wiring and the inverter, which is why the calculator applies an efficiency factor instead of assuming laboratory output. Enter your local peak sun hours (sunnier regions get more), your electricity price per kWh and the installed cost of the system, and it estimates daily and monthly generation, the bill saving, and the payback period in years. That payback figure is the honest way to compare quotes: two installers may promise the same panel count, but the system that covers your daytime load at the lower cost per watt wins. Remember that generation follows the seasons, so a system sized on a summer bill may under-produce in winter, and exporting surplus power is worth different amounts under net metering, net billing or a simple feed-in tariff — use the tariff that actually applies to your home.</p>\n<h2>Unit conversions without the guesswork</h2>\n<p>The <a href=\"/everyday/unit-converter/\">Unit Converter</a> handles length, weight, temperature, area, volume and speed with exact conversion constants — 1 mile is exactly 1.609344 km, 1 inch is exactly 25.4 mm — so results are right to the last digit rather than rounded from memory. It is the tool for recipes written in cups and ounces, luggage limits quoted in pounds, running paces in minutes per mile, and product dimensions listed in centimetres. Because it converts in both directions and shows the formula it used, you can sanity-check a figure before you rely on it, and the share link preserves the exact conversion you were looking at.</p>\n<h2>Discounts: what the sale price really is</h2>\n<p>The <a href=\"/everyday/discount-calculator/\">Discount Calculator</a> turns a percentage off into the two numbers that matter: the final price and the amount saved. It is especially useful for stacked offers, where an extra 10% off an already reduced price is not the same as 30% off the original — percentages multiply rather than add, a trick that catches out plenty of shoppers. Pair it with the <a href=\"/math/percentage-calculator/\">Percentage Calculator</a> for percentage change, and with the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> when you need to know whether tax is included in the ticket price or added at the till. For longer-term household money decisions, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> shows what the money you save could grow into, and the rest of our <a href=\"/finance/\">Finance Calculators</a> cover loans and savings goals.</p>\n<h2>Trips, meals and passwords</h2>\n<p>The <a href=\"/everyday/fuel-cost-calculator/\">Trip Fuel Cost Calculator</a> turns distance, efficiency (km/L or mpg) and fuel price into litres needed, total cost and a fair per-person split for carpooling. At the table, the <a href=\"/everyday/tip-calculator/\">Tip Calculator</a> works out the tip, tax and each person's share, with optional rounding up. In the kitchen, the <a href=\"/everyday/cooking-converter/\">Cooking Converter</a> translates cups, tablespoons and teaspoons to millilitres, grams to ounces, and oven temperatures including Gas Mark — using exact defined constants, and deliberately avoiding cups-to-grams guesses that depend on how an ingredient is packed. The <a href=\"/everyday/aspect-ratio-calculator/\">Aspect Ratio Calculator</a> simplifies sizes like 1920 × 1080 to 16:9 and finds matching dimensions for resizing images and video without distortion. And the <a href=\"/everyday/password-generator/\">Password Generator</a> creates strong random passwords locally in your browser with cryptographic randomness — the password never leaves your device or appears in the page URL.</p>\n<h2>Built for quick, accurate answers</h2>\n<p>Everyday questions usually arrive with a phone in one hand — at a shop shelf, on a roof with an installer, or mid-recipe — so these tools use large inputs, instant results and a copyable summary. Inputs are validated so a typo produces a clear error instead of a confident wrong answer, formulas are shown on every page, and pinning a tool keeps it one tap away on the homepage. Health metrics live in <a href=\"/health/\">Health Calculators</a> and calendar questions in <a href=\"/date/\">Date Calculators</a>.</p>\n<h2>DIY and electrical</h2>\n<p>Planning a pour? The <a href=\"/everyday/concrete-calculator/\">Concrete Calculator</a> turns slab dimensions into cubic metres, cubic feet and premix bag counts with a waste allowance. For circuits, the <a href=\"/everyday/ohms-law-calculator/\">Ohm’s Law Calculator</a> solves volts, amps, ohms and watts from any two values.</p>\n<h2>For creators: engagement and watch hours</h2>\n<p>The <a href=\"/everyday/engagement-rate-calculator/\">Engagement Rate Calculator</a> turns likes, comments, shares and saves into a rate by followers and by reach — 520 engagements on 10,000 followers is 5.20% — with the mix shown honestly and no invented benchmark bands. Pair it with the <a href=\"/guides/what-is-a-good-engagement-rate/\">engagement rate guide</a> for why small accounts show higher rates and how to judge your own trend.</p>\n<p>The <a href=\"/everyday/youtube-watch-hours-calculator/\">YouTube Watch Hours Calculator</a> turns your Studio numbers — current qualified hours, subscribers, monthly long-form views and average view duration — into months and estimated dates for the 4,000-hour monetization bar and the 8,000-hour bar new applicants face from 1 February 2027, with the rolling 12-month window explained honestly. Pair it with the <a href=\"/guides/how-to-get-4000-youtube-watch-hours/\">watch hours guide</a> for what counts, what does not, and why average view duration is often the cheaper lever than views.</p>",
       "faqs": [
         {
           "q": "How big a solar system do I need?",
@@ -2136,6 +2136,52 @@
       "lastReviewed": "2026-12-20"
     },
     {
+      "slug": "engagement-rate-calculator",
+      "silo": "everyday",
+      "published": true,
+      "featured": false,
+      "cardDescription": "Likes, comments, shares per follower",
+      "title": "Engagement Rate Calculator — By Followers & Reach",
+      "seoTitle": "Engagement Rate Calculator — By Followers & Reach",
+      "shortTitle": "Engagement Rate",
+      "metaDescription": "520 engagements on 10,000 followers = 5.20% by followers, 6.50% by reach. Calculate your engagement rate with the mix of likes, comments, shares and saves.",
+      "keywords": [
+        "engagement rate calculator",
+        "instagram engagement rate",
+        "tiktok engagement rate",
+        "engagement rate by reach",
+        "social media engagement calculator"
+      ],
+      "answerSummary": "Engagement rate by followers = (likes + comments + shares + saves) ÷ followers × 100. With 520 engagements on 10,000 followers the rate is 5.20%; on 8,000 reach it is 6.50% by reach. There is no universal good rate — judge against your own past posts with the same formula.",
+      "dataDependencies": [],
+      "related": [
+        "youtube-watch-hours-calculator",
+        "percentage-calculator",
+        "aspect-ratio-calculator"
+      ],
+      "lastReviewed": "2026-12-27",
+      "nextSteps": [
+        {
+          "q": "How far am I from YouTube monetization?",
+          "target": "youtube-watch-hours-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What percentage change is that?",
+          "target": "percentage-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What size should my video be?",
+          "target": "aspect-ratio-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
+    },
+    {
       "slug": "cooking-converter",
       "silo": "everyday",
       "published": true,
@@ -2156,28 +2202,6 @@
         "unit-converter",
         "aspect-ratio-calculator",
         "discount-calculator"
-      ],
-      "lastReviewed": "2026-12-20"
-    },
-    {
-      "slug": "password-generator",
-      "silo": "everyday",
-      "published": true,
-      "featured": false,
-      "cardDescription": "Strong passwords generated in your browser",
-      "title": "Strong Random Password Generator — Free & Private",
-      "shortTitle": "Password Generator",
-      "metaDescription": "Generate strong random passwords locally in your browser with crypto-grade randomness. Choose length and characters; nothing is sent or stored.",
-      "keywords": [
-        "password generator",
-        "strong random password"
-      ],
-      "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy — excellent strength. It is generated in your browser and never leaves your device.",
-      "dataDependencies": [],
-      "related": [
-        "random-number-generator",
-        "unit-converter",
-        "aspect-ratio-calculator"
       ],
       "lastReviewed": "2026-12-20"
     },
@@ -2226,6 +2250,28 @@
           "fixed": {}
         }
       ]
+    },
+    {
+      "slug": "password-generator",
+      "silo": "everyday",
+      "published": true,
+      "featured": false,
+      "cardDescription": "Strong passwords generated in your browser",
+      "title": "Strong Random Password Generator — Free & Private",
+      "shortTitle": "Password Generator",
+      "metaDescription": "Generate strong random passwords locally in your browser with crypto-grade randomness. Choose length and characters; nothing is sent or stored.",
+      "keywords": [
+        "password generator",
+        "strong random password"
+      ],
+      "answerSummary": "A 16-character password using uppercase, lowercase, numbers and symbols (88 characters) has about 103 bits of entropy — excellent strength. It is generated in your browser and never leaves your device.",
+      "dataDependencies": [],
+      "related": [
+        "random-number-generator",
+        "unit-converter",
+        "aspect-ratio-calculator"
+      ],
+      "lastReviewed": "2026-12-20"
     },
     {
       "slug": "aspect-ratio-calculator",

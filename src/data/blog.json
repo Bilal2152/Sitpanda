@@ -488,6 +488,27 @@
       "ctaTool": "youtube-watch-hours-calculator",
       "ctaTitle": "Check your watch-hours pace",
       "ctaText": "Months and dates to 4,000 and 8,000 hours from your Studio numbers."
+    },
+    {
+      "slug": "what-is-a-good-engagement-rate",
+      "published": true,
+      "featured": false,
+      "title": "What Is a Good Engagement Rate? (And Why Benchmarks Mislead)",
+      "seoTitle": "What Is a Good Engagement Rate?",
+      "metaDescription": "520 engagements on 10,000 followers = 5.20% by followers, 6.50% by reach. Why there is no universal good engagement rate, and how to judge yours honestly.",
+      "cardDescription": "Engagement maths, explained plainly",
+      "category": "Everyday",
+      "date": "2026-12-27",
+      "lastReviewed": "2026-12-27",
+      "readTime": "5 min read",
+      "relatedTools": [
+        "engagement-rate-calculator",
+        "youtube-watch-hours-calculator",
+        "percentage-calculator"
+      ],
+      "ctaTool": "engagement-rate-calculator",
+      "ctaTitle": "Check your engagement rate",
+      "ctaText": "Rate by followers and by reach, with the likes/comments/shares/saves mix."
     }
   ]
 }
