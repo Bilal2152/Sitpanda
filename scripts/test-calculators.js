@@ -534,6 +534,21 @@ const CASES = [
     invalid: { set: { engFollowers: '0' }, primary: 'resEngVerdict' }
   },
   {
+    slug: 'rpm-cpm-calculator',
+    // 120/50000*1000=2.40 RPM; 90/30000*1000=3.00 CPM; 1000/2.4*1000=416,667.
+    defaults: {
+      resRpmVerdict: 'Your RPM is USD 2.40 per 1,000 views — advertiser CPM is USD 3.00.',
+      resRpmValue: 'USD 2.40 / 1,000 views', resCpmValue: 'USD 3.00 / 1,000 impressions',
+      resRpmViewsNeeded: '416,667 views', resRpmAt1m: 'USD 2,400.00'
+    },
+    // 500 revenue / 50,000 views = 10.00 RPM; target 1000 = 100,000 views.
+    changed: {
+      set: { rpmRevenue: '500' },
+      expect: { resRpmValue: 'USD 10.00 / 1,000 views', resRpmViewsNeeded: '100,000 views' }
+    },
+    invalid: { set: { rpmViews: '0' }, primary: 'resRpmVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2537,7 +2552,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '20 calculators have journeys', String(withSteps.length), '20'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
+    check('next-steps', '21 calculators have journeys', String(withSteps.length), '21'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2568,7 +2583,7 @@ async function main() {
     const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'assets', 'js', 'calculator-core.js'), 'utf8');
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
     const bySlug = Object.fromEntries(data.calculators.map((c) => [c.slug, c]));
-    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator', 'engagement-rate-calculator'];
+    const embedSlugs = ['mortgage-calculator', 'loan-calculator', 'emi-calculator', 'bmi-calculator', 'percentage-calculator', 'rent-vs-buy-calculator', 'start-now-vs-wait-5-years-calculator', 'flat-vs-reducing-balance-calculator', 'youtube-watch-hours-calculator', 'engagement-rate-calculator', 'rpm-cpm-calculator'];
     embedSlugs.forEach((slug) => {
       check('embed', `${slug} published`, String(!!(bySlug[slug] && bySlug[slug].published)), 'true');
       check('embed', `${slug} in EMBED_CALCULATORS`, String(buildSrc.includes(`'${slug}':`)), 'true');
@@ -2722,9 +2737,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 81', String(
+    check('working', 'asset version bumped to 82', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '81'")), 'true');
+        .includes("ASSET_VERSION = '82'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2861,10 +2876,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '65 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '65');
-    check('rent-vs-buy', 'site.json count copy 65', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('65 free online')), 'true');
+    check('rent-vs-buy', '66 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '66');
+    check('rent-vs-buy', 'site.json count copy 66', String(
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('66 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -2914,6 +2929,26 @@ async function main() {
     check('engagement', 'working shows 6.50', String(working.includes('6.50%')), 'true');
     const table = env.document.getElementById('engTableBody').innerHTML;
     check('engagement', 'table likes row', String(table.includes('86.5%')), 'true');
+  }
+
+
+  // RPM/CPM edge cases (2026-12-27).
+  {
+    console.log('\nrpm-cpm');
+    let env = await runCalculator('rpm-cpm-calculator', { rpmRevenue: '0' });
+    check('rpm', 'zero revenue RPM', env.text('resRpmValue'), 'USD 0.00 / 1,000 views');
+    check('rpm', 'zero revenue no views-needed', String(env.text('resRpmViewsNeeded').includes('No RPM yet')), 'true');
+    env = await runCalculator('rpm-cpm-calculator', { rpmAdCost: '0', rpmImpressions: '0' });
+    check('rpm', 'unknown CPM honest', env.text('resCpmValue'), 'Enter ad cost + impressions');
+    env = await runCalculator('rpm-cpm-calculator', { rpmRevenue: '-5' });
+    check('rpm', 'negative revenue blanks', env.text('resRpmVerdict'), '—');
+    env = await runCalculator('rpm-cpm-calculator');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('rpm', 'working shows RPM maths', String(working.includes('USD 2.40')), 'true');
+    check('rpm', 'working separates CPM', String(working.includes('never the same number')), 'true');
+    const table = env.document.getElementById('rpmTableBody').innerHTML;
+    check('rpm', 'table 1M row', String(table.includes('USD 2,400.00')), 'true');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
