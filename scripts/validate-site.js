@@ -145,6 +145,33 @@ htmlFiles.forEach((file) => {
   }
 }
 
+
+// Search-collapse guard (2026-12-27): homepage filtering must suspend the
+// category "See all" collapse, or a matching card past position 8 (YouTube
+// Watch Hours, 11th in Everyday) matches search yet stays display:none.
+{
+  const dash = fs.readFileSync(path.join(DIST, 'assets/js/dashboard.js'), 'utf8');
+  const css = fs.readFileSync(path.join(DIST, 'assets/css/responsive-fix.css'), 'utf8');
+  if (!dash.includes("classList.toggle('is-filtering'")) {
+    console.error('❌ dashboard.js does not toggle is-filtering during search/filter');
+    errors++;
+  }
+  if (!css.includes('body:not(.is-filtering) .category-panel.collapsed')) {
+    console.error('❌ responsive-fix.css collapse is not suspended while filtering');
+    errors++;
+  }
+  const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  if (!home.includes('href="/everyday/youtube-watch-hours-calculator/"')) {
+    console.error('❌ Homepage missing YouTube Watch Hours card link');
+    errors++;
+  }
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, 'search-index.json'), 'utf8'));
+  if (!index.some((item) => item.slug === 'youtube-watch-hours-calculator')) {
+    console.error('❌ search-index.json missing youtube-watch-hours-calculator');
+    errors++;
+  }
+}
+
 if (errors > 0) {
   console.error(`\n🚨 Validation failed with ${errors} error(s).`);
   process.exit(1);

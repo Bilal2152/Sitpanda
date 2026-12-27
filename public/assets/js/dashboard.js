@@ -232,6 +232,11 @@
 
     // Curated row + task pills only make sense in the unfiltered view.
     const filtering = Boolean(q) || activeCategory !== 'all';
+    // While searching/filtering, category panels must not stay collapsed:
+    // a matching card past position 8 (e.g. YouTube Watch Hours, 11th in
+    // Everyday) would match the filter yet stay display:none behind
+    // "See all". CSS keys off this class; see responsive-fix.css.
+    document.body.classList.toggle('is-filtering', filtering);
     if (mostUsedSection) mostUsedSection.classList.toggle('hidden', filtering);
     if (commonTasks) commonTasks.classList.toggle('hidden', filtering);
 
