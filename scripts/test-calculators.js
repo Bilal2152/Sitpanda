@@ -2780,7 +2780,7 @@ async function main() {
       coreSrc.includes("working.style.display = 'none'")), 'true');
     check('working', 'asset version bumped to 87', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '87'")), 'true');
+        .includes("ASSET_VERSION = '88'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
