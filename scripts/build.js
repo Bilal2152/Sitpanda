@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '86';
+const ASSET_VERSION = '87';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -462,7 +462,8 @@ function buildSite() {
       'https://www.instagram.com/sitpandacom/',
       'https://www.pinterest.com/sitpandacom/',
       'https://www.youtube.com/@sitpandacom',
-      'https://www.tiktok.com/@sitpandacom'
+      'https://www.tiktok.com/@sitpandacom',
+      'https://www.linkedin.com/company/sitpandacom/'
     ],
     founder: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image }
   };
@@ -605,7 +606,8 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
             'https://www.instagram.com/sitpandacom/',
             'https://www.pinterest.com/sitpandacom/',
             'https://www.youtube.com/@sitpandacom',
-            'https://www.tiktok.com/@sitpandacom'
+            'https://www.tiktok.com/@sitpandacom',
+            'https://www.linkedin.com/company/sitpandacom/'
           ],
           founder: { '@type': 'Person', name: site.author.name, url: site.author.url, image: site.author.image }
         },
@@ -1158,7 +1160,8 @@ ${guideList}
                 'https://www.instagram.com/sitpandacom/',
                 'https://www.pinterest.com/sitpandacom/',
                 'https://www.youtube.com/@sitpandacom',
-                'https://www.tiktok.com/@sitpandacom'
+                'https://www.tiktok.com/@sitpandacom',
+                'https://www.linkedin.com/company/sitpandacom/'
               ]
             }
           },
