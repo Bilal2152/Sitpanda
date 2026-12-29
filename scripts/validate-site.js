@@ -132,7 +132,7 @@ htmlFiles.forEach((file) => {
     errors++;
   }
   const financeHub = fs.readFileSync(path.join(DIST, 'finance/index.html'), 'utf8');
-  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/', '/finance/salary-increment-calculator/', '/finance/overtime-pay-calculator/', '/guides/overtime-pay-explained/']) {
+  for (const href of ['/finance/flat-vs-reducing-balance-calculator/', '/finance/start-now-vs-wait-5-years-calculator/', '/finance/salary-increment-calculator/', '/finance/overtime-pay-calculator/', '/guides/overtime-pay-explained/', '/finance/house-affordability-calculator/']) {
     if (!financeHub.includes(`href="${href}"`)) { console.error(`❌ Finance hub prose missing ${href}`); errors++; }
   }
   const everydayHub = fs.readFileSync(path.join(DIST, 'everyday/index.html'), 'utf8');
@@ -172,6 +172,14 @@ htmlFiles.forEach((file) => {
   }
   if (!index.some((item) => item.slug === 'overtime-pay-calculator')) {
     console.error('❌ search-index.json missing overtime-pay-calculator');
+    errors++;
+  }
+  if (!home.includes('href="/finance/house-affordability-calculator/"')) {
+    console.error('❌ Homepage missing House Affordability card link');
+    errors++;
+  }
+  if (!index.some((item) => item.slug === 'house-affordability-calculator')) {
+    console.error('❌ search-index.json missing house-affordability-calculator');
     errors++;
   }
   if (!index.some((item) => item.slug === 'youtube-watch-hours-calculator')) {
