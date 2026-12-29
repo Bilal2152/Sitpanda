@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-29",
   "silos": {
     "finance": {
       "title": "Finance Calculators",
@@ -10,7 +10,7 @@
       "seoTitle": "Finance Calculators — EMI, Loans, Zakat & Savings — SitPanda",
       "meta": "{count} free finance calculators: EMI, loans, mortgage, credit cards, retirement, tax, currency, Zakat, GST/VAT and savings — formulas shown.",
       "intro": "SitPanda's {count} finance calculators cover the money questions people ask most: what a loan or car payment really costs each month, how much Zakat is due on cash and gold, how sales tax changes a price, and how savings grow over time. Every tool is free, works instantly in your browser in your own currency, and shows its formula — no signup, no hidden charges, and shareable links for every result.",
-      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers should use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Deciding whether to buy at all? The <a href=\"/finance/rent-vs-buy-calculator/\">Rent vs Buy Calculator</a> compares total rent with the net cost of buying year by year, with every assumption editable. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts, and the <a href=\"/finance/flat-vs-reducing-balance-calculator/\">Flat vs Reducing Balance Calculator</a> converts a quoted flat rate into the reducing-balance rate it really equals.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up. Wondering whether to begin today or wait? The <a href=\"/finance/start-now-vs-wait-5-years-calculator/\">Start Now vs Wait 5 Years Calculator</a> shows exactly what a five-year delay costs in contributions and growth.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — live gold and silver spot rates load automatically where available, or enter your local rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. The <a href=\"/finance/overtime-pay-calculator/\">Overtime Pay Calculator</a> prices extra hours by region — select United States for FLSA time and a half over 40 hours, Pakistan or Asia for the double ordinary rate and country presets, or Global for a custom contract multiplier — with the premium above straight time separated for payslip checks, and the <a href=\"/guides/overtime-pay-explained/\">overtime pay guide</a> explains which multiplier applies where. The <a href=\"/finance/salary-increment-calculator/\">Salary Increment Calculator</a> works out increment, hike, pay raise and COLA by region — select Pakistan for the official BPS December increment chart, Asia for hike percentages, or the United States for COLA versus inflation. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Paying off debt, refinancing and planning ahead</h2>\n<p>Already have a mortgage? The <a href=\"/finance/mortgage-payoff-calculator/\">Mortgage Payoff Calculator</a> shows how extra monthly or lump-sum payments cut years and interest, while the <a href=\"/finance/refinance-calculator/\">Refinance Calculator</a> finds the closing-cost break-even point of switching rates. For expensive revolving debt, the <a href=\"/finance/debt-payoff-calculator/\">Credit Card Payoff Calculator</a> gives a debt-free date and total interest — and warns when a payment does not even cover monthly interest. Longer term, the <a href=\"/finance/retirement-calculator/\">Retirement Corpus Calculator</a> projects savings in both nominal and today’s money, the <a href=\"/finance/income-tax-calculator/\">Income Tax Estimator</a> applies editable progressive brackets for any country, the <a href=\"/finance/currency-converter/\">Currency Converter</a> converts at the exact rate you enter (never a stale stored rate), and the <a href=\"/finance/break-even-calculator/\">Break-Even Calculator</a> finds the units a business must sell to cover fixed costs.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, live spot rates load where available and any prefilled example figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
+      "content": "<h2>Which finance calculator do you need?</h2>\n<p>Start with the question, not the product. If you are borrowing, the <a href=\"/finance/emi-calculator/\">EMI Calculator</a> gives the fixed monthly instalment on a home, car or personal loan, while the <a href=\"/finance/loan-calculator/\">Loan Calculator</a> shows total interest and how extra payments shorten the term. Buying a car with a down payment? The <a href=\"/finance/auto-loan-calculator/\">Auto Loan Calculator</a> separates the deposit, the amount financed and the true cost of credit. Home buyers who do not yet know their price should start with the <a href=\"/finance/house-affordability-calculator/\">House Affordability Calculator</a>, which turns income or a fixed monthly budget into a maximum price with tax, insurance and mortgage insurance included, then use the <a href=\"/finance/mortgage-calculator/\">Mortgage Calculator</a> for its amortisation view, which shows how each payment splits between principal and interest and how a larger down payment changes both the monthly figure and the lifetime interest bill. Deciding whether to buy at all? The <a href=\"/finance/rent-vs-buy-calculator/\">Rent vs Buy Calculator</a> compares total rent with the net cost of buying year by year, with every assumption editable. Our guide to <a href=\"/guides/emi-vs-flat-interest-rate/\">EMI versus flat interest rates</a> explains why two loans with the same headline rate can cost very different amounts, and the <a href=\"/finance/flat-vs-reducing-balance-calculator/\">Flat vs Reducing Balance Calculator</a> converts a quoted flat rate into the reducing-balance rate it really equals.</p>\n<p>For growing money, the <a href=\"/finance/compound-interest-calculator/\">Compound Interest Calculator</a> models long-term growth with monthly contributions and different compounding frequencies, the <a href=\"/finance/simple-interest-calculator/\">Simple Interest Calculator</a> covers the basic I = P × R × T formula, and the <a href=\"/finance/savings-goal-calculator/\">Savings Goal Calculator</a> reverses the maths to tell you what to set aside each month to hit a target by a chosen date. The <a href=\"/finance/inflation-calculator/\">Inflation Calculator</a> puts those returns in context by showing what rising prices do to the purchasing power of a fixed amount, so you can judge whether a savings rate is really keeping up. Wondering whether to begin today or wait? The <a href=\"/finance/start-now-vs-wait-5-years-calculator/\">Start Now vs Wait 5 Years Calculator</a> shows exactly what a five-year delay costs in contributions and growth.</p>\n<h2>Zakat, sales tax and everyday money</h2>\n<p>The <a href=\"/finance/zakat-calculator/\">Zakat Calculator</a> works out the Nisab threshold from the gold (87.48g) or silver (612.36g) standard and the 2.5% due on cash, gold, silver and investments, in whichever currency you use — live gold and silver spot rates load automatically where available, or enter your local rates. The <a href=\"/guides/zakat-calculation-complete-guide/\">complete Zakat guide</a> explains what counts as eligible wealth, how debts are treated, and how to choose between the gold and silver Nisab. For shopping and business pricing, the <a href=\"/finance/gst-vat-calculator/\">GST / VAT Calculator</a> adds sales tax to a price or extracts it from a tax-inclusive total at any rate you enter, and the <a href=\"/finance/profit-margin-calculator/\">Profit Margin Calculator</a> separates margin from markup so sellers price with the right number. The <a href=\"/finance/overtime-pay-calculator/\">Overtime Pay Calculator</a> prices extra hours by region — select United States for FLSA time and a half over 40 hours, Pakistan or Asia for the double ordinary rate and country presets, or Global for a custom contract multiplier — with the premium above straight time separated for payslip checks, and the <a href=\"/guides/overtime-pay-explained/\">overtime pay guide</a> explains which multiplier applies where. The <a href=\"/finance/salary-increment-calculator/\">Salary Increment Calculator</a> works out increment, hike, pay raise and COLA by region — select Pakistan for the official BPS December increment chart, Asia for hike percentages, or the United States for COLA versus inflation. Finally, the <a href=\"/finance/salary-calculator/\">Salary Converter</a> translates pay between hourly, daily, weekly, monthly and yearly figures, which makes comparing job offers and freelance rates straightforward.</p>\n<h2>Paying off debt, refinancing and planning ahead</h2>\n<p>Already have a mortgage? The <a href=\"/finance/mortgage-payoff-calculator/\">Mortgage Payoff Calculator</a> shows how extra monthly or lump-sum payments cut years and interest, while the <a href=\"/finance/refinance-calculator/\">Refinance Calculator</a> finds the closing-cost break-even point of switching rates. For expensive revolving debt, the <a href=\"/finance/debt-payoff-calculator/\">Credit Card Payoff Calculator</a> gives a debt-free date and total interest — and warns when a payment does not even cover monthly interest. Longer term, the <a href=\"/finance/retirement-calculator/\">Retirement Corpus Calculator</a> projects savings in both nominal and today’s money, the <a href=\"/finance/income-tax-calculator/\">Income Tax Estimator</a> applies editable progressive brackets for any country, the <a href=\"/finance/currency-converter/\">Currency Converter</a> converts at the exact rate you enter (never a stale stored rate), and the <a href=\"/finance/break-even-calculator/\">Break-Even Calculator</a> finds the units a business must sell to cover fixed costs.</p>\n<h2>Accuracy you can check</h2>\n<p>Every finance tool validates its inputs instead of silently clamping them, displays the formula it uses, and is covered by automated known-answer tests, so a change that breaks the maths fails before it reaches you. Results update as you type, and the Share button copies a link that restores your exact inputs — handy for sending a loan estimate to family or a Zakat figure to an accountant. Where a tool needs a rate that changes over time, such as gold and silver prices for Nisab, live spot rates load where available and any prefilled example figures are labelled as examples for you to replace with your local rate. Related household costs live in <a href=\"/everyday/\">Everyday Calculators</a>, and percentage questions are covered under <a href=\"/math/\">Math Calculators</a>.</p>",
       "faqs": [
         {
           "q": "Are these finance calculators free to use?",
@@ -699,54 +699,108 @@
       ]
     },
     {
-          "slug": "overtime-pay-calculator",
-          "silo": "finance",
-          "published": true,
-          "featured": false,
-          "cardDescription": "Time and a half, double time",
-          "title": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
-          "seoTitle": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
-          "shortTitle": "Overtime Pay",
-          "metaDescription": "20 an hour, 40 regular + 5 overtime hours at time and a half = 950 a week. Select your region first: US FLSA 1.5x, Pakistan and India double rate, Asia presets. Free, no sign-up.",
-          "keywords": [
-                "overtime calculator",
-                "overtime pay calculator",
-                "time and a half calculator",
-                "double time calculator",
-                "how to calculate overtime pay",
-                "overtime rate calculator",
-                "overtime calculator pakistan",
-                "california overtime calculator",
-                "no tax on overtime"
-          ],
-          "answerSummary": "Overtime pay = hourly rate x multiplier x overtime hours. At 20 an hour, 40 regular hours plus 5 overtime hours at time and a half (30 an hour) pays 950 gross for the week, a 50 premium above straight time. Select your region first: United States FLSA 1.5x over 40 hours, Pakistan and India double ordinary rate, UAE 1.25x, Saudi Arabia 1.5x, or a custom contract multiplier.",
-          "dataDependencies": [],
-          "related": [
-                "salary-calculator",
-                "salary-increment-calculator",
-                "income-tax-calculator"
-          ],
-          "lastReviewed": "2026-12-27",
-          "nextSteps": [
-                {
-                      "q": "Convert that pay hourly or yearly?",
-                      "target": "salary-calculator",
-                      "carry": {},
-                      "fixed": {}
-                },
-                {
-                      "q": "What would a raise add instead?",
-                      "target": "salary-increment-calculator",
-                      "carry": {},
-                      "fixed": {}
-                },
-                {
-                      "q": "How much tax comes off it?",
-                      "target": "income-tax-calculator",
-                      "carry": {},
-                      "fixed": {}
-                }
-          ]
+      "slug": "house-affordability-calculator",
+      "silo": "finance",
+      "published": true,
+      "featured": false,
+      "cardDescription": "How much house you can afford",
+      "title": "House Affordability Calculator — How Much House Can I Afford?",
+      "seoTitle": "House Affordability Calculator — How Much House Can I Afford?",
+      "shortTitle": "House Affordability Calculator",
+      "metaDescription": "How much house can I afford on 120,000 a year? About 412,241 with 75,000 down at 6.5% — 28/36 rule or fixed budget, tax, insurance and PMI included.",
+      "keywords": [
+        "house affordability calculator",
+        "how much house can i afford calculator",
+        "how much house can i afford",
+        "home affordability calculator",
+        "mortgage affordability calculator",
+        "28/36 rule calculator",
+        "how much house can i afford on 120k salary"
+      ],
+      "answerSummary": "On USD 120,000 a year with USD 500 of other monthly debts and USD 75,000 down, the 28% housing cap is USD 2,800 a month, which affords about a USD 412,241 home — a USD 337,241 loan at 6.5% over 30 years, with tax, insurance and mortgage insurance included in the payment.",
+      "dataDependencies": [],
+      "related": [
+        "mortgage-calculator",
+        "rent-vs-buy-calculator",
+        "savings-goal-calculator"
+      ],
+      "lastReviewed": "2026-12-29",
+      "nextSteps": [
+        {
+          "q": "What is the full payment and amortisation?",
+          "target": "mortgage-calculator",
+          "carry": {
+            "mortRate": "haRate",
+            "mortTermYears": "haYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "Renting or buying — which wins?",
+          "target": "rent-vs-buy-calculator",
+          "carry": {
+            "rvbRate": "haRate",
+            "rvbTermYears": "haYears"
+          },
+          "fixed": {}
+        },
+        {
+          "q": "How fast can you save the deposit?",
+          "target": "savings-goal-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
+    },
+    {
+      "slug": "overtime-pay-calculator",
+      "silo": "finance",
+      "published": true,
+      "featured": false,
+      "cardDescription": "Time and a half, double time",
+      "title": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
+      "seoTitle": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
+      "shortTitle": "Overtime Pay",
+      "metaDescription": "20 an hour, 40 regular + 5 overtime hours at time and a half = 950 a week. Select your region first: US FLSA 1.5x, Pakistan and India double rate, Asia presets. Free, no sign-up.",
+      "keywords": [
+        "overtime calculator",
+        "overtime pay calculator",
+        "time and a half calculator",
+        "double time calculator",
+        "how to calculate overtime pay",
+        "overtime rate calculator",
+        "overtime calculator pakistan",
+        "california overtime calculator",
+        "no tax on overtime"
+      ],
+      "answerSummary": "Overtime pay = hourly rate x multiplier x overtime hours. At 20 an hour, 40 regular hours plus 5 overtime hours at time and a half (30 an hour) pays 950 gross for the week, a 50 premium above straight time. Select your region first: United States FLSA 1.5x over 40 hours, Pakistan and India double ordinary rate, UAE 1.25x, Saudi Arabia 1.5x, or a custom contract multiplier.",
+      "dataDependencies": [],
+      "related": [
+        "salary-calculator",
+        "salary-increment-calculator",
+        "income-tax-calculator"
+      ],
+      "lastReviewed": "2026-12-27",
+      "nextSteps": [
+        {
+          "q": "Convert that pay hourly or yearly?",
+          "target": "salary-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "What would a raise add instead?",
+          "target": "salary-increment-calculator",
+          "carry": {},
+          "fixed": {}
+        },
+        {
+          "q": "How much tax comes off it?",
+          "target": "income-tax-calculator",
+          "carry": {},
+          "fixed": {}
+        }
+      ]
     },
     {
       "slug": "salary-increment-calculator",
@@ -843,11 +897,11 @@
       "answerSummary": "A USD 375,000 home with 20% down at 6.5% over 30 years means a USD 300,000 loan and a monthly principal-and-interest payment of USD 1,896.20, with about USD 382,633 total interest.",
       "dataDependencies": [],
       "related": [
+        "house-affordability-calculator",
         "mortgage-payoff-calculator",
-        "refinance-calculator",
-        "emi-calculator"
+        "refinance-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2026-12-29",
       "nextSteps": [
         {
           "q": "What if you pay extra each month?",

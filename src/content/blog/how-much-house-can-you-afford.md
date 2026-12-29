@@ -7,11 +7,13 @@ faqs:
     a: "Because principal and interest are only part of the bill. Property tax, home insurance and, where it applies, mortgage insurance are usually collected monthly alongside the loan payment. On a $375,000 home with 20% down at 6.5%, principal and interest are $1,896.20, but adding example tax of $344 and insurance of $150 brings the total to about $2,390 a month."
   - q: "How much deposit do I need to avoid mortgage insurance?"
     a: "On conventional loans in the United States, private mortgage insurance (PMI) is typically required when the down payment is below 20% of the price, and it adds a monthly cost on top of a larger loan. Rules vary by country and loan type, so check local requirements."
+  - q: "How much house can I afford on a 120,000 salary?"
+    a: "With 500 a month of other debts, 75,000 down, 6.5% over 30 years, 1.1% property tax, 150 insurance and 0.5% mortgage insurance, about USD 412,241. The 28% housing cap (2,800 a month) binds before the 36% total-debt cap. Use the House Affordability Calculator with your own figures."
   - q: "Should I borrow the maximum a lender will approve?"
     a: "Not necessarily. Approval limits ignore your full cost of living, savings goals and job security. Treat the lender figure as a ceiling, and set your own lower target if the payment feels tight."
 ---
 
-How much house you can afford is really about how much **monthly payment** you can carry comfortably for years. Listing prices hide that answer: two homes at the same price can cost very different amounts monthly depending on deposit, rate, tax and insurance. This guide breaks a realistic payment into its parts, using the same maths as SitPanda's [Mortgage Calculator](/finance/mortgage-calculator/). Examples use US dollars and some US-specific rules, labelled as such; taxes, insurance and lending criteria vary by country, so adapt the figures.
+How much house you can afford is really about how much **monthly payment** you can carry comfortably for years. Listing prices hide that answer: two homes at the same price can cost very different amounts monthly depending on deposit, rate, tax and insurance. This guide breaks a realistic payment into its parts, using the same maths as SitPanda's [House Affordability Calculator](/finance/house-affordability-calculator/) and [Mortgage Calculator](/finance/mortgage-calculator/). Examples use US dollars and some US-specific rules, labelled as such; taxes, insurance and lending criteria vary by country, so adapt the figures.
 
 ## Start with the payment, not the price
 
@@ -34,7 +36,7 @@ Now add the parts listing sites leave in the small print. Property tax varies en
 | Home insurance (example) | $150 |
 | **Total** | **≈ $2,390** |
 
-That total — roughly $2,390, not $1,896 — is what your budget must absorb, and it can rise with taxes and insurance even when the loan payment is fixed. Run your own figures through the [Mortgage Calculator](/finance/mortgage-calculator/) and add local tax and insurance before judging a home affordable.
+That total — roughly $2,390, not $1,896 — is what your budget must absorb, and it can rise with taxes and insurance even when the loan payment is fixed. Run your own figures through the [House Affordability Calculator](/finance/house-affordability-calculator/) — it solves this in reverse, from income or a fixed budget to a maximum price with tax, insurance and mortgage insurance included — before judging a home affordable.
 
 ## The 28/36 rule: a rough income test
 
@@ -78,7 +80,7 @@ Once you own, extra payments can cut total interest — see our guide to [extra 
 
 ## A practical affordability check
 
-Work backwards from your budget. Decide a total monthly payment you could sustain while still saving, using the 28/36 rule as a ceiling. Subtract local tax and insurance, then use the [Mortgage Calculator](/finance/mortgage-calculator/) to turn the remaining payment into a loan amount and add your deposit for a price range. Confirm you still hold closing costs and an emergency fund, and stress-test against rising tax, insurance or rates.
+Work backwards from your budget. Decide a total monthly payment you could sustain while still saving, using the 28/36 rule as a ceiling, then put income, debts, deposit cash, rate, local tax and insurance into the [House Affordability Calculator](/finance/house-affordability-calculator/). Worked example from that page: USD 120,000 a year with USD 500 of other debts gives a USD 2,800 housing budget; with USD 75,000 down at 6.5% over 30 years, 1.1% tax, USD 150 insurance and 0.5% mortgage insurance, the maximum price is about **USD 412,241** — a USD 337,241 loan, USD 2,800 a month all-in, and USD 83,244.83 cash to close at 2% closing costs. In fixed-budget mode, USD 2,400 a month with the same USD 75,000 down affords exactly USD 375,000, because that is the 20%-down point where mortgage insurance switches off. Confirm you still hold closing costs and an emergency fund, and stress-test against rising tax, insurance or rates.
 
 *This guide is educational and is not financial advice. Mortgage products, tax and insurance costs, mortgage-insurance rules and lender affordability criteria vary by country, lender and individual circumstances; check local figures and consider speaking to a qualified adviser before committing.*
 

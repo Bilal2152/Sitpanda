@@ -289,7 +289,7 @@ Confirm with your lender that extra amounts are applied to principal immediately
 
 ## How Much Mortgage Can You Afford?
 
-A widely used general rule of thumb — the **28/36 rule** — suggests keeping total housing costs (payment, taxes, insurance, HOA) at or below about **28% of gross monthly income**, and all debt payments below about **36%**. Earning 6,800 gross a month, that points to housing costs around 1,904 or less — about the example payment on this page, before taxes and insurance. This is general guidance, not financial advice: your other debts, job stability, dependants and local costs all matter, and lenders apply their own criteria. The guide [how much house can you afford](/guides/how-much-house-can-you-afford/) works backwards from income to a price range.
+A widely used general rule of thumb — the **28/36 rule** — suggests keeping total housing costs (payment, taxes, insurance, HOA) at or below about **28% of gross monthly income**, and all debt payments below about **36%**. Earning 6,800 gross a month, that points to housing costs around 1,904 or less — about the example payment on this page, before taxes and insurance. This is general guidance, not financial advice: your other debts, job stability, dependants and local costs all matter, and lenders apply their own criteria. The [House Affordability Calculator](/finance/house-affordability-calculator/) works backwards from income or a fixed budget to a maximum price, and the guide [how much house can you afford](/guides/how-much-house-can-you-afford/) explains the rule in full.
 
 ## What the Payment Excludes
 

@@ -580,6 +580,27 @@ const CASES = [
     invalid: { set: { otPay: '0' }, primary: 'resOtVerdict' }
   },
   {
+    slug: 'house-affordability-calculator',
+    // 120k/yr: 28% cap 2,800 binds (36% cap 3,600-500 debts=3,100).
+    // Solve (P-75,000)*a + P*1.1%/12 + 150 + (P-75,000)*0.5%/12 = 2,800,
+    // a = annuity factor 6.5%/30y: P=412,241.37, loan 337,241.37,
+    // P&I 2,131.59, tax 377.89, PMI 140.52 (18.19% down).
+    defaults: {
+      resHaVerdict: 'On USD 120,000.00 a year, you can afford about USD 412,241.37 — a USD 337,241.37 loan at USD 2,800.00 a month all-in.',
+      resHaPrice: 'USD 412,241.37', resHaLoan: 'USD 337,241.37',
+      resHaPI: 'USD 2,131.59', resHaTax: 'USD 377.89', resHaPmi: 'USD 140.52',
+      resHaTotal: 'USD 2,800.00', resHaDti: '28.00% housing · 33.00% with other debts'
+    },
+    // Fixed budget 2,400 with 75,000 down: exactly the 20%-down point
+    // 375,000 (300,000 loan, P&I 1,896.20, tax 343.75, ins 150 = 2,389.95);
+    // higher would trigger PMI and jump past 2,400.
+    changed: {
+      set: { haMode: 'budget', haBudget: '2400' },
+      expect: { resHaPrice: 'USD 375,000.00', resHaLoan: 'USD 300,000.00', resHaTotal: 'USD 2,389.95' }
+    },
+    invalid: { set: { haIncome: '0' }, primary: 'resHaVerdict' }
+  },
+  {
     slug: 'age-calculator',
     // DOB 1995-12-15, target pinned to 2026-12-20: 31y 0m 5d; total days 11,328.
     setup: { ageTargetDate: '2026-12-20' },
@@ -2593,7 +2614,7 @@ async function main() {
       return new Set([...md.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map((m) => m[1]));
     };
     const withSteps = data.calculators.filter((c) => (c.nextSteps || []).length);
-    check('next-steps', '23 calculators have journeys', String(withSteps.length), '23'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours
+    check('next-steps', '24 calculators have journeys', String(withSteps.length), '24'); // top 15 + rent-vs-buy + start-now + flat-vs-reducing + youtube-watch-hours + house-affordability
     withSteps.forEach((c) => {
       check('next-steps', `${c.slug} has at least 3 journeys`, String(c.nextSteps.length >= 3), 'true');
       const srcIds = idsOf(c.slug);
@@ -2780,7 +2801,7 @@ async function main() {
       coreSrc.includes("working.style.display = 'none'")), 'true');
     check('working', 'asset version bumped to 87', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '88'")), 'true');
+        .includes("ASSET_VERSION = '89'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2917,10 +2938,10 @@ async function main() {
     check('rent-vs-buy', 'working shows net vs rent', String(
       working.includes('USD 161,424') && working.includes('USD 165,509')), 'true');
     const registry61 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'calculators.json'), 'utf8'));
-    check('rent-vs-buy', '68 published calculators', String(
-      registry61.calculators.filter((c) => c.published).length), '68');
+    check('rent-vs-buy', '69 published calculators', String(
+      registry61.calculators.filter((c) => c.published).length), '69');
     check('rent-vs-buy', 'site.json count copy 68', String(
-      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('68 free online')), 'true');
+      fs.readFileSync(path.join(DATA_DIR, 'site.json'), 'utf8').includes('69 free online')), 'true');
     check('rent-vs-buy', 'build count copy dynamic, no stale 60', String(
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 calculators') &&
       !fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8').includes('60 free') &&
@@ -3099,6 +3120,56 @@ async function main() {
     env = await runCalculator('overtime-pay-calculator');
     const table = env.document.getElementById('otTableBody').innerHTML;
     check('overtime', 'table 45h row at 20', String(table.includes('950.00')), 'true');
+  }
+
+
+  // House affordability modes (2026-12-29): 28/36 vs fixed budget, PMI
+  // threshold jump, down-payment and rate sensitivity, invalid blanks.
+  {
+    console.log('\nhouse-affordability');
+    // Debts 1,500: back cap 3,600-1,500=2,100 binds; P=334,936.41,
+    // 22.39% down so no PMI; ratios 21% / 36%.
+    let env = await runCalculator('house-affordability-calculator', { haDebts: '1500' });
+    check('house-afford', 'back ratio binds price', env.text('resHaPrice'), 'USD 334,936.41');
+    check('house-afford', 'back ratio total', env.text('resHaTotal'), 'USD 2,100.00');
+    check('house-afford', 'back ratio DTI', env.text('resHaDti'), '21.00% housing · 36.00% with other debts');
+    check('house-afford', 'no PMI over 20% down', String(env.text('resHaPmi').startsWith('USD 0.00')), 'true');
+    // Small down 20,000 at 2,800 budget: P=363,828.33, PMI 143.26.
+    env = await runCalculator('house-affordability-calculator', { haDown: '20000' });
+    check('house-afford', 'small down price', env.text('resHaPrice'), 'USD 363,828.33');
+    check('house-afford', 'small down PMI', env.text('resHaPmi'), 'USD 143.26');
+    // Large down 150,000: P=497,157.60, cash to close 159,943.15.
+    env = await runCalculator('house-affordability-calculator', { haDown: '150000' });
+    check('house-afford', 'large down price', env.text('resHaPrice'), 'USD 497,157.60');
+    check('house-afford', 'large down cash', env.text('resHaCash'), 'USD 159,943.15 (down USD 150,000.00 + closing USD 9,943.15)');
+    // Fixed budget 2,800 reproduces the income-mode default price.
+    env = await runCalculator('house-affordability-calculator', { haMode: 'budget', haBudget: '2800' });
+    check('house-afford', 'fixed budget price', env.text('resHaPrice'), 'USD 412,241.37');
+    // Threshold note names the PMI jump cap.
+    env = await runCalculator('house-affordability-calculator', { haMode: 'budget', haBudget: '2400' });
+    check('house-afford', 'threshold note', String(env.text('resHaNote').includes('Capped at exactly 20% down')), 'true');
+    // Zero-rate exact: 2,000/mo, 10y, no tax/ins/PMI/down -> 240,000.
+    env = await runCalculator('house-affordability-calculator', { haMode: 'budget', haBudget: '2000', haDown: '0', haRate: '0', haYears: '10', haTaxPct: '0', haInsurance: '0', haHoa: '0', haPmiPct: '0', haClosingPct: '0' });
+    check('house-afford', 'zero rate price', env.text('resHaPrice'), 'USD 240,000.00');
+    check('house-afford', 'zero rate P&I', env.text('resHaPI'), 'USD 2,000.00');
+    // Income table carries the 80k row (302,696.24) and working the caps.
+    env = await runCalculator('house-affordability-calculator');
+    const table = env.document.getElementById('haTableBody').innerHTML;
+    check('house-afford', 'table 80k row', String(table.includes('USD 302,696.24')), 'true');
+    const box = env.app.querySelector('.show-working');
+    const working = box ? box.querySelector('.show-working-steps').children.map((li) => li.textContent).join(' | ') : '';
+    check('house-afford', 'working shows caps', String(working.includes('USD 2,800.00') && working.includes('USD 3,100.00')), 'true');
+    check('house-afford', 'working shows cash', String(working.includes('USD 83,244.83')), 'true');
+    // Invalid: debts eat the back cap, budget under insurance, back<front,
+    // negative rate — all blank, never clamp.
+    env = await runCalculator('house-affordability-calculator', { haDebts: '4000' });
+    check('house-afford', 'debts over cap blanks', env.text('resHaVerdict'), '—');
+    env = await runCalculator('house-affordability-calculator', { haMode: 'budget', haBudget: '100' });
+    check('house-afford', 'budget under insurance blanks', env.text('resHaVerdict'), '—');
+    env = await runCalculator('house-affordability-calculator', { haFront: '36', haBack: '28' });
+    check('house-afford', 'back under front blanks', env.text('resHaVerdict'), '—');
+    env = await runCalculator('house-affordability-calculator', { haRate: '-1' });
+    check('house-afford', 'negative rate blanks', env.text('resHaVerdict'), '—');
   }
 
   // Outside-audit fix bundle (2026-12-25): AEO homepage counts are
