@@ -2702,6 +2702,13 @@ async function main() {
     check('print', 'print css hides ads + nav + actions', String(
       printCss.includes('.ad-slot') && printCss.includes('header') &&
       printCss.includes('.calc-actions') && printCss.includes('display: none !important')), 'true');
+    check('print', 'button labelled Print / Save PDF beside Copy Result', String(
+      coreSrc.includes("'Print / Save PDF'") &&
+      coreSrc.includes("querySelector('.btn-copy')") &&
+      coreSrc.includes('insertBefore(btn, copyBtn.nextSibling)')), 'true');
+    check('print', 'footer rendered up front + beforeprint stamps it (Ctrl+P covered)', String(
+      coreSrc.includes("addEventListener('beforeprint', stampFooter)") &&
+      coreSrc.includes('stampFooter();')), 'true');
     check('print', 'print css shows footer, hidden compare stays hidden', String(
       printCss.includes('.print-footer { display: block') &&
       printCss.includes('.compare-panel[hidden]')), 'true');
@@ -2799,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 87', String(
+    check('working', 'asset version bumped to 90', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '89'")), 'true');
+        .includes("ASSET_VERSION = '90'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));

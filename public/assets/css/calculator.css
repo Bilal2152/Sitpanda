@@ -136,7 +136,7 @@ html.dark body .btn-copy { color: #0B1120; }
 .show-working-steps { margin: 0; padding-left: 20px; color: var(--ink-secondary);
   font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
-  .calc-actions .btn-copy, .calc-actions .btn-reset, .calc-actions .btn-share {
+  .calc-actions .btn-copy, .calc-actions .btn-reset, .calc-actions .btn-share, .calc-actions .btn-print {
     flex: 1 1 30%;
   }
 }
