@@ -499,25 +499,36 @@ window.SitPandaCalc = {
     if (!app || app.querySelector('.btn-print')) return;
     const actions = app.querySelector('.calc-actions');
     if (!actions) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn-print';
-    btn.textContent = 'Print / PDF';
-    btn.setAttribute('aria-label', 'Print this result or save it as PDF');
-    btn.addEventListener('click', () => {
-      let foot = document.querySelector('.print-footer');
-      if (!foot) {
-        foot = document.createElement('p');
-        foot.className = 'print-footer';
-        app.appendChild(foot);
-      }
+    // Render the print footer up front (hidden on screen by CSS) so it
+    // is in the DOM for Ctrl+P / browser-menu printing too, not only
+    // when our button is clicked.
+    let foot = app.querySelector('.print-footer');
+    if (!foot) {
+      foot = document.createElement('p');
+      foot.className = 'print-footer';
+      app.appendChild(foot);
+    }
+    const stampFooter = () => {
       const title = (document.querySelector('h1') || {}).textContent || 'SitPanda calculator';
       foot.textContent = title.trim() + ' — SitPanda · ' + window.location.href.split('?')[0] +
         ' · Printed ' + new Date().toISOString().slice(0, 10) +
         ' · Tested against 1,400+ known-answer checks';
-      window.print();
-    });
-    actions.appendChild(btn);
+    };
+    stampFooter();
+    if (window.addEventListener) window.addEventListener('beforeprint', stampFooter);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-print';
+    btn.textContent = 'Print / Save PDF';
+    btn.setAttribute('aria-label', 'Print this result or save it as PDF');
+    btn.addEventListener('click', () => { stampFooter(); window.print(); });
+    // Sit beside Copy Result (the primary result action), not at the
+    // end of the row after Reset/Share.
+    const copyBtn = actions.querySelector('.btn-copy');
+    if (copyBtn && copyBtn.nextSibling) actions.insertBefore(btn, copyBtn.nextSibling);
+    else if (copyBtn) actions.appendChild(btn);
+    else if (actions.insertBefore) actions.insertBefore(btn, actions.firstChild);
+    else actions.appendChild(btn);
   },
 
   formatDelta(value, formatFn) {
