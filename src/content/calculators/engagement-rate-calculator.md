@@ -47,7 +47,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3>Where the engagement comes from</h3>
+    <h2>Where the engagement comes from</h2>
     <p class="compare-sub">Likes are the cheapest action; comments, shares and saves usually signal stronger intent. Watch the mix, not only the headline rate.</p>
     <div class="compare-table-wrap">
       <table class="compare-table">

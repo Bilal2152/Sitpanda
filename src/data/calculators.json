@@ -321,7 +321,7 @@
       "cardDescription": "2.5% due above Nisab threshold",
       "title": "Zakat Calculator 2026 — Nisab, Gold, Silver, Salary & Cash",
       "shortTitle": "Zakat Calculator",
-      "metaDescription": "Free Zakat calculator for 2026: 2.5% Zakat on cash, savings, salary, gold and silver against the silver Nisab (612.36g) or gold Nisab (87.48g), in your currency, with live spot rates.",
+      "metaDescription": "Free Zakat calculator 2026: 2.5% on cash, savings, gold and silver vs silver Nisab (612.36g) or gold Nisab (87.48g), with live spot rates.",
       "keywords": [
         "zakat calculator",
         "zakat calculator 2026",
@@ -341,7 +341,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples.",
       "nextSteps": [
         {
@@ -389,7 +389,7 @@
         "mortgage-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "How much interest in total, with extra payments?",
@@ -496,7 +496,7 @@
         "emi-calculator",
         "mortgage-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What would the EMI be on this loan?",
@@ -614,7 +614,7 @@
         "retirement-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-26",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "Want the general growth tool?",
@@ -724,7 +724,7 @@
         "rent-vs-buy-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2026-12-29",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What is the full payment and amortisation?",
@@ -761,7 +761,7 @@
       "title": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
       "seoTitle": "Overtime Calculator — Overtime Pay, Time and a Half & Double Time",
       "shortTitle": "Overtime Pay",
-      "metaDescription": "20 an hour, 40 regular + 5 overtime hours at time and a half = 950 a week. Select your region first: US FLSA 1.5x, Pakistan and India double rate, Asia presets. Free, no sign-up.",
+      "metaDescription": "20 an hour, 40 regular + 5 overtime hours at time and a half = 950 a week. US FLSA 1.5x, Pakistan and India double rate. Free, no sign-up.",
       "keywords": [
         "overtime calculator",
         "overtime pay calculator",
@@ -780,7 +780,7 @@
         "salary-increment-calculator",
         "income-tax-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "Convert that pay hourly or yearly?",
@@ -811,7 +811,7 @@
       "title": "Salary Increment Calculator — Pay Raise & Salary Increase",
       "seoTitle": "Salary Increment Calculator — Pay Raise & Salary Increase",
       "shortTitle": "Salary Increment",
-      "metaDescription": "Work out your new salary after a salary increase, increment or pay raise — percentage, Pakistan BPS December increment chart and COLA vs inflation. Select your region first. Free, no sign-up.",
+      "metaDescription": "New salary after an increase, increment or pay raise: percentage, Pakistan BPS December chart and COLA vs inflation. Select your region first. Free.",
       "keywords": [
         "salary increment calculator",
         "pay raise calculator",
@@ -833,7 +833,7 @@
         "income-tax-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "Convert that pay hourly or yearly?",
@@ -901,7 +901,7 @@
         "mortgage-payoff-calculator",
         "refinance-calculator"
       ],
-      "lastReviewed": "2026-12-29",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What if you pay extra each month?",
@@ -955,7 +955,7 @@
         "mortgage-payoff-calculator",
         "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-25",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What would the monthly mortgage payment be?",
@@ -1910,7 +1910,7 @@
       "cardDescription": "Credit-weighted GPA on 4.0 scale",
       "title": "GPA Calculator — Weighted, Unweighted & Cumulative GPA",
       "shortTitle": "GPA Calculator",
-      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58. Free GPA calculator for college and high school — weighted (AP/Honours), unweighted and cumulative, one course per line.",
+      "metaDescription": "A (3 credits), B (3) and A− (4) give a GPA of 3.58. Free GPA calculator — weighted (AP/Honours), unweighted and cumulative, one course per line.",
       "keywords": [
         "gpa calculator",
         "weighted gpa calculator",
@@ -1927,7 +1927,7 @@
         "percentage-calculator",
         "standard-deviation-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What is that as a percentage?",
@@ -2113,7 +2113,7 @@
         "age-calculator",
         "time-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2027-01-01"
     },
     {
       "slug": "countdown-calculator",
@@ -2331,7 +2331,7 @@
         "youtube-watch-hours-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "How far am I from YouTube monetization?",
@@ -2377,7 +2377,7 @@
         "youtube-watch-hours-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "How engaged is my audience?",
@@ -2423,7 +2423,7 @@
         "time-calculator",
         "percentage-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-01",
       "nextSteps": [
         {
           "q": "What size should my video be?",

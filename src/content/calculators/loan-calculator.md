@@ -105,7 +105,7 @@ ui: |
     <span class="compare-hint">For example two APRs, two terms, or paying extra each month.</span>
   </div>
   <div class="compare-panel" id="cmpLoanPanel" hidden>
-    <h3>Compare loan offers side by side</h3>
+    <h2>Compare loan offers side by side</h2>
     <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
     <button type="button" class="compare-copy-btn" id="cmpLoanCopyA">Copy Scenario A into B</button>
     <div class="compare-inputs">

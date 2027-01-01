@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 90', String(
+    check('working', 'asset version bumped to 91', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '90'")), 'true');
+        .includes("ASSET_VERSION = '91'")), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -2827,6 +2827,32 @@ async function main() {
     check('design', 'category tint panel rule present', String(
       mainCss.includes('.category-panel') &&
       buildSrc.includes('container category-panel')), 'true');
+    // Bundled SEO/print fixes (2027-01-01): dark-mode print reset,
+    // trimmed metas, compare-panel H2 (no H1->H3 skip), working-days FAQ.
+    const calcCss = fs.readFileSync(path.join(ROOT, 'public/assets/css/calculator.css'), 'utf8');
+    check('print', 'dark variables reset for print', String(
+      calcCss.includes('html.dark body, body {') &&
+      calcCss.includes('--ink: #000')), 'true');
+    const trimmed = ['salary-increment-calculator', 'overtime-pay-explained',
+      'zakat-calculator', 'overtime-pay-calculator', 'gpa-calculator',
+      'how-to-get-4000-youtube-watch-hours', 'annual-increment-december-who-gets-it'];
+    trimmed.forEach((slug) => {
+      const e = allEntries.find((x) => x.slug === slug);
+      check('seo', `${slug} meta <= 155 chars`, String(
+        !!e && e.metaDescription.length <= 155), 'true');
+    });
+    ['emi', 'engagement-rate', 'house-affordability', 'loan', 'mortgage',
+     'overtime-pay', 'rent-vs-buy', 'rpm-cpm', 'salary-increment',
+     'start-now-vs-wait-5-years', 'youtube-watch-hours'].forEach((s) => {
+      const md = fs.readFileSync(path.join(ROOT,
+        `src/content/calculators/${s}-calculator.md`), 'utf8');
+      check('seo', `${s} compare panel heading is H2`, String(
+        /compare-panel"[^>]*>\s*<h2/.test(md)), 'true');
+    });
+    const wdMd = fs.readFileSync(path.join(ROOT,
+      'src/content/calculators/working-days-calculator.md'), 'utf8');
+    check('seo', 'working-days without-weekends FAQ present', String(
+      wdMd.includes('How many days until a date without weekends?')), 'true');
   }
 
 

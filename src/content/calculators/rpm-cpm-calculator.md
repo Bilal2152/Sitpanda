@@ -43,7 +43,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3>Revenue at your current RPM</h3>
+    <h2>Revenue at your current RPM</h2>
     <p class="compare-sub">Same RPM, different view counts. RPM moves with niche, country and season, so treat this as planning maths, not a promise.</p>
     <div class="compare-table-wrap">
       <table class="compare-table">

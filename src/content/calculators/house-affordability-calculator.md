@@ -44,7 +44,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3 id="haTableTitle">How much house at different incomes</h3>
+    <h2 id="haTableTitle">How much house at different incomes</h2>
     <p class="compare-sub">Same down payment, rate, term, tax, insurance and debts as above — only the income (or budget) changes. Your row is the one matching your inputs.</p>
     <div class="compare-table-wrap"><table class="compare-table"><caption>Maximum price, loan and all-in monthly payment at different incomes.</caption><thead><tr><th scope="col">Income / budget</th><th scope="col">Maximum price</th><th scope="col">Loan</th><th scope="col">All-in monthly</th></tr></thead><tbody id="haTableBody"></tbody></table></div>
   </div>

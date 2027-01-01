@@ -74,7 +74,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3>What each year of delay costs</h3>
+    <h2>What each year of delay costs</h2>
     <p class="compare-sub">Same goal date, same monthly amount — only the start date moves. Delay gets more expensive, not less: the first year costs far less than the jump from 5 to 10 years.</p>
     <div class="compare-table-wrap">
       <table class="compare-table">

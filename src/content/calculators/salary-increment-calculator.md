@@ -46,7 +46,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3 id="incTableTitle">Global — increment percentage table</h3>
+    <h2 id="incTableTitle">Global — increment percentage table</h2>
     <p class="compare-sub" id="incTableSub">Country-wise table for the region selected above. Change the region at the top and this table changes with it.</p>
     <div class="compare-table-wrap"><table class="compare-table"><caption id="incTableCaption">Increment table for the selected region.</caption><thead><tr><th scope="col" id="incTh1">Increment</th><th scope="col" id="incTh2">Monthly gain</th><th scope="col" id="incTh3">New salary</th></tr></thead><tbody id="incTableBody"></tbody></table></div>
   </div>

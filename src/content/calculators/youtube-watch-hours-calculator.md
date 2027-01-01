@@ -47,7 +47,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3>The average-view-duration lever</h3>
+    <h2>The average-view-duration lever</h2>
     <p class="compare-sub">Same remaining hours, different average view duration. Doubling how long people watch halves the views you need — retention is worth as much as reach.</p>
     <div class="compare-table-wrap">
       <table class="compare-table">
