@@ -118,7 +118,7 @@ ui: |
     <span class="compare-hint">For example 15 years vs 30 years, or two different rates.</span>
   </div>
   <div class="compare-panel" id="cmpMortPanel" hidden>
-    <h3>Compare mortgages side by side</h3>
+    <h2>Compare mortgages side by side</h2>
     <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
     <button type="button" class="compare-copy-btn" id="cmpMortCopyA">Copy Scenario A into B</button>
     <div class="compare-inputs">

@@ -53,6 +53,8 @@ ui: |
     </div>
   </div>
 faqs:
+  - q: "How many days until a date without weekends?"
+    a: "Set the start date to today and the end date to the date you are counting down to. The result is the number of days until that date without weekends — Saturdays and Sundays are removed, and both the start and end dates are counted. For example, 1 to 31 December 2026 is 31 calendar days but only 23 days without weekends, because 8 of those days fall on a Saturday or Sunday. Enter any weekday public holidays to subtract those too."
   - q: "How many working days are there in December 2026?"
     a: "December 2026 has 23 working days on a Monday-to-Friday schedule. The month runs from Tuesday, December 1 to Thursday, December 31, giving 31 calendar days, of which 8 fall on Saturdays and Sundays, so 31 − 8 = 23 weekdays before any public holidays are deducted."
   - q: "Does this calculator count both the start and end dates?"

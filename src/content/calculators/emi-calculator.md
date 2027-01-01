@@ -107,7 +107,7 @@ ui: |
     <span class="compare-hint">For example two rates or two tenures. Scenario B uses the same tenure unit as above.</span>
   </div>
   <div class="compare-panel" id="cmpEmiPanel" hidden>
-    <h3>Compare EMI offers side by side</h3>
+    <h2>Compare EMI offers side by side</h2>
     <p class="compare-sub">Scenario A is the calculator above. Edit Scenario B to compare — the difference column is B minus A, and the share link carries both scenarios.</p>
     <button type="button" class="compare-copy-btn" id="cmpEmiCopyA">Copy Scenario A into B</button>
     <div class="compare-inputs">

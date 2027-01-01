@@ -48,7 +48,7 @@ ui: |
     </div>
   </div>
   <div class="compare-panel">
-    <h3 id="otTableTitle">Global — time and a half and double time table</h3>
+    <h2 id="otTableTitle">Global — time and a half and double time table</h2>
     <p class="compare-sub" id="otTableSub">Country-wise table: global multipliers at common hourly rates. Select Pakistan or Asia at the top for double-rate and country presets.</p>
     <div class="compare-table-wrap"><table class="compare-table"><caption id="otTableCaption">Time and a half and double time at common hourly rates.</caption><thead><tr><th scope="col" id="otTh1">Hourly rate</th><th scope="col" id="otTh2">Overtime rate at 1.5x</th><th scope="col" id="otTh3">Double time (2x)</th><th scope="col" id="otTh4">40 regular + 5 overtime hours</th></tr></thead><tbody id="otTableBody"></tbody></table></div>
   </div>

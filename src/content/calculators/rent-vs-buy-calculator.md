@@ -87,7 +87,7 @@ ui: |
   </div>
 
   <div class="compare-panel">
-    <h3>Year by year: renting vs buying</h3>
+    <h2>Year by year: renting vs buying</h2>
     <p class="compare-sub">Cumulative cost if you move at the end of each year, under the assumptions above. The break-even year is the first year buying's net cost drops below renting's.</p>
     <div class="compare-table-wrap">
       <table class="compare-table">
