@@ -15,7 +15,15 @@ faqs:
     a: "No. Personal residences, everyday clothing, household appliances, and vehicles used for personal transport are exempt from Zakat unless held specifically for commercial resale."
 ---
 
-Zakat is an annual obligation of **2.5% (one-fortieth)** on net zakatable wealth that stays at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). The arithmetic is simple; the parts people get wrong are the Nisab threshold in cash terms, which assets count, and which debts may be deducted. This guide works through each step using the same method as SitPanda's [Zakat Calculator](/finance/zakat-calculator/), with clearly labelled example rates, so you can follow the logic here and then run your own numbers there with your local rates.
+Zakat is an annual obligation of **2.5% (one-fortieth)** on net zakatable wealth that stays at or above the **Nisab** threshold for one complete Islamic lunar year (*Hawl*, 354 days). The arithmetic is simple; the parts people get wrong are the Nisab threshold in cash terms, which assets count, and which debts may be deducted. This guide works through each step using the same method as SitPanda's [Zakat Calculator](/finance/zakat-calculator/), with clearly labelled example rates, so you can follow the logic here and then run your own numbers there with your local rates. I keep this as the starting-point guide because the mistake I see most often is not the 2.5% multiplication — it is using last year's Nisab figure, or applying 2.5% only to the amount above the threshold.
+
+<div class="which-guide">
+<p><strong>Which Zakat guide do you need?</strong></p>
+<ul>
+<li><strong>This guide</strong> — cash, salary savings, gold and silver, step by step from the Nisab.</li>
+<li><a href="/guides/zakat-on-savings-gold-and-business-assets/">Zakat on business assets</a> — shop inventory, receivables, partnership shares and business debts.</li>
+</ul>
+</div>
 
 ## Step 1: Understand the Nisab
 
@@ -43,7 +51,7 @@ Zakatable wealth generally includes assets held for growth or savings rather tha
 
 - **Cash in hand and bank balances** — savings accounts, current accounts, and cash at home.
 - **Gold and silver** — jewellery and bullion, valued at the current market rate. If you know the weight in ounces or another unit, the [Unit Converter](/everyday/unit-converter/) converts weight units to grams.
-- **Investments and business stock** — shares, mutual funds, and goods held for resale in a business.
+- **Investments and business stock** — shares, mutual funds, and goods held for resale in a business. If most of your zakatable wealth sits in a shop or trading business, the companion guide on [Zakat on business assets](/guides/zakat-on-savings-gold-and-business-assets/) goes deeper on inventory valuation, receivables and partnership shares than this page does.
 
 What does **not** count is just as important: your personal home, everyday clothing, household furniture and appliances, and a vehicle used for personal transport are exempt, unless they are held specifically for commercial resale. A house you live in is not zakatable; a plot or property bought to sell is a different matter and is generally treated as business stock.
 

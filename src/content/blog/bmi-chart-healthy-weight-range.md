@@ -5,13 +5,21 @@ faqs:
     a: "The World Health Organization classifies adult BMI 18.5–24.9 as normal or healthy weight. Below 18.5 is underweight, 25.0–29.9 is overweight, and 30.0 or above is obesity. These cut-offs are for adults; children and teenagers are assessed against age- and sex-specific percentiles instead."
   - q: "How much should I weigh for my height?"
     a: "Multiply your height in metres squared by 18.5 and by 24.9 to get the healthy weight range. For example, at 173 cm: 1.73² = 2.9929, so the range is 55.4–74.5 kg. The chart in this guide lists the range for every height from 150 to 190 cm, and SitPanda's Ideal Weight Calculator shows it alongside four clinical formulas."
-  - q: "Is BMI accurate for muscular people and athletes?"
-    a: "Not on its own. BMI uses only height and weight, so a muscular athlete can register as overweight despite low body fat, while someone with little muscle and high body fat can register as normal. That is why SitPanda pairs BMI with a Body Fat Calculator (US Navy method) and waist measurement for a fuller picture."
-  - q: "Does the healthy BMI range differ for South Asians?"
-    a: "The WHO cut-offs are the same worldwide, but research noted in SitPanda's BMI calculator indicates metabolic risk can begin at a lower BMI — around 23.0 — in South Asian populations. If your BMI is in the upper-normal range and you have other risk factors, it is worth discussing waist size, blood pressure, and blood sugar with a doctor."
+  - q: "My height is between two rows of the chart. What is my range?"
+    a: "Use the formula directly: healthy weight runs from 18.5 × height in metres squared to 24.9 × height squared. At 173 cm that is 55.4–74.5 kg, between the 170 cm row (53.5–72.0 kg) and the 175 cm row (56.7–76.3 kg). SitPanda's Ideal Weight Calculator does the same sum for any height you enter."
+  - q: "What is the healthy weight range at 5 feet 7 inches?"
+    a: "5 feet 7 inches is 170.18 cm, so the adult healthy range (BMI 18.5–24.9) is 53.6–72.1 kg — almost identical to the 170 cm row of the chart. At 5 feet 6 inches (167.64 cm) it is 52.0–70.0 kg."
 ---
 
-Body Mass Index is the quickest health number there is: one division, no equipment, and a category that health systems worldwide use to screen populations. It is also widely misunderstood — treated as a verdict on fitness when it is really a height-adjusted weight range. This guide is the lookup: a ready-made chart of healthy weight by height, using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/). For why the number can mislead — muscle, age, waist size — see the companion guide, [why BMI can mislead: the waist check](/guides/bmi-and-healthy-weight-explained/).
+Body Mass Index is the quickest health number there is: one division, no equipment, and a category that health systems worldwide use to screen populations. It is also widely misunderstood — treated as a verdict on fitness when it is really a height-adjusted weight range. This guide is the lookup: a ready-made chart of healthy weight by height, using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/). I made it a chart first and an explanation second, because the question people actually bring to this page is usually just "what should I weigh for my height?" — the answer is a range, not a single number, and the table below gives it in kilograms.
+
+<div class="which-guide">
+<p><strong>Which BMI guide do you need?</strong></p>
+<ul>
+<li><strong>This guide</strong> — the healthy weight range in kg for your height (the chart).</li>
+<li><a href="/guides/bmi-and-healthy-weight-explained/">Why BMI can mislead</a> — muscle, age, ethnicity, waist size and children, when the chart number does not match the body in front of you.</li>
+</ul>
+</div>
 
 ## How BMI is calculated
 
@@ -43,7 +51,7 @@ Two things stand out. First, the healthy band is wide — at 170 cm it spans mor
 
 ## Where BMI misleads — the short version
 
-BMI cannot tell muscle from fat, does not adjust for age, and says nothing about where fat is stored; pregnancy and childhood use different assessments entirely. None of that makes the chart useless — at population level BMI tracks risk well — but a single number should start a conversation, not end one. The detailed account, including the waist-circumference second check, is in [why BMI can mislead: waist, muscle and age](/guides/bmi-and-healthy-weight-explained/).
+BMI cannot tell muscle from fat and says nothing about where fat is stored, so treat the chart as a screening range, not a verdict. If your row and your body seem to disagree, the companion guide [why BMI can mislead](/guides/bmi-and-healthy-weight-explained/) covers muscle, age, ethnicity, the waist-circumference second check and why children use percentiles instead.
 
 ## Better next steps than BMI alone
 

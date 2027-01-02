@@ -11,7 +11,16 @@ faqs:
     a: "Yes, because every extra dollar reduces the balance that future interest is charged on. Adding $100 a month to a $25,000 loan at 11% over 5 years clears the debt in 49 months instead of 60, cuts total interest from $7,614 to $6,047 and saves about $1,567. Check first that your lender allows overpayments without a prepayment penalty, and that extra money is applied to principal."
 ---
 
-Borrow $25,000 and the lender quotes a single monthly payment. Behind that number sits a schedule — amortization — that decides how much of each payment is interest, how much reduces what you owe, and what the loan costs in total. Understanding it is the difference between comparing loans sensibly and being misled by a low monthly payment. This guide focuses on what a loan really costs — APR, fees and total repayable — using the same maths as SitPanda's [Loan Calculator](/finance/loan-calculator/). For the instalment formula and prepayment maths in depth, see [EMI explained](/guides/emi-explained/).
+Borrow $25,000 and the lender quotes a single monthly payment. Behind that number sits a schedule — amortization — that decides how much of each payment is interest, how much reduces what you owe, and what the loan costs in total. Understanding it is the difference between comparing loans sensibly and being misled by a low monthly payment. This guide focuses on what a loan really costs — APR, fees and total repayable — using the same maths as SitPanda's [Loan Calculator](/finance/loan-calculator/). The mistake it exists to correct is comparing quotes by headline rate or monthly payment: as the fee ladder below shows, a higher rate with no fee can be the cheaper loan.
+
+<div class="which-guide">
+<p><strong>Which loan guide do you need?</strong></p>
+<ul>
+<li><a href="/guides/emi-explained/">EMI explained</a> — the instalment formula, tenure vs rate, and prepayment maths.</li>
+<li><a href="/guides/emi-vs-flat-interest-rate/">EMI vs flat interest rate</a> — why a dealer's "flat" percentage costs far more than the same bank rate.</li>
+<li><strong>This guide</strong> — APR, fees and total cost when comparing lender quotes.</li>
+</ul>
+</div>
 
 ## The payment in one paragraph
 
@@ -34,7 +43,7 @@ Two quotes with the same headline rate can therefore differ by hundreds of dolla
 
 ## Extra payments and total cost
 
-Extra principal payments cut total interest because they shrink the balance future interest is charged on: adding $100 a month to our example clears it in 49 months and saves about $1,567. The full prepayment maths — lump sums, tenure-vs-EMI reduction, when charges eat the saving — is in [EMI explained](/guides/emi-explained/). Before overpaying, confirm there is no prepayment penalty and that extra money reduces principal rather than advancing the next due date. With several debts, the [Debt Payoff Calculator](/finance/debt-payoff-calculator/) compares strategies — clearing the highest-rate balance first usually saves most.
+Extra principal payments cut total interest because they shrink the balance future interest is charged on: adding $100 a month to our example clears it in 49 months instead of 60, cuts interest from $7,614 to $6,047 and saves about $1,567. The full prepayment maths — lump sums, tenure-vs-EMI reduction, when charges eat the saving — is in [EMI explained](/guides/emi-explained/) and is not repeated here; before overpaying, confirm there is no prepayment penalty and that extra money reduces principal rather than advancing the next due date.
 
 ## Reading a lender quote
 
