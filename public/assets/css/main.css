@@ -334,12 +334,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   display: flex; align-items: center; padding: 14px 18px;
   border-bottom: 1px solid var(--border); gap: 10px;
 }
+.search-modal-input-wrap:focus-within {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
 .search-modal-input-wrap input {
   flex: 1; border: none; outline: none; background: transparent;
   color: var(--ink); font-size: 1rem;
 }
 .search-modal-input-wrap button {
-  font-size: 0.72rem; font-weight: 700; padding: 4px 8px;
+  font-size: 0.72rem; font-weight: 700; padding: 8px 12px; min-height: 36px;
   border-radius: 6px; border: 1px solid var(--border); color: var(--muted);
 }
 .search-modal-results { max-height: 360px; overflow-y: auto; padding: 8px; }

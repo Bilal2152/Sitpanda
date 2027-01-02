@@ -2806,9 +2806,21 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 91', String(
+    check('working', 'asset version bumped to 92', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '91'")), 'true');
+        .includes("ASSET_VERSION = '92'")), 'true');
+    // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
+    // discount guide must not overclaim tool modes it does not have.
+    const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
+    check('content', 'homepage editorial present', String(
+      homeSrc.includes('Why I built SitPanda') &&
+      homeSrc.includes('Recently improved') &&
+      homeSrc.includes('Bilal Ahmad')), 'true');
+    const discountGuide = fs.readFileSync(path.join(ROOT,
+      'src/content/blog/discount-and-sale-maths-explained.md'), 'utf8');
+    check('content', 'discount guide scope honest', String(
+      discountGuide.includes('currently handles a single percentage off') &&
+      !discountGuide.includes('does each of them instantly')), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
