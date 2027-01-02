@@ -2,14 +2,16 @@
 title: How We Verify — SitPanda Accuracy Checks
 shortTitle: How We Verify
 metaDescription: "How SitPanda verifies its calculators: 1,400+ known-answer checks, worked examples, edge cases, sources, review dates and corrections."
-lastUpdated: 2026-12-29
+lastUpdated: 2027-01-02
 ---
 
 SitPanda's first rule is simple: **a calculator that gives a wrong value is worse than no calculator.** This page is the proof behind the "tested against 1,400+ known-answer checks" line you see across the site — what is checked, how, and what happens when something is wrong anyway.
 
 ## The count, honestly stated
 
-As of 29 December 2026, SitPanda's automated test suite contains **1,945 known-answer checks** across all 69 published calculators, and every one of them must pass before a change is published. The public claim is worded as a floor — "1,400+" — because the suite grows whenever a calculator is added or changed, and a floor can never overstate the count. An automated guard also fails the build if the suite ever drops to or below the claimed floor.
+As of 2 January 2027, SitPanda's automated test suite contains **1,998 known-answer checks** across all 69 published calculators, and every one of them must pass before a change is published. The public claim is worded as a floor — "1,400+" — because the suite grows whenever a calculator is added or changed, and a floor can never overstate the count. An automated guard also fails the build if the suite ever drops to or below the claimed floor.
+
+The per-calculator breakdown, category totals and a downloadable CSV are published on the [accuracy data page](/accuracy-data/).
 
 ## What a known-answer check is
 
