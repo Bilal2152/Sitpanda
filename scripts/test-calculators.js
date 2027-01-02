@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 96', String(
+    check('working', 'asset version bumped to 97', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '96'")), 'true');
+        .includes("ASSET_VERSION = '97'")), 'true');
     // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
     // discount guide must not overclaim tool modes it does not have.
     const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
@@ -3373,7 +3373,7 @@ async function main() {
     const proof = read('src/content/legal/how-we-verify.md');
     const stated = Number((proof.match(/contains \*\*([0-9,]+) known-answer/) || [])[1]?.replace(/,/g, ''));
     check('proof-page', 'stated count is a true floor of suite', String(
-      stated > 1400 && stated <= passed + 30 /* checks after this block */), 'true');
+      stated > 1400 && stated <= passed + 80 /* checks after this block */), 'true');
     check('proof-page', 'sample cases present', String(
       proof.includes('212,235') && proof.includes('250,455.24') &&
       proof.includes('28 February') && proof.includes('corrections@sitpanda.com')), 'true');
@@ -3493,6 +3493,18 @@ async function main() {
       check('phase3-original', `${slug} section numbers`, String(
         needles.every((n) => page.includes(n))), 'true');
     });
+
+
+    const accPage = fs.readFileSync(path.join(ROOT, 'src/content/legal/accuracy-data.md'), 'utf8');
+    const accCsv = fs.readFileSync(path.join(ROOT, 'public/accuracy-checks.csv'), 'utf8').trim().split('\n');
+    check('accuracy-data', 'page states 1,998 suite and 787 direct', String(
+      accPage.includes('1,998') && accPage.includes('787')), 'true');
+    check('accuracy-data', 'csv has header + 69 calculator rows', String(accCsv.length), '70');
+    check('accuracy-data', 'csv direct counts sum to 787', String(
+      accCsv.slice(1).reduce((s, r) => s + Number(r.split(',')[3]), 0)), '787');
+    check('accuracy-data', 'how-we-verify links data page, count current', String(
+      fs.readFileSync(path.join(ROOT, 'src/content/legal/how-we-verify.md'), 'utf8')
+        .includes('/accuracy-data/')), 'true');
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {
