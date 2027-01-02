@@ -125,6 +125,12 @@ If the required average comes out above 4.0, the target cannot be reached in tha
 
 There is no official universal conversion. A rough linear estimate multiplies GPA by 25 (3.50 ≈ 87.5%, 3.00 ≈ 75%, 2.50 ≈ 62.5%), but an A may start at 90% in one school and 93% in another. Use your institution's published table for applications; the [Percentage Calculator](/math/percentage-calculator/) handles the arithmetic for a quick estimate, and the [Average Calculator](/math/average-calculator/) covers plain averages of marks.
 
+## Retaking a failed course: replacement rules change everything
+
+Suppose you have completed 60 credits with a 3.0 GPA — 180 grade points — including a 3-credit F. You retake that course and earn an A, worth 12 points. Under a grade-replacement policy, the F is removed and the A counts in its place: (180 + 12) ÷ 60 = **3.20**. Under a policy where both attempts count, the same effort gives (180 + 12) ÷ 63 = **3.05**. Identical studying, very different transcript.
+
+Universities differ, and some cap how many credits can be replaced or exclude certain courses. Before retaking anything for GPA reasons, read your institution's repeat policy in writing and check whether financial aid or visa enrolment rules treat the repeat differently. Then model both outcomes here by entering the course once, or twice, to match your policy. Choosing the wrong assumption is how students promise themselves a 3.2 and receive a 3.05.
+
 ## Assumptions & Limitations
 
 - The headline GPA uses the standard unweighted 4.0 scale; the weighted figure adds the common +0.5 Honours / +1.0 AP-IB bonus (no bonus on an F). Schools that award A+ = 4.3, use different bonuses, or use a 5.0 scale will produce different figures; enter grades on the scale your institution reports and check its handbook.

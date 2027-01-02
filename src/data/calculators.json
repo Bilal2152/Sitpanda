@@ -287,7 +287,7 @@
         "unit-converter",
         "compound-interest-calculator"
       ],
-      "lastReviewed": "2026-12-27"
+      "lastReviewed": "2027-01-02"
     },
     {
       "slug": "petrol-cost-pakistan",
@@ -549,7 +549,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2026-12-26",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "Will this be enough for retirement?",
@@ -780,7 +780,7 @@
         "salary-increment-calculator",
         "income-tax-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "Convert that pay hourly or yearly?",
@@ -833,7 +833,7 @@
         "income-tax-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "Convert that pay hourly or yearly?",
@@ -1927,7 +1927,7 @@
         "percentage-calculator",
         "standard-deviation-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What is that as a percentage?",

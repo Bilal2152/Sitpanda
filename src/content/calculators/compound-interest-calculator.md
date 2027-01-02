@@ -217,6 +217,12 @@ Divide 72 by the annual rate to estimate how long a lump sum takes to double:
 
 The rule is accurate enough for planning at moderate rates and slightly optimistic at high ones. It also works in reverse for inflation: at 6% inflation, prices roughly double — and cash under the mattress halves in buying power — in about 12 years. Pair this calculator with the [Inflation Calculator](/finance/inflation-calculator/) to see growth in today's money, and compare against [Simple Interest](/finance/simple-interest-calculator/) to see what compounding adds.
 
+## The return that matters is the one after inflation
+
+An 8% return sounds like 8% more purchasing power. It is not, if prices rise 3% a year at the same time. The real, inflation-adjusted return is (1.08 ÷ 1.03) − 1 = **4.85% a year**, not 5% and certainly not 8%. Over ten years, USD 10,000 growing at 8% becomes USD 21,589 in nominal terms, but in today's purchasing power it is about USD 16,064.
+
+I use this check whenever a savings or investment illustration looks generous: subtract inflation properly, by division rather than subtraction, and ask whether the real figure still meets the goal. It also explains why cash under a mattress quietly loses — at 3% inflation its real return is about −2.9% a year even though the number of notes never changes. This calculator shows nominal growth; run your inflation assumption through the division above before deciding a plan is enough.
+
 ## Assumptions & Limitations
 
 - Assumes a **constant annual rate of return** over the entire investment period. Real-world mutual funds, equities, and money-market funds fluctuate from year to year.

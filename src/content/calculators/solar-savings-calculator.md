@@ -194,6 +194,12 @@ The headline savings value **every generated kWh at your full retail tariff**. T
 
 Example: if 70% of generation offsets a USD 0.16/kWh tariff and 30% is exported at USD 0.05/kWh, the blended value is 0.70 × 0.16 + 0.30 × 0.05 = **USD 0.127/kWh**. Annual savings on the default system fall from USD 1,728 to USD 1,372 and payback stretches from 8.6 to about **10.8 years**. To model your own split, enter that blended figure as the tariff. Fixed monthly charges on your bill also cannot be offset by generation, so a 100% offset rarely means a zero bill. Our [Unit Converter](/everyday/unit-converter/) helps if your bill or quote mixes kW, kWh and other units, and the [Compound Interest Calculator](/finance/compound-interest-calculator/) can model reinvesting the monthly saving.
 
+## Shade is a percentage, not a footnote
+
+Most solar estimates I review fail on one quiet assumption: that every panel sees full sun all day. Take a 5 kW system in a place with 5 peak sun hours and an 80% performance ratio. The clean estimate is 5 × 5 × 365 × 0.80 = **7,300 kWh a year**. Now let a neighbour's wall shade the array enough to cut output by 10%: generation falls to 6,570 kWh. At 15% shade loss it is 6,205 kWh — over a thousand units a year gone, every year, with the same panels on the same roof.
+
+Before trusting any payback figure, walk the roof at 9am, noon and 4pm in the worst month you can observe, and note chimneys, water tanks, trees and the building next door. Then run this calculator twice: once clean, once with generation reduced by your shade estimate. If the investment only works in the clean run, it does not work. Panels are bought once; shade is rented forever.
+
 ## Assumptions & Disclaimer
 
 - Standard **0.80** performance ratio reflects real-world DC-to-AC inverter efficiency, dust, shading, and temperature derating.
