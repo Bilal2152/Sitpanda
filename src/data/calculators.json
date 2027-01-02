@@ -389,7 +389,7 @@
         "mortgage-calculator",
         "salary-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "How much interest in total, with extra payments?",
@@ -724,7 +724,7 @@
         "rent-vs-buy-calculator",
         "savings-goal-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What is the full payment and amortisation?",
@@ -1712,7 +1712,7 @@
         "discount-calculator",
         "fraction-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What is that as a discount?",
@@ -1993,7 +1993,7 @@
         "date-calculator",
         "bmi-calculator"
       ],
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2027-01-02"
     },
     {
       "slug": "date-difference-calculator",
@@ -2113,7 +2113,7 @@
         "age-calculator",
         "time-calculator"
       ],
-      "lastReviewed": "2027-01-01"
+      "lastReviewed": "2027-01-02"
     },
     {
       "slug": "countdown-calculator",

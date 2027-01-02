@@ -166,6 +166,12 @@ Subtracting 20% of 80 gives 64, which is wrong — the discount was 20% of the o
 
 The share mode answers the questions that come up most often outside shopping. Exam marks are a share: 425 out of 500 is 85%, and the same division converts any score to a percentage for comparing subjects with different totals. Budget shares work identically — if rent is 1,200 of a 4,000 monthly income, housing takes 30% of pay, a figure lenders and budgeting rules of thumb use directly. Completion rates, pass rates and survey results are shares too, which is why they are always reported against their total: 90% sounds decisive until you learn it is 9 out of 10 responses. Whenever a percentage is quoted at you, asking "percent of what?" is the fastest sanity check there is. The [Average Calculator](/math/average-calculator/) pairs well with this page for class and survey data.
 
+## A discount followed by tax is not the discount you think
+
+A USD 100 item at 20% off, with 10% tax added at the till, does not cost USD 90. The discount applies first: USD 100 × 0.80 = USD 80. Tax then applies to the discounted price: USD 80 × 1.10 = **USD 88**. The net effect is 12% below the original price, not 10%, because the two percentages act on different bases — first on USD 100, then on USD 80.
+
+The same base-shifting explains the classic trap elsewhere on this page: a price that rises 50% and then falls 50% ends at 75% of where it started, not back at the beginning. Whenever two percentages appear in one transaction, write them as multipliers in order — 0.80 × 1.10 = 0.88 — and read the answer off the product. Adding or subtracting the percentage numbers themselves is where most everyday percentage errors are born.
+
 ## Assumptions & Limitations
 
 - Calculations are exact up to standard floating-point precision and formatted cleanly for readability.

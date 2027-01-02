@@ -86,6 +86,12 @@ The calculator first counts every calendar day from the start date to the end da
 - **With holidays:** If two public holidays fall on weekdays in that same month, enter **2** in the holidays field and the result becomes 23 − 2 = **21 working days** (4.2 working weeks), while the total and weekend figures stay the same.
 - **One week:** Monday to the following Sunday inclusive is 7 calendar days with 2 weekend days, giving **5 working days** — exactly 1.0 working week.
 
+## Inclusive or exclusive? The one-day error in every deadline
+
+Ask how many working days run from Monday 4 January to Friday 8 January 2027 and most people answer five — Monday, Tuesday, Wednesday, Thursday, Friday. A subtraction of dates gives four, because it measures the gap between the endpoints, not the days inside the range. Neither is wrong; they answer different questions. Payroll periods, notice periods, delivery promises and leave balances usually count both endpoints, while "how many days until" questions usually exclude the start day.
+
+Before trusting any working-day figure, decide which convention your situation uses and whether public holidays in the relevant country are removed — this calculator counts Monday to Friday and lets you account for holidays separately. For scale, January 2027 contains 21 weekdays and December 2026 contains 23, before holidays. If a deadline matters, write the convention next to the number: "5 working days, inclusive, excluding public holidays" cannot be misunderstood later.
+
 ## Assumptions & Limitations
 
 - Assumes a **Monday-to-Friday** working week. Some employers treat **Saturday as a working day**; if yours does, add the Saturdays in your range back to the result.

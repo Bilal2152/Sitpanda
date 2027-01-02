@@ -245,6 +245,12 @@ Always confirm that extra payments reduce principal immediately and check for ea
 
 A flat rate charges interest on the original principal for the whole term. The same USD 25,000 over 60 months at an 11% flat rate costs USD 13,750 in interest (USD 646 a month), versus USD 7,614 on a reducing balance — a difference of USD 6,136 for the same quoted percentage. Our guide [EMI vs Flat Interest Rate: Which Loan Is Cheaper?](/guides/emi-vs-flat-interest-rate/) works through the break-even flat rate and how to spot which method a quote is using.
 
+## Extra payments early are worth more than the same money late
+
+On a 100,000 loan at 12% over five years, the EMI is 2,224.44 and total interest is about 33,467. Add 1,000 extra every month from the very first payment and the loan ends in 38 months instead of 60, with total interest near 20,310 — roughly 13,157 saved. Wait two years before starting the same 1,000 top-up and the loan ends in month 48, with interest near 28,836, saving only about 4,631. Same extra amount, same loan; starting at month 25 instead of month 1 gives up around 8,526 of the benefit.
+
+The reason is simple: early extra payments remove principal before it can generate years of interest, while late ones mostly shorten a balance that has already done its damage. If a lump sum is coming — a bonus, a matured deposit — paying it into the loan when it arrives usually beats spreading the same total politely over later months. Check prepayment charges first, then start as early as the contract allows.
+
 ## Assumptions & Limitations
 
 - Uses the standard **reducing-balance** method used by commercial banks and regulated auto/personal finance institutions. Some retail buy-now-pay-later or dealer installment schemes quote "flat markup rates," which cost roughly 1.8× to 1.9× more in effective interest than the same reducing rate.
