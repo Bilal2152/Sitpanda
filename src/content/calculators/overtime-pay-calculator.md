@@ -123,6 +123,12 @@ India worked example: **INR 26,000 a month / 208 = INR 125 an hour; double rate 
 
 Every overtime hour contains two parts: ordinary pay for the extra hour, plus the premium. Five hours at time and a half on 20 an hour pay 150, but only 50 of that is premium — 100 is what those hours would pay at the plain rate. That split is how you check a payslip: if overtime shows as a separate line, compare it with the overtime pay here; if only the premium shows, compare it with the premium line. It is also why "overtime is taxed more" is mostly a myth — the whole amount is wages; a bigger week simply withholds more. See the [Income Tax Estimator](/finance/income-tax-calculator/) for how brackets apply, and the [Salary Increment Calculator](/finance/salary-increment-calculator/) when the question is a raise rather than extra hours.
 
+## Daily versus weekly overtime: the same 48 hours, different pay
+
+Consider four 12-hour shifts in a week: 48 hours total. Under a weekly rule that pays time-and-a-half after 40 hours, 8 hours are overtime. Under a daily rule that pays time-and-a-half after 8 hours in a day, each shift contains 4 overtime hours, so 16 hours are overtime — double the premium hours for exactly the same week. At USD 20 an hour, the weekly rule pays 40 × 20 + 8 × 30 = USD 1,040, while the daily rule pays 32 × 20 + 16 × 30 = USD 1,120, a USD 80 difference. Some contracts apply both rules but pay whichever is greater, not both added together.
+
+This is why I ask which trigger a contract uses before checking a payslip: hours per day, hours per week, or both. Select the region above for the common presets, or use the custom multiplier, then compare the premium line — the extra above straight time — against your payslip. If the premium is half what you expected, a daily-versus-weekly mismatch is the first thing to check.
+
 ## Assumptions & Limitations
 
 - **Gross pay only:** tax, pension and other deductions are separate, and no tax deduction is applied inside the tool.

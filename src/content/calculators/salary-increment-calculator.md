@@ -126,6 +126,12 @@ US mode: **USD 5,000 a month with 2.8% COLA becomes USD 5,140** — USD 140 more
 - **Pay raise / salary increase:** United States. **Pay rise:** UK and Australia.
 - **COLA:** cost-of-living adjustment, meant to offset inflation.
 
+## The month your increment lands is worth money too
+
+Two employees on PKR 100,000 a month both receive a 5% increment. The increase is PKR 5,000 a month, PKR 60,000 over a full year. If one increment takes effect in January and the other is delayed to February, the second employee receives PKR 55,000 of extra pay in that calendar year — **PKR 5,000 less** — even though both can truthfully say they got "a 5% raise this year". Compounding widens it further: five annual 5% increments take PKR 100,000 to PKR 127,628, while five flat PKR 5,000 additions reach only PKR 125,000.
+
+When comparing offers or checking a payslip, ask three things: the percentage, the effective date, and whether arrears are paid for any delay. A smaller percentage paid from an earlier month can beat a larger one that starts late. Enter the monthly figure here, then multiply by the months actually remaining in the year to see what you will really receive.
+
 ## Assumptions & Limitations
 
 - **Gross, not take-home:** tax and deductions are separate — see the [Income Tax Estimator](/finance/income-tax-calculator/).

@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 94', String(
+    check('working', 'asset version bumped to 95', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '94'")), 'true');
+        .includes("ASSET_VERSION = '95'")), 'true');
     // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
     // discount guide must not overclaim tool modes it does not have.
     const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
@@ -3461,6 +3461,20 @@ async function main() {
       'zakat-calculator': ['PKR 183,708', 'PKR 170,000', 'PKR 4,750']
     };
     Object.entries(phase3a).forEach(([slug, needles]) => {
+      const page = fs.readFileSync(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
+      check('phase3-original', `${slug} section numbers`, String(
+        needles.every((n) => page.includes(n))), 'true');
+    });
+
+
+    const phase3b = {
+      'solar-savings-calculator': ['7,300 kWh', '6,570 kWh', '6,205 kWh'],
+      'compound-interest-calculator': ['4.85%', 'USD 21,589', 'USD 16,064'],
+      'gpa-calculator': ['3.20', '3.05'],
+      'salary-increment-calculator': ['PKR 127,628', 'PKR 125,000'],
+      'overtime-pay-calculator': ['USD 1,040', 'USD 1,120', 'USD 80 difference']
+    };
+    Object.entries(phase3b).forEach(([slug, needles]) => {
       const page = fs.readFileSync(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
       check('phase3-original', `${slug} section numbers`, String(
         needles.every((n) => page.includes(n))), 'true');
