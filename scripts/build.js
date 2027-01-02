@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 // Single source of truth for asset cache-busting (R-02): bump ONLY here.
 // Templates use {{assetVersion}}; the service worker gets it injected at
 // build time along with its generated precache list.
-const ASSET_VERSION = '97';
+const ASSET_VERSION = '98';
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(SRC, relPath), 'utf8'));
@@ -1124,7 +1124,7 @@ ${homeFaqs.map((f) => `      <div class="home-faq-item"><h3>${escapeHtml(f.q)}</
       <p><img class="author-photo" src="/assets/img/bilal-ahmad.webp" alt="Bilal Ahmad, founder of SitPanda" width="800" height="1070" loading="eager" fetchpriority="high"></p>
       <p>I'm <strong>Bilal Ahmad</strong>, the founder of SitPanda. I build and maintain every calculator and guide on this site myself, and I'm personally responsible for the formulas, reference figures and corrections published here — there is no team behind me to pass a mistake to.</p>
       <h2>Why SitPanda exists</h2>
-      <p>I started SitPanda in December 2026 because everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. The site's ${publishedCalcs.length} free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
+      <p>I started SitPanda in mid-2026 because everyday money, health and measurement questions deserve a fast answer you can check — not a bloated page, a signup wall, or a number with no formula behind it. The site's ${publishedCalcs.length} free calculators run entirely in your browser, show their formula and assumptions on the page, and are built for a global audience: finance, health, math, date and everyday tools, including Zakat and Nisab, GST/VAT at any local rate, and solar panel sizing.</p>
       <h2>How the numbers are checked</h2>
       <p>Accuracy is the site's first rule: a calculator that gives a wrong value is worse than no calculator. Before publishing, SitPanda calculators are tested against <strong>1,400+ known-answer checks</strong> covering ordinary inputs and edge cases, inputs are validated visibly instead of silently clamped, and each page states its limitations and last-reviewed date. The proof is on the <a href="/how-we-verify/">how-we-verify page</a> and the full method is in the <a href="/editorial-policy/">editorial policy</a>, and if you ever find an error, the <a href="/corrections/">corrections policy</a> explains how it gets reproduced, fixed, re-tested and re-dated.</p>
       <h2>Guides by Bilal Ahmad</h2>
