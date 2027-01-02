@@ -219,6 +219,12 @@ So the default example person (72 kg, 173 cm, BMI 24.1) is in the healthy BMI ba
 
 **Is BMI accurate for children and teenagers?** No — adult cutoffs do not apply under 20. Children and teens are assessed by BMI-for-age percentile instead; use our [Kids & Teen BMI Calculator](/health/bmi-kids-calculator/), which uses CDC growth-chart parameters. For a target weight from height alone, the [Ideal Weight Calculator](/health/ideal-weight-calculator/) compares several standard formulas side by side.
 
+## One centimetre can move your category — measure like it matters
+
+BMI divides by height squared, so a small height error is counted twice. At 72 kg, a height of 1.70 m gives BMI 24.9, inside the healthy band. Record the same person as 1.69 m — one centimetre shorter, easy if you measure in shoes one day and barefoot the next, or round down from memory — and BMI becomes 25.2, across the overweight line. At 1.71 m it is 24.6. Nothing about the body changed; only the tape measure did.
+
+My habit: measure height barefoot, back to a wall, in the morning, and use the same figure every time so trends are comparable. If your result sits within about half a BMI point of a category boundary, treat the category as approximate and look at waist circumference and how your clothes fit before drawing conclusions. A boundary is a screening line, not a verdict on one centimetre.
+
 ## Assumptions & Limitations
 
 - The category is taken from the BMI as displayed (one decimal place), so the number and its category always agree at boundaries such as 18.5 and 25.0. Inputs outside plausible adult ranges (20–300 kg, 90–250 cm, or imperial equivalents) are rejected rather than calculated.

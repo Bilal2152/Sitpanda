@@ -341,7 +341,7 @@
         "savings-goal-calculator",
         "inflation-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "sourceNote": "Live gold and silver spot rates load in the calculator where available (via Gold-API.com); you can overwrite them with your local rate per gram, and example rates are labelled as examples.",
       "nextSteps": [
         {
@@ -496,7 +496,7 @@
         "emi-calculator",
         "mortgage-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What would the EMI be on this loan?",
@@ -901,7 +901,7 @@
         "mortgage-payoff-calculator",
         "refinance-calculator"
       ],
-      "lastReviewed": "2027-01-01",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What if you pay extra each month?",
@@ -1374,7 +1374,7 @@
         "ideal-weight-calculator",
         "body-fat-calculator"
       ],
-      "lastReviewed": "2026-12-27",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What is a healthy weight for your height?",
@@ -2232,7 +2232,7 @@
         "tip-calculator",
         "gst-vat-calculator"
       ],
-      "lastReviewed": "2026-12-24",
+      "lastReviewed": "2027-01-02",
       "nextSteps": [
         {
           "q": "What percentage are you really saving?",
