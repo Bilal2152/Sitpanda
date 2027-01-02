@@ -1,8 +1,8 @@
 ---
-quickAnswer: "BMI is weight in kilograms divided by height in metres squared, and for adults a result of 18.5–24.9 is classed as healthy weight. At 170 cm that means roughly 53.5–72.0 kg. BMI is a screening shortcut, not a measure of body fat: muscle, age, ethnicity and where fat is stored can all make the same BMI mean different things, so waist circumference is a useful second check. Children and teenagers are assessed by age-and-sex percentiles, not adult cut-offs."
+quickAnswer: "BMI is a screening shortcut, not a measure of body fat. Two people at 170 cm and 82 kg both score BMI 28.4, yet one may be a strength athlete and the other may carry the weight around the abdomen. Muscle, age, ethnicity and fat distribution all change what the number means, so waist circumference — keep it below half your height — is the useful second check. Children and teenagers are assessed by age-and-sex percentiles, not adult cut-offs."
 faqs:
-  - q: "What BMI is considered healthy for adults?"
-    a: "The World Health Organization classes adult BMI 18.5–24.9 as normal or healthy weight. Below 18.5 is underweight, 25.0–29.9 is overweight, and 30.0 or above is obesity. These are population screening categories for adults, not a diagnosis for any individual."
+  - q: "My BMI is healthy but my waist is large. Which should I trust?"
+    a: "Trust the combination, and take the waist seriously. BMI cannot see where fat is stored, and abdominal fat carries more metabolic risk. Keep your waist below half your height: at 170 cm that means under 85 cm. A waist of 88 cm is a ratio of 0.52, above the guide, even if BMI sits inside 18.5–24.9 — that combination is worth discussing with a clinician."
   - q: "Can a muscular person have a high BMI and still be healthy?"
     a: "Yes. BMI uses only height and weight, so it cannot tell muscle from fat. Someone 170 cm tall weighing 82 kg has a BMI of 28.4, in the overweight range, even if much of that weight is muscle and body fat is low. Waist size or a body-fat estimate gives a fairer picture in that case."
   - q: "Why does waist circumference matter alongside BMI?"
@@ -11,7 +11,15 @@ faqs:
     a: "No. Children and teenagers are still growing, so their BMI is plotted against age-and-sex percentile charts rather than adult cut-offs. Broadly, below the 5th percentile is underweight, the 5th to below the 85th is healthy weight, the 85th to below the 95th is overweight, and the 95th or above is obesity. SitPanda's BMI Calculator for Kids applies those percentiles."
 ---
 
-Body Mass Index — BMI — is probably the most quoted health number in the world, and one of the most argued about. It takes ten seconds to calculate, needs no equipment, and sorts adults into categories that doctors and researchers use everywhere. It also cannot see muscle, age, or where fat is stored, which is why the same BMI can describe two very different bodies. This guide explains what BMI actually measures, where the healthy-weight band comes from, and how to read your result sensibly alongside waist circumference — using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/). If you want the ready-made chart, [see the healthy weight range for your height](/guides/bmi-chart-healthy-weight-range/); this guide focuses on interpretation and limits.
+Body Mass Index — BMI — is probably the most quoted health number in the world, and one of the most argued about. It takes ten seconds to calculate, needs no equipment, and sorts adults into categories that doctors and researchers use everywhere. It also cannot see muscle, age, or where fat is stored, which is why the same BMI can describe two very different bodies. This guide explains what BMI actually measures, where the healthy-weight band comes from, and how to read your result sensibly alongside waist circumference — using the same method as SitPanda's [BMI Calculator](/health/bmi-calculator/). If you want the ready-made chart, [see the healthy weight range for your height](/guides/bmi-chart-healthy-weight-range/); this guide focuses on interpretation and limits. The common mistake this page exists to correct is treating one BMI decimal as a verdict on a person — the number was built to screen populations, and it only becomes useful for an individual when you add waist size and context.
+
+<div class="which-guide">
+<p><strong>Which BMI guide do you need?</strong></p>
+<ul>
+<li><a href="/guides/bmi-chart-healthy-weight-range/">BMI chart by height</a> — the healthy weight range in kg for your height.</li>
+<li><strong>This guide</strong> — why the same BMI can mean different things: muscle, age, ethnicity, waist size and children.</li>
+</ul>
+</div>
 
 ## What BMI is, and the worked example
 
@@ -32,7 +40,7 @@ The World Health Organization (WHO) classifies adult BMI as follows, the same ca
 | 35.0 – 39.9 | Obesity Class II |
 | 40.0 and above | Obesity Class III |
 
-Turning the formula around gives the healthy weight range for any height: from 18.5 × height² to 24.9 × height² — at 170 cm, **53.5–72.0 kg**. [See the height chart](/guides/bmi-chart-healthy-weight-range/) for every height from 150 to 190 cm. Two points matter. First, the band is wide — more than 18 kg wide at 170 cm — so there is no single "ideal" weight to chase, and the [Ideal Weight Calculator](/health/ideal-weight-calculator/) shows several clinical formulas precisely because they disagree with each other. Second, the boundaries are screening lines drawn across a gradual rise in risk, not cliffs: a BMI of 24.8 is not meaningfully safer than 25.1, and crossing a boundary does not change your body overnight.
+For the kilogram range at each height, [see the height chart](/guides/bmi-chart-healthy-weight-range/) — this guide does not repeat the table. Two points matter. First, the band is wide — more than 18 kg wide at 170 cm — so there is no single "ideal" weight to chase, and the [Ideal Weight Calculator](/health/ideal-weight-calculator/) shows several clinical formulas precisely because they disagree with each other. Second, the boundaries are screening lines drawn across a gradual rise in risk, not cliffs: a BMI of 24.8 is not meaningfully safer than 25.1, and crossing a boundary does not change your body overnight.
 
 ## Limitation 1: muscle looks exactly like fat
 

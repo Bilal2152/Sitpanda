@@ -147,7 +147,8 @@ html.dark body .guide-badge-amber { color: #1A1205; }
 }
 .guide-toc h2 { font-size: 0.95rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
 .guide-toc ol { margin-left: 20px; }
-.guide-toc li { padding: 3px 0; font-size: 0.92rem; }
+.guide-toc li { padding: 0; font-size: 0.92rem; }
+.guide-toc li a { min-height: 44px; display: flex; align-items: center; }
 .guide-toc a { color: var(--ink-secondary); }
 .guide-toc a:hover { color: var(--brand); }
 .guide-body h2 { scroll-margin-top: 90px; }
@@ -201,6 +202,7 @@ html.dark body .article-body th { color: #0B1120; }
 .guide-share { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .guide-share-btn {
   font-size: 0.82rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+  min-height: 44px; display: inline-flex; align-items: center;
   border: 1px solid var(--border); background: var(--card); color: var(--ink);
   cursor: pointer; transition: all var(--transition);
 }
@@ -238,7 +240,7 @@ html.dark body .article-body th { color: #0B1120; }
   }
   .blog-wrapper > .article-body { grid-column: 2; min-width: 0; }
 }
-.guide-toc a { border-left: 3px solid transparent; padding-left: 8px; margin-left: -11px; display: inline-block; }
+.guide-toc a { border-left: 3px solid transparent; padding-left: 8px; margin-left: -11px; }
 .guide-toc a.toc-active { color: var(--brand); font-weight: 700; border-left-color: #F59E0B; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -269,3 +271,16 @@ html.dark body .article-body th { color: #0B1120; }
 
 .author-photo { width: min(320px, 100%); height: auto; border-radius: var(--radius); display: block; }
 .author-avatar--photo { object-fit: cover; object-position: top; }
+
+/* Which-guide cross-link box: one question per guide in a cluster */
+.which-guide {
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 4px solid var(--brand); border-radius: var(--radius-sm);
+  padding: 14px 18px; margin: 18px 0; max-width: 78ch;
+}
+.article-body .which-guide p { margin-bottom: 6px; color: var(--ink); }
+.article-body .which-guide ul { margin: 0 0 0 18px; }
+.article-body .which-guide li { margin-bottom: 2px; }
+.article-body .which-guide a {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 700;
+}

@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 92', String(
+    check('working', 'asset version bumped to 93', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '92'")), 'true');
+        .includes("ASSET_VERSION = '93'")), 'true');
     // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
     // discount guide must not overclaim tool modes it does not have.
     const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
@@ -2821,6 +2821,38 @@ async function main() {
     check('content', 'discount guide scope honest', String(
       discountGuide.includes('currently handles a single percentage off') &&
       !discountGuide.includes('does each of them instantly')), 'true');
+    // AdSense Phase 2 (2027-01-02): duplicate guide clusters differentiated,
+    // one question per guide, which-guide box in each, distinct examples.
+    // Zakat business guide: 1,050,000 net x 2.5% = 26,250; inventory
+    // valuation gap 200,000 x 2.5% = 5,000; 60% share 630,000 -> 15,750;
+    // doubtful 60,000 x 2.5% = 1,500. BMI: 5ft7 = 170.18cm -> 53.6-72.1kg.
+    const guideSlugs = ['zakat-calculation-complete-guide',
+      'zakat-on-savings-gold-and-business-assets', 'bmi-chart-healthy-weight-range',
+      'bmi-and-healthy-weight-explained', 'emi-explained',
+      'emi-vs-flat-interest-rate', 'how-loan-payments-work'];
+    const guideText = {};
+    guideSlugs.forEach((slug) => {
+      guideText[slug] = fs.readFileSync(path.join(ROOT,
+        `src/content/blog/${slug}.md`), 'utf8');
+      check('guides', `${slug} has which-guide box`, String(
+        guideText[slug].includes('class="which-guide"') &&
+        guideText[slug].includes('Which')), 'true');
+    });
+    check('guides', 'zakat business guide owns inventory/receivables', String(
+      guideText['zakat-on-savings-gold-and-business-assets'].includes('26,250') &&
+      guideText['zakat-on-savings-gold-and-business-assets'].includes('15,750') &&
+      guideText['zakat-on-savings-gold-and-business-assets'].includes('Inventory valuation') &&
+      !guideText['zakat-on-savings-gold-and-business-assets'].includes('## Zakat on savings and cash')), 'true');
+    check('guides', 'bmi chart owns lookup, explained owns limits', String(
+      guideText['bmi-chart-healthy-weight-range'].includes('53.6–72.1 kg') &&
+      guideText['bmi-and-healthy-weight-explained'].includes('28.4') &&
+      !guideText['bmi-and-healthy-weight-explained'].includes('53.5–72.0 kg')), 'true');
+    const blogPosts = JSON.parse(fs.readFileSync(path.join(ROOT,
+      'src/data/blog.json'), 'utf8')).posts;
+    const emiPost = blogPosts.find((x) => x.slug === 'emi-explained');
+    check('guides', 'EMI meta uses its own example, not loan guide example', String(
+      emiPost && emiPost.metaDescription.includes('$298.62') &&
+      !emiPost.metaDescription.includes('$543.56')), 'true');
     // Design guard (2026-12-26): no emoji icon field/rendering, card text <= 6 words.
     const calcData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/calculators.json'), 'utf8'));
     const blogData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/blog.json'), 'utf8'));
@@ -3395,7 +3427,7 @@ async function main() {
     const bmiExplained = read('src/content/blog/bmi-and-healthy-weight-explained.md');
     check('guides', 'BMI guides cross-link with intent labels', String(
       bmiChart.includes('/guides/bmi-and-healthy-weight-explained/') &&
-      bmiExplained.includes('See the height chart')), 'true');
+      bmiExplained.includes('see the height chart')), 'true');
     // Zakat deepening (2026-12-25): pin the computed content numbers.
     // USD spot snapshot 25 Dec 2026: silver 612.36 x $1.37444 = $841.65,
     // gold 87.48 x $116.96763 = $10,232.33; karat table at PKR 33,285/g:

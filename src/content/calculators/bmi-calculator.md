@@ -203,7 +203,7 @@ So the default example person (72 kg, 173 cm, BMI 24.1) is in the healthy BMI ba
 
 **Waist circumference thresholds.** CDC guidance flags higher risk above about 102 cm (40 in) for men and 88 cm (35 in) for women, particularly alongside a BMI of 25 or more. These are screening cutoffs, not diagnoses, and they vary by population — the same caution about South Asian risk beginning at lower values applies here too.
 
-**Reading both together:** healthy BMI plus waist under half your height is reassuring. Healthy BMI with a large waist, or high BMI with a small waist (common in muscular builds), both deserve the fuller check — body fat estimate, blood pressure, blood sugar — rather than a verdict from either number alone. Our guide [BMI and healthy weight explained](/guides/bmi-and-healthy-weight-explained/) covers how the measures fit together.
+**Reading both together:** healthy BMI plus waist under half your height is reassuring. Healthy BMI with a large waist, or high BMI with a small waist (common in muscular builds), both deserve the fuller check — body fat estimate, blood pressure, blood sugar — rather than a verdict from either number alone. Our guide [why BMI can mislead](/guides/bmi-and-healthy-weight-explained/) covers how the measures fit together.
 
 ## Quick Answers: Healthy Weight by Height
 

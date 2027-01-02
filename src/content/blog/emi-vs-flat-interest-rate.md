@@ -11,7 +11,16 @@ faqs:
     a: "Use the EMI Calculator when your question is 'what fixed monthly instalment will I pay?' for a home, car, or personal loan at a known rate and tenure. Use the Loan Calculator when you want total interest, the payoff picture, or to see how extra monthly payments shorten the loan and cut interest. Both use reducing-balance maths."
 ---
 
-Two loan offers can both say "16%" and differ by more than **100,000** in what you actually repay. The trick is not the percentage — it is what the percentage is charged on. Banks normally charge interest on the **reducing balance**: as you repay principal each month, interest is calculated on what is left. Some sellers, dealers, and informal lenders quote a **flat rate**: interest on the original amount for the entire term, even though you hand the money back month by month. This guide works both methods on the same loan so you can spot the difference instantly, using the same maths as SitPanda's [EMI Calculator](/finance/emi-calculator/). Amounts are shown in plain currency units — the comparison works identically whatever currency you borrow in.
+Two loan offers can both say "16%" and differ by more than **100,000** in what you actually repay. The trick is not the percentage — it is what the percentage is charged on. Banks normally charge interest on the **reducing balance**: as you repay principal each month, interest is calculated on what is left. Some sellers, dealers, and informal lenders quote a **flat rate**: interest on the original amount for the entire term, even though you hand the money back month by month. This guide works both methods on the same loan so you can spot the difference instantly, using the same maths as SitPanda's [EMI Calculator](/finance/emi-calculator/). Amounts are shown in plain currency units — the comparison works identically whatever currency you borrow in. I wrote this guide around one loan quoted both ways, because comparing percentages is the exact mistake that makes flat quotes work: the percentage looks smaller while the interest bill is larger.
+
+<div class="which-guide">
+<p><strong>Which loan guide do you need?</strong></p>
+<ul>
+<li><a href="/guides/emi-explained/">EMI explained</a> — the instalment formula, tenure vs rate, and prepayment maths.</li>
+<li><strong>This guide</strong> — why a dealer's "flat" percentage costs far more than the same bank rate.</li>
+<li><a href="/guides/how-loan-payments-work/">How loan payments work</a> — APR, fees and total cost when comparing lender quotes.</li>
+</ul>
+</div>
 
 ## The two methods in one line each
 
@@ -60,13 +69,7 @@ The gap also widens with time. Because flat interest grows in a straight line wi
 
 ## Fixed, floating, and benchmark rates: the other half of the quote
 
-Whichever method is used, ask whether the rate itself can move:
-
-- **Fixed rate** — the percentage is locked for the agreed period, so your EMI is predictable.
-- **Floating rate** — the rate reprices periodically, commonly as **benchmark + spread** (for example, benchmark + 3%). The benchmark is a market reference rate — such as SOFR, a bank prime rate, or a central-bank policy rate, depending on the country and lender — and the spread is the bank's margin. When the benchmark rises, your EMI or tenure rises with it; when it falls, you benefit.
-- **Processing fees, insurance, and early-settlement charges** sit outside the interest rate entirely. A loan with a lower rate but heavy fees can cost more overall, so compare the total amount payable, not just the percentage.
-
-None of this changes the core comparison: a floating reducing-balance loan and a fixed flat loan are different products, and the only honest comparison is total interest plus fees for the same amount over the same period.
+Whichever method is used, ask whether the rate itself can move. A **fixed rate** is locked for the agreed period; a **floating rate** reprices periodically, commonly as **benchmark + spread** (for example, benchmark + 3%, where the benchmark might be SOFR, a bank prime rate or a central-bank policy rate) — when the benchmark rises, your EMI or tenure rises with it. Fees and early-settlement charges sit outside the rate entirely; how they move the APR and total cost is covered in [how loan payments work](/guides/how-loan-payments-work/) and is not repeated here. None of this changes the core comparison: the only honest test is total interest plus fees for the same amount over the same period.
 
 ## EMI calculator or Loan calculator?
 

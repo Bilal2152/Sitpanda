@@ -11,7 +11,16 @@ faqs:
     a: "Yes, because prepaid principal stops attracting interest for the rest of the tenure. Adding $50 a month to a $12,000 loan at 9% over 4 years clears it in 40 months instead of 48 and cuts interest from about $2,334 to $1,933, saving roughly $401 — provided your lender allows prepayment without a penalty and applies it to principal."
 ---
 
-EMI — equated monthly instalment — is the fixed amount that leaves your account each month until a loan is cleared. Car loans, personal loans, home loans and big-ticket purchases on instalments are all usually quoted this way, and the single number hides three decisions that determine what you really pay: the interest rate, the tenure, and whether you prepay. This guide explains the EMI formula, why interest is charged on a reducing balance, and how tenure, rate and prepayment trade off against each other, using the same maths as SitPanda's [EMI Calculator](/finance/emi-calculator/). It complements two neighbouring guides: [EMI vs flat interest rate](/guides/emi-vs-flat-interest-rate/), which shows why a "flat" quote costs far more than the same percentage on a reducing balance, and [how loan payments work](/guides/how-loan-payments-work/), which focuses on APR, fees and the total cost of credit rather than the EMI maths itself.
+EMI — equated monthly instalment — is the fixed amount that leaves your account each month until a loan is cleared. Car loans, personal loans, home loans and big-ticket purchases on instalments are all usually quoted this way, and the single number hides three decisions that determine what you really pay: the interest rate, the tenure, and whether you prepay. This guide explains the EMI formula, why interest is charged on a reducing balance, and how tenure, rate and prepayment trade off against each other, using the same maths as SitPanda's [EMI Calculator](/finance/emi-calculator/). The mistake this guide exists to correct is judging a loan by the instalment alone: a smaller EMI usually just means a longer tenure and a bigger interest bill, as the tables below show.
+
+<div class="which-guide">
+<p><strong>Which loan guide do you need?</strong></p>
+<ul>
+<li><strong>This guide</strong> — the EMI formula, tenure vs rate, and prepayment maths.</li>
+<li><a href="/guides/emi-vs-flat-interest-rate/">EMI vs flat interest rate</a> — why a dealer's "flat" percentage costs far more than the same bank rate.</li>
+<li><a href="/guides/how-loan-payments-work/">How loan payments work</a> — APR, fees and total cost when comparing lender quotes.</li>
+</ul>
+</div>
 
 ## The EMI formula
 
@@ -69,7 +78,7 @@ A related check is affordability. Lenders often assess whether total monthly deb
 
 ## What an EMI does and does not include
 
-The EMI covers principal and interest only. Processing or origination fees, insurance bundled with the loan, and late-payment charges sit outside it, which is why two loans with identical EMIs can cost different amounts. Ask for the APR, the total repayable, the full fee schedule and the prepayment terms before signing — [how loan payments work](/guides/how-loan-payments-work/) shows how fees move the APR, and make sure the payment date sits after your salary lands. Then run your exact figures through the [EMI Calculator](/finance/emi-calculator/) — amount, rate and tenure in, EMI and total interest out — and compare against at least one rival quote on total cost, not instalment size.
+The EMI covers principal and interest only; fees and bundled insurance sit outside it, which is why two loans with identical EMIs can cost different amounts. That comparison — APR, fee ladder, total repayable — is the whole subject of [how loan payments work](/guides/how-loan-payments-work/), so it is not repeated here. Run your exact figures through the [EMI Calculator](/finance/emi-calculator/) — amount, rate and tenure in, EMI and total interest out — and make sure the payment date sits after your salary lands.
 
 ## Sources and limits
 
