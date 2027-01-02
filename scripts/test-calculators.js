@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 93', String(
+    check('working', 'asset version bumped to 94', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '93'")), 'true');
+        .includes("ASSET_VERSION = '94'")), 'true');
     // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
     // discount guide must not overclaim tool modes it does not have.
     const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
@@ -3450,6 +3450,21 @@ async function main() {
       zakatGuide.includes('630,000') && zakatGuide.includes('Standard No. 35') &&
       !zakatGuide.includes('Most scholars recommend')), 'true');
   }
+
+
+    // AdSense Phase 3 batch 1: original-section numbers pinned.
+    const phase3a = {
+      'mortgage-calculator': ['USD 1,847.15', 'USD 49.05', '61 months'],
+      'loan-calculator': ['USD 113.01', 'USD 114.58'],
+      'bmi-calculator': ['BMI 24.9', '25.2', '24.6'],
+      'discount-calculator': ['USD 87.74', 'USD 94.76', '44% off'],
+      'zakat-calculator': ['PKR 183,708', 'PKR 170,000', 'PKR 4,750']
+    };
+    Object.entries(phase3a).forEach(([slug, needles]) => {
+      const page = fs.readFileSync(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
+      check('phase3-original', `${slug} section numbers`, String(
+        needles.every((n) => page.includes(n))), 'true');
+    });
 
   console.log(`\n${passed} passed, ${failed} failed (${CASES.length} calculators × defaults/changed/invalid).`);
   if (failed > 0) {

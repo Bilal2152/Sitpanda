@@ -285,6 +285,12 @@ Offer C has the friendliest payment and the worst total — 3,343 more than A fo
 
 **Is a lower monthly payment always cheaper?** No — a longer term almost always means more total interest, as the $25,000 rows above show. Rank offers by total cost first, then check the payment fits your budget. If your lender quotes an EMI or a flat rate instead of APR, our guide [EMI Explained](/guides/emi-explained/) shows how the two differ, and the [EMI Calculator](/finance/emi-calculator/) models reducing-balance installments directly.
 
+## The first payment is not always one month away: stub interest
+
+When I checked loan offers against their paperwork, the surprise was rarely the monthly payment — it was the gap between the money arriving and the first payment date. Interest usually accrues from disbursement. On a USD 25,000 loan at 11% a year, fifteen extra days cost USD 25,000 × 11% × 15 ÷ 365 = **USD 113.01** on an actual/365 basis, or USD 114.58 if the lender uses a 360-day year. Same loan, same rate, different day-count rule.
+
+Ask two questions before comparing offers: from which date does interest run, and which day-count basis does the contract use? A loan that looks identical in this calculator can cost about a hundred dollars more before the first instalment if its first payment is six weeks out instead of four. The monthly figure here assumes regular monthly periods; treat any stub period as an extra line in the true cost, alongside fees.
+
 ## Assumptions & Limitations
 
 - Assumes a **fixed interest rate** compounded monthly over the full loan term. Variable-rate loans tied to SOFR, another benchmark rate, or a lender base rate will adjust when benchmark rates reset.

@@ -327,6 +327,12 @@ The trap is in row two: resetting to a fresh 30-year term cuts the payment most,
 
 **How much does the rate change the payment?** On $300,000 over 30 years, 5.5% costs $1,703.37 a month and 7.5% costs $2,097.64 — each 1% of rate moves the payment by roughly $195–$200 a month at this loan size. That is why comparing offers by rate *and* fees matters; the [Refinance Calculator](/finance/refinance-calculator/) tests whether switching an existing loan pays, and our guide on [how much house you can afford](/guides/how-much-house-can-you-afford/) works backwards from income.
 
+## Paying points: the break-even I check before believing a lower rate
+
+A lender can offer the same USD 300,000, 30-year loan at 6.5% with no points, or at 6.25% if you pay one point up front. One point is 1% of the loan, so USD 3,000 on this example. The monthly principal-and-interest payment falls from USD 1,896.20 to USD 1,847.15, a saving of USD 49.05 a month.
+
+Divide the upfront cost by the monthly saving: USD 3,000 ÷ USD 49.05 = about **61 months**, a little over five years, just to break even — before counting what that USD 3,000 could have earned elsewhere, and before any tax treatment, which depends on your country and circumstances. If you expect to sell, refinance or repay inside five years, the "lower rate" is the more expensive loan. If you will keep it well past 61 months, points start to win. That is why I compare quotes by break-even date, not by the headline rate alone. This calculator does not add points for you; run both rates, note the two payments, and do this one division before signing.
+
 ## Assumptions & Limitations
 
 - Models a **fixed-rate** reducing-balance mortgage. With adjustable-rate mortgages or floating-rate finance linked to a benchmark plus a lender spread, payments reset when benchmark rates change.

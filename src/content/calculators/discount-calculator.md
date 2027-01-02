@@ -93,6 +93,12 @@ The term in brackets is the **price multiplier**: at 20% off it is 0.80, meaning
 - **Stacked discounts do not add up:** A shop offers 20% off, plus an extra 10% off at the till. That is **not** 30% off. First 5,000 → **4,000**, then 10% off 4,000 takes it to **3,600**. Your total saving is USD 1,400 on USD 5,000, an effective discount of **28%** — because the second discount applies to the reduced price, not the original. To check a stacked offer yourself, run this calculator twice, using each sale price as the next original price, or multiply the multipliers: 0.80 × 0.90 = 0.72, and 0.72 × 5,000 = 3,600.
 - **Half price:** **50% off** a **USD 2,400** item saves USD 1,200 and leaves a sale price of **USD 1,200** (multiplier 0.50×).
 
+## Stacked discounts and tax: the order the till actually uses
+
+Shops rarely give one clean percentage. Take a USD 129.99 jacket with 25% off, then an extra 10% at the till, then 8% sales tax. The discounts multiply, they do not add: USD 129.99 × 0.75 × 0.90 = **USD 87.74**, an effective discount of 32.5%, not 35%. Tax is then charged on the discounted price: USD 87.74 × 1.08 = **USD 94.76** to pay.
+
+Two checks save real money here. First, "30% + 20%" is 44% off, because the second discount applies to what is left: 100 × 0.70 × 0.80 = 56. Second, work backwards when a sale price is shown without the original: USD 80 after 20% off means the original was USD 80 ÷ 0.80 = USD 100, not USD 80 × 1.20 = USD 96. This calculator handles one percentage at a time, honestly labelled; for stacked offers, run it twice, feeding the first sale price in as the new original.
+
 ## Assumptions & Limitations
 
 - The original price must be greater than zero and the discount must be between 0% and 100%. A 100% discount correctly returns a sale price of USD 0.

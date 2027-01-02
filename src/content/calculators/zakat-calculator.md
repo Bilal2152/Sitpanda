@@ -296,6 +296,12 @@ Purity matters as much as weight. Karat is parts of pure gold out of 24, so pure
 
 The last column is what that piece contributes **if** your total net wealth reaches the Nisab; below the Nisab nothing is due on any single item. Whether gold jewellery worn for personal use is zakatable at all differs between schools of jurisprudence — some exempt it, others zakat it like bullion — so include or exclude it according to the guidance you follow, and value it by pure-gold content rather than the jeweller's invoice total, which includes making charges and tax. The [Unit Converter](/everyday/unit-converter/) converts tolas, ounces and grams if your scale reports a different unit.
 
+## Near the Nisab line, debts decide — an arithmetic example
+
+The hardest Zakat questions I see are not about the 2.5% rate; they are about which side of the Nisab line a household falls on once debts are counted. Using this page's dated example silver rate of PKR 300 per gram purely for arithmetic, the silver Nisab is 612.36 × 300 = PKR 183,708. A person holding PKR 190,000 in cash and owing PKR 20,000 that is due now has net zakatable wealth of PKR 170,000 on the common approach of deducting due debts — below that example Nisab. Without the debt, the same cash is above it, and 2.5% of PKR 190,000 would be PKR 4,750.
+
+I am showing the arithmetic, not issuing a ruling: which debts are deductible, whether gold or silver Nisab applies to you, and how salary is timed are matters scholars differ on, and this page's sources section names the standard it follows. If you are within a small margin of the line, write down assets, due debts and the rate date, then confirm with a qualified scholar before paying — a one-line summary from any calculator, including mine, is not a fatwa.
+
 ## Important Limitations & Guidance
 
 * **Hawl (One Lunar Year):** Wealth must stay at or above Nisab across one full Hijri year. Temporary dips below Nisab during the year may reset the lunar cycle depending on your school of jurisprudence (*fiqh*).
