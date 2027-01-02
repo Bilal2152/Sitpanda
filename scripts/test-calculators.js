@@ -2806,9 +2806,9 @@ async function main() {
     check('working', 'core showError hides working', String(
       coreSrc.includes("querySelector('.show-working')") &&
       coreSrc.includes("working.style.display = 'none'")), 'true');
-    check('working', 'asset version bumped to 97', String(
+    check('working', 'asset version bumped to 98', String(
       fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8')
-        .includes("ASSET_VERSION = '97'")), 'true');
+        .includes("ASSET_VERSION = '98'")), 'true');
     // AdSense Phase 1 (2027-01-02): homepage editorial in Bilal's voice,
     // discount guide must not overclaim tool modes it does not have.
     const homeSrc = fs.readFileSync(path.join(ROOT, 'src/pages/index.html'), 'utf8');
@@ -2816,6 +2816,18 @@ async function main() {
       homeSrc.includes('Why I built SitPanda') &&
       homeSrc.includes('Recently improved') &&
       homeSrc.includes('Bilal Ahmad')), 'true');
+    // Start-date truth (2027-01-02, Bilal): SitPanda began mid-2026
+    // (July/August), never claim a December 2026 start anywhere.
+    const aboutSrc = fs.readFileSync(path.join(ROOT,
+      'src/content/legal/about.md'), 'utf8');
+    const buildSrcAll = fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8');
+    check('content', 'start date mid-2026 everywhere', String(
+      homeSrc.includes('started SitPanda in mid-2026') &&
+      aboutSrc.includes('started SitPanda in mid-2026') &&
+      buildSrcAll.includes('started SitPanda in mid-2026') &&
+      !homeSrc.includes('started SitPanda in December') &&
+      !aboutSrc.includes('started SitPanda in December') &&
+      !buildSrcAll.includes('started SitPanda in December')), 'true');
     const discountGuide = fs.readFileSync(path.join(ROOT,
       'src/content/blog/discount-and-sale-maths-explained.md'), 'utf8');
     check('content', 'discount guide scope honest', String(

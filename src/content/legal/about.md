@@ -7,7 +7,7 @@ lastUpdated: 2027-01-02
 
 ## Why I built this
 
-I'm **Bilal Ahmad**, and I started SitPanda in December 2026 for a selfish reason first: I was tired of calculator pages that made a simple question hard. Sign-up walls, answers buried under clutter, and — worst of all — a confident number with no formula behind it, so there was no way to check whether it was even right.
+I'm **Bilal Ahmad**, and I started SitPanda in mid-2026 for a selfish reason first: I was tired of calculator pages that made a simple question hard. Sign-up walls, answers buried under clutter, and — worst of all — a confident number with no formula behind it, so there was no way to check whether it was even right.
 
 SitPanda is my answer to that. Every tool here opens straight into the calculator, runs in your browser, shows the formula and assumptions on the same page, and needs no account. If a result is an estimate, the page says so. If a rate can go stale, it is labelled with its review date and you can type in your own local figure.
 
