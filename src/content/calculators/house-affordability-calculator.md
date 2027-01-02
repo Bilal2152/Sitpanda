@@ -96,6 +96,12 @@ Notice the down payment percentage falls as income rises — the same USD 75,000
 
 At the USD 2,800 budget, the down payment moves the maximum a lot: **USD 20,000 down affords about USD 363,828; USD 75,000 down USD 412,241; USD 150,000 down USD 497,158** — but the last ties up cash that may be your emergency fund. The rate matters just as much: at 5.5% the same budget affords about **USD 443,160**, at 7.5% about **USD 385,042**, so test a rate above today's if yours can change. And the price is not the cash: closing costs at an example 2% add USD 8,244.83 on the default example, for **USD 83,244.83 cash to close** before moving costs and reserves. Saving towards the deposit? The [Savings Goal Calculator](/finance/savings-goal-calculator/) turns a target into a monthly amount, and [Rent vs Buy](/finance/rent-vs-buy-calculator/) checks whether buying at this price beats renting over your likely stay.
 
+## Affordable means still having cash after the keys
+
+A lender's maximum and a household's safe maximum are different numbers, and the gap is usually cash left after closing. Suppose the payment maths says USD 2,800 a month fits your income. Six months of that payment held back as a reserve is USD 16,800 — before moving costs, immediate repairs, furniture, or the first insurance and tax adjustments. If the down payment and closing costs consume every saved dollar, the house is affordable on paper and fragile in real life: one job gap or boiler failure goes straight onto a credit card.
+
+My order of operations is reserve first, deposit second. Decide the emergency fund you refuse to touch, subtract it from savings, and only then let this calculator turn the remainder into a price. If the resulting price disappoints, that is useful information, not a failed calculation — it is the difference between buying a house and buying a monthly emergency.
+
 ## Assumptions & Limitations
 
 - **Estimate, not approval:** lenders also weigh credit history, employment, reserves, the property and their own ratio limits; a pre-approval is the only firm figure.

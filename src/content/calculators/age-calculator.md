@@ -86,6 +86,12 @@ Suppose someone was born on **December 15, 1995**, and checks their age on **Dec
 
 <div class="formula-block">Exact Age = calendar subtraction of Date of Birth from Target Date (borrow days from the preceding month, then 12 months, then years)</div>
 
+## Leap-day birthdays: the date is a convention, the days are exact
+
+If you were born on 29 February 2000, how old are you on 28 February 2027? In completed years, most people would say 26, turning 27 around 1 March, because 2027 has no 29 February. Legal and administrative systems differ: some treat 28 February as the birthday in non-leap years, others 1 March, and the answer can matter for eligibility cut-offs. The exact day count has no such ambiguity: from 29 February 2000 to 28 February 2027 is **9,861 days**, and to 1 March 2027 is 9,862 days.
+
+That is why this calculator reports years, months and days from the calendar rather than dividing by 365.25 and hoping. For a form with a strict age rule, use the convention the issuing authority states; for everything else, the day count is the honest figure, and the birthday celebration is yours to schedule.
+
 ## Assumptions & Limitations
 
 - Uses the standard **Gregorian calendar** (local timezone midnight) to prevent daylight-saving or UTC time-zone day shifts.
