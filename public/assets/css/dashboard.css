@@ -462,6 +462,23 @@ html.dark body {
   background: var(--sp-cobalt-soft);
 }
 
+/* Homepage editorial (AdSense Phase 1): first-person intro, start-here
+   reasons and dated updates. Reuses card tokens; no layout change. */
+.home-editorial .editorial-body { max-width: 820px; }
+.home-editorial .editorial-body p {
+  font-size: 0.98rem; line-height: 1.7; color: var(--sp-ink); margin: 0 0 14px;
+}
+.home-editorial .editorial-body h3 {
+  font-size: 1.05rem; color: var(--sp-ink); margin: 24px 0 10px;
+}
+.home-editorial .editorial-start,
+.home-editorial .editorial-updates { margin: 0 0 14px; padding-left: 20px; }
+.home-editorial .editorial-start li,
+.home-editorial .editorial-updates li {
+  font-size: 0.94rem; line-height: 1.65; color: var(--muted, #64748b); margin-bottom: 8px;
+}
+.home-editorial .editorial-signoff { color: var(--muted, #64748b); }
+
 /* Homepage summary + FAQ (SEO quick wins) */
 .home-faq .home-summary { max-width: 820px; font-size: 0.98rem; line-height: 1.65; }
 .home-faq-title { margin: 26px 0 14px; }

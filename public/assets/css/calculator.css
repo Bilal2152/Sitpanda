@@ -116,7 +116,7 @@ input[type="range"] {
 
 .calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .btn-copy, .btn-reset, .btn-share, .btn-print {
-  flex: 1; padding: 10px 14px; border-radius: var(--radius-sm);
+  flex: 1; padding: 10px 14px; min-height: 44px; border-radius: var(--radius-sm);
   font-size: 0.85rem; font-weight: 600; transition: all var(--transition);
 }
 .btn-copy { background: var(--brand); color: #fff; }

@@ -11,7 +11,7 @@ faqs:
     a: "In many places, tax is charged on the discounted price you actually pay for the goods. A $200 item at 25% off costs $150, and 8% tax on $150 is $12, for a $162 total. Rules vary by jurisdiction and by discount type — manufacturer coupons are treated differently from store discounts in some places — so check the receipt rather than assuming."
 ---
 
-Sale signs are designed to be read quickly and calculated slowly. "20% off, plus an extra 10% off at the till" sounds like 30% off; it is not. "Was $90, now $63" invites you to check the claim; most people check it wrong. And behind the counter, markup and margin — two words for the same $20 — quietly produce different prices. This guide works through the four pieces of discount maths that come up again and again: stacked discounts, finding the original price, markup versus margin, and tax after a discount. It uses the same method as SitPanda's [Discount Calculator](/everyday/discount-calculator/), and complements our guide to [percentage increase and decrease](/guides/percentage-increase-decrease-explained/), which covers the underlying percentage rules.
+Sale signs are designed to be read quickly and calculated slowly. "20% off, plus an extra 10% off at the till" sounds like 30% off; it is not. "Was $90, now $63" invites you to check the claim; most people check it wrong. And behind the counter, markup and margin — two words for the same $20 — quietly produce different prices. This guide works through the four pieces of discount maths that come up again and again: stacked discounts, finding the original price, markup versus margin, and tax after a discount. One honest note on scope: SitPanda's [Discount Calculator](/everyday/discount-calculator/) currently handles a single percentage off — the stacked, reverse, margin and tax cases below are worked by hand in this guide so you can check any offer yourself, and they complement our guide to [percentage increase and decrease](/guides/percentage-increase-decrease-explained/), which covers the underlying percentage rules.
 
 ## The one idea behind all discount maths
 
@@ -54,7 +54,7 @@ Three more phrases deserve the multiplier treatment. First, **percentage points 
 
 ## A quick checklist before you pay
 
-Convert every percentage to its multiplier (20% off → ×0.80) and multiply stacked offers together instead of adding them. Work backwards with division to check "was" prices. If you sell, state whether your percentage is markup on cost or margin on price before setting prices from it. And confirm the tax base on the receipt. Four habits, each a single multiplication or division, cover nearly every discount claim you will meet — and the [Discount Calculator](/everyday/discount-calculator/) does each of them instantly when the numbers are less round than the examples here.
+Convert every percentage to its multiplier (20% off → ×0.80) and multiply stacked offers together instead of adding them. Work backwards with division to check "was" prices. If you sell, state whether your percentage is markup on cost or margin on price before setting prices from it. And confirm the tax base on the receipt. Four habits, each a single multiplication or division, cover nearly every discount claim you will meet — and the [Discount Calculator](/everyday/discount-calculator/) handles the single-percentage case instantly when the numbers are less round than the examples here.
 
 ## Sources and limits
 

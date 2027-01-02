@@ -1,14 +1,14 @@
 const fs = require('fs');
 const path = require('path');
 
-function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, extraUrls, distDir }) {
+function generateSitemap({ site, calculatorsData, blogData, legalSlugs, legalPages, extraUrls, homepageLastmod, distDir }) {
   const baseUrl = site.url.replace(/\/$/, '');
   const urls = [];
 
   // 1. Homepage
   urls.push({
     loc: `${baseUrl}/`,
-    lastmod: calculatorsData.lastUpdated || '2026-12-02',
+    lastmod: homepageLastmod || calculatorsData.lastUpdated || '2026-12-02',
     priority: '1.0'
   });
 
